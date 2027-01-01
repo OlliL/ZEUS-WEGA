@@ -57,7 +57,7 @@
    "callers": [
     "0x0106"
    ],
-   "note": "WEGA: a FIFO (IFIFO) is a known mode, not counted and not \"bad file mode\" (V7: \"bad mode\").",
+   "note": "A FIFO is counted, p= (V7: \"bad mode\").",
    "deviations": [
     {
      "verdict": "wega",
@@ -143,16 +143,16 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 632,
-  "of": 818,
+  "measured": "2026-12-30",
+  "reached": 740,
+  "of": 831,
   "reason": "pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device.",
   "functions": {
    "check": {
-    "reached": "194/202"
+    "reached": "203/210"
    },
    "pass1": {
-    "reached": "48/191"
+    "reached": "144/193"
    },
    "alloc": {
     "reached": "47/58"

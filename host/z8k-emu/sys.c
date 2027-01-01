@@ -732,6 +732,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		k = lk_call(c, n, &at);
 		return k ? sc_err(c, k) : sc_long(c, at); }
 	case 26: case 58: return tr_call(c, n);	/* ptrace, sptrace */
+	case 53: return (um_on ? um_euid : (int)geteuid()) ? sc_err(c, EPERM) : sc_ok(c, 0);	/* lock: syslock() of acct.c only sets a flag of the process; nothing is swapped here */
 	case 60: i = a_int(&a); return sc_ok(c, umask(i));
 	case 64: {	/* ulimit(cmd, long): as sys4.c of both kernels: no value at the start, no write is checked against it (issue #637) */
 		static int32_t u_limit;
@@ -741,7 +742,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			u_limit = v;
 		}
 		if (cmd == 1 || cmd == 2) return sc_long(c, u_limit);
-		if (cmd == 3) return c->segmode ? sc_ok2(c, mainseg, 0) : sc_ok2(c, 0, (256 - c->ssize) << 8);
+		if (cmd == 3) return c->segmode ? sc_ok2(c, mainseg << 8, 0xFFFE) : sc_ok2(c, 0, (256 - c->ssize) << 8);
 		return sc_ok(c, 0); }
 	case 67:	/* getsw(struct sysconf *), syscon of libc: the values of the WEGA kernel on a P8000 with 1 MB (measured in MAME) */
 		p = a_ptr(&a);
@@ -749,7 +750,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		gputl(c, p, 172288); p.off += 4;	/* c_kernel */
 		gputl(c, p, 876288); p.off += 4;	/* c_memory */
 		gputw(c, p, 8 << 8 | (run_board(1) & 255)); p.off += 2;	/* c_numterm, c_flags */
-		gputl(c, p, 0);				/* c_spare */
+		gputw(c, p, run_board(3)); p.off += 2;	/* c_spare1: 1 clock module, 2 card of the second CPU, 4 the time is that of the clock module */
+		gputw(c, p, 0);				/* c_spare2 */
 		return sc_ok(c, 0);
 	}
 	fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);

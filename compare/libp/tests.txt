@@ -1,0 +1,193 @@
+# The cases of libp, the PLZ I/O package (compare/libp/corpus.py); the format: host/recon/casefile.py. Expectations: the source, src/common/lib/libp (no man page).
+# Return codes: 80 good, 82 a temporary file, C6 fault, C7 no such file, C9 end of the file.
+
+== io
+# every procedure of the package, called from PLZ/SYS; a carriage return of PLZ is a line feed in the file; Exit(7) ends the program
+-- iotest.p
+iotest MODULE
+CONSTANT
+  CR := %0D
+EXTERNAL
+  OPEN PROCEDURE (lu BYTE, name ^BYTE, mode BYTE) RETURNS (rc BYTE)
+  CLOSE PROCEDURE (lu BYTE) RETURNS (rc BYTE)
+  DELETE PROCEDURE (lu BYTE, name ^BYTE) RETURNS (rc BYTE)
+  SEEK PROCEDURE (lu BYTE, hi WORD, lo WORD, mode BYTE) RETURNS (rc BYTE)
+  TRUNC PROCEDURE (lu BYTE) RETURNS (rc BYTE)
+  GETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  Exit PROCEDURE (code WORD)
+INTERNAL
+  name ARRAY [* BYTE] := 'file%0D'
+  none ARRAY [* BYTE] := 'nosuch%0D'
+  text ARRAY [* BYTE] := 'one%0Dtwo%0D'
+  buf ARRAY [300 BYTE]
+  line ARRAY [16 BYTE]
+  n WORD
+  rc BYTE
+
+  show PROCEDURE (c BYTE, v WORD)
+  LOCAL
+    i WORD
+    d BYTE
+    k WORD
+    r BYTE
+  ENTRY
+    line[0] := c
+    line[1] := ' '
+    i := 5
+    DO
+      d := BYTE (v MOD 16)
+      IF d > 9 THEN d := d + 7 FI
+      line[i] := d + '0'
+      v := v / 16
+      i := i - 1
+      IF i = 1 THEN EXIT FI
+    OD
+    line[6] := CR
+    k, r := PUTSEQ(1, #line[0], 7)
+  END show
+
+GLOBAL
+  main PROCEDURE
+  LOCAL
+    i WORD
+  ENTRY
+    show('a', WORD OPEN(3, #none[0], 0))
+    show('b', WORD OPEN(3, #name[0], 1))
+    n, rc := PUTSEQ(3, #text[0], 8)
+    show('c', n)
+    show('d', WORD rc)
+    show('e', WORD SEEK(3, 0, 4, 0))
+    n, rc := GETSEQ(3, #buf[0], 20)
+    show('f', n)
+    show('g', WORD rc)
+    show('h', WORD buf[3])
+    n, rc := GETSEQ(3, #buf[0], 20)
+    show('i', n)
+    show('j', WORD rc)
+    show('s', WORD TRUNC(3))
+    show('t', WORD CLOSE(3))
+    show('u', WORD CLOSE(3))
+    n, rc := GETSEQ(3, #buf[0], 8)
+    show('v', WORD rc)
+    i := 0
+    DO
+      IF i = 300 THEN EXIT FI
+      buf[i] := 'x'
+      i := i + 1
+    OD
+    show('x', WORD OPEN(4, #name[0], 3))
+    show('y', WORD SEEK(4, 0, 0, 2))
+    n, rc := PUTSEQ(4, #buf[0], 300)
+    show('z', n)
+    show('A', WORD CLOSE(4))
+    show('B', WORD OPEN(5, NIL, 1))
+    show('C', WORD CLOSE(5))
+    show('D', WORD DELETE(6, NIL))
+    show('E', WORD DELETE(6, #none[0]))
+    Exit(7)
+  END main
+END iotest
+-- case
+step: plz iotest.p -o iotest
+step: sh -c ./iotest
+expect: exit 7
+host: rm -f iotest iotest.o
+
+== bgetseq
+-- b.p
+b MODULE
+EXTERNAL
+  BGETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+INTERNAL
+  text ARRAY [* BYTE] := 'one%0D'
+  n WORD
+  rc BYTE
+GLOBAL
+  main PROCEDURE
+  ENTRY
+    n, rc := BGETSEQ(0, #text[0], 4)
+    n, rc := PUTSEQ(1, #text[0], n)
+  END main
+END b
+-- case
+step: plz b.p -o b
+step: sh -c 'echo abcdef | ./b; echo'
+expect: output contains 'abcd'
+host: rm -f b b.o
+
+== bputseq
+-- b.p
+b MODULE
+EXTERNAL
+  BPUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+INTERNAL
+  text ARRAY [* BYTE] := 'one%0D'
+  n WORD
+  rc BYTE
+GLOBAL
+  main PROCEDURE
+  ENTRY
+    n, rc := BPUTSEQ(1, #text[0], 4)
+  END main
+END b
+-- case
+step: plz b.p -o b
+step: sh -c './b; echo behind it'
+expect: output contains 'behind it'
+expect: output contains 'one'
+host: rm -f b b.o
+
+== units
+# issue #457: the units 16 to 19: not open before OPEN, and what is open there does not reach into other data
+-- u.p
+u MODULE
+CONSTANT
+  CR := %0D
+EXTERNAL
+  OPEN PROCEDURE (lu BYTE, name ^BYTE, mode BYTE) RETURNS (rc BYTE)
+  CLOSE PROCEDURE (lu BYTE) RETURNS (rc BYTE)
+  GETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+INTERNAL
+  name ARRAY [* BYTE] := 'file%0D'
+  text ARRAY [* BYTE] := 'nineteen%0D'
+  good ARRAY [* BYTE] := 'good%0D'
+  bad ARRAY [* BYTE] := 'bad%0D'
+  buf ARRAY [20 BYTE]
+  n WORD
+  rc BYTE
+  i BYTE
+
+  say PROCEDURE (ok BYTE)
+  LOCAL
+    k WORD
+    r BYTE
+  ENTRY
+    IF ok = 1 THEN k, r := PUTSEQ(1, #good[0], 5) ELSE k, r := PUTSEQ(1, #bad[0], 4) FI
+  END say
+
+GLOBAL
+  main PROCEDURE
+  ENTRY
+    i := 16
+    DO
+      IF i = 20 THEN EXIT FI
+      n, rc := GETSEQ(i, #buf[0], 1)
+      IF rc = %C6 THEN say(1) ELSE say(0) FI
+      i := i + 1
+    OD
+    rc := OPEN(19, #name[0], 1)
+    IF rc = %80 THEN say(1) ELSE say(0) FI
+    n, rc := PUTSEQ(19, #text[0], 9)
+    IF rc = %80 THEN say(1) ELSE say(0) FI
+    rc := CLOSE(19)
+    IF rc = %80 THEN say(1) ELSE say(0) FI
+  END main
+END u
+-- case
+step: plz u.p -o u
+step: sh -c './u < /dev/null; cat file'
+expect: output is 'good\ngood\ngood\ngood\ngood\ngood\ngood\nnineteen\n'
+host: rm -f u u.o

@@ -13,7 +13,7 @@ int rlbusy = 0;	/* the ranlib buffer is in use (lock_rlbuf) */
    entries); the number of continuation entries (sld read_entry_hdr; 0x249a..0x2502 of /bin/ld) */
 int read_entry_hdr()
 {
-	char cnt;
+	int cnt;
 	register int k;
 	register char *cur;
 	char *end;
@@ -34,12 +34,10 @@ int read_entry_hdr()
 	return k;
 }
 
-/* ldrsym: define the linker symbol p with value v and type c; "Multiply defined" when it is defined already. x is not
-   used and not passed by the callers; the parameter order follows the frame of the original (sld ldrsym, Plexus
+/* ldrsym: define the linker symbol p with value v and type c; "Multiply defined" when it is defined already. (sld ldrsym, Plexus
    ldrsym; 0x2502..0x25a2 of /bin/ld) */
-ldrsym(asp, x, v, c)
+ldrsym(asp, v, c)
 struct symbol *asp;
-int x;
 long v;
 char c;
 {
@@ -89,7 +87,7 @@ struct symbol **lookup_name()
 	h = 0;
 	cur = cursym.sname;
 	start = cur;
-	end = lnbuf;
+	end = cursym.sname + 8;
 	if (*cur & 0x80) {
 		start++;
 		if (nlflag == 0)
@@ -121,7 +119,7 @@ l2:
 		if (!flag)
 			break;
 		slot++;
-		if (slot >= (struct symbol **)local)
+		if (slot >= &hshtab[NHASH])
 			slot = hshtab;
 	}
 	return slot;
@@ -157,7 +155,8 @@ struct symbol **hp;
 	register int n;
 
 	if (*hp == 0) {
-		if (symindex >= 0x0923)
+		n = cursym.sname[0] & 0x80 ? ((cursym.sname[0] & 0x7f) + 5) / 14 : 0;	/* entries for a long name */
+		if (symindex + n >= NSYMB)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
@@ -208,6 +207,7 @@ struct symbol *b;
 	register int k;
 
 	p = b;
+	p->sxtra = 0;			/* the segment: none */
 	if (swapflg)
 		longswap(p);
 	mput(a, p, 14);
@@ -250,11 +250,11 @@ struct symbol *a;
 		return;
 	if (p != 0) {
 		c = p->stype;
-		if (!c & 0x20 || c == 0x20)
+		if ((c & 0x20) == 0 || c == 0x20)
 			return;
 	}
 	c = a->stype;
-	if (!c & 0x20 || c == 0x20)
+	if ((c & 0x20) == 0 || c == 0x20)
 		return;
 	s = a->sname;
 	if (*s & 0x80)
@@ -276,8 +276,6 @@ chk_ranlib(p, n)
 struct rlent *p;
 int n;
 {
-	register int r;
-	int i;
 	struct rlent *e;
 	char *q;
 	struct symbol *q2;
@@ -310,7 +308,7 @@ unsigned x;
 
 	if (x < 0x258)
 		return sym16 + x;
-	if (x > 0x923)
+	if (x > NSYMB)
 		error(2, "Symbol table overflow");
 	if (symtab == 0) {
 		if (rlbusy != 0 || rlsize == 0) {
@@ -339,7 +337,6 @@ register struct symbol *p;
 {
 	register int b;
 	register char *e;
-	int i, n;
 
 	b = p->sname[0];
 	if (b & 0x80) {
@@ -358,8 +355,6 @@ register struct symbol *p;
 index16(x)
 struct symbol *x;
 {
-	int spare;
-
 	if (x < nsym)
 		return x - sym16;
 	return ((int)x - (int)symtab) / 14 + 0x258;

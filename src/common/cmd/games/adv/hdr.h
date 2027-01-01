@@ -24,7 +24,7 @@ int yea;
 
 #define TAB     011
 #define LF      012
-#define FLUSHLINE while (getchar()!='\n')
+#define FLUSHLINE while (rdchar()!='\n')
 #define FLUSHLF   while (next()!=LF)
 
 int loc,newloc,oldloc,oldlc2,wzdark,SHORT,gaveup,kq,k,k2;

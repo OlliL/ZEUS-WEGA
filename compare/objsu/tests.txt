@@ -4,18 +4,22 @@
 
 == object
 # man: an object file (a copy of /lib/crt0.o): the names without their underscore; the symbol table by nm
+-- crt0.o < ns/crt0.o
 -- case
-step: sh -c 'cp /lib/crt0.o f.o; objsu f.o; echo " status $?"; nm f.o; exit 0'
+step: sh -c 'cp crt0.o f.o; objsu f.o; echo " status $?"; nm f.o; exit 0'
 
 == members
 # src: members of /lib/libc.a with long names (_cleanup, __flsbuf, ...) and relocation words that name symbols
+-- libc.a < ns/libc.a
 -- case
-step: sh -c 'ar x /lib/libc.a flsbuf.o getopt.o doprnt.o; objsu flsbuf.o getopt.o doprnt.o; echo " status $?"; nm flsbuf.o getopt.o doprnt.o; od -x flsbuf.o | tail -12; exit 0'
+step: sh -c 'ar x libc.a flsbuf.o getopt.o doprnt.o; objsu flsbuf.o getopt.o doprnt.o; echo " status $?"; nm flsbuf.o getopt.o doprnt.o; od -x flsbuf.o | tail -12; exit 0'
 
 == two-files
 # man: several files in one call
+-- crt0.o < ns/crt0.o
+-- printf.o < ns/printf.o
 -- case
-step: sh -c 'cp /lib/crt0.o a.o; cp /lib/mcrt0.o b.o; objsu a.o b.o; echo " status $?"; nm a.o b.o; exit 0'
+step: sh -c 'cp crt0.o a.o; cp printf.o b.o; objsu a.o b.o; echo " status $?"; nm a.o b.o; exit 0'
 
 == usage
 # src: no file: the usage, exit 2
@@ -32,3 +36,40 @@ step: sh -c 'objsu nofile; echo " status $?"; exit 0'
 plain text, not an object file
 -- case
 step: sh -c 'objsu t.in; echo " status $?"; exit 0'
+
+== long-names
+# src: a name of the greatest length (127 with its own byte), read into a buffer of its own; before, every symbol was read to address 0 (issue #421)
+-- a.c
+int abcdefghijklmnopqrstuvwxyz1;
+abcdefghijklmnopqrstuvwxyz2() { return(abcdefghijklmnopqrstuvwxyz1); }
+shrt() { return(1); }
+-- case
+step: sh -c 'cc -c a.c; nm a.o; objsu a.o; echo " status $?"; nm a.o; exit 0'
+
+== status
+# src main: the exit status is the worst of all files, not the last one
+-- crt0.o < ns/crt0.o
+-- case
+step: sh -c 'cp crt0.o f.o; objsu nofile f.o; echo " status $?"; exit 0'
+expect: output contains 'status 1'
+
+== not-written
+# src: a file that cannot be written stays as it is
+-- crt0.o < ns/crt0.o
+-- case
+machine: user 10 1
+host: cp crt0.o f.o; chmod 444 f.o
+step: objsu f.o
+expect: exit 1
+host: cmp crt0.o f.o && echo same
+expect: output contains "Can't write on f.o"
+expect: output contains 'same'
+
+== lengths
+# src longsym: names that get one entry of the table less without their underscore: 9 and 22 characters; one of 23
+-- a.c
+int n23456789;
+a234567890123456789012() { return(n23456789); }
+a2345678901234567890123() { return(1); }
+-- case
+step: sh -c 'cc -c a.c; nm a.o; objsu a.o; echo " status $?"; nm a.o; exit 0'

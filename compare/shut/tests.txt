@@ -27,12 +27,13 @@ expect: exit 1
 expect: output contains 'Time between messages cannot be <= 0'
 
 == no-utmp
-# src warning, broadcast: the warning goes to the console first, then /etc/utmp is read (the tree has none)
+# src broadcast: without /etc/utmp nobody can be warned: that is said, and the shutdown goes on (issue #290) until the interrupt
 -- case
 machine: console
 host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: shut 10 2
-expect: exit 1
+signal: INT after 3
+expect: exit -2
 expect: output contains '10 MINUTE WARNING SENT'
 expect: output contains 'Cannot open /etc/utmp'
 
@@ -42,16 +43,18 @@ expect: output contains 'Cannot open /etc/utmp'
 machine: console
 host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: shut 3 1
-expect: exit 1
+signal: INT after 3
+expect: exit -2
 expect: output contains 'Default minimum down time is 5 minutes'
 expect: output contains '5 MINUTE WARNING SENT'
 expect: output contains 'Cannot open /etc/utmp'
 
 == no-console
-# src console: without a console device /dev/console cannot be opened
+# src console: without a console device /dev/console cannot be opened: that is said, and the shutdown goes on (issue #290)
 -- case
 step: shut 10 2
-expect: exit 1
+signal: INT after 3
+expect: exit -2
 expect: output contains 'Cannot open console'
 
 == broadcast
@@ -69,26 +72,31 @@ expect: output contains '7 MINUTE WARNING SENT'
 expect: file t2 contains 'SYSTEM GOING DOWN IN 7 MINUTES, PLEASE FINISH UP'
 
 == tty-missing
-# src broadcast: a terminal of /etc/utmp that cannot be opened ends shut
+# src broadcast: a terminal of /etc/utmp that cannot be opened is left out, the next one gets the warning (issue #290)
 -- case
 machine: console
-host: mkdir -p "$PWD.overlay/etc"; python3 $WEGA_HOST/tools/mkutmp.py "$PWD.overlay/etc/utmp" tty7:root
+machine: device tty2 image:t2
+host: : > t2; mkdir -p "$PWD.overlay/etc"; python3 $WEGA_HOST/tools/mkutmp.py "$PWD.overlay/etc/utmp" tty7:root tty2:root
 step: shut 6 1
-expect: exit 1
+signal: INT after 3
+expect: exit -2
 expect: output contains '6 MINUTE WARNING SENT'
 expect: output contains 'cannot open /dev/tty7'
+expect: file t2 contains 'SYSTEM GOING DOWN IN 6 MINUTES, PLEASE FINISH UP'
 
 == ask
-# man: without arguments the times are asked for; src main: dtime < 5 and btime <= 0 are asked again (scanf "%d%c")
+# man: without arguments the times are asked for; src main: dtime < 5 and btime <= 0 are asked again, a word counts as 0
 -- case
 machine: console
 host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: shut
+operator: at 'SYSTEM SHUTDOWN?' type 'five\n'
 operator: at 'SYSTEM SHUTDOWN?' type '3\n'
 operator: at 'SYSTEM SHUTDOWN?' type '8\n'
 operator: at 'WARNING MESSAGES?' type '0\n'
 operator: at 'WARNING MESSAGES?' type '3\n'
-expect: exit 1
+signal: INT at 'Cannot open /etc/utmp'
+expect: exit -2
 expect: output contains 'Minimum time is 5; use halt(m) for fast take_down'
 expect: output contains 'Time between warnings cannot be <= 0'
 expect: output contains '8 MINUTE WARNING SENT'

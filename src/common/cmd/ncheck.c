@@ -26,7 +26,7 @@ char	*checklist = "/etc/checklist";
 struct	filsys	sblock;
 struct	dinode	itab[INOPB*NI];
 daddr_t	iaddr[NADDR];
-ino_t	ilist[NB];
+ino_t	ilist[NB+1];		/* 0 behind the last one */
 struct	htab
 {
 	ino_t	h_ino;
@@ -39,6 +39,7 @@ int	sflg;
 int	fi;
 ino_t	ino;
 int	nhent;
+int	ninum;			/* the numbers behind -i in ilist */
 int	nxfile;
 
 int	nerror;
@@ -64,12 +65,8 @@ char *argv[];
 			continue;
 
 		case 'i':
-			for(i=0; i<NB; i++) {
-				n = atol(argv[1]);
-				if(n == 0)
-					break;
-				ilist[i] = n;
-				nxfile = i;
+			while(argc > 1 && ninum < NB && (n = atol(argv[1])) != 0) {
+				ilist[ninum++] = n;
 				argv++;
 				argc--;
 			}
@@ -114,6 +111,11 @@ char *file;
 		return;
 	}
 	nhent = 0;
+	for(i=0; i<HSIZE; i++)		/* nothing of the file system before */
+		htab[i].h_ino = 0;
+	nxfile = ninum;
+	if(sflg)
+		sflg = 1;
 	printf("%s:\n", file);
 	sync();
 	bread((daddr_t)1, (char *)&sblock, sizeof(sblock));
@@ -130,7 +132,7 @@ char *file;
 			pass1(&itab[j]);
 		}
 	}
-	ilist[nxfile+1] = 0;
+	ilist[nxfile] = 0;
 	ino = 0;
 	for(i=2;; i+=NI) {
 		if(ino >= mino)
@@ -326,8 +328,8 @@ char *buf;
 
 	lseek(fi, bno*BSIZE, 0);
 	if (read(fi, buf, cnt) != cnt) {
-		fprintf(stderr, "ncheck: read error %d\n", bno);
-		for(i=0; i<BSIZE; i++)
+		fprintf(stderr, "ncheck: read error %ld\n", bno);
+		for(i=0; i<cnt; i++)
 			buf[i] = 0;
 	}
 }
@@ -340,7 +342,7 @@ bmap(i)
 	if(i < NADDR-3)
 		return(iaddr[i]);
 	i -= NADDR-3;
-	if(i > NINDIR) {
+	if(i >= NINDIR) {
 		fprintf(stderr, "ncheck: %u - huge directory\n", ino);
 		return((daddr_t)0);
 	}

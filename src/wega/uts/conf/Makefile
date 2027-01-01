@@ -1,17 +1,17 @@
 # uts/conf: the kernel configuration: wega (the kernel, linked from the start-up objects, LIB1 and LIB2), boot (the boot loader from
 # bstart.o and BOOTLIB) and the files that sysgen needs in usr/sys/conf. make.wega and make.boot are the shipped files that sysgen
 # uses; this Makefile does the same steps.
-# ver.c is made from ver.c+ by chkout (the rule .c+.c of the native make); its text contains the date of the checkout.
-# u.o is made from u.s by as and mku.sh (the segment of _u); the boot loader is compiled with cc (non-segmented), the kernel part with scc.
+# ver.c is made from ver.c+ by chkout (the rule .c+.c of the native make); the date in it is that of the release (src/RELEASE_DATE, reldate.sh).
+# u.o is made from u.s by cas, which gives _u its segment; the boot loader is compiled with cc (non-segmented), the kernel part with scc.
 #
 #   make                       build wega, boot and the objects
 #   make install PREFIX=dir    install below dir (default /)
-#   make floppies FLOPPIES=dir put the kernel of the start disk (start/wega) into dir
+#   make floppies FLOPPIES=dir put the kernel of the start disk into dir
 #   make disk2/wega [Z2=n]     the kernel of a disk with a /z of n blocks (default 200000: disk 2 of the release, increment 180)
 #   make clean                 remove the objects and the results
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -21,6 +21,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 AS = as
+CAS = cas
 AR = ar
 CC = cc
 SCC = scc
@@ -38,7 +39,7 @@ LIB1 = $(SYS)/LIB1
 BL_OBJ = bmch.o boot.o bsys.o bconf.o bmisc.o bmd.o bfd.o bud.o brm.o
 # the objects that go to usr/sys/conf and into the link of wega
 OBJ = bstart.o conf.o event.o fpe.o mch.o u.o wpar.o
-WEGA_OBJ = wpar.o ../dev/wega/event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/wega/LIB2W
+WEGA_OBJ = wpar.o event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
 
 IFILES = BOOTLIB bstart.c bstart.o conf.o event.o fpe.o make.boot make.wega \
 	mch.o u.o ver.c+ wpar.c wpar.o
@@ -55,22 +56,10 @@ BOOTLIB: $(BL_OBJ)
 	rm -f BOOTLIB
 	$(AR) rc BOOTLIB $(BL_OBJ)
 
-# the kernel of the start disk (increment 180): the line of make.wega, as sysgen links it (../dev/LIB2 and the event.o of conf,
-# where wega has the LIB2W and event.o of dev/wega); its ver.c checked out at 27.06.1989 14:38:13 (CHKOUT_TIME: the clock of
-# chkout under the emulator, host/tools/wbin.sh; WEGA itself takes its own clock)
-START_OBJ = wpar.o event.o mch.o u.o start/ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
-
-start/wega: $(START_OBJ)
-	$(SLD) -Ns -o start/wega -e start -X -i -Ms62 $(START_OBJ)
-
-start/ver.o: ver.c+
-	sh ../../../mkdirs.sh start
-	cd start ; CHKOUT_TIME=614975893 $(CHKOUT) ../ver.c+ ; $(SCC) -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ver.c
-
 # the kernel of disk 2 of the release (increment 180): wega with another size of /z (md4), the rest as wega; wpar.c compiled
 # in disk2/c with a copy of the headers in disk2/h (../h/mdsize.h with Z2 for Z; ../h itself is installed as it is)
 Z2 = 200000
-DISK2_OBJ = disk2/c/wpar.o ../dev/wega/event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/wega/LIB2W
+DISK2_OBJ = disk2/c/wpar.o event.o mch.o u.o ver.o fpe.o conf.o $(LIB1) ../dev/LIB2
 
 disk2/wega: $(DISK2_OBJ)
 	$(SLD) -Ns -o disk2/wega -e start -X -i -Ms62 $(DISK2_OBJ)
@@ -82,8 +71,9 @@ disk2/c/wpar.o: wpar.c ../h/sysparm.h ../h/mdsize.h ../h/ver.h
 	sed 's/^#define Z	.*/#define Z	$(Z2)/' ../h/mdsize.h > disk2/h/mdsize.h
 	cd disk2/c ; $(SCC) $(CFLAGS) -c -I../../$(SRCTOP)/$(VARIANT)/head -I../../$(SRCTOP)/common/head wpar.c
 
-floppies: start/wega
-	cp start/wega $(FLOPPIES)/wega
+# the kernel of the start disk is the same
+floppies: wega
+	cp wega $(FLOPPIES)/wega
 
 ../dev/LIB2:
 	cd ../dev ; $(MAKE) LIB2
@@ -91,12 +81,6 @@ floppies: start/wega
 # $(LIB1) and ../dev/LIB2 are made by "make" in uts
 $(LIB1):
 	cd $(SYS) ; $(MAKE) LIB1 VARIANT=wega VDEF=-DWEGA
-
-../dev/wega/LIB2W:
-	cd ../dev/wega ; $(MAKE) LIB2W
-
-../dev/wega/event.o:
-	cd ../dev/wega ; $(MAKE) event.o
 
 .c.o:
 	$(CC) $(CFLAGS) -c $(INC) $<
@@ -107,8 +91,10 @@ conf.o: conf.c
 wpar.o: wpar.c ../h/sysparm.h ../h/mdsize.h ../h/ver.h
 	$(SCC) $(CFLAGS) -c $(INC) wpar.c
 
-ver.c: ver.c+
+ver.c: ver.c+ $(SRCTOP)/RELEASE_DATE
+	rm -f ver.c
 	$(CHKOUT) ver.c+
+	sh $(SRCTOP)/reldate.sh $(SRCTOP) ver.c
 
 ver.o: ver.c
 	$(SCC) -c $(INC) ver.c
@@ -127,11 +113,8 @@ fpe.o: fpe.s
 mch.o: mch.s
 	$(AS) -u -o $@ mch.s
 
-# as cannot give _u its segment: mku.sh sets it
-u.o: u.s mku.sh
-	$(AS) -u -o u1.o u.s
-	sh mku.sh u1.o u.o
-	rm -f u1.o
+u.o: u.s
+	$(CAS) -u -o $@ u.s
 
 install: all
 	sh ../../../mkdirs.sh $(IDIR)
@@ -142,6 +125,6 @@ install: all
 
 clean:
 	rm -f $(BL_OBJ) $(OBJ) ver.c ver.o BOOTLIB wega boot
-	rm -rf start disk2
+	rm -rf disk2
 
 .PHONY: all install floppies clean

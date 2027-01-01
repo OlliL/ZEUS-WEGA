@@ -205,14 +205,13 @@ _123456p
 1.4
 
 == outbase-odd
-# src: output base 1 prints a number as a row of 1, _1 as a row of d (oneot); 0o gives the base 1 (measured: o reads
-# no digit of the zero)
+# src: output base 1 prints a number as a row of 1, _1 and 0 as a row of d (oneot; issue #211)
 1o 5p
 0o 3p
 _1o 4p
 -- expect
 11111
-111
+ddd
 dddd
 
 == print
@@ -231,8 +230,7 @@ a string
 empty stack
 
 == stack-ops
-# man: c clears, d duplicates, z the depth, Z the length (digits), X the scale; src: Z of zero is 0, Z of a string counts
-# its bytes as digits of base 100
+# man: c clears, d duplicates, z the depth, Z the length (digits; of a string its characters), X the scale; src: Z of zero is 0
 1 2 3 zp
 c zp
 5 d*p
@@ -251,7 +249,7 @@ _12345 Zp
 2
 5
 0
-4
+3
 
 == registers
 # man: s, l: a register; S, L: a register as a stack; a register not yet set loads 0
@@ -271,23 +269,21 @@ Lb p Lb p lb p
 7
 
 == strings
-# man: [ ] a string, x executes it, strings nest; src (print): p prints a string as a number when none of its bytes is
-# above 99 (the digits of a number are base 100): "1 [2] 3" is a number of scale 51 ('3')
+# man: [ ] a string, x executes it, strings nest; p prints a string as a string, whatever its bytes (issue #210)
 [2 3+p]x
 [[inner]P]x
 [1 [2] 3]p
 [[[deep]]]p
 -- expect
 5
-inner.000000000000000000000000000000000000000329350913249
+inner1 [2] 3
 [[deep]]
 
 == execute-number
-# src: x of a number runs its bytes (base-100 digits and the scale) as commands
-5x
+# man: x executes a string; a number stays as it is (issue #210)
+5x p
 -- expect
-5 is unimplemented
-0 is unimplemented
+5
 
 == compare
 # man: <x >x =x: the two top values are compared, x executed when the relation holds (the second against the top)
@@ -414,8 +410,7 @@ stack empty
 
 == errors
 # src: the messages of the switch of commnds and of dscale, div; / by 0 leaves the divisor on the stack, the dividend is lost;
-# : and ; check the index before they read the register: after such an error the register letter runs as a command (a:
-# 141 is unimplemented), as the v after s does
+# the register letter is read before anything is checked (issue #209)
 c 1 0/ p
 c 2 _1v
 c 2 1.5^
@@ -437,27 +432,18 @@ scale too big
 neg Q
 stack empty
 neg index
-141 is unimplemented
 index too big
-141 is unimplemented
 index too big
-141 is unimplemented
 save:args
-stack empty
 
 == errors-2
-# src: L of an empty register stack, S without a value; Q beyond the levels: error() continues the loop of Q, so the
-# message comes once per level asked for
+# src: L of an empty register stack, S without a value; Q beyond the levels says so once (issue #209)
 LZ
-S
+Sa
 5Qp
 -- expect
 L?
 save: args
-readstk?
-readstk?
-readstk?
-readstk?
 readstk?
 empty stack
 
@@ -484,12 +470,12 @@ FFp
 99
 
 == two-points
-# src (readin), a bug of the original: a second point in a number: unreadc and break, which leaves the switch, not the
-# loop: the point is read again for ever (the step ends by the TIMEOUT of the corpus)
+# src (readin): a second point begins the next number (issue #205)
 1.2.3p
 -- case
 step: dc t.dc
-expect: exit -999
+expect: output contains '0.3'
+expect: exit 0
 
 == long-lines
 # src (OUTC, TEST2): a line of more than 70 characters is continued with \ and a new line
@@ -7645,3 +7631,30 @@ step: dc t
 step: dc e
 step: dc w
 step: dc u
+
+== nesting-limit
+# src: the 101st level is refused with a message, nothing is overwritten (issue #207)
+[lx1+dsx 200>y 0]sy 0sx lyx
+-- case
+step: dc t.dc
+expect: output contains 'nesting depth'
+
+== symbols-limit
+# src: 256 entries of the symbol table; the next is refused each time, the ones in use stay (issue #206)
+-- case
+host: awk 'BEGIN{for(i=0;i<260;i++)print i "Sa"; print "Lap"}' > s.dc
+step: dc s.dc
+expect: output contains '255'
+
+== debug-Y-empty
+# src: Y on an empty stack says so (issue #213)
+Y
+-- case
+step: dc t.dc
+expect: output contains 'empty stack'
+
+== array-saved
+# src array: S and s with the register of an array (0241 and on): the loaded array with all its elements, a number: an empty one (issue #881)
+-- case
+host: printf '7 0:\241 8 1:\241 9 2:\241 l\241 S\242 1;\242 p 2;\242 p 5 1:\242 1;\241 p 1;\242 p L\242 s. 12 S\242 0;\242 p l\241 s\242 2;\242 p 3 s\242 1;\242 p\n' > t.in
+step: dc t.in

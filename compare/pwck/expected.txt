@@ -1,0 +1,68 @@
+== cannot-open
+step 0 pwck: exit=1
+ -- stderr
+ cannot open nofile
+== dirs
+step 0 pwck: exit=1
+ -- stderr
+ 
+ a:x:1:1::/nodir:
+ 	Login directory not found
+ 
+ b:x:1:1:::
+ 	Login directory null
+ 
+ c:x:1:1::/:/bin/noshell
+ 	Optional shell file not found
+file 644 t.in as given
+== fields
+step 0 pwck: exit=1
+ -- stderr
+ 
+ a:x:1:1:x:/
+ 	Too many/few fields
+ 
+ b:x:1:1:x:/:/bin/sh:z
+ 	Too many/few fields
+file 644 t.in as given
+== good
+step 0 pwck: exit=0
+file 644 t.in as given
+== ids
+step 0 pwck: exit=1
+ -- stderr
+ 
+ a:x:x1:1::/:
+ 	Invalid UID
+ 
+ b:x:70000:1::/:
+ 	Invalid UID
+ 
+ c:x:1:-1::/:
+ 	Invalid GID
+file 644 t.in as given
+== logname
+step 0 pwck: exit=1
+ -- stderr
+ 
+ Ab:x:1:1::/:
+ 	First char in logname not lower case alpha
+ 	1 Bad character(s) in logname
+ 
+ a.b:x:1:1::/:
+ 	1 Bad character(s) in logname
+ 
+ :x:1:1::/:
+ 	First char in logname not lower case alpha
+ 	Logname field NULL
+ 	Logname too long/short
+ 
+ abcdefghij:x:1:1::/:
+ 	Logname too long/short
+file 644 t.in as given
+== tree
+step 0 pwck: exit=1
+ -- stderr
+ 
+ guest::11:1::/z/guest:/bin/csh
+ 	Login directory not found

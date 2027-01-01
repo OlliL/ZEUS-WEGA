@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0000 | wump.c of V7. The old stdio.h (old/head/oldv7). |
-| rline | 0x043c | No end at the end of the input, exit() without an argument: issue #685. |
+| rline | 0x043c | No end at the end of the input, exit() without an argument: issue #685. Mended in 3.3. |
 | rnum | 0x0488 | The two EPU operations of the function as the assembler of 1981 wrote them (sed in the Makefile): the result is rounded, issue #684. |
 
 ## Not reached by the corpus

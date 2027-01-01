@@ -14,7 +14,7 @@ n
 -- case
 step: /etc/sysgen
 stdin: a
-host: cd $Z8K_OVERLAY/usr/sys && for f in conf/wega conf/boot; do [ -f $f ] && cp $f $OLDPWD/$(basename $f).out; done; cat h/mdsize.h h/ver.h > $OLDPWD/headers.out
+host: cd $Z8K_OVERLAY/usr/sys && cat h/mdsize.h h/ver.h > $OLDPWD/headers.out; python3 $WEGA_HOST/../compare/sysgen/parts.py $Z8K_OVERLAY $WEGA_ROOT; rm -f conf/wega conf/boot dev/LIB2
 expect: exit 0
 expect: output contains '---- sysgen ----'
 expect: output contains '#define SYSNAME		"P8000"'
@@ -39,7 +39,7 @@ n
 -- case
 step: /etc/sysgen
 stdin: a
-host: cd $Z8K_OVERLAY/usr/sys && for f in conf/wega conf/boot; do [ -f $f ] && cp $f $OLDPWD/$(basename $f).out; done; cat h/mdsize.h h/ver.h > $OLDPWD/headers.out
+host: cd $Z8K_OVERLAY/usr/sys && cat h/mdsize.h h/ver.h > $OLDPWD/headers.out; python3 $WEGA_HOST/../compare/sysgen/parts.py $Z8K_OVERLAY $WEGA_ROOT; rm -f conf/wega conf/boot dev/LIB2
 expect: output contains 'size of all file systems on 1. disk : 300'
 expect: output contains '#define USR	100'
 expect: output contains '#define Z	60'
@@ -66,7 +66,7 @@ n
 -- case
 step: /etc/sysgen
 stdin: a
-host: cd $Z8K_OVERLAY/usr/sys && for f in conf/wega conf/boot; do [ -f $f ] && cp $f $OLDPWD/$(basename $f).out; done; cat h/mdsize.h h/ver.h > $OLDPWD/headers.out
+host: cd $Z8K_OVERLAY/usr/sys && cat h/mdsize.h h/ver.h > $OLDPWD/headers.out; python3 $WEGA_HOST/../compare/sysgen/parts.py $Z8K_OVERLAY $WEGA_ROOT; rm -f conf/wega conf/boot dev/LIB2
 expect: output contains 'size of all file systems on 1. disk : 330'
 expect: output contains 'size of all file systems on 2. disk : 70'
 expect: output contains '#define MD6	20'
@@ -85,7 +85,7 @@ n
 -- case
 step: /etc/sysgen
 stdin: a
-host: cd $Z8K_OVERLAY/usr/sys && for f in conf/wega conf/boot; do [ -f $f ] && cp $f $OLDPWD/$(basename $f).out; done; cat h/mdsize.h h/ver.h > $OLDPWD/headers.out
+host: cd $Z8K_OVERLAY/usr/sys && cat h/mdsize.h h/ver.h > $OLDPWD/headers.out; python3 $WEGA_HOST/../compare/sysgen/parts.py $Z8K_OVERLAY $WEGA_ROOT; rm -f conf/wega conf/boot dev/LIB2
 expect: output contains '#define SYSNAME		"TESTSYS"'
 expect: output contains '#define NODENAME	"NODE1"'
 expect: output contains '#define VERSION		" 9.9"'
@@ -102,7 +102,7 @@ drv.o
 host: cp $Z8K_OVERLAY/usr/sys/conf/bstart.o $Z8K_OVERLAY/usr/sys/conf/drv.o
 step: /etc/sysgen
 stdin: a
-host: cd $Z8K_OVERLAY/usr/sys && for f in conf/wega conf/boot; do [ -f $f ] && cp $f $OLDPWD/$(basename $f).out; done; cat h/mdsize.h h/ver.h > $OLDPWD/headers.out
+host: cd $Z8K_OVERLAY/usr/sys && cat h/mdsize.h h/ver.h > $OLDPWD/headers.out; python3 $WEGA_HOST/../compare/sysgen/parts.py $Z8K_OVERLAY $WEGA_ROOT; rm -f conf/wega conf/boot dev/LIB2
 expect: output contains 'a - drv.o'
 expect: output contains 'New wega is building now ! Wait a minute !'
 
@@ -119,7 +119,7 @@ drv.o
 host: cp $Z8K_OVERLAY/usr/sys/conf/bstart.o $Z8K_OVERLAY/usr/sys/conf/drv.o
 step: /etc/sysgen
 stdin: a
-host: cd $Z8K_OVERLAY/usr/sys && for f in conf/wega conf/boot; do [ -f $f ] && cp $f $OLDPWD/$(basename $f).out; done; cat h/mdsize.h h/ver.h > $OLDPWD/headers.out
+host: cd $Z8K_OVERLAY/usr/sys && cat h/mdsize.h h/ver.h > $OLDPWD/headers.out; python3 $WEGA_HOST/../compare/sysgen/parts.py $Z8K_OVERLAY $WEGA_ROOT; rm -f conf/wega conf/boot dev/LIB2
 expect: output contains 'nosuch.o no object file'
 expect: output contains 'a - drv.o'
 

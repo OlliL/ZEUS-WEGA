@@ -17,7 +17,6 @@ static int magic;
 static unsigned tsize;
 static unsigned dsize;
 static unsigned bsize;
-static int unused;
 static unsigned entry;
 
 struct s_exec hdr;
@@ -36,15 +35,6 @@ int digits, base;
 	puthex(n / base, --digits, base);
 	d = n % base;
 	line[lcnt++] = (d < 10 ? '0' : 'A' - 10) + d;
-}
-
-rdword(fd)
-register int fd;
-{
-	int w;
-
-	read(fd, &w, 2);
-	return(w);
 }
 
 error(fmt, arg)
@@ -70,11 +60,12 @@ getack()
 cksum(a, n)
 register unsigned a, n;
 {
-	int i, sum, x;
+	int i, sum;
 
 	sum = 0;
 	for (i = 0; i <= 12; i += 4)
 		sum += ((a >> i) & 017) + ((n >> i) & 017);
+	return(sum);
 }
 
 dsum(buf, n)
@@ -241,7 +232,7 @@ int fd, s;
 		sp = &bsize;
 		break;
 	default:
-		error("//LOAD: internal error getrec\r", 0);
+		error("//LOAD: internal error getblk\r", 0);
 	}
 	len = *sp / 30 ? 30 : *sp;
 	*sp -= len;
@@ -269,6 +260,8 @@ char *argv[];
 	register int i, n;
 	int fd, c;
 
+	if (argc < 2)
+		error("//usage: LOAD file\r", 0);
 	if ((fd = open(argv[1], 0)) < 0)
 		error("//can't open file %s\r", argv[1]);
 	if (access(argv[1], 1) < 0)

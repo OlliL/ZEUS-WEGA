@@ -4,7 +4,6 @@ static char sccsid[] = "@[$]sawbz.c\t1.8 07/05/84 09:16:31 - Zilog Inc.";
  * sawbz: write block 0 of a system drive, the places of the boot program, the root, the swap area and the pipes and the
  * virtual disks (ZEUS 3.21, file 2 of the installation tape). The system has /etc/wbz (../wbz.c).
  *
- * Bugs of the original: issue #740.
  * No source is known: written from the binary, whose symbols give the names of the functions and the global variables.
  */
 #include <sys/param.h>
@@ -19,7 +18,7 @@ static char sccsid[] = "@[$]sawbz.c\t1.8 07/05/84 09:16:31 - Zilog Inc.";
 #define	NUNIT	4
 #define	NMINOR	64
 
-#define	ASK		answer[0] = '\0'; gets(answer)
+#define	ASK		answer[0] = '\0'; gets(answer, sizeof answer)
 #define	YES		(answer[0] == 'y' || answer[0] == 'Y')
 #define	NO		(answer[0] == 'n' || answer[0] == 'N')
 #define	EQ(a, b)	(!strcmp(a, b) != 0)
@@ -77,8 +76,6 @@ char	*ltoa(), *strcpy(), *strcat(), *strncpy();
 
 main()
 {
-	int i, j;		/* not used */
-
 	get_sys();
 	syscon = (syscon & 0xC0) >> 6;
 	switch (syscon) {
@@ -118,7 +115,7 @@ main()
 		strcpy(newtype, answer);
 		newunit = get_unit();
 		if (print_layout(newtype, newunit)) {
-			if (strcmp(newtype, boottype) == 0 && strcmp(newunit, bootunit) == 0)
+			if (strcmp(newtype, boottype) == 0 && newunit == bootunit)
 				get_bootdrv_info();
 			change_disk_config(newtype, newunit);
 			do {
@@ -150,7 +147,7 @@ get_bootdrv_info()
 	strcpy(rtype, answer);
 	blk0.info.b0_rdrv = get_unit();
 	printf("  offset: ");
-	gets(answer);
+	gets(answer, sizeof answer);
 	blk0.info.b0_roff = atol(answer);
 	min = get_minor();
 	blk0.info.b0_rdev = blk0.info.b0_pdev = get_major(rtype) << 8 | min;
@@ -171,7 +168,7 @@ get_bootdrv_info()
 	if (YES) {
 		blk0.info.b0_bdrv = get_unit("'boot'");
 		printf("  offset where 'boot' resides: ");
-		gets(answer);
+		gets(answer, sizeof answer);
 		blk0.info.b0_boff = atol(answer);
 	}
 	do {
@@ -236,7 +233,7 @@ int unit;
 		printf("    Number of virtual disks (1-%d): ", MAXFS);
 		ASK;
 		n = atoi(answer);
-		if (n >= 1 && n <= MAXFS - 1)
+		if (n >= 1 && n <= MAXFS)
 			break;
 		printf("Error: Number of virtual disks must be between 1 and %d\n", MAXFS);
 	}
@@ -275,11 +272,11 @@ get_unit(what)
 char *what;
 {
 	int n;
-	char *buf;		/* never set */
+	char buf[10];
 
 	for (;;) {
 		printf("  drive number (0-%d): ", NUNIT - 1);
-		gets(buf);
+		gets(buf, sizeof buf);
 		n = atoi(buf);
 		if (n >= 0 && n < NUNIT)
 			return(n);
@@ -291,11 +288,11 @@ get_minor(what)
 char *what;
 {
 	int n;
-	char *buf;		/* never set */
+	char buf[10];
 
 	for (;;) {
 		printf("  minor device number (0-%d): ", NMINOR - 1);
-		gets(buf);
+		gets(buf, sizeof buf);
 		n = atoi(buf);
 		if (n >= 0 && n < NMINOR)
 			return(n);
@@ -373,6 +370,7 @@ char *type;
 		return(0);
 	if (strcmp(type, "smd") == 0)
 		return(8);
+	return(-1);
 }
 
 char *
@@ -435,7 +433,7 @@ int unit;
 		}
 		close(fd);
 		if (blk.info.b0_MAGIC == BLK0MAGIC) {
-			vname[9] = '\0';	/* one too far: u[0] */
+			vname[8] = '\0';
 			printf("\n  Drive: %s     Unit: %d\n", type, unit);
 			printf("  Disk        Offset        Size        Name\n");
 			for (i = 0; i < MAXFS; i++) {
@@ -474,8 +472,6 @@ int unit;
 print_blkhead(b)
 union block0 *b;
 {
-	int i;			/* not used */
-
 	printf("\nboot drive: %d     boot offset: %s\n", b->info.b0_bdrv, ltoa(b->info.b0_boff));
 	printf("root drive: %d     root offset: %s\n", b->info.b0_rdrv, ltoa(b->info.b0_roff));
 	printf("root device (maj/min): %d %d     pipe device (maj/min): %d %d\n",

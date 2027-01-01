@@ -21,9 +21,12 @@ host: mkdir -p p/q/r
 step: /bin/mkdir p/q/r/s
 
 == trailing-slash
-# quirk: the parent is the part up to the last /: "d/" gives "d/.", which is not there
+# src: slashes at the end do not count (issue #270)
 -- case
 step: /bin/mkdir d/
+step: /bin/mkdir e//
+step: /bin/mkdir d/f/
+expect: exit 0
 
 == no-parent
 # src: "mkdir: cannot access %s" of the parent
@@ -89,3 +92,10 @@ step: /bin/mkdir /
 # a name of 14 characters
 -- case
 step: /bin/mkdir abcdefghijklmn
+
+== too-long
+# src: a name longer than the buffer
+-- case
+step: /bin/mkdir a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/b
+expect: exit 2
+expect: output contains 'name too long'

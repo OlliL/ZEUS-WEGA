@@ -3,8 +3,8 @@
 # System III's uucp.mk copies. The programs only WEGA has (uusend, uusetty) and its files L-cmds and SQFILE are in
 # ../../../wega/cmd/uucp.
 #
-# ZEUS built the modules three times: on 07/29/83 (uuname, uuclean: ccv1, libc-v9), on 05/26/84 (uulog, uustat, uusub, uucp,
-# uux: ccvm, the libc of the system) and on 05/31/84 (uuxqt, uucico: the same, with a DEBUG macro that flushes stderr,
+# ZEUS built the modules three times: on 07/29/83 (uuname, uuclean), on 05/26/84 (uulog, uustat, uusub, uucp,
+# uux) and on 05/31/84 (uuxqt, uucico: the same, with a DEBUG macro that flushes stderr,
 # -DDBFLUSH). The sources are the same in all three, only the SCCS stamps differ: the file stands and stand.sh, which makes the
 # objects of the first and the last build in s83 and s31.
 #
@@ -12,7 +12,7 @@
 #                              the owner of a tree must be able to read the programs)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -22,10 +22,8 @@ CPPFLAGS = $(INC)
 INCS = -I.. -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 
 SHELL = /bin/sh
-CCV1 = ccv1
-CCVM = ccvm
-CAS = casvw
-LD = ldvw
+CC = cc
+LD = ld
 CFLAGS = -O
 # the system (../../../Makefile: -DWEGA, -DZEUS): the ZEUS programs empty TZ, their libc then takes the zone of the kernel; the libc of
 # WEGA would take EST, so the build for WEGA leaves TZ as it is
@@ -33,12 +31,8 @@ VDEF = -DWEGA
 PREFIX = /
 STRIP = strip
 # the libc of the system
-LIBC = ../../lib/libc/build/nonseg/libc.a
-LIBC_V9 = ../../../../old/lib/libc-v9.a
-CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 
 PROGS = uuname uuclean uulog uustat uusub uucp uux uuxqt uucico
 
@@ -77,7 +71,7 @@ SRC31 = uucpdefs.c uuxqt.c cico.c conn.c cntrl.c pk0.c pk1.c gio.c anyread.c anl
 all: $(PROGS)
 
 .c.o:
-	$(CCVM) $(CFLAGS) -c $(INC) $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 $(UULOGO) uustat.o lastpart.o cpmv.o us_open.o getpwinfo.o uusub.o uidset.o $(UUCPO) uux.o anyread.o getprm.o: $(HDR)
 
@@ -87,93 +81,39 @@ vdef: FORCE
 FORCE:
 
 s83/done: $(SRC83) $(HDR) stands stand.sh
-	sh stand.sh s83 "$(CCV1)" "$(CFLAGS)" "$(INCS)" $(M83)
+	sh stand.sh s83 "$(CC)" "$(CFLAGS)" "$(INCS)" $(M83)
 	echo done > $@
 
 s31/done: $(SRC31) $(HDR) stands stand.sh
-	sh stand.sh s31 "$(CCVM)" "$(CFLAGS) -DDBFLUSH" "$(INCS)" $(M31)
+	sh stand.sh s31 "$(CC)" "$(CFLAGS) -DDBFLUSH" "$(INCS)" $(M31)
 	echo done > $@
 
-uuname: crt0-uuname.o s83/done $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-uuname.o $(UUNAMEO) $(LIBC_V9)
+uuname: s83/done $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(UUNAMEO) $(LIBC)
 
-uuclean: crt0-uuclean.o s83/done $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-uuclean.o $(UUCLEANO) $(LIBC_V9)
+uuclean: s83/done $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(UUCLEANO) $(LIBC)
 
-uulog: crt0-uulog.o $(UULOGO) $(LIBC)
-	$(LD) -e start -o $@ crt0-uulog.o $(UULOGO) $(LIBC)
+uulog: $(UULOGO) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(UULOGO) $(LIBC)
 
-uustat: crt0-uustat.o $(UUSTATO) $(LIBC)
-	$(LD) -e start -o $@ crt0-uustat.o $(UUSTATO) $(LIBC)
+uustat: $(UUSTATO) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(UUSTATO) $(LIBC)
 
-uusub: crt0-uusub.o $(UUSUBO) $(LIBC)
-	$(LD) -e start -o $@ crt0-uusub.o $(UUSUBO) $(LIBC)
+uusub: $(UUSUBO) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(UUSUBO) $(LIBC)
 
-uucp: crt0-uucp.o $(UUCPO) $(LIBC)
-	$(LD) -i -e start -o $@ crt0-uucp.o $(UUCPO) $(LIBC)
+uucp: $(UUCPO) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(UUCPO) $(LIBC)
 
-uux: crt0-uux.o $(UUXO) $(LIBC)
-	$(LD) -e start -o $@ crt0-uux.o $(UUXO) $(LIBC)
+uux: $(UUXO) $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) $(UUXO) $(LIBC)
 
-uuxqt: crt0-uuxqt.o s31/done $(LIBC)
-	$(LD) -i -e start -o $@ crt0-uuxqt.o $(UUXQTO) $(LIBC)
+uuxqt: s31/done $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(UUXQTO) $(LIBC)
 
-uucico: crt0-uucico.o s31/done $(LIBC)
-	$(LD) -i -e start -o $@ crt0-uucico.o $(UUCICOO) $(LIBC)
-
-crt0-uuname.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uuname > $@
-
-crt0-uuclean.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uuclean > $@
-
-crt0-uulog.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uulog > $@
-
-crt0-uustat.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uustat > $@
-
-crt0-uusub.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uusub > $@
-
-crt0-uucp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uucp > $@
-
-crt0-uux.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uux > $@
-
-crt0-uuxqt.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uuxqt > $@
-
-crt0-uucico.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh uucico > $@
-
-crt0-uuname.o: crt0-uuname.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uuname.s; fi
-
-crt0-uuclean.o: crt0-uuclean.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uuclean.s; fi
-
-crt0-uulog.o: crt0-uulog.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uulog.s; fi
-
-crt0-uustat.o: crt0-uustat.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uustat.s; fi
-
-crt0-uusub.o: crt0-uusub.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uusub.s; fi
-
-crt0-uucp.o: crt0-uucp.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uucp.s; fi
-
-crt0-uux.o: crt0-uux.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uux.s; fi
-
-crt0-uuxqt.o: crt0-uuxqt.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uuxqt.s; fi
-
-crt0-uucico.o: crt0-uucico.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uucico.s; fi
+uucico: s31/done $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(UUCICOO) $(LIBC)
 
 install: $(PROGS)
 	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib/uucp $(PREFIX)/usr/spool/uucp
@@ -200,16 +140,13 @@ install: $(PROGS)
 	sh ../../etc/sys.sh $(VARIANT) < remotelines > $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 	cp /dev/null $(PREFIX)/usr/spool/uucp/LOGFILE ; chmod 666 $(PREFIX)/usr/spool/uucp/LOGFILE
 
-# make shipped: LIBC=/lib/libc.a, the library of the guest
+# the library of the system
 /lib/libc.a:
 
 clean:
 	rm -f $(PROGS) vdef anyread.o assert.o chkpth.o cpmv.o expfile.o gename.o getargs.o getprm.o getpwinfo.o gnamef.o gwd.o lastpart.o \
 		logent.o prefix.o shio.o uidset.o ulockf.o us_crs.o us_open.o uucpdefs.o uucpname.o uucp.o uulog.o uustat.o \
 		uusub.o uux.o versys.o xqt.o
-	rm -f crt0-uuname.o crt0-uuname.s crt0-uuclean.o crt0-uuclean.s crt0-uulog.o crt0-uulog.s crt0-uustat.o \
-		crt0-uustat.s crt0-uusub.o crt0-uusub.s crt0-uucp.o crt0-uucp.s crt0-uux.o crt0-uux.s crt0-uuxqt.o \
-		crt0-uuxqt.s crt0-uucico.o crt0-uucico.s
 	rm -rf s83 s31
 
 .PHONY: all install clean

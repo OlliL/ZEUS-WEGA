@@ -291,8 +291,6 @@ step: nroff t.in nofile
 
 == options
 # src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
-# (no case for "Too many page numbers", a -o list of more than 20; measured 2026-12-21: nroff keeps the mode of the current
-# directory, its mesg sets it back only after it was read (did_mesg); the mode 0 is the quirk of nroffv7 and troffv7, issue #437)
 .pl 10
 page \n% reg \na
 .bp
@@ -356,6 +354,7 @@ test \- a manual page
 .SH DESCRIPTION
 A short text for the macros of the manual.
 -- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/tmac && cp $CORPUS_OBJECTS/man/an $Z8K_OVERLAY/usr/lib/tmac/tmac.an
 step: nroff -man t.in
 
 == ifelse
@@ -2200,6 +2199,7 @@ step: nroff -m t.in
 stdin: t.in
 step: nroff -mxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx t.in
 stdin: t.in
+host: mkdir -p $Z8K_OVERLAY/usr/lib/tmac && cp $CORPUS_OBJECTS/man/an $Z8K_OVERLAY/usr/lib/tmac/tmac.an
 step: nroff -man t.in
 stdin: t.in
 step: nroff -c t.in
@@ -2301,7 +2301,6 @@ two
 step: nroff t.in
 step: nroff so
 
-# .nx without a name (issue #678) is no case: the original prints the directory with its i-node numbers.
 
 == nofile
 # a file of the command line, a macro file that is not there
@@ -2350,7 +2349,7 @@ step: nroff t.in
 step: nroff -Tlp t.in
 
 == so-deep
-# .so five deep, then .nx: the fifth name lies over nnextf (issue #679)
+# .so five deep, then .nx (issue #679)
 .nf
 s0 \n(.F
 .so s1
@@ -2393,3 +2392,60 @@ l \n(.F
 back \n(.F
 -- case
 step: nroff dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd t.in
+
+== endless-names
+# src: two strings that name each other, a macro that calls itself: the memory ends, the message says so, the text up to it is
+# printed (issue #500)
+-- s
+.ds a A\\*b
+.ds b B\\*a
+before \*a
+-- m
+before
+.de R
+.R
+..
+.R
+-- case
+step: nroff s
+expect: output contains 'Core limit reached'
+step: nroff m
+expect: output contains 'Core limit reached'
+expect: exit 64
+
+== pipe-no-program
+# src: .pi of a program that is not there: one message, the text goes to the standard output (issue #521)
+-- t
+.pi /bin/nosuch
+text
+-- case
+step: nroff t
+expect: output contains 'text'
+expect: output contains 'Cannot exec: /bin/nosuch'
+
+== next-no-name
+# src: .nx without a name goes on with the next file of the command line (issue #678)
+-- a
+one
+.nx
+two
+-- b
+three
+-- case
+step: nroff a b
+expect: output contains 'three'
+step: nroff a
+
+== o-too-many
+# src: getpn of n1.c: a -o list of more than 20 numbers: the message on the diagnostic output (issue #875; #437: the current directory keeps its mode)
+text
+-- case
+step: nroff -o1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25 t.in
+expect: output contains 'Too many page numbers'
+
+== o-unknown
+# src main: an option there is not: the message on the diagnostic output, also when the standard input is a file (issue #875)
+text
+-- case
+step: nroff -y t.in
+expect: output contains 'Unknown option: -y'

@@ -10,7 +10,7 @@ libcurses of WEGA 3.1 (02/88, from 4.2BSD) is in the tag `v3.1-wega`; no program
 - `overlay.c`: as `overwrite.c`, with the test for `isspace`.
 - `newwin.c`: as oldcurses, with `win->_flags = 0;` in `makenew` (1.3). By vz.
 - `getch.c`: the test for the full window compares `_curx` with `_maxx`, `_cury` with `_maxy` (4.1cBSD: less one).
-- `delch.c`: `temp2 = &win->_y[win->_cury][win->_curx + 1]; temp1 = temp2 - 1;`; `==` for `=` at `_lastch` (issue #601).
+- `delch.c`: `temp2 = &win->_y[win->_cury][win->_curx + 1]; temp1 = temp2 - 1;`; `=` for `==` at `_lastch` (issue #601).
 - `printw.c`, `mvprintw.c`: the arguments come in registers: a copy of them, `&args` and the number of words used go to
   `_sprintw(win, fmt, regs, args, n)` and from there to `_doprnt`, as in the `printf` of the libc.
-- `scanw.c`, `mvscanw.c`: unchanged, so wrong on the Z8000 (issues #602, #603).
+- `scanw.c`, `mvscanw.c`: the arguments in registers and on the stack are handed on as by scanf (issues #602, #603).

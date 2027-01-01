@@ -1,0 +1,245 @@
+== abstract
+step 0 mmchek: exit=0
+ t.in:
+   Missing .AS before .AE at line 1
+    Extra .AS at line 10
+    Missing .MT ! !
+    Unfinished .BS
+    10 lines done.
+ 
+file 644 t.in as given
+== bs
+step 0 mmchek: exit=0
+ t.in:
+    .BS at line 2 within .BS
+    Missing .BS before .BE at line 5
+    Missing .BS before .BE at line 6
+    .BS at line 8 within .DS
+    .BS at line 11 within .BS
+    .BS at line 11 within .FS
+    .BE at line 14 within .AS
+    .BS at line 15 within .AS
+    Missing .MT ! !
+    Unfinished .BS
+    Unfinished .AS
+    15 lines done.
+ 
+file 644 t.in as given
+== clean
+step 0 mmchek: exit=0
+ t.in:
+    18 lines done.
+ 
+file 644 t.in as given
+== delimnoeq
+step 0 mmchek: exit=0
+ t.in:
+    4 lines done.
+ 
+file 644 t.in as given
+== delimopen
+step 0 mmchek: exit=0
+ t.in:
+     left delimiter $, alone on line 4
+    EQ in $$, line 5
+    Missing right delimiter $, at delimiter change
+     left delimiter #, alone on line 8
+    Missing right delimiter #
+    8 lines done.
+ 
+file 644 t.in as given
+== delims
+step 0 mmchek: exit=0
+ t.in:
+     left delimiter $, alone on line 5
+     right delimiter $, alone on line 6
+     left delimiter $, alone on line 7
+     right delimiter $, alone on line 8
+     left delimiter $, in EQ, line 10
+    Spurious delim off, line 15
+     left delimiter @, alone on line 18
+    Missing right delimiter #
+    18 lines done.
+ 
+file 644 t.in as given
+== displays
+step 0 mmchek: exit=0
+ t.in:
+    .FS at line 2 within .DS
+    .FE at line 3 within .DS
+    Extra .DE at line 5
+    Extra .FE at line 6
+    .DS at line 8 within .FS
+    .FS at line 9 within .FS
+    .FS at line 9 within .DS
+    .FE at line 10 within .DS
+    .SG at line 11 within .DS
+    Missing .AU before .SG at line 11
+    Extra .FE at line 12
+    .FE at line 12 within .DS
+    .DS at line 13 within .DS
+    14 lines done.
+ 
+file 644 t.in as given
+== empty
+step 0 mmchek: exit=0
+ t.in:
+    0 lines done.
+ 
+ t.in:
+    0 lines done.
+ 
+file 644 t.in as given
+== eqn
+step 0 mmchek: exit=0
+ t.in:
+    Spurious EN, line 1
+    Spurious EQ, line 3
+    define at line 8 inside .DS
+    delim at line 9 inside .DS
+    Missing .EN before .H at line 13
+    Unfinished EQ
+    14 lines done.
+ 
+file 644 t.in as given
+== files
+host 0: exit=0
+step 1 mmchek: exit=1
+ t.in:
+    Unfinished .DS
+    1 lines done.
+ 
+ Can't open nichtda
+ u:
+    Missing .TE before .H at line 2
+    2 lines done.
+ 
+d 755 d
+file 644 t.in as given
+file 644 u as given
+== lists
+step 0 mmchek: exit=0
+ t.in:
+    Missing list begin before .LI at line 1
+    Lists nested 7 deep at line 9
+    .LC syntax error at line 11
+    .LC syntax error at line 12
+    .LC syntax error at line 13
+    Extra .LE at line 16
+    Extra .LE at line 17
+    Extra .LE at line 18
+    Missing .LE for '.ML -' before .H at line 22
+    Missing .LE for '.AL 1 "lang lang la' before .H at line 22
+    Extra .LE at line 23
+    23 lines done.
+ 
+file 644 t.in as given
+== listsend
+step 0 mmchek: exit=0
+ t.in:
+    Unfinished '.VL 20 2'
+    Unfinished '.BL'
+    Unfinished '.AL A'
+    3 lines done.
+ 
+file 644 t.in as given
+== long
+step 0 mmchek: exit=0
+ t.in:
+    Missing .LE for '.AL' before .H at line 18
+    delim at line 21 inside .DS
+    35 lines done.
+ 
+file 644 t.in as given
+== missing
+step 0 mmchek: exit=1
+ Can't open nichtda
+ t.in:
+    Unfinished .TS
+    1 lines done.
+ 
+ Can't open nichtda
+file 644 t.in as given
+== nomt
+step 0 mmchek: exit=0
+ t.in:
+    Missing .MT ! !
+    3 lines done.
+ 
+ x:
+    No .TL before .MT at line 1
+    No .AU before .MT at line 1
+    1 lines done.
+ 
+file 644 t.in as given
+file 644 x as given
+== notes
+step 0 mmchek: exit=0
+ t.in:
+    Missing .NS before .NE at line 1
+    Missing .NE before .H at line 5
+    Unfinished .NS
+    6 lines done.
+ 
+file 644 t.in as given
+== order
+step 0 mmchek: exit=0
+ t.in:
+    Extra .ND at line 4
+    Extra .TL at line 5
+    Beginning macro sequence error before .MT at line 7
+    Beginning macro sequence error before .MT at line 8
+    Extra .MT at line 8
+    Extra .TL at line 9
+    .TL at line 9 is after .MT
+    Extra .ND at line 10
+    .ND at line 10 is after .MT
+    .AF at line 11 is after .MT
+    .AU at line 12 is after .MT
+    .TM at line 13 is after .MT
+    .AS at line 14 is after .MT
+    .AE at line 15 is after .MT
+    .OK at line 16 is after .MT
+    16 lines done.
+ 
+file 644 t.in as given
+== quotes
+step 0 mmchek: exit=0
+ t.in:
+    Missing .LE for ''AL' before .H at line 6
+    12 lines done.
+ 
+file 644 t.in as given
+== stdin
+step 0 mmchek: exit=0
+    .DS at line 2 within .DS
+    .FS at line 3 within .DS
+    .DE at line 4 within .FS
+    Missing .FE before .H at line 5
+    5 lines done.
+ 
+file 644 t.in as given
+== tables
+step 0 mmchek: exit=0
+ t.in:
+    Extra .TE at line 1
+    Missing .TS before .T& at line 2
+    Missing .TS H before .TH at line 3
+    .TS at line 5 within .TS
+    .TS H at line 12 within .DS
+    .TS at line 14 within .TS
+    Missing .TE before .H at line 15
+    Missing .TH before .H at line 15
+    Missing .TE before .H at line 17
+    17 lines done.
+ 
+file 644 t.in as given
+== tablesend
+step 0 mmchek: exit=0
+ t.in:
+    .TS at line 3 within .TS
+    Unfinished .TS
+    Unfinished .TS H
+    3 lines done.
+ 
+file 644 t.in as given

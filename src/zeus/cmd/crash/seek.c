@@ -48,13 +48,12 @@ xlate(addr)
 		return(-1);
 	base = ctob((long)hdr.kmmu[seg].sg_base);
 	if(attr & DIRW_AT) {
-		limit = ctob(256L - (hdr.kmmu[seg].sg_limit & 0377));
+		limit = ctob((long)(hdr.kmmu[seg].sg_limit & 0377));
 		if(off < limit)
 			return(-1);
 	} else {
 		limit = ctob((hdr.kmmu[seg].sg_limit & 0377) + 1L);
-/* one byte too many (issue #674) */
-		if(off > limit)
+		if(off >= limit)
 			return(-1);
 	}
 	return(base + sizeof hdr + off);
@@ -67,8 +66,7 @@ kseek(fd, addr)
 {
 	register  long	pa;
 
-/* never -1, but xlate() looks at inited again */
-	if(!inited && rdhdr(fd) == -1)
+	if(!inited && rdhdr(fd) == 0)
 		return(-1);
 	if((pa = xlate(addr)) == -1)
 		return(pa);

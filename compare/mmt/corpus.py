@@ -1,4 +1,4 @@
-"""Corpus of mmt (host/recon/corpusrun.py): the original script /usr/bin/mmt against src/common/cmd/mmt.sh, at its place in the tree
+"""Corpus of mmt (host/recon/corpusrun.py): /usr/bin/mmt (src/common/cmd/mmt.sh), at its place in the tree
 (INSTALLED), on the cases of compare/mmt/tests.txt. mmt formats a text with the memorandum macros by troff; mvt (a link to mmt: the name decides) uses the viewgraph macros (-mv). With -a troff writes the text for the terminal (no typesetter in the emulator: without it troff says "Typesetter busy")."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'mmt'
 ORIG = 'usr/bin/mmt'
 PROG = 'mmt'
-CANDIDATES = {'wega': 'src/common/cmd/mmt.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

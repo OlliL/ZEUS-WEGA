@@ -4,19 +4,6 @@ static	char	Zid[] = "@[$]misc.c	1.1  05/27/84 11:30:38 - Zilog Inc";
 extern	struct	s_nlist	*stbl;
 extern	unsigned  symcnt;
 
-strcpy8(to, from)
-	register  char  *to, *from;
-{
-	register  int  i;
-
-	for(i=0; i<8; i++) {
-		if((*to++ = *from++) == '\0') {
-			while(++i < 8)
-				*to++ = '\0';
-		}
-	}
-}
-
 fatal(str)
 	char	*str;
 {
@@ -83,8 +70,7 @@ init()
 		abuf.s_magic != S_MAGIC4)
 		fatal("namelist not in (segmented) s.out format");
 	symloc = abuf.s_segt + abuf.s_imsize;
-/* the ! binds first: right only when s_flag is 0 or has the bit 1 (issue #672) */
-	if(!abuf.s_flag & SF_STRIP)
+	if(!(abuf.s_flag & SF_STRIP))
 		symloc += abuf.s_imsize;
 	symcnt = abuf.s_syms / sizeof (struct s_nlist);
 	if((stbl = (struct s_nlist *)mkseg(0, abuf.s_syms)) == (struct s_nlist *)-1)
@@ -170,7 +156,6 @@ rduarea(c)
 	int	c;
 {
 	struct	proc	pbuf;
-	int	i;
 
 	if(c == -1) {
 		KSEEK(kmem, U);
@@ -189,82 +174,4 @@ rduarea(c)
 	if(read(mem, &x, sizeof x) != sizeof x)
 		return(-1);
 	return(0);
-}
-
-/* a hexadecimal number; not used, and it could not work: sum is never set to 0, the factor is squared (issue #677) */
-long
-hextol(s)
-	char	*s;
-{
-	long	digit;
-	long	sum;
-	long	mul;
-	register  int	len, i, j;
-
-	len = strlen(s) - 1;
-	for(i = 0; len >= 0; len--, i++) {
-		switch(s[i]) {
-		case '0':
-			digit = 0;
-			break;
-		case '1':
-			digit = 1;
-			break;
-		case '2':
-			digit = 2;
-			break;
-		case '3':
-			digit = 3;
-			break;
-		case '4':
-			digit = 4;
-			break;
-		case '5':
-			digit = 5;
-			break;
-		case '6':
-			digit = 6;
-			break;
-		case '7':
-			digit = 7;
-			break;
-		case '8':
-			digit = 8;
-			break;
-		case '9':
-			digit = 9;
-			break;
-		case 'a':
-		case 'A':
-			digit = 10;
-			break;
-		case 'b':
-		case 'B':
-			digit = 11;
-			break;
-		case 'c':
-		case 'C':
-			digit = 12;
-			break;
-		case 'd':
-		case 'D':
-			digit = 13;
-			break;
-		case 'e':
-		case 'E':
-			digit = 14;
-			break;
-		case 'f':
-		case 'F':
-			digit = 15;
-			break;
-		default:
-			return(-1);
-		}
-		if(len == 0)
-			return(sum += digit);
-		for(j = len, mul = 16; j > 1; j--)
-			mul *= mul;
-		sum += mul * digit;
-	}
 }

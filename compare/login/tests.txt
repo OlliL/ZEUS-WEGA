@@ -333,8 +333,7 @@ stdin: t2
 expect: output contains 'uid=51'
 
 == big-id
-# a user and a group number above MAXUID (60000): the kernel compares them with a sign and takes them, "Invalid ID" comes only
-# without root rights
+# a user and a group number above MAXUID (60000): the kernel refuses them (issue #492), login says "Invalid ID"
 -- t.in
 secret1
 id

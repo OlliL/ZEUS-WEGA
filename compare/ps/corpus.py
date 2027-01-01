@@ -1,4 +1,4 @@
-"""Corpus of ps (host/recon/corpusrun.py): the original /bin/ps against the build. The cases are the blocks of
+"""Corpus of ps (host/recon/corpusrun.py): /bin/ps. The cases are the blocks of
 compare/ps/tests.txt (host/recon/casefile.py: the format; the default step is ps). The machine (the template dump of
 tests.txt: the MMU table, the proc table with six processes, their user blocks) is read live through /dev/kmem, /dev/mem
 and /dev/swap, and with -k as the crash dump core of the case; without it ps stops with "ps: no mem": the listings -e,
@@ -14,7 +14,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'ps'
 ORIG = 'bin/ps'
 PROG = 'ps'
-CANDIDATES = {'wega': 'src/common/cmd/ps/ps'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')

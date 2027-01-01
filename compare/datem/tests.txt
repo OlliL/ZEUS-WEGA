@@ -16,7 +16,7 @@ machine: time 436000000
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -29,23 +29,23 @@ expect: output contains 'Last known date and time: '
 4-JAN-86
 09:05
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
 expect: output contains '0104090586'
 
 == time-only
-# man: an empty date keeps the date of the clock; src: the year is the global year, never set then: "%2d" of 0 gives " 0" (a quirk: /bin/date gets MMDD1030 0)
+# man: an empty date keeps the date of the clock, the year too (issue #289)
 -- in
 
 10:30
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
-expect: output contains '1030 0'
+expect: output contains '103083'
 
 == bad-format
 # src: not three fields: "Invalid date, format is MM/DD/YY; Try again", asked again
@@ -54,7 +54,7 @@ expect: output contains '1030 0'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -68,7 +68,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -82,7 +82,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -96,7 +96,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -110,7 +110,7 @@ expect: output contains '0304134585'
 3/4/85
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -118,15 +118,16 @@ expect: output contains 'Invalid month specified; Try again'
 expect: output contains '0304134585'
 
 == bad-year
-# src: the year: more than two characters, not two digits, below 70 (WEGA 3.1: 81): "Invalid year specified" each
+# src: the year: more than two characters, not two digits, 38 to 69 (issue #901): "Invalid year specified" each
 -- in
 3/4/123
 3/4/8x
 3/4/69
+3/4/38
 3/4/99
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -140,7 +141,7 @@ expect: output contains '0304134599'
 
 13:45
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -155,7 +156,7 @@ expect: output contains '0304134585'
 -1:00
 23:59
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -169,7 +170,7 @@ expect: output contains '0304235985'
 12:60
 12:00
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
@@ -184,9 +185,70 @@ expect: output contains '0304120085'
 1:2:3:4
 12:5:7
 -- case
-host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
 step: datem
 stdin: in
 expect: exit 0
 expect: output contains 'Invalid time specified; Try again'
 expect: output contains '0304120585'
+
+== year-2026
+# the years from 2000 on (issue #901)
+-- in
+12/30/26
+17:05
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '1230170526'
+
+== year-2000
+-- in
+29-feb-00
+0:00
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '0229000000'
+
+== time-only-2026
+# an empty date line in 2026: the year with two digits (issue #901)
+-- in
+
+10:30
+-- case
+machine: time 1798650000
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '1230103026'
+
+== clock
+# the time came from the clock module (c_spare1 of syscon, bit 2): datem does not ask (issue #899)
+-- in
+3/4/85
+13:45
+-- case
+machine: board 0 0 0 4
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Date and time from the clock module: '
+
+== clock-unset
+# a clock module without a valid time (bit 0 alone), and the card of the second CPU: it asks
+-- in
+3/4/85
+13:45
+-- case
+machine: board 0 0 0 3
+host: mkdir -p "$PWD.overlay/bin" && cp "$CORPUS_OBJECTS/ns/eco" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '0304134585'

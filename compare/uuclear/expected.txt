@@ -1,0 +1,65 @@
+== all (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uuclear: exit=0
+host 3: exit=0
+ copy=log log=0 sys=0
+ LOGFILE
+ SYSLOG
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== audit-gone (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uuclear: exit=0
+host 3: exit=0
+ audit-gone
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== no-audit (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uuclear: exit=0
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== no-logfile (wega)
+host 0: exit=0
+step 1 /bin/uuclear: exit=0
+host 2: exit=0
+ LOGFILE
+ SYSLOG
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== old-copy (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uuclear: exit=0
+host 3: exit=0
+ copy=new
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+== spool-files (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uuclear: exit=0
+host 3: exit=0
+ LOGFILE SYSLOG keep 
+\ no newline
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty
+file 644 /usr/spool/uucp/keep empty
+== user (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/uuclear: exit=1
+ -- stderr
+ /bin/uuclear: /usr/lib/uucp/uuclean: cannot execute
+--- the tree (layer) ---
+file 644 /usr/spool/uucp/LOGFILE empty
+file 644 /usr/spool/uucp/SYSLOG empty

@@ -10,7 +10,6 @@
 
 #include <stdio.h>
 
-char	buf[256];
 FILE	*outfile;
 char	cline[256];
 FILE	*infile;
@@ -57,14 +56,17 @@ char *s;
 		p = &s[7];
 		q = cfname;
 		lineno = atoi(p);
-		while (*p++ != '\t')
-			;
+		while (*p && *p != '\t')
+			p++;
+		if (*p++ == 0)		/* no name: the file as before */
+			return(0);
 		if (*p == '"')
 			p++;
-		while ((c = *p++) != '"') {
+		while ((c = *p++) != '"' && c != '\n' && c) {
 			if (c == ' ' || c == '\t')
 				break;
-			*q++ = c;
+			if (q < &cfname[sizeof cfname - 1])
+				*q++ = c;
 		}
 		*q = 0;
 		return(0);

@@ -1,0 +1,135 @@
+== empty (zeus)
+step 0 sh: exit=0
+ 0000000 033   4
+ 0000002
+file 644 t.in as given
+== fast (zeus)
+step 0 sh: exit=0
+ 4
+ 0000000 003   o   n   e  \r  \n 033   4
+ 0000010
+file 644 out
+ 000000  036f 6e65 0d0a 1b34                      .one...4
+file 644 t.in as given
+== greek (zeus)
+step 0 sh: exit=0
+ 0000000 033   3  \b   c           (  \b 033   4         033   3   B  \b
+ 0000020  \b  \n  \n   |         033  \n 033  \n 033   4         033   3
+ 0000040   o 033  \n 033  \n   <  \n  \n 033   4         033   3  \b  \b
+ 0000060   /  \n  \n  \n   -                   - 033  \n 033  \n 033  \n
+ 0000100   \  \b  \b 033   4         033   3   <   - 033   4         033
+ 0000120   3   n          \n  \n   |  \b  \b 033  \n 033  \n 033   4    
+ 0000140     033   3   )       /  \b 033   4     033   3   )       /  \b
+ 0000160 033   4         033   3  \b  \b   |         033  \n 033  \n 033
+ 0000200  \n   -  \n  \n  \n           `  \b  \b 033   4         033   3
+ 0000220  \b  \b   c                   o  \b  \b 033   4         033   3
+ 0000240   |   '           `  \b  \b  \b  \n  \n  \n  \n  \n  \n   '  \b
+ 0000260   `         033  \n 033  \n 033  \n 033  \n 033  \n 033  \n 033
+ 0000300   4         033   3   \  \n  \n  \n  \n  \b   '  \n  \b   ' 033
+ 0000320  \n 033  \n 033  \n 033  \n 033  \n         033   4         033
+ 0000340   3  \b  \b   /                   \  \b  \b 033   4      \r  \n
+ 0000360 033   3   u  \b  \b   ,         033   4         033   3  \b  \b
+ 0000400   \ 033  \n 033  \n 033  \n   -                   -  \n  \n  \n
+ 0000420   /  \b  \b 033   4         033   3   -         033  \n   ,  \n
+ 0000440  \b  \b 033   4         033   3  \b   (               /  \b  \b
+ 0000460 033   4         033   3  \b   u               u  \b  \b 033   4
+ 0000500         033   3   O  \n  \n  \b   -           -  \b 033  \n 033
+ 0000520  \n 033   4         033   3   o      \n   `  \b 033  \n   `  \b
+ 0000540 033  \n   `      \n 033   4         033   3   o   / 033   4    
+ 0000560     033   3   o   [   ] 033   4         033   3   /   -  \n  \n
+ 0000600           '  \b  \b  \b  \b   '         033  \n 033  \n 033   4
+ 0000620         033   3   [   ]   -  \n  \n           '  \b  \b  \b  \b
+ 0000640   `         033  \n 033  \n 033   4         033   3 033  \n   -
+ 0000660  \n  \n  \n   "  \n   " 033  \n 033  \n 033  \n 033   4      \r
+ 0000700  \n 033   3  \b  \b   [   ]                   [   ]  \b  \b 033
+ 0000720  \n 033  \n 033  \n   -  \n  \n  \n 033   4         033   3   o
+ 0000740  \b  \b  \n  \n   | 033  \n 033  \n         033   4         033
+ 0000760   3   o  \n           ~ 033  \n  \b  \b 033   4         033   3
+ 0001000   >  \n  \n   - 033  \n 033  \n 033  \n 033  \n 033  \n   -  \n
+ 0001020  \n 033   4         033   3   t  \n           ~  \b  \b  \b   ~
+ 0001040     033  \n 033   4         033   3   O   - 033   4         033
+ 0001060   3   O   = 033   4         033   3   c      \n   ,  \b 033  \n
+ 0001100 033  \n 033  \n   c  \b  \n   `      \n 033   4         033   3
+ 0001120   c      \n   ,  \b 033  \n 033  \n 033  \n   <  \n  \n 033   4
+ 0001140           a     033   3  \b   c           (  \b 033   4     033
+ 0001160   3   B  \b  \b  \n  \n   |         033  \n 033  \n 033   4    
+ 0001200 033   3   o 033  \n 033  \n   <  \n  \n 033   4       x  \r  \n
+ 0001220 033   4
+ 0001222
+file 644 t.in as given
+== handshake (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+~\x03line 1 of the text that fills more than one block\x0d
+~line 2 of the text that fill\x03s more than one block\x0d
+~line 3 of the text that fills more than one block\x0d
+~line\x03 4 of the text that fills more than one block\x0d
+~line 5 of the text that fills m\x03ore than one block\x0d
+~line 6 of the text that fills more than one block\x0d
+~line 7 \x03of the text that fills more than one block\x0d
+~line 8 of the text that fills more\x03 than one block\x0d
+~\x03\x1b4
+\ no newline
+file 644 t.in
+ line 1 of the text that fills more than one block
+ line 2 of the text that fills more than one block
+ line 3 of the text that fills more than one block
+ line 4 of the text that fills more than one block
+ line 5 of the text that fills more than one block
+ line 6 of the text that fills more than one block
+ line 7 of the text that fills more than one block
+ line 8 of the text that fills more than one block
+== motion (zeus)
+step 0 sh: exit=0
+ 0000000   x 033   D 033   D 033   U   u   p 033   U   d   o   w   n  \r
+ 0000020  \n   o   n   e  \r  \n   t   w   o 033  \n  \0  \0  \0  \0  \0
+ 0000040 033  \n  \0  \0  \0  \0  \0 033  \n 033  \n 033  \n  \n  \n  \n
+ 0000060   b   a   c   k  \r  \n   b  \b   c   q  \r  \n 033  \n  \0  \0
+ 0000100  \0  \0  \0 033  \n 033  \n 033  \n  \n  \n  \n  \r  \n 033  \n
+ 0000120  \0  \0  \0  \0  \0 033  \n 033  \n 033  \n  \n  \n  \n  \r  \n
+ 0000140   l   a   s   t  \r  \n 033   4
+ 0000150
+file 644 t.in as given
+== plain (zeus)
+step 0 sh: exit=0
+ 0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
+ 0000020  \r  \n  \n   t   w   o  \t   t   a   b   s  \t   h   e   r   e
+ 0000040  \t   a  \t   b  \t   c  \t   d  \t   e  \t   f  \t   g  \t   h
+ 0000060  \t   i  \t   j  \t   k  \r  \n   a       l   i   n   e       t
+ 0000100   h   a   t       i   s       l   o   n   g       e   n   o   u
+ 0000120   g   h       t   o       n   e   e   d       t   h   e       n
+ 0000140   u   l   l       c   h   a   r   a   c   t   e   r   s       o
+ 0000160   f       t   h   e       d   e   l   a   y       i   n       t
+ 0000200   h   e       m   i   d   d   l   e       o   f       i   t    
+ 0000220   a   n   d       a   t       i   t   s       e   n   d   :    
+ 0000240   0   1   2   3   4   5   6   7   8   9       0   1   2   3   4
+ 0000260   5   6   7   8   9  \r  \n  \n  \n  \n   t   h   e       e   n
+ 0000300   d  \r  \n 033   4  \0
+ 0000305
+step 1 sh: exit=0
+ 0000000   o   n   e       l   i   n   e       o   f       t   e   x   t
+ 0000020  \r  \n  \n   t   w   o  \t   t   a   b   s  \t   h   e   r   e
+ 0000040  \t   a  \t   b  \t   c  \t   d  \t   e  \t   f  \t   g  \t   h
+ 0000060  \t   i  \t   j  \t   k  \r  \n   a       l   i   n   e       t
+ 0000100   h   a   t       i   s       l   o   n   g       e   n   o   u
+ 0000120   g   h       t   o       n   e   e   d       t   h   e       n
+ 0000140   u   l   l       c   h   a   r   a   c   t   e   r   s       o
+ 0000160   f       t   h   e       d   e   l   a   y       i   n       t
+ 0000200   h   e       m   i   d   d   l   e       o   f       i   t    
+ 0000220   a   n   d       a   t       i   t   s       e   n   d   :    
+ 0000240   0   1   2   3   4   5   6   7   8   9       0   1   2   3   4
+ 0000260   5   6   7   8   9  \r  \n  \n  \n  \n   t   h   e       e   n
+ 0000300   d  \r  \n 033   4  \0
+ 0000305
+file 644 t.in as given
+== terminal (zeus)
+step 0 sh: exit=0
+~speed 9600 baud; -parity cstopb hupcl clocal \x0d
+~ignbrk -inpck icrnl -ixany onlcr tab3 \x0d
+~echo echoe echok echonl \x0d
+~one\x0d
+~two\x0d
+~\x1b4speed 9600 baud; -parity cstopb hupcl clocal \x0d
+~ignbrk -inpck icrnl -ixany onlcr tab3 \x0d
+~echo echoe echok echonl \x0d
+file 644 t.in as given

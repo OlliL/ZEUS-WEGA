@@ -1,5 +1,5 @@
-"""Corpus of quot (host/recon/corpusrun.py): the original /usr/bin/quot against the build (src/common/cmd/quot.c: V7 quot.c with
-the WEGA changes, ccvm), on the cases of compare/quot/tests.txt (host/recon/casefile.py): the man page (quot.1) and the
+"""Corpus of quot (host/recon/corpusrun.py): /usr/bin/quot (src/common/cmd/quot.c: V7 quot.c with
+the WEGA changes), on the cases of compare/quot/tests.txt (host/recon/casefile.py): the man page (quot.1) and the
 paths of the source. The file systems are images made by host/tools/wegafs.py."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'quot'
 ORIG = 'usr/bin/quot'
 PROG = 'quot'
-CANDIDATES = {'wega': 'src/common/cmd/quot'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

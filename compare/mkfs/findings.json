@@ -101,8 +101,7 @@
     "0x0042",
     "0x037c",
     "0x06e4"
-   ],
-   "note": "V7: the end of a prototype file is getc's EOF (-1), which getstr does not end on (only '\\0'): it fills string[50] past its end and does not return (a quirk of the original)."
+   ]
   },
   "rdfs": {
    "file": "mkfs.c",

@@ -6,38 +6,34 @@
 #   make clean
 #
 # The modules are linked in the order of the SCCS lines of the data of /lib/gopt (the order of MODULES in compare/gopt/progcfg.py), behind
-# the start-up code of the system without its jump and text (crt0.list: gopt). The code is 115966 bytes: more than one segment (0xFFFE bytes)
-# holds. The shipped sld puts a text that does not fit into the lowest free segment number (measured: 0, not 5), so the second code
+# the start-up code of the system without its jump and text . The code is 115966 bytes: more than one segment (0xFFFE bytes)
+# holds. sld puts a text that does not fit into the lowest free segment number (measured: 0, not 5), so the second code
 # segment is named: -Mt4 for the first modules, -Mt5 from ebbo2 on (the first module that starts segment 5 in the original: anchored by
 # its strings). A later small module still goes by first fit into the free space of segment 4 when -Mt4 is given again (measured with
 # synthetic modules). Data in segment 7, bss in segment 8, as in the original (E611, flag 0x20: stack segment 127, entry 04000000).
 # Not decided until the link is complete: where the limit between the groups lies (T5FIRST), where the libc members go (the original has
 # fseek, ftell, fread, getw at the end of segment 4, printf and the rest in segment 5), the libc revision (LIBC).
-# Stack segment: the original has no -z flag (relflg 0x01), no table entry for the stack and _stkseg = 63. The shipped sld gives
-# _stkseg = maxseg without a table entry only with at most one -M option (stksegn -3 in middle() of src/cmd/sld/ldm.c); -Ms63 gives 63
-# with a table entry, -z 127 and the flag 0x21. So gopt is linked by sldo (src/cmd/sld: make old, an old sld whose stack segment of
-# -Ms without contents gets no table entry), installed to OLDROOT/bin/sldo by stage2 of src/Makefile.
-# The compiler is sccvc by measurement (compare/gopt/findings.json), not the one of the date (v1).
+# Stack segment: -z, segment 127 without a table entry, as cparse and cas. Not -Ms63: it makes a table entry of the stack, and the kernel (getxfile,
+# sys1.c) does not run a program that has one (issue #873; seen in MAME: Memory fault at the start; z8k-emu runs it).
 SHELL = /bin/sh
 
-# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the make rules (.c.o) and $(CC): the cc of the system
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = ccvw
-SCC = sccvc
-CFLAGS = -O -I../../../../../old/head/oldv7
-CAS = casvw
+CC = cc
+SCC = scc
+CFLAGS = -O
 SCRT0 = /lib/scrt0.o
 AR = ar
-SLD = sldo
-SLDFLAGS = -i -e start -Md7 -Mb8 -Ms63
-LIBC = ../../../../../old/lib/slibc-v12.a
+SLD = sld
+SLDFLAGS = -i -z -e start -Md7 -Mb8
+LIBC = /lib/slibc.a
 PREFIX = /
 STRIP = strip
 
@@ -54,10 +50,10 @@ HEADERS = mfile2.h gdata.h ../z8000/macdefs ../mip/manifest ../mip/rdr.h
 
 all: gopt
 
-# The start-up code is the one of the library (/lib/scrt0.o, Rev 3.2: it saves rr8 first), not a crt0.list template.
+# The start-up code is the one of the library (/lib/scrt0.o, Rev 3.2: it saves rr8 first).
 # The first five members of the library (fseek ftell rdwr fopen getw) fill the end of segment 4 in the original (from 4:fc3a
 # to 4:fffe), the others follow the modules in segment 5: they are linked by name with -Mt4 (a whole library behind -Mt4
-# puts what does not fit into segment 0). sldo warns that the archive defines their symbols again.
+# puts what does not fit into segment 0). sld warns that the archive defines their symbols again.
 
 gopt: $(OBJS) $(LIBC4) $(LIBC)
 	$(SLD) $(SLDFLAGS) -Mt4 $(SCRT0) $(OBJS4) -Mt5 $(OBJS5) -Mt4 $(OBJS4B) -Mt5 $(OBJS5B) -Mt4 $(LIBC4) -Mt5 $(LIBC) -o $@
@@ -65,7 +61,6 @@ gopt: $(OBJS) $(LIBC4) $(LIBC)
 $(LIBC4): $(LIBC)
 	$(AR) x $(LIBC) $(LIBC4)
 
-# make shipped (src/cmd/Makefile) links with LIBC=/lib/slibc.a of the guest: no rule for it here
 /lib/libc.a /lib/slibc.a:
 
 part: comm2.o rdr2.o reader2.o quads2.o debug2.o wrtil2.o alias2.o flow2.o dom2.o init2.o live2.o ebbo2.o
@@ -81,9 +76,9 @@ quads2.o: quads2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) quads2.c
 debug2.o: debug2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) debug2.c
-rdr2.o: rdr2.c ../mip/rdr.2.4 $(HEADERS)
+rdr2.o: rdr2.c ../mip/rdr $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) rdr2.c
-comm2.o: comm2.c ../mip/common.2.4 $(HEADERS)
+comm2.o: comm2.c ../mip/common $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) comm2.c
 wrtil2.o: wrtil2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) wrtil2.c

@@ -21,10 +21,10 @@ expect: output is '\n   0   61 62 63 0a                                    \t*ab
 abc
 
 == src-sixteen
-# src: a full line of 16 bytes, then the address of the next line and an empty last line (48 blanks, **)
+# src: a full line of 16 bytes; no empty line behind it (issue #314)
 -- case
 step: bd a
-expect: output is '\n   0   30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 0a\t*0123456789abcde.*\n  10                                                  \t**\n\n'
+expect: output is '\n   0   30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 0a\t*0123456789abcde.*\n\n'
 -- a
 0123456789abcde
 
@@ -40,23 +40,23 @@ expect: output is '\n   0   30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46\t*01
 # src: in a full line a byte below blank or from 0177 on is a .
 -- case
 step: bd a
-expect: output is '\n   0   01 7f 80 20 61 61 61 61 61 61 61 61 61 61 61 0a\t*... aaaaaaaaaaa.*\n  10                                                  \t**\n\n'
+expect: output is '\n   0   01 7f 80 20 61 61 61 61 61 61 61 61 61 61 61 0a\t*... aaaaaaaaaaa.*\n\n'
 -- a
 \001\177\200 aaaaaaaaaaa
 
 == src-last-line-raw
-# src: the last line tests only for blank: 0177 and bytes above it are written as they are (a bug of the original)
+# src: the last line: 0177 and the bytes above it are a . as in a full line (issue #314)
 -- case
 step: bd a
-expect: output is '\n   0   7f 80 78 0a                                    \t*\177\200x.*\n\n'
+expect: output is '\n   0   7f 80 78 0a                                    \t*..x.*\n\n'
 -- a
 \177\200x
 
 == src-no-file
-# src: "can't open file %s", then the newline of the end
+# src: "can't open file %s", exit 1
 -- case
 step: bd nofile
-expect: output is 'can'"'"'t open file nofile\n\n'
+expect: output is 'can'"'"'t open file nofile\n'
 
 == src-address-hex
 # src: 33 bytes: the addresses 0, 10, 20

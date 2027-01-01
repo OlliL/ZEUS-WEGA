@@ -131,9 +131,9 @@ char **argv;
   /* eventuell angegebenen Filenamen uebernehmen  */
 
   Qwindow= 0;
-  if (*ap == 0)    ap= (unsigned char far *)0;
+  if (ap != (unsigned char far *)0  &&  *ap == 0)    ap= (unsigned char far *)0;
   if (ap != (unsigned char far *)0)
-  { memcpy((byte far *)fcb.fname, (byte far *)ap,(integer)sizeof(fcb.fname)-1);
+  { strncpy(fcb.fname, ap, sizeof(fcb.fname)-1);
     fcb.fname[FNAMELEN-1]= '\000'; /* zur Sicherheit */
   }
   else
@@ -142,8 +142,8 @@ char **argv;
   *muster= 0;
   *repl  = 0;
   if (longmem)
-  { fcb2.membegin= (byte far *)malloc(BUFFSIZE)+1;
-    if (fcb2.membegin == (byte far *)0)
+  { fcb2.membegin= (byte far *)malloc(BUFFSIZE);
+    if (fcb2.membegin++ == (byte far *)0)
     { static char errmsg[]= "error in extention memory\n";
       write(1,errmsg,sizeof(errmsg)-1);
       ttydrop();

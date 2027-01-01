@@ -52,7 +52,16 @@ auf und das Programm endet.
 wird normalerweise von
 .I /etc/rc_csh,
 dem WEGA-Startskript, aufgerufen.
-Es werden die Jahre 1970 bis 1999 angenommen.
+Es werden die Jahre 1970 bis 2037 angenommen (70 bis 99 und 00 bis 37).
+.PP
+Hat der Kern beim Start Datum und Zeit von einem Uhrmodul (U130 oder
+RTC-72421) uebernommen, so fragt
+.B datem
+nicht, sondern zeigt sie nur an. Es fragt, wenn das Modul fehlt
+oder keine gueltige Zeit hat. Die Zeit des Systems aendert dann
+.IR date (1),
+die des Moduls das Standalone-Programm
+.IR sa.timer .
 .SH DATEIEN
 /etc/datem 	dieses Programm
 .SH SIEHE AUCH
@@ -62,4 +71,4 @@ rc(M).
 \fInot superuser\fR: Nur der Superuser kann Datum und Zeit setzen.
 .SH EINSCHRAENKUNGEN
 .B Datem
-kann nicht Datum und Zeit anzeigen.
+kann nicht Datum und Zeit des Uhrmoduls stellen.

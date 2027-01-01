@@ -9,7 +9,6 @@ import casefile  # noqa: E402
 NAME = 'which'
 ORIG = 'usr/bin/which'
 PROG = 'which'
-CANDIDATES = {'wega': 'src/common/cmd/which.csh'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program, it gets this one
 VERSION = '3.21'
 INSTALLED = True

@@ -1,0 +1,475 @@
+== bad-answers (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd): Error: invalid drive type
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   Error: drive number must be between 0 and 3
+   drive number (0-3):   Error: drive number must be between 0 and 3
+   drive number (0-3):   Error: drive number must be between 0 and 3
+   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)?   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd): Error: invalid drive type
+ 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:     Error: invalid response!
+   offset:   minor device number (0-63):   Error: minor number out of range
+   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     Error: Number of virtual disks must be between 1 and 16
+\ 5 lines more, as the 3 above over and over
+     virtual disk number: 0
+                     size (in blocks):     Error: invalid response!
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+ Do you wish to see the disk layout (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0              40       abcdefgh
+ 
+ Ok to write (y or n)? 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   dead   babe   0000   0000   0000   0000   0000   0000
+ 0000010   0000   0000   0000   0063   083f   0003   083f   0000
+ 0000020   0040   0000   0000   0000   0028   6162   6364   6566
+ 0000030   6768   0000   0000   0000   0000   2020   2020   2020
+ 0000040   2020   0000   0000   0000   0000   2020   2020   2020
+ *
+ 0000120   2020   0000   0000   0000   0000   0000   0000   0000
+ 0000130   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== boot-drive (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0            5000           root
+    1        5000            7000            usr
+ 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   dead   babe   0000   0000   0000   0000   0000   0000
+ 0000010   0000   0000   0000   0064   0a02   0a00   0a02   0000
+ 0000020   0001   0000   0000   0000   1388   726f   6f74   0000
+ 0000030   0000   0000   1388   0000   1b58   7573   7200   0000
+ 0000040   0000   0000   0000   0000   0000   2020   2020   2020
+ 0000050   2020   0000   0000   0000   0000   2020   2020   2020
+ *
+ 0000120   2020   0000   0000   0000   0000   0000   0000   0000
+ 0000130   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== boot-pipes (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)?   drive number (0-3):   offset where 'boot' resides: 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ Drive type for 'pipe' filesystem (md, zd or smd):   minor device number (0-63): 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0            5000           root
+    1        5000            7000            usr
+ 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   dead   babe   0000   0000   0002   0000   0040   0000
+ 0000010   0000   0001   0000   0000   0a03   0001   0805   0000
+ 0000020   0004   0000   0000   0000   1388   726f   6f74   0000
+ 0000030   0000   0000   1388   0000   1b58   7573   7200   0000
+ 0000040   0000   0000   0000   0000   0000   2020   2020   2020
+ 0000050   2020   0000   0000   0000   0000   2020   2020   2020
+ *
+ 0000120   2020   0000   0000   0000   0000   0000   0000   0000
+ 0000130   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== invalid (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)?   
+ The current data in block0 of 'md0' is INVALID
+ 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+ Ok to write (y or n)? 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== long-name (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max): Error: more than 8 characters, again: 
+ Do you wish to see the disk layout (y or n)? 
+ Ok to write (y or n)? 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+file 644 ans as given
+== no-drive (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'smd1' (y or n)? Error: Can't open /dev/rsmd10
+ 
+ Do you have more drives to configure (y or n)? 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+ Ok to write (y or n)? 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== no-more-answers (zeus)
+step 0 wbz: exit=1
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3): 
+ wbz: no answer
+file 644 ans as given
+== no-switch (zeus)
+step 0 wbz: exit=255
+ cannot determine boot device from cpu switch
+ Error: Can't open /dev/r0
+== see-again (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0            5000           root
+    1        5000            7000            usr
+    2           0               0               
+    3           0               0               
+    4           0               0               
+    5           0               0               
+    6           0               0               
+    7           0               0               
+    8           0               0               
+    9           0               0               
+   10           0               0               
+   11           0               0               
+   12           0               0               
+   13           0               0               
+   14           0               0               
+   15           0               0               
+ 
+ boot drive: 0     boot offset: 0
+ root drive: 0     root offset: 100
+ root device (maj/min): 10 2     pipe device (maj/min): 10 2
+ swap device (maj/min): 10 0     swap size (blocks): 1
+ Reconfigure this drive (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0             300            all
+ 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   dead   babe   0000   0000   0000   0000   0000   0000
+ 0000010   0000   0000   0000   0064   0a02   0a00   0a02   0000
+ 0000020   0001   0000   0000   0000   012c   616c   6c00   0000
+ 0000030   0000   0000   0000   0000   0000   2020   2020   2020
+ 0000040   2020   0000   0000   0000   0000   2020   2020   2020
+ *
+ 0000120   2020   0000   0000   0000   0000   0000   0000   0000
+ 0000130   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== see-only (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0            5000           root
+    1        5000            7000            usr
+    2           0               0               
+    3           0               0               
+    4           0               0               
+    5           0               0               
+    6           0               0               
+    7           0               0               
+    8           0               0               
+    9           0               0               
+   10           0               0               
+   11           0               0               
+   12           0               0               
+   13           0               0               
+   14           0               0               
+   15           0               0               
+ 
+ boot drive: 0     boot offset: 0
+ root drive: 0     root offset: 100
+ root device (maj/min): 10 2     pipe device (maj/min): 10 2
+ swap device (maj/min): 10 0     swap size (blocks): 1
+ Reconfigure this drive (y or n)? 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   dead   babe   0000   0000   0000   0000   0000   0000
+ 0000010   0000   0000   0000   0064   0a02   0a00   0a02   0000
+ 0000020   0001   0000   0000   0000   1388   726f   6f74   0000
+ 0000030   0000   0000   1388   0000   1b58   7573   7200   0000
+ 0000040   0000   0000   0000   0000   0000   2020   2020   2020
+ 0000050   2020   0000   0000   0000   0000   2020   2020   2020
+ *
+ 0000120   2020   0000   0000   0000   0000   0000   0000   0000
+ 0000130   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== sixteen (zeus)
+step 0 wbz: exit=0
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'md0' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: md   Unit: 0
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 2
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 3
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 4
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 5
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 6
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 7
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 8
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 9
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 10
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 11
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 12
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 13
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 14
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 15
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+   Drive: md     Unit: 0
+   Disk    Offset            Size           Name
+    0           0               1             d0
+    1           1              11             d1
+    2          12              21             d2
+    3          33              31             d3
+    4          64              41             d4
+    5           0               0             d5
+    6           0              61             d6
+    7          61              71             d7
+    8         132              81             d8
+    9         213              91             d9
+   10         304             101            d10
+   11         405             111            d11
+   12         516             121            d12
+   13         637             131            d13
+   14         768             141            d14
+   15         909             151            d15
+ 
+ Ok to write (y or n)? Block 0 of 'md0' written ok
+ 
+ Do you have more drives to configure (y or n)? 
+\ no newline
+step 1 sh: exit=0
+ 0000000   dead   babe   0000   0000   0000   0000   0000   0000
+ 0000010   0000   0000   0000   0064   0a02   0a00   0a02   0000
+ 0000020   0001   0000   0000   0000   0001   6430   0000   0000
+ 0000030   0000   0000   0001   0000   000b   6431   0000   0000
+ 0000040   0000   0000   000c   0000   0015   6432   0000   0000
+ 0000050   0000   0000   0021   0000   001f   6433   0000   0000
+ 0000060   0000   0000   0040   0000   0029   6434   0000   0000
+ 0000070   0000   0000   0000   0000   0000   6435   0000   0000
+ 0000080   0000   0000   0000   0000   003d   6436   0000   0000
+ 0000090   0000   0000   003d   0000   0047   6437   0000   0000
+ 00000a0   0000   0000   0084   0000   0051   6438   0000   0000
+ 00000b0   0000   0000   00d5   0000   005b   6439   0000   0000
+ 00000c0   0000   0000   0130   0000   0065   6431   3000   0000
+ 00000d0   0000   0000   0195   0000   006f   6431   3100   0000
+ 00000e0   0000   0000   0204   0000   0079   6431   3200   0000
+ 00000f0   0000   0000   027d   0000   0083   6431   3300   0000
+ 0000100   0000   0000   0300   0000   008d   6431   3400   0000
+ 0000110   0000   0000   038d   0000   0097   6431   3500   0000
+ 0000120   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== smd (zeus)
+step 0 wbz: exit=255
+ Error: Can't open /dev/rsmd0
+== write-no-drive (zeus)
+step 0 wbz: exit=255
+ 
+ Enter the drive type (md, zd or smd):   drive number (0-3):   
+ Do you wish to see the current data in block0 of 'smd1' (y or n)? 
+ Drive type for 'root' filesystem (md, zd or smd):   drive number (0-3):   offset:   minor device number (0-63): 
+ Drive type for 'swap' area (md, zd or smd):   minor device number (0-63):   size (in blocks): 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Would you like to change the location of the secondary bootstrapper (y or n)? 
+ Are you using the 'root' filesystem for pipes (y or n)? 
+ 
+ Drive: smd   Unit: 1
+ 
+     Number of virtual disks (1-16): 
+     virtual disk number: 0
+                     size (in blocks):                     name (8 chars max):     virtual disk number: 1
+                     size (in blocks):                     name (8 chars max): 
+ Do you wish to see the disk layout (y or n)? 
+ Ok to write (y or n)? Error: Can't open /dev/rsmd10
+step 1 sh: exit=0
+ 0000000   0000   0000   0000   0000   0000   0000   0000   0000
+ *
+ 0000200
+file 644 ans as given
+== zd (zeus)
+step 0 wbz: exit=255
+ Error: Can't open /dev/rzd0

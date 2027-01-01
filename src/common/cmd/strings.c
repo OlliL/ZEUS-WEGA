@@ -17,10 +17,7 @@ long	ftell();
  * Default minimum string length is 4 characters.
  */
 
-struct {
-	struct	s_exec hdr;
-	struct	segt seg[2];
-} header;
+struct	s_exec hdr;
 
 char	*infile = "Standard input";
 int	oflg;
@@ -32,8 +29,6 @@ main(argc, argv)
 	int argc;
 	char *argv[];
 {
-	int sep;
-
 	argc--, argv++;
 	while (argc > 0 && argv[0][0] == '-') {
 		register int i;
@@ -73,16 +68,37 @@ main(argc, argv)
 		}
 		fseek(stdin, (long) 0, 0);
 		if (asdata ||
-		    fread((char *)&header, sizeof header, 1, stdin) != 1 || 
-		    !ismagic(header.hdr.s_magic)) {
+		    fread((char *)&hdr, sizeof hdr, 1, stdin) != 1 || 
+		    !ismagic(hdr.s_magic)) {
 			fseek(stdin, (long) 0, 0);
 			find((long) 100000000L);
-			continue;
-		}
-		fseek(stdin, (long) header.seg[0].sg_code, 1);
-		sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0;
-		find((long) header.seg[sep].sg_data);
+		} else
+			segments();
 	} while (argc > 0);
+	exit(0);
+}
+
+/* the data of each segment: with separate I&D that of the second one */
+segments()
+{
+	struct segt seg;
+	long at, off;
+	register int n;
+
+	at = sizeof hdr;
+	off = at + hdr.s_segt;
+	for (n = hdr.s_segt / sizeof seg; n > 0; n--) {
+		fseek(stdin, at, 0);
+		if (fread((char *)&seg, sizeof seg, 1, stdin) != 1)
+			return;
+		at += sizeof seg;
+		off += seg.sg_code;
+		if (seg.sg_data) {
+			fseek(stdin, off, 0);
+			find((long) seg.sg_data);
+		}
+		off += seg.sg_data;
+	}
 }
 
 find(cnt)
@@ -142,6 +158,9 @@ ismagic(a)
 	case N_MAGIC1:
 	case N_MAGIC3:
 	case N_MAGIC4:
+	case S_MAGIC1:
+	case S_MAGIC3:
+	case S_MAGIC4:
 		return (1);
 	}
 	return (0);

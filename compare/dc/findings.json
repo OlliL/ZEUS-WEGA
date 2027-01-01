@@ -15,124 +15,121 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 5101,
-  "of": 5950,
+  "measured": "2026-12-30",
+  "reached": 5339,
+  "of": 6050,
   "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "4/6"
+    "reached": "6/8"
    },
    "commnds": {
-    "reached": "1412/1576"
+    "reached": "1507/1608"
    },
    "div": {
-    "reached": "521/595"
+    "reached": "535/609"
    },
    "dscale": {
-    "reached": "90/98"
+    "reached": "91/99"
    },
    "removr": {
     "reached": "122/130"
    },
    "sqrt": {
-    "reached": "216/238"
+    "reached": "214/232"
    },
    "exp": {
-    "reached": "98/150"
+    "reached": "99/151"
    },
    "init": {
-    "reached": "154/164"
+    "reached": "157/167"
    },
    "onintr": {
-    "reached": "8/16"
-   },
-   "readin": {
-    "reached": "91/94"
+    "reached": "8/17"
    },
    "add0": {
-    "reached": "70/76"
+    "reached": "72/78"
    },
    "mult": {
-    "reached": "214/236"
+    "reached": "218/241"
    },
    "chsign": {
-    "reached": "138/152"
+    "reached": "138/150"
    },
    "readc": {
-    "reached": "66/73"
+    "reached": "66/68"
    },
    "print": {
-    "reached": "298/322"
+    "reached": "277/299"
    },
    "getdec": {
-    "reached": "98/113"
+    "reached": "108/116"
    },
    "tenot": {
-    "reached": "165/211"
-   },
-   "oneot": {
-    "reached": "49/53"
+    "reached": "162/208"
    },
    "hexot": {
     "reached": "68/73"
    },
    "bigot": {
-    "reached": "143/225"
+    "reached": "200/225"
    },
    "add": {
-    "reached": "207/227"
+    "reached": "208/228"
    },
    "removc": {
     "reached": "74/76"
    },
    "scale": {
-    "reached": "44/46"
+    "reached": "46/48"
    },
    "command": {
-    "reached": "58/62"
+    "reached": "63/67"
    },
    "cond": {
-    "reached": "65/67"
+    "reached": "66/68"
    },
    "load": {
-    "reached": "65/69"
+    "reached": "67/71"
+   },
+   "array": {
+    "reached": "35/37"
    },
    "log2": {
     "reached": "21/23"
    },
    "salloc": {
-    "reached": "31/40"
+    "reached": "33/42"
    },
    "morehd": {
     "reached": "29/39"
    },
    "copy": {
-    "reached": "43/59"
+    "reached": "49/64"
    },
    "seekc": {
-    "reached": "46/66"
+    "reached": "45/67"
    },
    "salterwd": {
-    "reached": "24/25"
+    "reached": "22/23"
    },
    "more": {
-    "reached": "50/70"
+    "reached": "51/73"
    },
    "ospace": {
-    "reached": "0/21"
+    "reached": "0/22"
    },
    "garbage": {
-    "reached": "0/78"
+    "reached": "0/77"
    },
    "redef": {
-    "reached": "0/57"
+    "reached": "0/58"
    },
    "getwd": {
-    "reached": "12/14"
+    "reached": "16/18"
    },
    "putwd": {
-    "reached": "14/15"
+    "reached": "14/16"
    },
    "nalloc": {
     "reached": "23/25"

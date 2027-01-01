@@ -209,15 +209,8 @@ char c;
 ungetb()
 {
 	if (inpos == 0)
-		fatal("internal error - UB on empty buffer\n");
+		fatal("internal error - UB on empty buffer");
 	inpos--;
-}
-
-ungetw()
-{
-	if (inpos == 0 || inpos == 1)
-		fatal("internal error - UW on empty buffer\n");
-	inpos -= 2;
 }
 
 putsym(len, name, type, val, segno)
@@ -294,15 +287,6 @@ char *s;
 	putchar('\n');
 	flushall();
 	exit(1);
-}
-
-warning(s, a)
-char *s;
-{
-	printf("%s: ", progname);
-	printf("warning ");
-	printf(s, a);
-	putchar('\n');
 }
 
 error(n)
@@ -466,7 +450,7 @@ readhdr()
 		y = getw();
 		readn(infd, namebuf, len - 4);
 		if (vflag) {
-			namebuf[len - 2] = 0;
+			namebuf[len - 4] = 0;
 			printf("module %s: size = %u (segmented)\n", namebuf, size);
 		}
 		break;
@@ -476,7 +460,7 @@ readhdr()
 	}
 	tag = getb();
 	if (tag != 12)
-		fatal("no message tag\n");
+		fatal("no message tag");
 	len = getb();
 	y = getb();
 	readn(infd, namebuf, len - 1);
@@ -623,11 +607,7 @@ setsects()
 		sects[bsssec] = &bsect;
 	if (segflag) {
 		stkmod = nsyms;
-#ifdef SHIPPED
 		putsym(7, "_stkseg", (char)'`', 0L, (char)0);
-#else
-		putsym(7, "_stkseg", (char)'`', 0, 0);
-#endif
 	}
 }
 
@@ -653,7 +633,6 @@ process()
 	static unsigned val;
 	static int len;
 	static int rbits;
-	static int left;
 	static unsigned pc;
 	static int disp;
 	static int base;
@@ -666,7 +645,7 @@ process()
 	disp = 0;
 	keep = 0;
 	pc = 0;
-	left = fd = rfd = 0;
+	fd = rfd = 0;
 	while ((op = getb()) != 3) {
 		switch (op) {
 		case 32:
@@ -677,12 +656,11 @@ process()
 			else {
 				putb(rfd, 0);
 				pc++;
-				left--;
 			}
 			break;
 		case 33:
 			if (pc & 1)
-				fatal("ldword at odd address, locnt = %x\n", pc);
+				fatal("ldword at odd address, locnt = %x", pc);
 			val = getw() + disp + base;
 			putw(fd, val);
 			if (skipw)
@@ -690,11 +668,10 @@ process()
 			else
 				putw(rfd, rbits);
 			pc += 2;
-			left -= 2;
 			break;
 		case 34:
 			if (pc & 1)
-				fatal(" ldlong at odd address. locnt = %x\n", pc);
+				fatal(" ldlong at odd address. locnt = %x", pc);
 			val = getw() + disp + base;
 			w2 = getw();
 			putw(fd, val);
@@ -702,7 +679,6 @@ process()
 			putw(rfd, rbits);
 			putw(rfd, rbits);
 			pc += 4;
-			left -= 4;
 			break;
 		case 66:
 			sec = getb();
@@ -711,7 +687,7 @@ process()
 				rbits = segflag ? 3 : 2;
 				base = 0;
 			} else if (sec == linksec) {
-				rbits = 2;
+				rbits = segflag ? 3 : 2;
 				base = codesize;
 			} else if (sec == datasec) {
 				rbits = segflag ? 0x105 : 4;
@@ -722,7 +698,7 @@ process()
 					error(60);
 				base = segflag ? 0 : codesize + linksize + datasize + modsize;
 			} else
-				fatal("bad section after rel\n");
+				fatal("bad section after rel");
 			break;
 		case 67:
 			base = segflag ? 0 : codesize + linksize;
@@ -746,7 +722,7 @@ process()
 			if (sec == linksec)
 				entry += codesize;
 			else if (sec != codesec)
-				fatal("entry point not in code space\n");
+				fatal("entry point not in code space");
 			break;
 		case 9:
 			sec = getb();
@@ -767,7 +743,6 @@ process()
 			while (pc < loc) {
 				putb(fd, 0);
 				putb(rfd, 0);
-				left--;
 				pc++;
 			}
 			break;
@@ -788,7 +763,6 @@ process()
 			putw(fd, val);
 			putw(rfd, 4);
 			pc += 2;
-			left -= 2;
 			break;
 		case 35:
 			mod = getw();
@@ -804,7 +778,6 @@ process()
 						putw(fd, 0x8000);
 						putw(rfd, rbits);
 						pc += 2;
-						left -= 2;
 					}
 					if (foffs == 0) {
 						rbits = modtab[mod] << 4 | 8;
@@ -819,13 +792,12 @@ process()
 				putw(fd, disp);
 				putw(rfd, rbits);
 				pc += 2;
-				left -= 2;
 			}
 			break;
 		case 36:
 			sec = getb();
 			if (segflag) {
-				if (sec == codesec) {
+				if (sec == codesec || sec == linksec) {
 					putw(rfd, 0x13);
 					putw(fd, 0x8000);
 				} else if (sec == datasec) {
@@ -836,7 +808,6 @@ process()
 					putw(fd, 0x8200);
 				}
 				pc += 2;
-				left += 2;
 			} else
 				error(40);
 			break;
@@ -847,8 +818,9 @@ process()
 				x = 0;
 				rbits = 2;
 			} else if (sec == linksec) {
+				x = 0;	/* behind the code, in its segment */
 				rbits = 2;
-				val = val + codesize;
+				v = val = val + codesize;
 			} else if (sec == datasec) {
 				x = 0x100;
 				rbits = 4;
@@ -859,7 +831,7 @@ process()
 				val = codesize + datasize + linksize + val;
 			}
 			if (pc & 1)
-				fatal("secaddr at odd address, locnt = %u\n", pc);
+				fatal("secaddr at odd address, locnt = %u", pc);
 			if (segflag) {
 				rbits = x | rbits | 1;
 				if (fshort) {
@@ -885,7 +857,6 @@ process()
 							putw(rfd, rbits | 020);
 						}
 						pc += 2;
-						left -= 2;
 					}
 					if (foffs == 0) {
 						rbits = rbits | 0;
@@ -899,7 +870,6 @@ process()
 				foffs = 0;
 			else {
 				putw(rfd, rbits);
-				left -= 2;
 				pc += 2;
 			}
 			break;
@@ -915,7 +885,6 @@ process()
 			putw(rfd, 0);
 			addrel(5, mod, 0, 0);
 			pc += 4;
-			left -= 4;
 			break;
 		case 64:
 			val = getb();
@@ -926,19 +895,17 @@ process()
 				for (i = val; i > 0; i--) {
 					putb(fd, xa);
 					putb(rfd, 0);
-					left--;
 					pc++;
 				}
 				break;
 			case 33:
 				xa = getw();
 				if (pc & 1)
-					fatal("ldword at odd address, locnt = %u\n", pc);
+					fatal("ldword at odd address, locnt = %u", pc);
 				for (i = val; i > 0; i--) {
 					putw(fd, xa);
 					putw(rfd, 0);
 					pc += 2;
-					left -= 2;
 				}
 				break;
 			case 34:
@@ -948,8 +915,8 @@ process()
 					putw(fd, xa);
 					putw(fd, xb);
 					putw(rfd, 0);
+					putw(rfd, 0);
 					pc += 4;
-					left -= 4;
 				}
 				break;
 			default:
@@ -966,7 +933,6 @@ process()
 					xa = getb();
 					putb(fd, xa);
 					putb(rfd, 0);
-					left--;
 					pc++;
 				}
 				break;
@@ -976,7 +942,6 @@ process()
 					putw(fd, xa);
 					putw(rfd, 0);
 					pc += 2;
-					left -= 2;
 				}
 				break;
 			case 34:
@@ -986,8 +951,8 @@ process()
 					xa = getw();
 					putw(fd, xa);
 					putw(rfd, 0);
+					putw(rfd, 0);
 					pc += 4;
-					left -= 4;
 				}
 				break;
 			default:
@@ -1005,7 +970,6 @@ process()
 			putb(fd, val);
 			putb(rfd, 0);
 			pc++;
-			left--;
 			break;
 		case 71:
 			op = getb();
@@ -1016,7 +980,6 @@ process()
 			putb(fd, val);
 			putb(rfd, 0);
 			pc++;
-			left--;
 			break;
 		case 5:
 			len = getb();
@@ -1050,7 +1013,7 @@ process()
 					error(60);
 				sval = off + (segflag ? 0x2000000L : (long)(codesize + linksize) + (long)(datasize + modsize));
 			} else
-				fatal("bad section tag for global\n");
+				fatal("bad section tag for global");
 			putsym(val, sname, stype, sval, styp2);
 			break;
 		case 7:
@@ -1077,7 +1040,6 @@ process()
 			osec = nsec;
 			nsec = -1;
 			pc = cur->s_pc;
-			left = cur->s_size - pc;
 			fd = cur->s_fd;
 			rfd = cur->s_rfd;
 			break;
@@ -1138,7 +1100,7 @@ writesegt()
 		seg.g_unused = 0;
 		seg.g_data = 0;
 		seg.g_bss = 0;
-		seg.g_code = codesize;
+		seg.g_code = codesize + linksize;
 		seg.g_atr = 1;
 		write(outfd, &seg, 16);
 		seg.g_no = 1;
@@ -1226,7 +1188,7 @@ register int argc;
 				outfile = *p;
 				break;
 			default:
-				fatal("illegal option\n");
+				fatal("illegal option");
 				break;
 			}
 			break;
@@ -1236,7 +1198,7 @@ register int argc;
 		}
 	}
 	if (infile == (char *)-1) {
-		printf("%s: no input file specified\n");
+		printf("%s: no input file specified\n", *argv);
 		exit(1);
 	}
 	if (outfile == (char *)-1)
@@ -1290,9 +1252,9 @@ char **argv;
 	if (vflag)
 		printf("%s %s\t%s -> %s\n", progname, "3.2", infile, outfile);
 	if ((infd = open(infile, 0)) < 0)
-		fatal("can't open %s\n", infile);
+		fatal("can't open %s", infile);
 	if ((outfd = creat(outfile, 0644)) < 0)
-		fatal("can't creat %s\n", outfile);
+		fatal("can't creat %s", outfile);
 	close(outfd);
 	outfd = open(outfile, 2);
 	readhdr();

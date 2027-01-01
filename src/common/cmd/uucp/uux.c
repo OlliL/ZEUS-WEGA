@@ -22,6 +22,10 @@ fprintf(f, "R %s %s %s - \n", a, b, c);\
  *	
  */
 
+#define FTABSIZE 30
+char Fname[FTABSIZE][NAMESIZE];
+int Fnamect = 0;
+
 main(argc, argv)
 char *argv[];
 {
@@ -213,6 +217,8 @@ char *argv[];
 			if (ckexpf(rest))
 				cleanup(2);
 			gename(DATAPRE, xsys, 'A', dfile);
+			if (Fnamect < FTABSIZE)		/* goes when uux fails */
+				strcpy(Fname[Fnamect++], dfile);
 			DEBUG(4, "rest %s\n", rest);
 			if ((chkpth(User, "", rest) || anyread(rest)) != 0) {
 				fprintf(stderr, "permission denied %s\n", rest);
@@ -335,11 +341,8 @@ char *argv[];
 	}
 	else
 		unlink(tcfile);
+	exit(0);
 }
-
-#define FTABSIZE 30
-char Fname[FTABSIZE][NAMESIZE];
-int Fnamect = 0;
 
 /***
  *	cleanup - cleanup and unlink if error

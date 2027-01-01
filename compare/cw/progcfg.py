@@ -3,4 +3,4 @@ NAME = 'cw'
 ORIG = 'usr/bin/cw'
 OWN_LIM = 0x13cc    # the own code: crt0 and the program; the first libc function (freopen) starts here
 ORIG_LIM = 0x10000  # the original is stripped
-CC = '/bin/cc'      # the candidate of the dating (D1 loose); old compilers under WEGA_ROOT=$OLDROOT
+CC = '/bin/cc'

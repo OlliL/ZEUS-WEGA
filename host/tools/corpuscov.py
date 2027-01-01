@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""corpuscov.py - how much of the own code of each original program its corpus executes (increment 175).
+"""corpuscov.py - how much of the own code of each program its corpus executes (increment 175).
 
   corpuscov.py [-s zeus|wega] [-j N] [-n] BUILD OUT [NAME ...]
 
--s: the system whose originals are measured (default zeus: ZEUS 3.21; increment 255); a corpus that does not run on it is left out.
+-s: the system whose programs are measured (default zeus); a corpus that does not run on it is left out.
 
-BUILD is the tree of a checkall.sh -b kept with CHECK_KEEP=1 (its src: the programs with their symbols; a program is
-found there by its code, which is that of the original). OUT is a directory: NAME.cov (the records of z8k-emu Z8K_COVER of
-corpusrun.py --show NAME, the original alone), NAME.out (its output), NAME.funcs (the functions not complete with the
+BUILD is the tree of a checkall.sh -b kept with CHECK_KEEP=1 (tree/WEGA for wega, tree.zeus/WEGA for zeus; its src: the programs with their symbols; a program is
+found there by its code, which is that of the root). OUT is a directory: NAME.cov (the records of z8k-emu Z8K_COVER of
+corpusref.py check -n NAME), NAME.out (its output), NAME.funcs (the functions not complete with the
 addresses not reached), table.tsv. Without NAME: every corpus of compare/CORPORA. -n: no run, only the report of what OUT
 has. -j: corpora at a time (default half the cores; each runs its cases with JOBS, default 2).
 
 Own code: the modules of the program itself; those of the libraries and the start-up are left out. A module is a file
-symbol of the symbol table; it is own when a source of that name lies in the directory of the program
-(host/COVERAGE_ZEUS.md, COVERAGE.md). A program that is a shell script has no instructions: "script"; "nosyms": no program with symbols in BUILD, the whole
+symbol of the symbol table; it is own when a source of that name lies in the directory of BUILD the program was made in. A program that is a shell script has no instructions: "script"; "nosyms": no program with symbols in BUILD, the whole
 code is counted (with the libraries). A process ended by SIGKILL (the timeout of a step) leaves no record.
 """
 import ast
@@ -30,11 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from sout import SOut  # noqa: E402
-import paths  # noqa: E402
 
 SYSTEM = 'zeus'
-ROOTS = {'zeus': paths.ZEUS_ROOT, 'wega': paths.WEGA_ROOT}
-TABLES = {'zeus': 'COVERAGE_ZEUS.md', 'wega': 'COVERAGE.md'}
+ROOTS = {x: os.environ.get('SHIP_' + x.upper()) or os.path.join(REPO, 'tmp', 'root.' + x) for x in ('zeus', 'wega')}	# as corpusref.py
 SRCEXT = ('.c', '.s', '.y', '.l', '.p', '.plz', '.m')
 
 
@@ -73,7 +70,7 @@ def setsystem(x):	# in every process of the pool (macOS starts them anew)
 
 
 def original(name):
-    """(the original of a corpus below the root of SYSTEM, the systems of the corpus)"""
+    """(the program of a corpus below the root of SYSTEM, the systems of the corpus)"""
     txt = open(os.path.join(REPO, 'compare', name, 'corpus.py'), errors='replace').read()
     v = {}
     for k in ('ORIG', 'SYSTEMS'):
@@ -81,17 +78,6 @@ def original(name):
         v[k] = ast.literal_eval(m.group(1)) if m else None
     o = v['ORIG']
     return o.get(SYSTEM) if isinstance(o, dict) else o, v['SYSTEMS'] or ('wega',)
-
-
-def coverage_sources():
-    """{file of the root: source path}"""
-    r = {}
-    for line in open(os.path.join(REPO, 'host', TABLES[SYSTEM])):
-        c = [x.strip() for x in line.split('|')]
-        if len(c) > 4 and c[1].startswith('`'):
-            s = next((x.strip('`') for x in c[2:] if x.startswith('`src/')), None)
-            r[c[1].strip('`')] = s
-    return r
 
 
 def built(tree):
@@ -148,7 +134,7 @@ def run(name, out, jobs):
     env = dict(os.environ, Z8K_COVER=cov, JOBS=str(jobs))
     t = time.time()
     with open(os.path.join(out, name + '.out'), 'w') as f:
-        r = subprocess.run([sys.executable, os.path.join(REPO, 'host', 'recon', 'corpusrun.py'), '-s', SYSTEM, '--show', name],
+        r = subprocess.run([sys.executable, os.path.join(REPO, 'host', 'recon', 'corpusref.py'), 'check', '-n', '-s', SYSTEM, name],
                            stdout=f, stderr=subprocess.STDOUT, env=env)
     with open(cov, 'a') as f:	# the maps of the processes ended by SIGKILL (z8k-emu cover.c): their records
         for live in sorted(glob.glob(glob.escape(cov) + '.live.*')):
@@ -160,11 +146,12 @@ def run(name, out, jobs):
     return name, r.returncode, time.time() - t
 
 
-def report(name, out, progs, srcs):
+def report(name, out, progs, tree):
     orig = original(name)[0]
     path = os.path.join(ROOTS[SYSTEM], orig)
     o = load(path)
-    cases = sum(1 for x in open(os.path.join(out, name + '.out'), errors='replace') if x.startswith('=== '))
+    m = re.search(r'^\S+: \d+ of (\d+) as recorded', open(os.path.join(out, name + '.out'), errors='replace').read(), re.M)
+    cases = int(m.group(1)) if m else 0
     if not o or not o.segs:
         return [name, orig, 'script', cases]
     key = codekey(o)
@@ -183,11 +170,11 @@ def report(name, out, progs, srcs):
     sp = progs.get(key)
     if not sp:
         return [name, orig, 'nosyms', cases, len(set(ins) & seen), len(ins)]
-    src = srcs.get(orig)
-    full = os.path.join(REPO, src) if src else None
-    single = None
-    if full and os.path.isfile(full):
-        single, full = os.path.splitext(os.path.basename(full))[0], os.path.dirname(full)
+    full, single = os.path.join(REPO, os.path.dirname(os.path.relpath(sp, tree))), None	# the directory it was built in has the sources
+    while not any(f.endswith(SRCEXT) for f in os.listdir(full)):	# build/seg/NAME
+        full = os.path.dirname(full)
+    if os.path.basename(full) == 'cmd':	# one file of many
+        single = os.path.splitext(os.path.basename(sp))[0]
     fs, files = functions(load(sp), full, single)
     addrs = sorted(ins)
     rows, hit, tot = [], 0, 0
@@ -242,9 +229,9 @@ def main():
             for name, rc, t in ex.map(lambda x: run(x, out, os.environ.get('JOBS') or 2), names):
                 if rc or t > 300:
                     print('run %s: exit %d, %.0f s' % (name, rc, t), flush=True)
-    progs, srcs = built(tree), coverage_sources()
+    progs = built(tree)
     with concurrent.futures.ProcessPoolExecutor(n * 2, initializer=setsystem, initargs=(SYSTEM,)) as ex:
-        rows = list(ex.map(report, names, [out] * len(names), [progs] * len(names), [srcs] * len(names)))
+        rows = list(ex.map(report, names, [out] * len(names), [progs] * len(names), [tree] * len(names)))
     with open(os.path.join(out, 'table.tsv'), 'w') as f:
         f.write('name\torig\tstate\tcases\thit\town\tnever\tfuncs\thit_all\tall\n')
         for r in rows:

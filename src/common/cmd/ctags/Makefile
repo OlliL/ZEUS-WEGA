@@ -1,13 +1,13 @@
 # ctags: the program /usr/bin/ctags of Zilog (ZEUS 3.21 has the same binary): ctags.c 1.2 (3BSD ctags.c with the Fortran
 # part of ftags.lex), ftags.lex 1.1 (a lex scanner; no source known, written from the tables), yywrap.c 1.1, all of
-# 03/06/83; ccv1, libc-v9; compare/ctags/findings.json.
+# 03/06/83; compare/ctags/findings.json.
 #
 #   make                       build ./ctags
 #   make install PREFIX=dir    install dir/usr/bin/ctags (751, stripped)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -16,29 +16,19 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-CAS = casvw
-LD = ldvw
+CC = cc
+LD = ld
 LEX = lex
-CFLAGS = -O -I../../../../old/head/oldv7
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v9.a
-CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 
 all: ctags
 
-ctags: crt0.o ctags.o ftags.o yywrap.o $(LIBC)
-	$(LD) -e start -o $@ crt0.o ctags.o ftags.o yywrap.o $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh ctags > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+ctags: ctags.o ftags.o yywrap.o $(LIBC)
+	$(LD) -e start -o $@ $(CRT0) ctags.o ftags.o yywrap.o $(LIBC)
 
 ctags.o: ctags.c
 	$(CC) $(CFLAGS) -c $(INC) ctags.c
@@ -50,7 +40,6 @@ ftags.o: ftags.c
 yywrap.o: yywrap.c
 	$(CC) $(CFLAGS) -c $(INC) yywrap.c
 
-# make shipped (../Makefile) links with LIBC=/lib/libc.a, the library of the guest: nothing to make on the host
 /lib/libc.a:
 
 install: ctags
@@ -58,4 +47,4 @@ install: ctags
 	cp ctags $(PREFIX)/usr/bin/ctags ; $(STRIP) $(PREFIX)/usr/bin/ctags ; chmod 751 $(PREFIX)/usr/bin/ctags
 
 clean:
-	rm -f ctags ftags.c crt0.o ctags.o ftags.o yywrap.o crt0.s
+	rm -f ctags ftags.c ctags.o ftags.o yywrap.o

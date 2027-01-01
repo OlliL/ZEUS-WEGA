@@ -128,6 +128,7 @@ int	__void__;
 #define flushok(win,bf)	 (bf ? (win->_flags |= _FLUSH):(win->_flags &= ~_FLUSH))
 #define	getyx(win,y,x)	 y = win->_cury, x = win->_curx
 #define	winch(win)	 (win->_y[win->_cury][win->_curx])
+#define	unctrl(ch)	 (_unctrl[(unsigned)(ch) & 0177])
 
 #define raw()	 (_tty.sg_flags|=RAW, _pfast=_rawmode=TRUE, stty(_tty_ch,&_tty))
 #define noraw()	 (_tty.sg_flags&=~RAW,_rawmode=FALSE,_pfast=!(_tty.sg_flags&CRMOD),stty(_tty_ch,&_tty))
@@ -142,5 +143,6 @@ int	__void__;
 
 WINDOW	*initscr(), *newwin(), *subwin();
 char	*longname();
+extern char	*_unctrl[];
 
 # endif

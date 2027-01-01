@@ -1,0 +1,4 @@
+== arguments
+step 0 /usr/bin/false: exit=255
+== plain
+step 0 /usr/bin/false: exit=255

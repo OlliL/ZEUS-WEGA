@@ -190,11 +190,7 @@ void summary(void)
 		  fprintf( stdout, "\n" );
 		  }
 
-	if( ftemp == NULL ) {	/* host: an error of setup, ftemp not open yet: fclose(0) of WEGA faults (issue #569) */
-		signal( SIGSEGV, SIG_DFL );
-		raise( SIGSEGV );
-		}
-	fclose( ftemp );
+	if( ftemp != NULL ) fclose( ftemp );
 	if( fdefine != NULL ) fclose( fdefine );
 	}
 

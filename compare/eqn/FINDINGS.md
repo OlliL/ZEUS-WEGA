@@ -15,8 +15,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | funny | 0x0db6 | `eht[yyval] = VERT((ps+5)*6 - (ps*6*2)/10)`: the division in rr6 as the original, by OLD_D2W6 in v0 (2026-12-08; before rr4). |
 | move | 0x213a | exact by OLD_D3KQ of v0 (2026-12-09): behind the ?: of EFFPS the second parameter amt is forgotten because the statement names it outside the ?:; the original multiplies by amt from its frame home (mult rr2,2(r15)) |
 | paren | 0x23c4 | exact by OLD_D3KQ of v0 (2026-12-09): behind the ?: only the first two parameters (declaration: p1, leftc) and those the ?: names stay known; rightc is forgotten, r5 a scratch register |
-| bshiftb | 0x2b7c | `shval = 0 - VERT(...) - b2` in place of `-VERT(...)` of System III: the original has ld r2,r3; neg r2; add r2,#0 (the zero addend of 0 - x) |
-| shift2 | 0x2ecc | exact by OLD_D2NW of v0 (2026-12-09): a word register keeps no name after an assignment, so `VERT((effps2*6)/2)` goes to rr2 (r3 idle from the store of b3); `supsh = 0 - VERT(...) - b3` as in bshiftb |
+| bshiftb | 0x2b7c | `shval = 0 - VERT(...) - b2` in place of `-VERT(...)` of System III: the original has ld r2,r3; neg r2; add r2,#0 (the zero addend of 0 - x) 3.3 (306): `-VERT(...)` again, as System III. |
+| shift2 | 0x2ecc | exact by OLD_D2NW of v0 (2026-12-09): a word register keeps no name after an assignment, so `VERT((effps2*6)/2)` goes to rr2 (r3 idle from the store of b3); `supsh = 0 - VERT(...) - b3` as in bshiftb 3.3 (306): `-VERT(...)` again, as System III. |
 | setsize | 0x3272 | `atoi(p+1)`: lda r7,1(r7) as the original, by the v0 rule that a parameter is no scratch register as the left operand of + or - (2026-12-08); as neqn setsize. |
 
 ## Differences from the base

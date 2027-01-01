@@ -15,17 +15,18 @@ static char sccsid[] = "@[$]vnews.c\t1.2  07/26/82 08:11:58 - Zilog Inc";
 #include <sys/dir.h>
 #include <pwd.h>
 
-#ifdef SHIPPED	/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
+/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
 static
 getk()
 {
 	int c;
 
 	c = getkey();
+	if (feof(stdin))	/* no key will come */
+		quit();
 	return(c == 'h' ? LEFT : c);
 }
 #define getkey	getk
-#endif
 
 /* The number of leading spaces on each line of output */
 #define INDENT 3
@@ -54,11 +55,9 @@ main (argc, argv)
 int argc;
 char **argv;
 {
-	int i;
-
 	hilite = TRUE;
 	if (argc == 2) {
-		if (argv[1][0] == '-' && argv[1][1] == 'h')
+		if (argv[1][0] == '-' && argv[1][1] == 'h' && argv[1][2] == '\0')
 			hilite = FALSE;
 		else {
 			fprintf(stderr, "Usage: vnews [-h]\n");

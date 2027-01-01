@@ -148,3 +148,40 @@ host: printf 'hugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
 step: whois -m
 stdin: in
 host: cat $Z8K_OVERLAY/etc/whois; ls $Z8K_OVERLAY/etc | grep -c 'whois\.\|passwd\.tmp'
+
+== input-ends
+# src noinput: whois -m ends with its input and changes nothing (issue #435)
+-- in
+n
+actual
+-- case
+host: printf 'zeus:Super User:100::adm:old\nwega:Super User:100::adm:old\n' > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois
+expect: output contains 'Super User:100::adm:old'
+
+== modify-empty
+# src update: an empty data base gets the new entry once (issue #435)
+-- in
+yes
+y
+-- case
+host: : > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois
+
+== few-fields
+# src field, setfield: an entry with too few fields: the missing ones are empty and can be set (issue #435)
+-- in
+n
+misc
+hello
+y
+-- case
+host: printf 'zeus:Super User\nwega:Super User\n' > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois
+expect: output contains ':Super User::::hello'

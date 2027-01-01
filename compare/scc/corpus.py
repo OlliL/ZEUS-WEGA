@@ -9,7 +9,7 @@ _s.loader.exec_module(_c)
 NAME = 'scc'
 ORIG = 'bin/scc'
 PROG = 'scc'
-CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/scc'}
+CANDIDATES = {'host': 'host/cc/scc'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 normalize = _c.normalize

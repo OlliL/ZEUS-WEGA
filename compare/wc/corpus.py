@@ -1,5 +1,5 @@
-"""Corpus of wc (host/recon/corpusrun.py): the original /usr/bin/wc against the build (src/common/cmd/wc), on the cases of
-compare/wc/tests.txt (host/recon/casefile.py): the man page (wc.1) and every message, option and path of the source (V7 wc.c with the WEGA sccsid, ccv0)."""
+"""Corpus of wc (host/recon/corpusrun.py): /usr/bin/wc (src/common/cmd/wc), on the cases of
+compare/wc/tests.txt (host/recon/casefile.py): the man page (wc.1) and every message, option and path of the source (V7 wc.c with the WEGA sccsid)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'wc'
 ORIG = 'usr/bin/wc'
 PROG = 'wc'
-CANDIDATES = {'wega': 'src/common/cmd/wc'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

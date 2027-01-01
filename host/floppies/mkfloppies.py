@@ -8,7 +8,7 @@
   --pack      the host pack (host/pack/pack); the manuals are on the floppies as NAME.z, the tree has them unpacked
   --out       the images are written to OUTDIR/NAME.raw
 
-All times are $SOURCE_DATE_EPOCH, default 600000000 (01/05/89), as those of the disks (host/release/mkdisk.py): two runs give the same image.
+All times are that of the release (host/tools/reldate.py), as those of the disks (host/release/mkdisk.py): two runs give the same image.
 
 What is on a floppy is given by manifest.csv (this directory): the floppy, the directory below the prefix, mode, owner, the
 file on the floppy and its name on the disk.  The images are always built.  A file of the manifest that the tree lacks (or
@@ -33,6 +33,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from check_manifest import source  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+import reldate  # noqa: E402
 
 BS = 512
 NBLK = 1440
@@ -40,7 +42,7 @@ ILIST_FIRST = 2
 ILIST_BLOCKS = 57
 NINODES = ILIST_BLOCKS * 8
 ROOT_BLOCK = 59
-S_ISIZE = 59            # as written by the original release (not the size of the i-list)
+S_ISIZE = ILIST_FIRST + ILIST_BLOCKS	# the first block behind the i-list
 NDIRECT = 10
 PPB = BS // 4
 FILL = bytes([0xE5]) * BS
@@ -99,7 +101,7 @@ def counts(nbytes):
 
 
 def alloc(nd, take):
-    """Blocks in the order the first release has them: data 0..9, the indirect block, data 10..137, the double indirect
+    """Blocks in the order in which the kernel would take them: data 0..9, the indirect block, data 10..137, the double indirect
     block, then an indirect block before each 128 data blocks.  -> (data, indirect list [single, double, children])"""
     data, ind = [], []
     for i in range(nd):
@@ -289,8 +291,8 @@ def check_dskconv(path):
 
 def fixtime(path):
     """the time of the conversion in the head of a CopyQM image (107: time, 109: date as DOS has them; 132: the checksum, the sum of the
-    133 bytes is 0) becomes SOURCE_DATE_EPOCH, so that two runs give the same file; -> error text or None"""
-    t = time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH", 600000000)))
+    133 bytes is 0) becomes that of the release, so that two runs give the same file; -> error text or None"""
+    t = time.gmtime(reldate.seconds())
     with open(path, "r+b") as f:
         h = bytearray(f.read(133))
         if h[:2] != b"CQ" or sum(h) & 0xFF:
@@ -319,7 +321,7 @@ def convert(dskconv, raw, ext, fmt="ibm720"):
 
 def run(args):
     manifest = list(csv.DictReader(open(os.path.join(HERE, "manifest.csv"))))
-    when = int(os.environ.get("SOURCE_DATE_EPOCH", 600000000))
+    when = reldate.seconds()
     os.makedirs(args.out, exist_ok=True)
     boot0 = os.path.join(args.floppies, "boot0.fd")
     missing, errors = [], []

@@ -761,7 +761,7 @@ def text(ins):
     return ins.mn + ("\t" + ",".join(ops) if ops else "")
 
 
-# ---- helpers for whole programs (used by host/recon/libc.py, odis.py, crt0list.py and others) ----
+# ---- helpers for whole programs ----
 
 def decode_range(code, seg, a, b):
     """[(pc, insn)] of code from a to b; b must be an instruction boundary"""

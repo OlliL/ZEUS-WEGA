@@ -1,5 +1,4 @@
-"""Corpus of reserv (taper) of ZEUS 3.21 (host/recon/corpusrun.py): the original /usr/bin/reserv against the shipped build of
-src/zeus/cmd/reserv.c, on the cases of compare/reserv/tests.txt (host/recon/casefile.py). WEGA has no reserv. Every case makes the nodes of
+"""Corpus of reserv (taper) of ZEUS 3.21 (host/recon/corpusrun.py): /usr/bin/reserv (src/zeus/cmd/reserv.c), on the cases of compare/reserv/tests.txt (host/recon/casefile.py). WEGA has no reserv. Every case makes the nodes of
 two cartridge drives (bits 3 and 4 of the minor number; the major number 40, as the 1 of ZEUS is another device in the /dev of the emulator) and of a 9-track tape, and /usr/spool/reserv as reservrc does."""
 import os
 import sys
@@ -11,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'reserv'
 ORIG = 'usr/bin/reserv'
 PROG = 'reserv'
-CANDIDATES = {'wega': 'src/zeus/cmd/reserv'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 ROOT_WRITES = ['usr/spool/reserv/', 'usr/adm/sulog']

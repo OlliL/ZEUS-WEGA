@@ -49,7 +49,6 @@
 #endif
 #include <sys/signal.h>	/* NSIG (that of WEGA is in sys/param.h too, the same value) */
 #include "suser.h"
-#include <sys/times.h>		/* not used; which header stood here is a guess (the frames) */
 #include <sgtty.h>
 #include <disasm.h>
 #include "mac.h"

@@ -1,0 +1,47 @@
+== controls
+step 0 code: exit=0
+~<soh>	(^A)	01\x0d
+~<stx>	(^B)	02\x0d
+~<etx>	(^C)	03\x0d
+~<bel>	(^G)	07\x0d
+~<bs>	(^H)	08\x0d
+~<ht>	(^I)	09\x0d
+~<nl>	(^J)	0a\x0d
+~<vt>	(^K)	0b\x0d
+~<np>	(^L)	0c\x0d
+~<nl>	(^J)	0a\x0d
+~<esc>	(^[)	1b\x0d
+~<us>	(^_)	1f\x0d
+~<sp>	(  )		20\x0d
+ <del>		7f
+~\x0d
+\ no newline
+file 644 k.in as given
+== eighth-bit
+step 0 code: exit=0
+~A		41\x0d
+~b		62\x0d
+ <del>		7f
+~\x0d
+\ no newline
+file 644 k.in as given
+== printable
+step 0 code: exit=0
+~a		61\x0d
+~b		62\x0d
+~c		63\x0d
+~X		58\x0d
+~Y		59\x0d
+~Z		5a\x0d
+~0		30\x0d
+~9		39\x0d
+~!		21\x0d
+~~		7e\x0d
+ <del>		7f
+~\x0d
+\ no newline
+file 644 k.in as given
+== usage
+step 0 code: exit=255
+ -- stderr
+ Usage: code [-o]

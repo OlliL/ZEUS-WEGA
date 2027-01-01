@@ -1,15 +1,14 @@
 # libcisam: /usr/lib/libcisam.a and /usr/lib/slibcisam.a (C-ISAM 1.03 of Informix, nonsegmented and segmented). No source is
 # known: the 14 sources and isint.h are written from the original members (compare/libcisam/COMPILER.md, compare/libcisam/findings.json).
-# Both libraries are made from the same sources (Library.SC 02/11/83) by v1c (ccv1c, sccv1c from OLDROOT: v1 with the code
-# generator of libcisam, old/OLDCC.md) with -O; their Library.SC differ in the times of the check-out:
-# Library_n.SC, Library_s.SC. Headers: arhdr.s, sarhdr.s, mkar.sh.
+# Both libraries are made from the same sources (Library.SC 02/11/83) with -O; their Library.SC differ in the times of the check-out:
+# Library_n.SC, Library_s.SC.
 #
 #   make        libcisam.a slibcisam.a
 #   make install PREFIX=dir   dir/usr/lib/libcisam.a, dir/usr/lib/slibcisam.a
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -18,47 +17,43 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1c
-SCC = sccv1c
-CAS = casvw
+CC = cc
+SCC = scc
 PREFIX = /
-CFLAGS = -O -I../.. $(SHIP)
-# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
-BUILDDIR =
-SHIP =
-MKAR = sh ../../mkar.sh
+CFLAGS = -O -I../..
+AR = ar
 OBJS = build.o open.o read.o audit.o btree.o node.o item.o key.o lock.o supp.o buf.o util.o isdef.o isperror.o
 
 all: build/nonseg/libcisam.a build/seg/slibcisam.a
 
 build/nonseg/libcisam.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
+	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
 
 build/seg/slibcisam.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
+	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
-	cp build/$(BUILDDIR)nonseg/libcisam.a $(PREFIX)/usr/lib/libcisam.a
-	cp build/$(BUILDDIR)seg/slibcisam.a $(PREFIX)/usr/lib/slibcisam.a
+	cp build/nonseg/libcisam.a $(PREFIX)/usr/lib/libcisam.a
+	cp build/seg/slibcisam.a $(PREFIX)/usr/lib/slibcisam.a
 
 clean:
-	cd build/nonseg ; rm -f libcisam.a  arhdr.o $(OBJS) Library.SC
-	cd build/seg    ; rm -f slibcisam.a arhdr.o $(OBJS) Library.SC
+	cd build/nonseg ; rm -f libcisam.a  $(OBJS) Library.SC
+	cd build/seg    ; rm -f slibcisam.a $(OBJS) Library.SC
 
 ##################
 # bin targets
 ##################
 
-libcisam.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library_n.SC
+libcisam.a: $(OBJS) ../../Library_n.SC
 	cp ../../Library_n.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr.s
-	$(MKAR) libcisam.a arhdr.o $(OBJS) Library.SC
+	rm -f libcisam.a
+	$(AR) r libcisam.a $(OBJS) Library.SC
 
-slibcisam.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library_s.SC
+slibcisam.a: $(OBJS) ../../Library_s.SC
 	cp ../../Library_s.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../sarhdr.s
-	$(MKAR) slibcisam.a arhdr.o $(OBJS) Library.SC
+	rm -f slibcisam.a
+	$(AR) r slibcisam.a $(OBJS) Library.SC
 
 ###################
 # obj targets

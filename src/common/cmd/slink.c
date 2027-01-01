@@ -5,6 +5,7 @@ char sccsid[] = "@[$]slink.c	1.5 05/09/83 11:01:16 -Zilog Inc";
  * gap in front of a module (-S address), then ld(1) links them all
  *
  * No source is known: written from the binary of ZEUS 3.21.
+ * The exit status is that of ld, 2 when it was not called.
  */
 #include <stdio.h>
 #include <ctype.h>
@@ -87,10 +88,14 @@ char **argv;
 	} else if (pid == 0) {
 		execv("/bin/ld", argp);
 		fprintf(stderr, "Load not performed.\n");
+		exit(2);
 	} else {
-		if (wait(&pid) == -1)
+		if (wait(&pid) == -1) {
 			fprintf(stderr, "No children to wait for.\n");
-		clean();
+			clean();
+		}
+		remove();
+		exit(pid & 0377 ? 2 : (pid >> 8) & 0377);
 	}
 }
 
@@ -155,7 +160,7 @@ char **argv;
 					gap(space);
 				argv++;
 				argc--;
-				while (**argv != '-' && argc > 0) {
+				while (argc > 0 && **argv != '-') {
 					size = module(*argv);
 					end = end + size;
 					argv++;
@@ -172,7 +177,7 @@ char **argv;
 				clean();
 			}
 		else {
-			while (**argv != '-' && argc) {
+			while (argc > 0 && **argv != '-') {
 				size = module(*argv);
 				argv++;
 				argc--;
@@ -198,7 +203,8 @@ char *name;
 
 	template = "/tmp/slXXXXXX";
 	size = 0;
-	*argp = malloc(strlen(template));
+	bss = 0;
+	*argp = malloc(strlen(template) + 1);
 	temp = mktemp(strcpy(*argp, template));
 	argp++;
 	*tempp++ = temp;
@@ -322,7 +328,7 @@ unsigned long size;
 
 	word = 0x10;
 	template = "/tmp/slXXXXXX";
-	*argp = malloc(strlen(template));
+	*argp = malloc(strlen(template) + 1);
 	temp = mktemp(strcpy(*argp, template));
 	argp++;
 	*tempp++ = temp;
@@ -494,7 +500,7 @@ symbols()
 	char len;
 	int n;
 	unsigned i;
-	struct symbol sym, *p;
+	struct symbol sym;
 
 	i = 0;
 	while (i < hdr.s_syms / sizeof(struct s_nlist)) {
@@ -507,8 +513,7 @@ symbols()
 			n = (len - SHORTNAME) / sizeof(struct s_nlist)
 			    + ((len - SHORTNAME) % sizeof(struct s_nlist) ? 1 : 0);
 			i += n + 1;
-			p = &sym;
-			if (fread(++p, sizeof(struct s_nlist), n, in) != n) {
+			if (fread(&sym.s + 1, sizeof(struct s_nlist), n, in) != n) {
 				fprintf(stderr, "Read error.\n");
 				clean();
 			}
@@ -544,6 +549,13 @@ symbols()
 
 clean()
 {
+	remove();
+	exit(2);
+}
+
+/* the files in /tmp */
+remove()
+{
 	signal(1, clean);
 	signal(2, clean);
 	signal(3, clean);
@@ -557,7 +569,6 @@ clean()
 		}
 	else
 		printf("Temp files, '/tmp/sl......', were not removed.\n");
-	exit(2);
 }
 
 unsigned long number(s, base)

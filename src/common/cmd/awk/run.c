@@ -44,7 +44,7 @@ obj execute(u) node *u;
 			proc=dopa2;
 		else {
 			if (notlegal(a->nobj))
-				error(FATAL, "illegal statement %o", a);
+				error(FATAL, "illegal statement");
 			proc = proctab[a->nobj-FIRSTTOKEN];
 		}
 		x = (*proc)(a->narg,a->nobj);
@@ -247,14 +247,13 @@ obj indirect(a,n) node **a;
 
 obj substr(a, nnn) node **a;
 {
-	char *s, *p, temp[100];
-	obj x;
+	char *s, *p, *temp;
+	obj x, y;
 	int k, m, n;
 
-	x = execute(a[0]);
-	s = getsval(x.optr);
+	y = execute(a[0]);
+	s = getsval(y.optr);
 	k = strlen(s) + 1;
-	tempfree(x);
 	x = execute(a[1]);
 	m = getfval(x.optr);
 	if (m <= 0)
@@ -274,13 +273,16 @@ obj substr(a, nnn) node **a;
 	else if (n > k - m)
 		n = k - m;
 	dprintf("substr: m=%d, n=%d, s=%s\n", m, n, s);
-	p = temp;
+	if ((p = temp = (char *)malloc(n+1)) == NULL)
+		error(FATAL, "out of space in substr");
 	s += m - 1;
 	while (n-- > 0)
 		*p++ = *s++;
 	*p = '\0';
+	tempfree(y);
 	x = gettemp();
-	setsval(x.optr, temp);
+	x.optr->sval = temp;
+	x.optr->tval = STR;
 	return(x);
 }
 
@@ -309,32 +311,55 @@ obj sindex(a, nnn) node **a;
 	return(x);
 }
 
+/*
+ * room for n more characters behind p in the string buf of format
+ */
+char *fbuf;
+unsigned fsize;
+
+char *froom(p, n) char *p; unsigned n;
+{
+	unsigned used;
+
+	used = p - fbuf;
+	if (used + n < fsize)
+		return(p);
+	fsize = used + n + RECSIZE;
+	if ((fbuf = (char *)realloc(fbuf, fsize)) == NULL)
+		error(FATAL, "out of space in printf");
+	return(fbuf + used);
+}
+
 char *format(s,a) char *s; node *a;
 {
-	char *buf, *p, fmt[100], *t, *os;
+	char *p, fmt[100], *t, *os, *v;
 	obj x;
 	int flag = 0;
+	unsigned n, w;
 	awkfloat xf;
 
 	os = s;
-	p = buf = (char *)malloc(RECSIZE);
+	fsize = RECSIZE;
+	if ((p = fbuf = (char *)malloc(fsize)) == NULL)
+		error(FATAL, "out of space in printf");
 	while (*s) {
+		p = froom(p, 2);
 		if (*s != '%') {
 			*p++ = *s++;
 			continue;
 		}
 		if (*(s+1) == '%') {
 			*p++ = '%';
-			*p++ = '%';
 			s += 2;
 			continue;
 		}
-		for (t=fmt; (*t++ = *s) != '\0'; s++)
+		for (t=fmt; (*t++ = *s) != '\0'; s++) {
 			if (*s >= 'a' && *s <= 'z' && *s != 'l')
 				break;
+			if (t >= fmt + sizeof fmt - 3)
+				error(FATAL, "format item %.20s... too long", os);
+		}
 		*t = '\0';
-		if (t > fmt + 100)
-			error(FATAL, "format item %.20s... too long", os);
 		switch (*s) {
 		case 'f': case 'e': case 'g':
 			flag = 1;
@@ -346,37 +371,62 @@ char *format(s,a) char *s; node *a;
 			*t = 'd';
 			*++t = '\0';
 			break;
-		case 'o': case 'x':
+		case 'o': case 'x': case 'u':
 			flag = *(s-1)=='l' ? 2 : 3;
 			break;
 		case 's':
 			flag = 4;
+			break;
+		case 'c':
+			flag = 5;
 			break;
 		default:
 			flag = 0;
 			break;
 		}
 		if (flag == 0) {
-			sprintf(p, "%s", fmt);
+			p = froom(p, strlen(fmt));
+			strcpy(p, fmt);
 			p += strlen(p);
+			if (*s)
+				s++;
 			continue;
 		}
 		if (a == NULL)
 			error(FATAL, "not enough arguments in printf(%s)", os);
 		x = execute(a);
 		a = a->nnext;
-		if (flag != 4)	/* watch out for converting to numbers! */
+		n = 100;	/* the longest number */
+		for (t = fmt; *t; t++) {	/* the width, the precision */
+			for (w = 0; *t >= '0' && *t <= '9'; t++)
+				w = 10 * w + *t - '0';
+			n += w;
+			if (*t == '\0')
+				break;
+		}
+		if (flag == 5) {	/* the first character of a string, or the code of one */
+			if (x.optr->tval & NUM)
+				w = getfval(x.optr);
+			else
+				w = getsval(x.optr)[0];
+		} else if (flag != 4)	/* watch out for converting to numbers! */
 			xf = getfval(x.optr);
+		else {
+			v = x.optr->sval==NULL ? "" : getsval(x.optr);
+			n += strlen(v);
+		}
+		p = froom(p, n);
 		if (flag==1) sprintf(p, fmt, xf);
 		else if (flag==2) sprintf(p, fmt, (long)xf);
 		else if (flag==3) sprintf(p, fmt, (int)xf);
-		else if (flag==4) sprintf(p, fmt, x.optr->sval==NULL ? "" : getsval(x.optr));
+		else if (flag==4) sprintf(p, fmt, v);
+		else if (flag==5) sprintf(p, fmt, w);
 		tempfree(x);
 		p += strlen(p);
 		s++;
 	}
 	*p = '\0';
-	return(buf);
+	return(fbuf);
 }
 
 obj asprintf(a,n) node **a;
@@ -566,7 +616,7 @@ obj aprintf(a,n) node **a;
 
 	x = asprintf(a,n);
 	if (a[1]==NULL) {
-		printf(x.optr->sval);
+		printf("%s", x.optr->sval);
 		tempfree(x);
 		return(true);
 	}
@@ -579,13 +629,15 @@ obj split(a,nnn) node **a;
 	obj x;
 	cell *ap;
 	register char *s, *p;
-	char *t, temp[100], num[5];
+	char *t, *temp, *str, num[7];
 	register int sep;
 	int n;
 
 	x = execute(a[0]);
-	s = getsval(x.optr);
+	s = str = tostring(getsval(x.optr));
 	tempfree(x);
+	if ((temp = (char *)malloc(strlen(s)+1)) == NULL)
+		error(FATAL, "out of space in split");
 	if (a[2] == nullstat)
 		sep = **FS;
 	else {
@@ -621,6 +673,8 @@ obj split(a,nnn) node **a;
 			break;
 		s = p + 1;
 	}
+	xfree(str);
+	xfree(temp);
 	x = gettemp();
 	x.optr->tval = NUM;
 	x.optr->fval = n;
@@ -768,20 +822,19 @@ obj print(a,n) node **a;
 {
 	register node *x;
 	obj y;
-	char s[RECSIZE];
+	char s[RECSIZE], *v, *e;
 
 	s[0] = '\0';
 	for (x=a[0]; x!=NULL; x=x->nnext) {
 		y = execute(x);
-		strcat(s, getsval(y.optr));
+		v = getsval(y.optr);
+		e = x->nnext==NULL ? *ORS : *OFS;
+		if (strlen(s) + strlen(v) + strlen(e) >= RECSIZE)
+			error(FATAL, "string %.20s ... too long to print", *s ? s : v);
+		strcat(s, v);
+		strcat(s, e);
 		tempfree(y);
-		if (x->nnext==NULL)
-			strcat(s, *ORS);
-		else
-			strcat(s, *OFS);
 	}
-	if (strlen(s) >= RECSIZE)
-		error(FATAL, "string %.20s ... too long to print", s);
 	if (a[1]==nullstat) {
 		printf("%s", s);
 		return(true);

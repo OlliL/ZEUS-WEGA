@@ -1,4 +1,4 @@
-"""Corpus of ed (host/recon/corpusrun.py): the original /bin/ed of ZEUS 3.21 against the build (the encryption, only in WEGA: compare/edcrypt). The cases are the blocks of
+"""Corpus of ed (host/recon/corpusrun.py): /bin/ed (the encryption, only in WEGA: compare/edcrypt). The cases are the blocks of
 compare/ed/tests.txt (host/recon/casefile.py: the format; the default file t.in holds the commands, the default step is
 `ed f` with t.in on the standard input): the commands of the man page and of the switch in commands() (ed.c), the
 addresses, the regular expressions, the substitutions, the global commands, undo, the files (e, r, w, W, f), the shell
@@ -14,7 +14,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'ed'
 ORIG = 'bin/ed'
 PROG = 'ed'
-CANDIDATES = {'wega': 'src/common/cmd/ed/ed'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True	# called from a shell: behind a pipe ed goes on after an error
 TIMEOUT = 60

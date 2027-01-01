@@ -1,5 +1,5 @@
-"""Corpus of pcat (host/recon/corpusrun.py): the original /usr/bin/pcat against the build (src/common/cmd/pcat), on the cases of
-compare/pcat/tests.txt (host/recon/casefile.py): the man page (pcat.1) and every message, option and path of the source (System III pcat.c, ccv0p; the .z files are made by the original pack)."""
+"""Corpus of pcat (host/recon/corpusrun.py): /usr/bin/pcat (src/common/cmd/pcat), on the cases of
+compare/pcat/tests.txt (host/recon/casefile.py): the man page (pcat.1) and every message, option and path of the source (System III pcat.c; the .z files are made by the original pack)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'pcat'
 ORIG = 'usr/bin/pcat'
 PROG = 'pcat'
-CANDIDATES = {'wega': 'src/common/cmd/pcat'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

@@ -1,5 +1,5 @@
-"""Corpus of od (host/recon/corpusrun.py): the original /bin/od against the build (src/common/cmd/od.c: System III od.c with the main
-of WEGA, ccv1r, libc-v3.a), also called as hd (ALIASES), on the cases of compare/od/tests.txt (host/recon/casefile.py): the
+"""Corpus of od (host/recon/corpusrun.py): /bin/od (src/common/cmd/od.c: System III od.c with the main
+of WEGA), also called as hd (ALIASES), on the cases of compare/od/tests.txt (host/recon/casefile.py): the
 formats -o -d -x -h -c -b and their mixes, hd's default, the offset +N, the repeated lines (*), a missing file."""
 import os
 import sys
@@ -12,8 +12,6 @@ NAME = 'od'
 ORIG = 'bin/od'
 PROG = 'od'
 ALIASES = {'hd': 'bin/hd'}
-RC_UNDEFINED = True	# main ends without exit (System III od.c)
-CANDIDATES = {'wega': 'src/common/cmd/od'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

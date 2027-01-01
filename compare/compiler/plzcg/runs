@@ -1,0 +1,17 @@
+p_call_rec.p plzcg n.z
+p_call_rec.p plzcg -l n.z
+p_call_rec.p plzcg -v n.z
+p_call_rec.p plzcg -s n.z
+p_call_rec.p plzcg -s -l -v s.z
+p_call_rec.p plzcg -t n.z
+p_call_rec.p plzcg -o /nodir/x n.z
+p_call_rec.p plzcg -q n.z
+p_call_rec.p plzcg n.z s.z
+p_call_rec.p plzcg 
+p_call_rec.p plzcg nofile.z
+p_call_rec.p plzcg -o
+p_call_rec.p plzcg -l -t -s -v -o q.out s.z
+p_call_rec.p plzcg z.z
+p_call_rec.p plzcg t.p
+p_call_rec.p plzcg -d n.z
+p_call_rec.p plzcg -n n.z

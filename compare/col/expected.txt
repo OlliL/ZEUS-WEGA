@@ -1,0 +1,57 @@
+== backspace
+step 0 col: exit=0
+~a\x08_b
+file 644 t.in as given
+== backspace-b
+step 0 col: exit=0
+ _b
+file 644 t.in as given
+== bad-arg
+step 0 col: exit=2
+ -- stderr
+ col: bad option file
+== bad-option
+step 0 col: exit=2
+ -- stderr
+ col: bad option letter z
+== cr
+step 0 col: exit=0
+~a\x08Xbc
+file 644 t.in as given
+== half-f
+step 0 col: exit=0
+~a\x1b9\x0d b
+~\x1b9
+\ no newline
+file 644 t.in as given
+== half-lines
+step 0 col: exit=0
+ a c
+~ b\x0d
+\ no newline
+file 644 t.in as given
+== plain
+step 0 col: exit=0
+ one
+ two
+file 644 t.in as given
+== reverse-line
+step 0 col: exit=0
+~a\x08Xbc
+file 644 t.in as given
+== shift
+step 0 col: exit=0
+~a\x0eb\x0fc
+file 644 t.in as given
+== tabs
+step 0 col: exit=0
+ a	       b
+file 644 t.in as given
+== tabs-x
+step 0 col: exit=0
+ a              b
+file 644 t.in as given
+== unknown-esc
+step 0 col: exit=0
+~a\x1bQb
+file 644 t.in as given

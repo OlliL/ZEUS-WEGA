@@ -103,7 +103,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, issue #217)",
+   "note": "the fields are taken by their width (field), with zeros or blanks in front; the original: a sscanf with 12 conversions and 11 pointers (issue #217)",
    "symptoms": [
     "S-QUIRK"
    ],
@@ -306,16 +306,16 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 1459,
-  "of": 1831,
+  "measured": "2026-12-30",
+  "reached": 1692,
+  "of": 1939,
   "reason": "postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).",
   "functions": {
    "mklong": {
     "reached": "14/20"
    },
    "main": {
-    "reached": "489/560"
+    "reached": "494/574"
    },
    "usage": {
     "reached": "7/8"
@@ -324,25 +324,25 @@
     "reached": "97/115"
    },
    "chartobin": {
-    "reached": "44/56"
+    "reached": "69/81"
    },
    "gethdr": {
-    "reached": "79/81"
+    "reached": "80/85"
    },
    "ckname": {
     "reached": "22/54"
    },
    "openout": {
-    "reached": "117/152"
+    "reached": "122/152"
    },
    "readhdr": {
-    "reached": "37/38"
+    "reached": "35/36"
    },
    "writehdr": {
     "reached": "34/38"
    },
    "postml": {
-    "reached": "0/127"
+    "reached": "105/127"
    },
    "pentry": {
     "reached": "52/56"
@@ -351,10 +351,13 @@
     "reached": "29/37"
    },
    "gmatch": {
-    "reached": "43/75"
+    "reached": "72/75"
    },
    "makdir": {
     "reached": "28/32"
+   },
+   "chgreel": {
+    "reached": "71/73"
    },
    "pwd": {
     "reached": "20/22"

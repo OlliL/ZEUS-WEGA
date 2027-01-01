@@ -1,0 +1,181 @@
+== alt
+step 0 egrep: exit=0
+ apple pie
+ date cake
+file 644 t.in as given
+== alt-group
+step 0 egrep: exit=0
+ banana split
+file 644 t.in as given
+== anchor
+step 0 egrep: exit=0
+ apple pie
+ apple crumble
+file 644 t.in as given
+== b
+step 0 egrep: exit=0
+ 0:date cake
+file 644 t.in as given
+== backslash
+step 0 egrep: exit=1
+file 644 t.in as given
+== bad-option
+step 0 egrep: exit=2
+ usage: egrep [ -bclnv ] [ -e exp ] [ -f file ] [ strings ] [ file ] ...
+ -- stderr
+ egrep: illegal option -- x
+file 644 t.in as given
+== c
+step 0 egrep: exit=0
+ 2
+file 644 t.in as given
+== class
+step 0 egrep: exit=0
+ banana split
+ date cake
+file 644 t.in as given
+== cv
+step 0 egrep: exit=0
+ 5
+file 644 t.in as given
+== dollar
+step 0 egrep: exit=0
+ banana split
+ cherry tart
+file 644 t.in as given
+== e-dash
+step 0 egrep: exit=0
+ fig roll
+file 644 t.in as given
+== e-option
+step 0 egrep: exit=1
+file 644 t.in as given
+== e-stdin
+step 0 egrep: exit=0
+ banana split
+file 644 in as given
+== empty-parens
+step 0 egrep: exit=2
+ -- stderr
+ egrep: syntax error
+file 644 t.in as given
+== f
+step 0 egrep: exit=0
+ cherry tart
+ date cake
+ fig roll
+file 644 pat as given
+file 644 t.in as given
+== f-missing
+step 0 egrep: exit=2
+ -- stderr
+ egrep: can't open nofile
+file 644 t.in as given
+== f-stdin
+step 0 egrep: exit=0
+ fig roll
+file 644 in as given
+file 644 pat as given
+== l
+step 0 egrep: exit=0
+ t.in
+file 644 t.in as given
+file 644 u as given
+== l-stdin
+step 0 egrep: exit=1
+file 644 in as given
+== missing
+step 0 egrep: exit=2
+ t.in:apple pie
+ t.in:apple crumble
+ -- stderr
+ egrep: can't open nofile
+file 644 t.in as given
+== n
+step 0 egrep: exit=0
+ 1:apple pie
+ 2:banana split
+ 3:cherry tart
+ 4:apple crumble
+ 5:date cake
+file 644 t.in as given
+== neg-class
+step 0 egrep: exit=0
+ date cake
+ fig roll
+ Apple juice
+file 644 t.in as given
+== no-match
+step 0 egrep: exit=1
+file 644 t.in as given
+== plus
+step 0 egrep: exit=0
+ apple pie
+ banana split
+ apple crumble
+ Apple juice
+file 644 t.in as given
+== quest
+step 0 egrep: exit=0
+ apple crumble
+file 644 t.in as given
+== range
+step 0 egrep: exit=0
+ Apple juice
+file 644 t.in as given
+== simple
+step 0 egrep: exit=0
+ apple pie
+ apple crumble
+file 644 t.in as given
+== star
+step 0 egrep: exit=0
+ apple pie
+ apple crumble
+ date cake
+file 644 t.in as given
+== stdin
+step 0 egrep: exit=0
+ banana split
+file 644 in as given
+== syntax-error
+step 0 egrep: exit=2
+ -- stderr
+ egrep: syntax error
+file 644 t.in as given
+== syntax-error2
+step 0 egrep: exit=1
+file 644 t.in as given
+== two-files
+step 0 egrep: exit=0
+ t.in:apple pie
+ t.in:apple crumble
+ u:apple tree
+file 644 t.in as given
+file 644 u as given
+== two-files-c
+step 0 egrep: exit=0
+ t.in:2
+ u:1
+file 644 t.in as given
+file 644 u as given
+== usage
+step 0 egrep: exit=2
+ usage: egrep [ -bclnv ] [ -e exp ] [ -f file ] [ strings ] [ file ] ...
+file 644 t.in as given
+== v
+step 0 egrep: exit=0
+ banana split
+ cherry tart
+ date cake
+ fig roll
+ Apple juice
+file 644 t.in as given
+== vn
+step 0 egrep: exit=0
+ 2:banana split
+ 3:cherry tart
+ 5:date cake
+ 6:fig roll
+ 7:Apple juice
+file 644 t.in as given

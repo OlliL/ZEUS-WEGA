@@ -44,8 +44,11 @@ int intable = NO;
 
 char chars[128];  /* SPECIAL, APOS, DIGIT, or LETTER */
 
-char line[512];
+char *line;	/* grows by more() */
 char *lp;
+unsigned linesize;
+
+char *malloc(), *realloc();
 
 int c;
 int pc;
@@ -222,14 +225,30 @@ for( ;; )
 
 
 
+more()	/* room for a longer line */
+{
+int used;
+
+used = line ? lp - line : 0;
+linesize += 512;
+line = line ? realloc(line, linesize) : malloc(linesize);
+if(line == 0)
+	fatal("Line too long\n", 0);
+lp = line + used;
+}
+
 regline(macline,const)
 int macline;
 int const;
 {
+if(line == 0)
+	more();
 line[0] = c;
 lp = line;
 for( ; ; )
 	{
+	if(lp >= line + linesize - 4)
+		more();
 	if(c == '\\')
 		{
 		*lp = ' ';
@@ -248,6 +267,8 @@ for( ; ; )
 	else	*++lp = C;
 	}
 
+if(lp < line)
+	lp = line;
 *lp = '\0';
 
 if(line[0] != '\0')
@@ -542,7 +563,8 @@ sw:  switch(C)
 			ungetc(c,infile);
 			c = '0';
 			}
-		--lp;
+		if(lp >= line)		/* once at the most in front of the line */
+			--lp;
 		return;
 
 	case 'f':

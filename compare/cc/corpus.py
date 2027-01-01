@@ -13,7 +13,7 @@ import paths  # noqa: E402
 NAME = 'cc'
 ORIG = 'bin/cc'
 PROG = 'cc'
-CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/cc'}
+CANDIDATES = {'host': 'host/cc/cc'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 # pass paths that exist in both worlds, so that the access() tests agree

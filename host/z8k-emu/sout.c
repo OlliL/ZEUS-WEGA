@@ -86,7 +86,6 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	c->segmode = x->segmented;
 	c->sepid = x->sep && !x->segmented;
 	toff = x->textoff;
-	for (i = 0, doff = toff; i < x->nseg; i++) doff += x->sg[i].code;
 	for (i = 0; i < x->nseg; i++) {
 		int no = x->segmented ? x->sg[i].no : 0;
 		uint8_t *im, *dm;
@@ -95,11 +94,12 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 		if (c->sepid) dm = z8k_block(c, 1, no); else dm = im;
 		if (x->sg[i].code) memcpy(im + x->sg[i].coff * 256, x->file + toff, x->sg[i].code);
 		toff += x->sg[i].code;
+		doff = toff;		/* the segments one after the other, of each the code, then the data, as getxfile and xalloc of the kernel read them (issue #822) */
 		if (x->sg[i].doff) dataoff = x->sg[i].doff * 256;
 		else if (c->sepid) dataoff = 0;
 		else dataoff = x->sg[i].coff * 256 + x->sg[i].code;
 		if (x->sg[i].data) memcpy(dm + dataoff, x->file + doff, x->sg[i].data);
-		doff += x->sg[i].data;
+		toff += x->sg[i].data;
 		(void)SG_CODE; (void)SG_DATA; (void)SG_BSS;
 		if (x->sg[i].atr & SG_STACK) stkseg = no;
 		{

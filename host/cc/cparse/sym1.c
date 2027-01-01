@@ -10,7 +10,7 @@ extern int regvar, lregvar, fregvar;
 
 	/* the .S file (WEGA): a header, the symbols (22 bytes each), the names, the member lists, the references */
 extern int symcount;
-extern int regflag;
+extern int regflag, noregs;
 
 int hash(char *s)
 { /* the hash chain of the name s */
@@ -46,7 +46,7 @@ int oalloc(struct symtab *p, OFFSZ *poff)
 	al = talign( p->stype, p->sizoff );
 	noff = off = *poff;
 	tsz = tsize( p->stype, p->dimoff, p->sizoff );
-	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sfldc == 2 &&
+	if( (p->sclass == PARAM || p->sclass == REGISTER) && p->sparpos == 2 &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ){
 	both:
 		upoff( (long)SZINT, ALINT, &noff );
@@ -54,7 +54,7 @@ int oalloc(struct symtab *p, OFFSZ *poff)
 		}
 	else if( (p->sclass == AUTO || p->sclass == PARAM || (regflag && p->sclass == REGISTER)) &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ) goto both;
-	else if( p->sclass != REGISTER || p->sfldc == 2 || p->sfldc == 1 ) off = upoff( tsz, al, &noff );
+	else if( p->sclass != REGISTER || p->sparpos == 2 || p->sparpos == 1 ) off = upoff( tsz, al, &noff );
 	else off = 0;
 
 	if( p->sclass != REGISTER ){ /* in case we are allocating stack space for register arguments */
@@ -72,7 +72,7 @@ struct shdr shdr;
 long shdrpos;
 struct symtab *refsym[551];	/* the referenced symbols of a function */
 struct ref reftab[551];	/* the references of a function */
-int taglist[500];	/* the member lists */
+int taglist[NTAGLIST];	/* the member lists */
 int commflag;	/* the declaration is a common (nidcl, commdec) */
 struct symtab *hashtab[HASHSZ];	/* the hash chains */
 char ntabmem[NTABPRE + NTABSZ];	/* the names (ntab, mfile1) */
@@ -422,7 +422,7 @@ int fixclass(int class, TWORD type)
 
 	case REGISTER:
 		if( blevel == 0 ) uerror( "illegal register declaration" );
-		else if( regfree( type ) && cisreg( type ) ) return( class );
+		else if( !noregs && regfree( type ) && cisreg( type ) ) return( class );
 		if( blevel == 1 ) return( PARAM );
 		else return( AUTO );
 
@@ -502,15 +502,16 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 		next = (struct symtab *)((uintptr_t)q->slink ^ (uintptr_t)prev);
 		t = &ntab[q->sname];
 		u = name;
-		if( cls && q->sclass != STNAME && q->sclass != UNAME ) continue;
+		if( cls == 1 && q->sclass != STNAME && q->sclass != UNAME ) continue;	/* a tag */
+		if( cls == 2 && (q->sclass == STNAME || q->sclass == UNAME || q->sclass == ENAME) ) continue;	/* a member */
 		if( (q->sflags & (SMOS|SHIDDEN)) != s ) continue;
 		if( strcmp( t, u ) ) continue;
-		if( mk && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
+		if( (mk || cls == 2) && blevel && !q->slevel && q->sclass != PARAM ) refid( q );
 		return( q );
 		}
-	if( !mk ) return( 0 );	/* the original returns without a value */
+	if( !mk ) return( 0 );
 
-	if( (q = (struct symtab *) zalloc( Z_SYMTAB, sizeof(struct symtab), 1 )) == 0 )
+	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	q->slink = hashtab[i];
 	if( hashtab[i] ) hashtab[i]->slink = (struct symtab *)((uintptr_t)hashtab[i]->slink ^ (uintptr_t)q);
@@ -518,7 +519,10 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 	q->sflags = s;
 	q->stype = UNDEF;
 	q->sclass = SNULL;
-	q->sfldc = 0;
+	q->slevel = blevel;
+	q->sblkno = q->sregno = q->sparpos = 0;
+	q->offset = 0;
+	q->dimoff = q->sizoff = q->symno = 0;
 	if( blevel ){
 		q->sname = ntabindx;
 		t = &ntab[ntabindx];
@@ -554,7 +558,7 @@ struct symtab *copysym(struct symtab **pp)
 	char *s;
 	int h;
 
-	if( (q = (struct symtab *) zalloc( Z_SYMTAB, sizeof(struct symtab), 1 )) == 0 )
+	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	*q = **pp;
 	h = hash( &ntab[q->sname] );
@@ -592,7 +596,7 @@ struct symtab *hide(struct symtab *p)
 	register struct symtab *q;
 	int i;
 
-	if( (q = (struct symtab *) zalloc( Z_SYMTAB, sizeof(struct symtab), 1 )) == 0 )
+	if( (q = (struct symtab *) malloc( sizeof(struct symtab) )) == 0 )
 		cerror( "Symbol table out of space" );
 	*q = *p;
 	i = hash( &ntab[p->sname] );
@@ -639,6 +643,7 @@ void refid(struct symtab *p)
 		((p->stype&BTMASK) == ENUMTY && p->sclass != ENAME) ) && (struct symtab *) dimtab[p->sizoff+3] )
 		refid( (struct symtab *) dimtab[p->sizoff+3] );
 	if( !(p->sflags & SREF) ){
+		if( nrefs >= 551 || nrefsym >= 551 ) cerror( "too many external names used" );
 		p->sflags |= SREF;
 		refsym[nrefsym] = p;
 		reftab[nrefs].r_id = nrefsym * 22;
@@ -648,6 +653,7 @@ void refid(struct symtab *p)
 		for( i=0; i<nrefsym; ++i ) if( refsym[i] == p ) break;
 		if( i == nrefsym ) cerror( "refid: symbol not found" );
 		for( j=0; j<nrefs; ++j ) if( reftab[j].r_id == i * 22 ) return;
+		if( nrefs >= 551 ) cerror( "too many external names used" );
 		reftab[nrefs].r_id = i * 22;
 		}
 	reftab[nrefs].r_flag = 0;
@@ -657,8 +663,10 @@ void refid(struct symtab *p)
 void clearst(int lev)
 { /* clear entries of internal scope  from the symbol table */
 	register struct symtab *p, *prev, *next;
+	struct symtab *dead;	/* freed at the end: putsym reads the tag and the members of a structure */
 	int i;
 
+	dead = 0;
 	for( i=0; i<HASHSZ; ++i ){
 		for( p = hashtab[i], prev = 0; p; prev = p, p = next ){
 			next = (struct symtab *)((uintptr_t)p->slink ^ (uintptr_t)prev);
@@ -677,11 +685,19 @@ void clearst(int lev)
 					prev->slink = (struct symtab *)((uintptr_t)prev->slink ^ (uintptr_t)next);
 					}
 				else hashtab[i] = next;
-				/* the original reads the entry again through dimtab (a structure tag) after the free: zalloc.c */
-				zfree( p );
+				p->slink = dead;
+				dead = p;
 				p = prev;
 				}
 			}
+		}
+	while( (p = dead) ){
+		dead = p->slink;
+		if( p->sclass == STNAME || p->sclass == UNAME || p->sclass == ENAME ){
+			dimtab[p->sizoff+1] = -1;	/* an extern of this type outlives the names */
+			if( !(p->sflags & SREF) ) dimtab[p->sizoff+3] = 0;
+			}
+		if( !(p->sflags & SREF) ) free( p );	/* else putrefsyms writes it at the end */
 		}
 	}
 
@@ -727,8 +743,8 @@ void putsym(struct symtab *p)
 		int s_name;
 		TWORD s_type;
 		char s_class;
-		char s_b;
-		int s_8;
+		char s_regno;
+		int s_blkno;
 		long s_offset;
 		long s_size;
 		unsigned s_no:12, s_f0:1, s_f1:1, s_f2:1, s_f3:1;	/* s_no in bits 4..15, s_f0 in bit 3 */
@@ -744,34 +760,36 @@ void putsym(struct symtab *p)
 	x.s_type = p->stype;
 	x.s_class = p->sclass;
 	x.s_offset = p->offset;
-	x.s_b = p->sfldb;
+	x.s_regno = p->sregno;
 	x.s_size = dimtab[p->sizoff];
-	x.s_8 = p->sfld8;
+	x.s_blkno = p->sblkno;
 	x.s_no = p->symno;
 	x.s_f0 = 0;
 	x.s_f1 = 0;
 	x.s_f2 = 0;
 	x.s_f3 = 0;
 	x.s_x = -1;
-	x.s_tag = 0;	/* the original leaves it undefined for a structure that is never defined (issue #154) */
+	x.s_tag = 0;	/* a structure that is never defined */
 	if( ((x.s_type&BTMASK) == STRTY && x.s_class != STNAME) || ((x.s_type&BTMASK) == UNIONTY && x.s_class != UNAME) ||
 			((x.s_type&BTMASK) == ENUMTY && x.s_class != ENAME) ){
 		if( (struct symtab *) dimtab[p->sizoff+3] ) x.s_tag = ((struct symtab *) dimtab[p->sizoff+3])->symno;
 		else x.s_tag = -1;
 		}
 	else if( x.s_class == STNAME || x.s_class == UNAME || x.s_class == ENAME ){
-		if( (i = dimtab[p->sizoff+1]) >= 0 ){	/* else s_tag is left undefined */
+		if( (i = dimtab[p->sizoff+1]) >= 0 ){
 		x.s_tag = ntaglist;
-		while( dimtab[i] ) taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
+		while( dimtab[i] ){
+			if( ntaglist >= NTAGLIST-1 ) cerror( "too many structure members" );
+			taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
+			}
 		taglist[ntaglist++] = dimtab[i];
 		}
 		}
-	else x.s_tag = 0;
 	put16( sfile, x.s_name );
 	put16( sfile, x.s_type );
 	putc( x.s_class, sfile );
-	putc( x.s_b, sfile );
-	put16( sfile, x.s_8 );
+	putc( x.s_regno, sfile );
+	put16( sfile, x.s_blkno );
 	put32( sfile, x.s_offset );
 	put32( sfile, x.s_size );
 	put16( sfile, (x.s_no << 4) | (x.s_f0 << 3) | (x.s_f1 << 2) | (x.s_f2 << 1) | x.s_f3 );

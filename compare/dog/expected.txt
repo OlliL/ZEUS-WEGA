@@ -1,0 +1,738 @@
+== long
+step 0 dog: exit=0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+file 644 t.in as given
+== missing
+step 0 dog: exit=1
+ -- stderr
+ nofile: No such file or directory
+== mixed
+step 0 dog: exit=1
+ line 1
+ line 2
+ line 3
+ -- stderr
+ nofile: No such file or directory
+file 644 t.in as given
+== page
+host 0: exit=0
+step 1 dog: exit=0
+~line 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+~line 31\x0d
+~line 32\x0d
+~line 33\x0d
+~line 34\x0d
+~line 35\x0d
+~line 36\x0d
+~line 37\x0d
+~line 38\x0d
+~line 39\x0d
+~line 40\x0d
+~line 41\x0d
+~line 42\x0d
+~line 43\x0d
+~line 44\x0d
+~line 45\x0d
+~line 46\x0d
+~line 47\x0d
+~line 48\x0d
+~line 49\x0d
+~line 50\x0d
+~line 51\x0d
+~line 52\x0d
+~line 53\x0d
+~line 54\x0d
+~line 55\x0d
+~line 56\x0d
+~line 57\x0d
+~line 58\x0d
+~line 59\x0d
+~line 63\x0d
+~line 64\x0d
+~line 65\x0d
+~line 66\x0d
+~line 67\x0d
+~line 68\x0d
+~line 69\x0d
+~line 70\x0d
+~line 71\x0d
+~line 72\x0d
+~line 73\x0d
+~line 78\x0d
+~line 79\x0d
+~line 80\x0d
+~line 81\x0d
+~line 82\x0d
+~line 83\x0d
+~line 84\x0d
+~line 85\x0d
+~line 86\x0d
+~line 87\x0d
+~line 88\x0d
+~line 89\x0d
+~line 90\x0d
+~line 91\x0d
+~line 92\x0d
+~line 93\x0d
+~line 94\x0d
+~line 95\x0d
+~line 96\x0d
+~line 97\x0d
+~line 98\x0d
+~line 99\x0d
+~line 100\x0d
+~line 101\x0d
+~line 102\x0d
+~line 103\x0d
+~line 104\x0d
+~line 105\x0d
+~line 126\x0d
+~line 127\x0d
+~line 128\x0d
+~line 129\x0d
+~line 130\x0d
+~line 131\x0d
+~line 132\x0d
+~line 133\x0d
+~line 134\x0d
+~line 135\x0d
+~line 136\x0d
+~line 137\x0d
+~line 138\x0d
+~line 139\x0d
+~line 140\x0d
+file 644 a
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+ line 101
+ line 102
+ line 103
+ line 104
+ line 105
+ line 106
+ line 107
+ line 108
+ line 109
+ line 110
+ line 111
+ line 112
+ line 113
+ line 114
+ line 115
+ line 116
+ line 117
+ line 118
+ line 119
+ line 120
+ line 121
+ line 122
+ line 123
+ line 124
+ line 125
+ line 126
+ line 127
+ line 128
+ line 129
+ line 130
+ line 131
+ line 132
+ line 133
+ line 134
+ line 135
+ line 136
+ line 137
+ line 138
+ line 139
+ line 140
+file 644 k as given
+== page-files
+host 0: exit=0
+step 1 dog: exit=1
+~line 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+~no newlineline 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+~nofile: No such file or directory\x0d
+file 644 a
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+file 644 b
+ no newline
+\ no newline
+file 644 k as given
+== page-interrupt
+host 0: exit=0
+step 1 dog: exit=1
+~line 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+~line 31\x0d
+~line 32\x0d
+~line 33\x0d
+~line 34\x0d
+~line 35\x0d
+~line 36\x0d
+~line 37\x0d
+~line 38\x0d
+~line 39\x0d
+~line 40\x0d
+~line 41\x0d
+~line 42\x0d
+~line 43\x0d
+~line 44\x0d
+step 2 stty: exit=0
+~speed 9600 baud; -parity cstopb hupcl clocal \x0d
+~ignbrk -inpck icrnl -ixany onlcr tab3 \x0d
+~echo echoe echok echonl \x0d
+file 644 a
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+file 644 k as given
+== short
+step 0 dog: exit=0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+file 644 t.in as given
+== stdin
+step 0 dog: exit=0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+file 644 t.in as given
+== two
+step 0 dog: exit=0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+\ 30 lines more, as the 30 above over and over
+file 644 t.in as given
+== write-only
+host 0: exit=0
+step 1 sh: exit=0
+~line 1\x0d
+~line 2\x0d
+~line 3\x0d
+~line 4\x0d
+~line 5\x0d
+~line 6\x0d
+~line 7\x0d
+~line 8\x0d
+~line 9\x0d
+~line 10\x0d
+~line 11\x0d
+~line 12\x0d
+~line 13\x0d
+~line 14\x0d
+~line 15\x0d
+~line 16\x0d
+~line 17\x0d
+~line 18\x0d
+~line 19\x0d
+~line 20\x0d
+~line 21\x0d
+~line 22\x0d
+~line 23\x0d
+~line 24\x0d
+~line 25\x0d
+~line 26\x0d
+~line 27\x0d
+~line 28\x0d
+~line 29\x0d
+~line 30\x0d
+file 644 a
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+file 644 k as given
+== write-only-no-terminal
+step 0 sh: exit=5
+~Error in set-up of stderr\x0d

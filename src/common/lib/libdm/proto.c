@@ -31,7 +31,7 @@ char	c;
 		_outchar(PDPOUT, 0177);
 		for (p = _error; *p; )
 			_outchar(TTYOUT, *p++);
-		exit();
+		exit(1);
 	}
 	if (c == 0)
 		return(0);
@@ -75,9 +75,6 @@ char	*args;
 	struct { char *r0, *r1, *r2; } regs;
 #endif
 	register int	i;
-#ifndef SEG
-	int	n;
-#endif
 
 	i = 0;
 #ifndef SEG

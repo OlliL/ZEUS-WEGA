@@ -552,14 +552,10 @@ yyinit(argc,argv) int argc; char *argv[];{
 	sargc= -- argc;
 	if(sargc == 0)in=stdin;
 	else if((in = fopen(sargv[1],"r")) == NULL)
-#ifdef SHIPPED
 	{	/* the original reads on from the null stream (issue #552): the end, with the status it gave */
 		yyerror("cannot open input file");
 		exit(1);
 	}
-#else
-		yyerror("cannot open input file");
-#endif
 	ifile = 1;
 	ln = 0;
 	ss = sargv[1];
@@ -567,7 +563,7 @@ yyinit(argc,argv) int argc; char *argv[];{
 int *getout(){
 	printf("q");
 	fflush(stdout);
-	exit();
+	exit(0);
 }
 
 int *
@@ -589,12 +585,12 @@ char **argv;
 		if((argv[1][1] == 'd')||(argv[1][1] == 'c')){
 			yyinit(--argc, ++argv);
 			yyparse();
-			exit();
+			exit(0);
 		}
 		if(argv[1][1] != 'l'){
 			printf("unrecognizable argument\n");
 			fflush(stdout);
-			exit();
+			exit(1);
 		}
 		argv[1] = "/usr/lib/lib.b";
 	}
@@ -606,7 +602,7 @@ char **argv;
 		close(p[1]);
 		yyinit(argc, argv);
 		yyparse();
-		exit();
+		exit(0);
 	}
 	close(0);
 	dup(p[0]);

@@ -1,0 +1,36 @@
+constaddr.c codgen -l
+constaddr.c codgen -p
+constaddr.c codgen -R
+constaddr.c codgen -M x
+constaddr.c codgen -afor
+constaddr.c codgen -F
+constaddr.c codgen -e
+constaddr.c codgen -O
+constaddr.c codgen -l -p
+constaddr.c codgen -q
+constaddr.c codgen word
+constaddr.c codgen -eee
+g_decl.c codgen -l
+g_decl.c codgen -p
+g_decl.c codgen -R
+g_decl.c codgen -M x
+g_decl.c codgen -afor
+g_decl.c codgen -F
+g_decl.c codgen -e
+g_decl.c codgen -O
+g_decl.c codgen -l -p
+g_decl.c codgen -q
+g_decl.c codgen word
+g_decl.c codgen -eee
+g_expr.c codgen -l
+g_expr.c codgen -p
+g_expr.c codgen -R
+g_expr.c codgen -M x
+g_expr.c codgen -afor
+g_expr.c codgen -F
+g_expr.c codgen -e
+g_expr.c codgen -O
+g_expr.c codgen -l -p
+g_expr.c codgen -q
+g_expr.c codgen word
+g_expr.c codgen -eee

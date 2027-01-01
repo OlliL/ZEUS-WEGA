@@ -67,10 +67,10 @@ int sig;
 		write(2,endmsg,length(endmsg));
 	}
 	else
-		signal(sig,1);
+		signal(sig,SIG_IGN);
 	clean_up(sig);
 	if(open("dump.core",0) > 0) {
-		signal(SIGIOT,0);
+		signal(SIGIOT,SIG_DFL);
 		abort();
 	}
 	exit(userexit(1));

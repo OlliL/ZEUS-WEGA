@@ -23,8 +23,6 @@ struct	{
 int	coll();
 int	save();
 int	out();
-int	asym();
-int	asw();
 int	csym();
 int	csw();
 int	incl();

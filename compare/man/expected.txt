@@ -1,0 +1,1320 @@
+== formatters
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+~(nroff) -man\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 2 man: exit=0
+~Reformatting xx.1\x0d
+~(troff) -man\x0d
+~(eqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 3 man: exit=0
+~Reformatting xx.1\x0d
+~(nroff) -man\x0d
+~(neqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 4 man: exit=0
+~Reformatting xx.1\x0d
+~(troff) -man\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 5 man: exit=0
+~Reformatting xx.1\x0d
+~(nroff) -man -a -b -c -d -f -g -j\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 6 man: exit=0
+~Reformatting xx.1\x0d
+~(nroff) -man -x\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 7 sh: exit=0
+step 8 man: exit=0
+~Reformatting xx.1\x0d
+~(nroff) -man\x0d
+~(neqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 9 man: exit=0
+~Reformatting xx.1\x0d
+~(troff) -man -a -b\x0d
+~(eqn)\x0d
+~.pl 4\x0d
+~the entry\x0d
+step 10 man: exit=0
+~Reformatting xx.1\x0d
+~(troff) -man -a -b\x0d
+~.pl 4\x0d
+~the entry\x0d
+file 644 f as given
+--- the tree (layer) ---
+file 755 /usr/bin/eqn
+ echo "(eqn)" $*; cat
+file 755 /usr/bin/neqn
+ echo "(neqn)" $*; cat
+file 755 /usr/bin/nroff
+ echo "(nroff)" $*; cat
+file 755 /usr/bin/troff
+ echo "(troff)" $*; cat
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== hard-copy (wega)
+step 0 man: exit=0
+ 
+ 
+ 
+ ECHO(1)                       WEGA                        ECHO(1)
+ 
+ 
+ 
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+      echo - Ausgabe der Argumente auf die Standardausgabe
+ 
+~S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NT\x08T\x08T\x08TA\x08A\x08A\x08AX\x08X\x08X\x08X
+~     e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o [ -\x08-\x08-\x08-n\x08n\x08n\x08n ] [ _\x08a_\x08r_\x08g ] ...
+ 
+~B\x08B\x08B\x08BE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CH\x08H\x08H\x08HR\x08R\x08R\x08RE\x08E\x08E\x08EI\x08I\x08I\x08IB\x08B\x08B\x08BU\x08U\x08U\x08UN\x08N\x08N\x08NG\x08G\x08G\x08G
+~     E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o gibt seine Argumente, getrennt  durch  Leerzeichen  und
+      abgeschlossen  durch  ein  Newline-Zeichen, auf die Standar-
+      dausgabe  aus.   Folgende  Zeichenfolgen  werden  wie  in  C
+~     umgesetzt  (die  besondere Bedeutung des Zeichens \\\x08\\\x08\\\x08\\ fuer die
+      Shell ist zu beachten):
+ 
+~          \\\x08\\\x08\\\x08\\b\x08b\x08b\x08b   Backspace
+~          \\\x08\\\x08\\\x08\\c\x08c\x08c\x08c   Ausgabe der Zeile ohne Newline
+~          \\\x08\\\x08\\\x08\\f\x08f\x08f\x08f   Formfeed
+~          \\\x08\\\x08\\\x08\\n\x08n\x08n\x08n   Newline
+~          \\\x08\\\x08\\\x08\\r\x08r\x08r\x08r   Carriage Return
+~          \\\x08\\\x08\\\x08\\t\x08t\x08t\x08t   Tabulator
+~          \\\x08\\\x08\\\x08\\\\\x08\\\x08\\\x08\\   Backslash
+~          \\\x08\\\x08\\\x08\\_\x08n   das  Zeichen,  dessen  ASCII-Code  die  ein-   bis
+~               dreistellige  Oktalzahl  _\x08n ist; sie muss mit einer
+                Null beginnen.
+ 
+~     E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o wird benutzt, um Meldungen in Kommandodateien  auszuge-
+      ben und um bekannte Daten in ein Pipe zu geben.
+ 
+~O\x08O\x08O\x08OP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NE\x08E\x08E\x08EN\x08N\x08N\x08N
+~     -\x08-\x08-\x08-n\x08n\x08n\x08n   Es wird kein Newline-Zeichen angefuegt.
+ 
+~B\x08B\x08B\x08BE\x08E\x08E\x08EI\x08I\x08I\x08IS\x08S\x08S\x08SP\x08P\x08P\x08PI\x08I\x08I\x08IE\x08E\x08E\x08EL\x08L\x08L\x08L
+~          % e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o das ist das Kommando echo
+           das ist das Kommando echo
+ 
+~S\x08S\x08S\x08SI\x08I\x08I\x08IE\x08E\x08E\x08EH\x08H\x08H\x08HE\x08E\x08E\x08E A\x08A\x08A\x08AU\x08U\x08U\x08UC\x08C\x08C\x08CH\x08H\x08H\x08H
+      csh(1), sh(1), echo(1C), echo2(1).
+ 
+\ 18 lines more, as the 1 above over and over
+ 1                             WEGA                              1
+ 
+ 
+ 
+ -- stderr
+ Reformatting echo.1
+== hard-copy (zeus)
+step 0 man: exit=0
+ 
+ 
+ 
+           ECHO(1)                       Zilog                       ECHO(1)
+ 
+ 
+ 
+~          N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+                echo - echo (print) arguments to the standard output (termi-
+                nal)
+ 
+~          S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NO\x08O\x08O\x08OP\x08P\x08P\x08PS\x08S\x08S\x08SI\x08I\x08I\x08IS\x08S\x08S\x08S
+~               e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o [ -n ] [ _\x08a_\x08r_\x08g ] ...
+ 
+~          D\x08D\x08D\x08DE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CR\x08R\x08R\x08RI\x08I\x08I\x08IP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08N
+~               E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o writes its arguments separated by blanks and terminated
+                by  a  new-line on the standard output.  It also understands
+                C-like escape conventions;  beware  of  conflicts  with  the
+~               shell's use of \\\x08\\\x08\\\x08\\:
+ 
+~                    \\\x08\\\x08\\\x08\\b\x08b\x08b\x08b   backspace
+~                    \\\x08\\\x08\\\x08\\c\x08c\x08c\x08c   print line without new-line
+~                    \\\x08\\\x08\\\x08\\f\x08f\x08f\x08f   form-feed
+~                    \\\x08\\\x08\\\x08\\n\x08n\x08n\x08n   new-line
+~                    \\\x08\\\x08\\\x08\\r\x08r\x08r\x08r   carriage return
+~                    \\\x08\\\x08\\\x08\\t\x08t\x08t\x08t   tab
+~                    \\\x08\\\x08\\\x08\\\\\x08\\\x08\\\x08\\   backslash
+~                    \\\x08\\\x08\\\x08\\_\x08n   the 8-bit character whose ASCII code is the 1-, 2-
+~                         or 3-digit octal number _\x08n, which must start with a
+                          zero.
+ 
+~               E\x08E\x08E\x08Ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o is useful for producing diagnostics  in  command  files
+                and for sending known data into a pipe.
+ 
+~          O\x08O\x08O\x08OP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NS\x08S\x08S\x08S
+~               -\x08-\x08-\x08-n\x08n\x08n\x08n   No newline is added to the output.
+ 
+~          E\x08E\x08E\x08EX\x08X\x08X\x08XA\x08A\x08A\x08AM\x08M\x08M\x08MP\x08P\x08P\x08PL\x08L\x08L\x08LE\x08E\x08E\x08E
+~                         % e\x08e\x08e\x08ec\x08c\x08c\x08ch\x08h\x08h\x08ho\x08o\x08o\x08o this is using the echo command
+                          this is using the echo command
+ 
+~          S\x08S\x08S\x08SE\x08E\x08E\x08EE\x08E\x08E\x08E A\x08A\x08A\x08AL\x08L\x08L\x08LS\x08S\x08S\x08SO\x08O\x08O\x08O
+                csh(1), echo(1C), echo2(1).
+ 
+\ 18 lines more, as the 1 above over and over
+           1                             Bell                              1
+ 
+ 
+ 
+ -- stderr
+ Reformatting echo.1
+== interrupt
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+step 2 ls: exit=0
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== make-directory
+host 0: exit=0
+step 1 rm: exit=0
+step 2 man: exit=0
+~Reformatting xx.1\x0d
+~the entry\x0d
+step 3 sh: exit=0
+~drwxrwxrwx 2 bin      system  \x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== make-directory-fails
+host 0: exit=0
+step 1 rm: exit=0
+step 2 man: exit=0
+~mkdir: cannot make directory /tmp/man\x0d
+~/tmp/man: No such file or directory\x0d
+~Reformatting xx.1\x0d
+~Cannot create temp file.\x0d
+~cat: cannot open /tmp/man/xx.1C\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== name-too-long
+step 0 man: exit=1
+ Manual entry for abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz doesn't exist
+== no-directory
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+~the entry\x0d
+step 2 man: exit=0
+~Reformatting xx.1\x0d
+~the entry\x0d
+step 3 man: exit=0
+~Reformatting xx.1\x0d
+~the entry\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== no-manual
+host 0: exit=0
+step 1 man: exit=1
+~man:  can't find manual entries\x0d
+host 2: exit=0
+== no-unlink
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+~new entry\x0d
+step 2 man: exit=0
+~Reformatting zz.3\x0d
+~entry three\x0d
+step 3 man: exit=0
+~Reformatting zz.3\x0d
+~entry three\x0d
+host 4: exit=0
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+file 644 /usr/man/man3/zz.3 as L/usr/man/man3/zz.3 given
+== not-found
+step 0 man: exit=1
+ Manual entry for nosuchentry doesn't exist
+== not-in-section
+step 0 man: exit=1
+ Manual entry for ls doesn't exist in section 5
+== options-alone
+step 0 man: exit=1
+ /usr/man/man1/ls.1
+ Manual entry for ls doesn't exist in section 2
+ Manual entry for ls doesn't exist in section 3
+ Manual entry for ls doesn't exist in section 4
+ Manual entry for ls doesn't exist in section 5
+ Manual entry for ls doesn't exist in section 6
+ Manual entry for ls doesn't exist in section 7
+ Manual entry for ls doesn't exist in section M
+step 1 man: exit=0
+step 2 man: exit=0
+== options-eight (wega)
+host 0: exit=0
+step 1 man: exit=0
+ -- stderr
+ Reformatting xx.1
+ Unknown option: -a
+step 2 man: exit=0
+ 
+ 
+ 
+ XX(1)                         WEGA                          XX(1)
+ 
+ 
+ 
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+      xx - eight
+ 
+\ 52 lines more, as the 1 above over and over
+ 1                                                               1
+ 
+ 
+ 
+ -- stderr
+ Reformatting xx.1
+file 644 xx.1 as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as xx.1 given
+== options-eight (zeus)
+host 0: exit=0
+step 1 man: exit=0
+ -- stderr
+ Reformatting xx.1
+ Unknown option: -a
+step 2 man: exit=0
+ 
+ 
+ 
+ XX(1)                         Zilog                         XX(1)
+ 
+ 
+ 
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E
+      xx - eight
+ 
+\ 52 lines more, as the 1 above over and over
+ 1                                                               1
+ 
+ 
+ 
+ -- stderr
+ Reformatting xx.1
+file 644 xx.1 as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as xx.1 given
+== packed (wega)
+host 0: exit=0
+step 1 /usr/bin/pack: exit=0
+~/usr/bin/pack: /usr/man/man1/zz.1: 42.5% Compression\x0d
+~/usr/bin/pack: /usr/man/man1/yy.1C: 42.5% Compression\x0d
+step 2 man: exit=0
+~/usr/man/man1/zz.1.z\x0d
+~/usr/man/man1/yy.1C.z\x0d
+step 3 man: exit=0
+~Reformatting zz.1.z\x0d
+~\x0d
+~\x0d
+~\x0d
+~ZZ(1)                         WEGA                          ZZ(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E\x0d
+~     zz - a page of the test\x0d
+~\x0d
+~S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NO\x08O\x08O\x08OP\x08P\x08P\x08PS\x08S\x08S\x08SI\x08I\x08I\x08IS\x08S\x08S\x08S\x0d
+~     zz [ name ]\x0d
+~\x0d
+~D\x08D\x08D\x08DE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CR\x08R\x08R\x08RI\x08I\x08I\x08IP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08N\x0d
+~     Line 1 of the text of this page, long enough to be worth\x0d
+~     packing it.  Line 2 of the text of this page, long enough to\x0d
+~     be worth packing it.  Line 3 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 4 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 5 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     6 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 7 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 8 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 9 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 10 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     11 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 12 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 13 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 14 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 15 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     16 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 17 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 18 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 19 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 20 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     21 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 22 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 23 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 24 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 25 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     26 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 27 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 28 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 29 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 30 of the\x0d
+~     text of this page, long enough to be worth packing it.\x0d
+~\x0d
+\ 11 lines more, as the 1 above over and over
+~1                                                               1\x0d
+~\x0d
+~\x0d
+~\x0d
+~Reformatting ls.1\x0d
+~\x0d
+~\x0d
+~\x0d
+~LS(1)                         WEGA                          LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E\x0d
+~     ls  - Ausgabe des Inhaltes eines Directory\x0d
+~\x0d
+~S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NT\x08T\x08T\x08TA\x08A\x08A\x08AX\x08X\x08X\x08X\x0d
+~     l\x08l\x08l\x08ls\x08s\x08s\x08s [ -\x08-\x08-\x08-a\x08a\x08a\x08aA\x08A\x08A\x08Ac\x08c\x08c\x08cC\x08C\x08C\x08Cd\x08d\x08d\x08dD\x08D\x08D\x08Df\x08f\x08f\x08fF\x08F\x08F\x08Fg\x08g\x08g\x08gi\x08i\x08i\x08il\x08l\x08l\x08lm\x08m\x08m\x08mn\x08n\x08n\x08nq\x08q\x08q\x08qr\x08r\x08r\x08rR\x08R\x08R\x08Rs\x08s\x08s\x08st\x08t\x08t\x08tu\x08u\x08u\x08ux\x08x\x08x\x08x1\x081\x081\x081 ] _\x08f_\x08i_\x08l_\x08e ...\x0d
+~\x0d
+~B\x08B\x08B\x08BE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CH\x08H\x08H\x08HR\x08R\x08R\x08RE\x08E\x08E\x08EI\x08I\x08I\x08IB\x08B\x08B\x08BU\x08U\x08U\x08UN\x08N\x08N\x08NG\x08G\x08G\x08G\x0d
+~     Fuer jede regulaere Datei f\x08f\x08f\x08fi\x08i\x08i\x08il\x08l\x08l\x08le\x08e\x08e\x08e gibt l\x08l\x08l\x08ls\x08s\x08s\x08s  den  Dateinamen  und\x0d
+~     alle spezifizierten Informationen aus. Ist das Argument f\x08f\x08f\x08fi\x08i\x08i\x08il\x08l\x08l\x08le\x08e\x08e\x08e\x0d
+~     ein Directory, gibt l\x08l\x08l\x08ls\x08s\x08s\x08s den Inhalt dieses Directorys mit  den\x0d
+~     angeforderten  Zusatzinformationen  aus.   Die  Ausgabe wird\x0d
+~     standardmaessig alphabetisch sortiert.  Wird im Aufruf  kein\x0d
+~     Argument  f\x08f\x08f\x08fi\x08i\x08i\x08il\x08l\x08l\x08le\x08e\x08e\x08e  angegeben,  wird  der  Inhalt  des aktuellen\x0d
+~     Arbeitsdirectorys ausgegeben.  Werden mehrere Argumente f\x08f\x08f\x08fi\x08i\x08i\x08il\x08l\x08l\x08le\x08e\x08e\x08e\x0d
+~     angegeben, werden diese Argumente zunaechst sortiert.  Dabei\x0d
+~     werden erst Datei- und danach Directoryargumente behandelt.\x0d
+~\x0d
+~     Die durch die -\x08-\x08-\x08-l\x08l\x08l\x08l Option erzeugte  Modusinformation  enthaelt\x0d
+~     10 Zeichen.  Das erste Zeichen hat dabei folgende Bedeutung:\x0d
+~\x0d
+~           d Directory\x0d
+~           b Block-Special-File\x0d
+~           c Character-Special-File\x0d
+~           p benannte Pipe\x0d
+~           - regulaere Datei\x0d
+~\x0d
+~     Die naechsten neun Zeichen werden in drei Gruppen zu jeweils\x0d
+~     drei  Bits  interpretiert - sie geben die Zugriffsrechte an.\x0d
+~     Die ersten 3 Bit beziehen sich auf  die  Zugriffsrechte  des\x0d
+~     Eigentuemers  der Datei oder des Directorys, die folgenden 3\x0d
+~     Bit beziehen sich auf die Zugriffsrechte der Nutzer  in  der\x0d
+~     gleichen  Nutzergruppe  und  die letzten 3 Bit beziehen sich\x0d
+~     auf die  Zugriffsrechte  aller  anderen  Nutzer.   Innerhalb\x0d
+~     jeder Gruppe geben die drei Zeichen die Erlaubnis zum Lesen,\x0d
+~     Schreiben bzw. zum  Ausfuehren  der  Datei  an.   Bei  einem\x0d
+~     Directory  wird das Ausfuehrungsrecht als Erlaubnis zum Dur-\x0d
+~     chsuchen des Directorys nach einer angegebenen Datei  inter-\x0d
+~     pretiert.  Es wird folgende Notation verwendet:\x0d
+~\x0d
+~           r lesbar\x0d
+~           w schreibbar\x0d
+~           x ausfuehrbar\x0d
+~           - keine Erlaubnis\x0d
+~\x0d
+~     Das Ausfuehrungsrecht fuer eine Gruppe wird mit s\x08s\x08s\x08s angegeben,\x0d
+~     wenn  die Datei den Set-Group-ID Modus besitzt.  Ebenso wird\x0d
+~     das Ausfuehrungsrecht fuer einen  Nutzer  mit  s\x08s\x08s\x08s  angegeben,\x0d
+~     wenn  die  Datei  den  Set-User-ID  Modus  besitzt.  Mit dem\x0d
+~     Zeichen t\x08t\x08t\x08t wird das "sticky bit"  der  Modusinformation  gek-\x0d
+~     ennzeichnet (Bit 01000).  Siehe dazu c\x08c\x08c\x08ch\x08h\x08h\x08hm\x08m\x08m\x08mo\x08o\x08o\x08od\x08d\x08d\x08d(1).\x0d
+~\x0d
+\ 4 lines more, as the 1 above over and over
+~1                             WEGA                              1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~LS(1)                         WEGA                          LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~     Es existieren drei moegliche Listingformate, die durch  ver-\x0d
+~     schiedene optionale Flags veraendert werden koennen.\x0d
+~\x0d
+~     (1) Das Standardformat  fuer  die  Ausgabe  des  Inhaltsver-\x0d
+~         zeichnisses  eines  Directorys  auf ein Terminal ist ein\x0d
+~         mehrspaltiges Format mit den Datei- und  Subdirectoryna-\x0d
+~         men.  Die  Eintragungen  sind  innerhalb der Spalten von\x0d
+~         oben nach unten sortiert (kann mit der -\x08-\x08-\x08-x\x08x\x08x\x08x Option veraen-\x0d
+~         dert werden).\x0d
+~\x0d
+~     (2) Ist die Standardausgabe kein Terminal,  wird  als  Stan-\x0d
+~         dardformat eine Eintragung pro Zeile ausgegeben.\x0d
+~\x0d
+~     (3) Die Dateinamen werden durch Kommas  getrennt  ausgegeben\x0d
+~         (kann mit der -\x08-\x08-\x08-m\x08m\x08m\x08m Option veraendert werden).\x0d
+~\x0d
+~O\x08O\x08O\x08OP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NE\x08E\x08E\x08EN\x08N\x08N\x08N\x0d
+~     -\x08-\x08-\x08-a\x08a\x08a\x08a   Ausgabe aller Eintragungen.  Wird  diese  Option  nicht\x0d
+~          angegeben,   werden   alle   Dateien,   die  mit  einem\x0d
+~          Punktzeichen .\x08.\x08.\x08. beginnen, ausgelassen.\x0d
+~\x0d
+~     -\x08-\x08-\x08-A\x08A\x08A\x08A   genau wie -\x08-\x08-\x08-a\x08a\x08a\x08a,\x08,\x08,\x08, jedoch werden alle  Dateien,  die  mit  .\x08.\x08.\x08.\x0d
+~          oder .\x08.\x08.\x08..\x08.\x08.\x08. beginnen, unterdrueckt.\x0d
+~\x0d
+~     -\x08-\x08-\x08-c\x08c\x08c\x08c   verwendet den Zeitpunkt der letzten Modifikation  eines\x0d
+~          i-node  (Modus, etc.) anstelle der letzten Modifikation\x0d
+~          der Datei selbst fuer  die  Sortierung  (-\x08-\x08-\x08-t\x08t\x08t\x08t)  oder  zum\x0d
+~          Druck (-\x08-\x08-\x08-l\x08l\x08l\x08l).\x0d
+~\x0d
+~     -\x08-\x08-\x08-C\x08C\x08C\x08C   erzwingt eine mehrspaltige Ausgabe (Standard fuer  Ter-\x0d
+~          minal).\x0d
+~\x0d
+~     -\x08-\x08-\x08-d\x08d\x08d\x08d   wenn das Argument ein  Directory  ist,  listet  es  nur\x0d
+~          deren  Namen,  nicht  aber deren Inhalt aus (wird meist\x0d
+~          zusammen mit -\x08-\x08-\x08-l\x08l\x08l\x08l benutzt, um den Status eines  Directory\x0d
+~          auszugeben).\x0d
+~\x0d
+~     -\x08-\x08-\x08-D\x08D\x08D\x08D   es werden nur Directories ausgegeben.\x0d
+~\x0d
+~     -\x08-\x08-\x08-f\x08f\x08f\x08f   Erzwingt, dass jedes Argument als ein Directory  inter-\x0d
+~          pretiert  wird  und  listet  die  gefundenen Namen aus.\x0d
+~          Diese Option schaltet -\x08-\x08-\x08-l\x08l\x08l\x08l,\x08,\x08,\x08, -\x08-\x08-\x08-t\x08t\x08t\x08t,\x08,\x08,\x08,  -\x08-\x08-\x08-s\x08s\x08s\x08s,\x08,\x08,\x08,  und  -\x08-\x08-\x08-r\x08r\x08r\x08r,\x08,\x08,\x08,  aus,  und\x0d
+~          schaltet -\x08-\x08-\x08-a\x08a\x08a\x08a ein. Die Reihenfolge der Ausgabe wird nicht\x0d
+~          sortiert.\x0d
+~\x0d
+~     -\x08-\x08-\x08-F\x08F\x08F\x08F   Kennzeichnet Directories in der  Liste  der  Dateinamen\x0d
+~          durch  einen  nachgestellten  Schraegstrich  /\x08/\x08/\x08/ und aus-\x0d
+~          fuehrbare Programmdateien  durch  einen  nachgestellten\x0d
+~          Stern *\x08*\x08*\x08*.  Allen anderen Dateinamen wird ein Leerzeichen\x0d
+~          nachgestellt. Das kann ggf. Programme beeinflussen, die\x0d
+~          die   Ausgabe   von  l\x08l\x08l\x08ls\x08s\x08s\x08s  als  Eingabe  benutzen  (siehe\x0d
+~          c\x08c\x08c\x08cp\x08p\x08p\x08pi\x08i\x08i\x08io\x08o\x08o\x08o(1)).\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                             WEGA                              2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~LS(1)                         WEGA                          LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~     -\x08-\x08-\x08-g\x08g\x08g\x08g   Es erfolgt  die  Angabe  des  Gruppen-ID  anstelle  des\x0d
+~          Nutzer-ID  in  langen Listingformat. Gilt nur im Zusam-\x0d
+~          menhang mit der -\x08-\x08-\x08-l\x08l\x08l\x08l Option.\x0d
+~\x0d
+~     -\x08-\x08-\x08-i\x08i\x08i\x08i   Druckt in der ersten Spalte des Ausdrucks die  i-Nummer\x0d
+~          fuer jede ausgegebene Datei.\x0d
+~\x0d
+~     -\x08-\x08-\x08-l\x08l\x08l\x08l   Die Ausgabe erfolgt im langen Format. Ausgegeben werden\x0d
+~          die Zugriffsrechte, die Anzahl der Links, der Eigentue-\x0d
+~          mer, die Gruppe, die Groesse der Datei in Bytes und der\x0d
+~          Zeitpunkt  der  letzten Modifikation jeder Datei.  Fuer\x0d
+~          Dateien,  die  aelter  als  sechs  Monate  sind,   wird\x0d
+~          anstelle der Zeitangabe in Stunden und Minuten das Jahr\x0d
+~          angegeben.  Fuer ein Directory  wird  die  Gesamtanzahl\x0d
+~          der  Bloecke  (einschliesslich indirekter Bloecke) aus-\x0d
+~          gegeben.    Bei   Special-Files   wird   anstelle   der\x0d
+~          Groessenangabe   die   Major-  und  Minor-Device-Nummer\x0d
+~          angegeben.\x0d
+~\x0d
+~     -\x08-\x08-\x08-m\x08m\x08m\x08m   Erzwingt ein Stream-Ausgabeformat.\x0d
+~\x0d
+~     -\x08-\x08-\x08-n\x08n\x08n\x08n   Im langen Ausgabeformat werden der  Nutzer-ID  und  der\x0d
+~          Gruppen-ID numerisch ausgegeben.\x0d
+~\x0d
+~     -\x08-\x08-\x08-q\x08q\x08q\x08q   Die Ausgabe von nichtdruckbaren Zeichen  in  Dateinamen\x0d
+~          erfolgt  in  Form  eines  Fragezeichens ? (Bei der Ter-\x0d
+~          minalausgabe ist diese Option standardmaessig gesetzt).\x0d
+~\x0d
+~     -\x08-\x08-\x08-r\x08r\x08r\x08r   Die Reihenfolge der Sortierung wird umgekehrt.\x0d
+~\x0d
+~     -\x08-\x08-\x08-R\x08R\x08R\x08R   Es erfolgt die rekursive Ausgabe des Inhaltes bei jedem\x0d
+~          gefundenen Directory.\x0d
+~\x0d
+~     -\x08-\x08-\x08-s\x08s\x08s\x08s   Gibt fuer jede Eintragung  die  Groesse  der  Datei  in\x0d
+~          Bloecken an (einschliesslich indirekter Bloecke).\x0d
+~\x0d
+~     -\x08-\x08-\x08-t\x08t\x08t\x08t   Die Reihenfolge der Ausgabe erfolgt sortiert  nach  dem\x0d
+~          letzten Modifikationszeitpunkt (der letzte zuerst).\x0d
+~\x0d
+~     -\x08-\x08-\x08-u\x08u\x08u\x08u   Der Zeitpunkt des letzten Zugriffs  wird  anstelle  des\x0d
+~          Zeitpunktes der letzten Modifikation zum Sortieren (-\x08-\x08-\x08-t\x08t\x08t\x08t)\x0d
+~          oder zum drucken (-\x08-\x08-\x08-l\x08l\x08l\x08l) verwendet.\x0d
+~\x0d
+~     -\x08-\x08-\x08-x\x08x\x08x\x08x   Die Ausgabe wird waagerecht sortiert ausgegeben.\x0d
+~\x0d
+~     -\x08-\x08-\x08-1\x081\x081\x081   Es erfolgt eine Eintragung pro  Ausgabezeile  (Standard\x0d
+~          fuer Pipes und Ausgabeumlenkungen).\x0d
+~\x0d
+~D\x08D\x08D\x08DA\x08A\x08A\x08AT\x08T\x08T\x08TE\x08E\x08E\x08EI\x08I\x08I\x08IE\x08E\x08E\x08EN\x08N\x08N\x08N\x0d
+~     /etc/passwd     um die Nutzer-ID's mit "ls -l" zu erhalten.\x0d
+~     /etc/group      um die Gruppen-ID's mit "ls -lg"  zu  erhal-\x0d
+~     ten.\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                             WEGA                              3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~LS(1)                         WEGA                          LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~S\x08S\x08S\x08SI\x08I\x08I\x08IE\x08E\x08E\x08EH\x08H\x08H\x08HE\x08E\x08E\x08E A\x08A\x08A\x08AU\x08U\x08U\x08UC\x08C\x08C\x08CH\x08H\x08H\x08H\x0d
+~     file(1), find(1), chmod(1), chown(1),  umask(1C),  chmog(M),\x0d
+~     chown(M).\x0d
+~\x0d
+~E\x08E\x08E\x08EI\x08I\x08I\x08IN\x08N\x08N\x08NS\x08S\x08S\x08SC\x08C\x08C\x08CH\x08H\x08H\x08HR\x08R\x08R\x08RA\x08A\x08A\x08AE\x08E\x08E\x08EN\x08N\x08N\x08NK\x08K\x08K\x08KU\x08U\x08U\x08UN\x08N\x08N\x08NG\x08G\x08G\x08GE\x08E\x08E\x08EN\x08N\x08N\x08N\x0d
+~     Newlinezeichen und Tabulatorzeichen werden in Dateinamen als\x0d
+~     druckbare Zeichen betrachtet.\x0d
+~\x0d
+\ 47 lines more, as the 1 above over and over
+~4                             WEGA                              4\x0d
+~\x0d
+~\x0d
+~\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/yy.1C.z
+ 000000  1f1e 0000 087f 0c00 0100 0703 0b02 0203  ................
+ 000010  0c09 0420 6567 6869 6e6f 7461 6670 0a2c  ... eghinotafp.,
+ 000020  2e62 636b 6c72 7375 784c 7731 3233 537a  .bcklrsuxLw123Sz
+ 000030  3034 3536 3738 3945 4849 4e50 4143 444f  0456789EHINPACDO
+ 000040  5254 595a 5d2d 4d5b 5c6d 1404 01d8 0a01  RTYZ]-M[\m......
+ 000050  5830 6282 80ec 1000 6002 0686 0b05 e006  X0b.....`.......
+ 000060  0019 f49d 97a4 76eb da97 618a 0a03 b050  ......v...a....P
+ 000070  0904 0030 220a 03c1 4182 c178 0172 7004  ...0"...A..x.rp.
+ 000080  5c05 8628 280e c028 1a0a 0080 1c0f 0440  \..((..(.......@
+ 000090  401e 0181 00c2 44ae 0dd2 3b75 ed4d be91  @.....D...;u.M..
+ 0000a0  dbc1 7a4e ca26 4d4b 6b34 633f 758c b85a  ..zN.&MKk4c?u..Z
+ 0000b0  2adf 49c7 2225 b8b1 4309 12b8 3f48 edd7  *.I."%..C...?H..
+ 0000c0  b536 fa47 6f05 e93b 2899 352d acd1 8cfd  .6.Go..;(.5-....
+ 0000d0  d632 e168 ab7d 271c 8896 e2c5 0c24 4ae0  .2.h.}'......$J.
+ 0000e0  9e91 dbaf 6a6d f48e de0b d276 5132 6a5b  ....jm.....vQ2j[
+ 0000f0  59a3 19fb ac65 c2d1 56fa 4e39 112d c58a  Y....e..V.N9.-..
+ 000100  1848 95c0 7e91 dbaf 6a6d f48e de0b d276  .H..~...jm.....v
+ 000110  5132 6a5b 59a3 19fb ac65 c2d1 56fa 4e39  Q2j[Y....e..V.N9
+ 000120  112d c58a 1848 95c0 8e91 dbaf 6a6d f48e  .-...H......jm..
+ 000130  de0b d276 5132 6a5b 59a3 19fb ac65 c2d1  ...vQ2j[Y....e..
+ 000140  56fa 4e39 112d c58a 1848 95c0 9e91 dbaf  V.N9.-...H......
+ 000150  6a6d f48e de0b d276 5132 6a5b 59a3 19fb  jm.....vQ2j[Y...
+ 000160  ac65 c2d1 56fa 4e39 112d c58a 1848 95c0  .e..V.N9.-...H..
+ 000170  ae91 dbaf 6a6d f48e de0b d276 5132 6a5b  ....jm.....vQ2j[
+ 000180  59a3 19fb ac65 c2d1 56fa 4e39 112d c58a  Y....e..V.N9.-..
+ 000190  1848 95c0 be91 dbaf 6a6d f48e de0b d276  .H......jm.....v
+ 0001a0  5132 6a5b 59a3 19fb ac65 c2d1 56fa 4e39  Q2j[Y....e..V.N9
+ 0001b0  112d c58a 1848 95c0 ce91 dbaf 6a6d f48e  .-...H......jm..
+ 0001c0  de0b d276 5132 6a5b 59a3 19fb ac65 c2d1  ...vQ2j[Y....e..
+ 0001d0  56fa 4e39 112d c58a 1848 95c1 806e 91db  V.N9.-...H...n..
+ 0001e0  af6a 6df4 8ede 0bd2 7651 326a 5b59 a319  .jm.....vQ2j[Y..
+ 0001f0  fbac 65c2 d156 fa4e 3911 2dc5 8a18 4895  ..e..V.N9.-...H.
+ 000200  c181 ba47 6ebd a9b7 d23b 782f 49d9 44c9  ...Gn....;x/I.D.
+ 000210  a96d 668c 67ee b197 0b45 5be9 38e4 44b7  .mf.g....E[.8.D.
+ 000220  1628 6122 5706 07e9 1dba f6a6 df48 ede0  .(a"W........H..
+ 000230  bd27 6513 26a5 b59a 319f bac6 5c2d 156f  .'e.&...1...\-.o
+ 000240  a4e3 9112 dc58 a184 895c 1813 d23b 75ed  .....X...\...;u.
+ 000250  4dbe 91db c17a 4eca 264d 4b6b 3463 3f75  M....zN.&MKk4c?u
+ 000260  8cb8 5a2a df49 c722 25b8 b143 0912 b830  ..Z*.I."%..C...0
+ 000270  0fd2 3b75 ed4d be91 dbc1 7a4e ca26 4d4b  ..;u.M....zN.&MK
+ 000280  6b34 633f 758c b85a 2adf 49c7 2225 b8b1  k4c?u..Z*.I."%..
+ 000290  4309 12b8 3011 d23b 75ed 4dbe 91db c17a  C...0..;u.M....z
+ 0002a0  4eca 264d 4b6b 3463 3f75 8cb8 5a2a df49  N.&MKk4c?u..Z*.I
+ 0002b0  c722 25b8 b143 0912 b830 13d2 3b75 ed4d  ."%..C...0..;u.M
+ 0002c0  be91 dbc1 7a4e ca26 4d4b 6b34 633f 758c  ....zN.&MKk4c?u.
+ 0002d0  b85a 2adf 49c7 2225 b8b1 4309 12b8 3015  .Z*.I."%..C...0.
+ 0002e0  d23b 75ed 4dbe 91db c17a 4eca 264d 4b6b  .;u.M....zN.&MKk
+ 0002f0  3463 3f75 8cb8 5a2a df49 c722 25b8 b143  4c?u..Z*.I."%..C
+ 000300  0912 b830 17d2 3b75 ed4d be91 dbc1 7a4e  ...0..;u.M....zN
+ 000310  ca26 4d4b 6b34 633f 758c b85a 2adf 49c7  .&MKk4c?u..Z*.I.
+ 000320  2225 b8b1 4309 12b8 3019 d23b 75ed 4dbe  "%..C...0..;u.M.
+ 000330  91db c17a 4eca 264d 4b6b 3463 3f75 8cb8  ...zN.&MKk4c?u..
+ 000340  5a2a df49 c722 25b8 b143 0912 b838 0dd2  Z*.I."%..C...8..
+ 000350  3b75 ed4d be91 dbc1 7a4e ca26 4d4b 6b34  ;u.M....zN.&MKk4
+ 000360  633f 758c b85a 2adf 49c7 2225 b8b1 4309  c?u..Z*.I."%..C.
+ 000370  12b8 3837 48ed d7b5 36fa 476f 05e9 3b28  ..87H...6.Go..;(
+ 000380  9935 2dac d18c fdd6 32e1 68ab 7d27 1c88  .5-.....2.h.}'..
+ 000390  96e2 c50c 244a e0e0 fd23 b75e d4db e91d  ....$J...#.^....
+ 0003a0  bc17 a4ec a264 d4b6 b346 33f7 58cb 85a2  .....d...F3.X...
+ 0003b0  adf4 9c72 225b 8b14 3091 2b83 827a 476e  ...r"[..0.+..zGn
+ 0003c0  bda9 b7d2 3b78 2f49 d944 c9a9 6d66 8c67  ....;x/I.D..mf.g
+ 0003d0  eeb1 970b 455b e938 e444 b716 2861 2257  ....E[.8.D..(a"W
+ 0003e0  0701 fa47 6ebd a9b7 d23b 782f 49d9 44c9  ...Gn....;x/I.D.
+ 0003f0  a96d 668c 67ee b197 0b45 5be9 38e4 44b7  .mf.g....E[.8.D.
+ 000400  1628 6122 5707 023a 476e bda9 b7d2 3b78  .(a"W..:Gn....;x
+ 000410  2f49 d944 c9a9 6d66 8c67 eeb1 970b 455b  /I.D..mf.g....E[
+ 000420  e938 e444 b716 2861 2257 0702 7a47 6ebd  .8.D..(a"W..zGn.
+ 000430  a9b7 d23b 782f 49d9 44c9 a96d 668c 67ee  ...;x/I.D..mf.g.
+ 000440  b197 0b45 5be9 38e4 44b7 1628 6122 5707  ...E[.8.D..(a"W.
+ 000450  02ba 476e bda9 b7d2 3b78 2f49 d944 c9a9  ..Gn....;x/I.D..
+ 000460  6d66 8c67 eeb1 970b 455b e938 e444 b716  mf.g....E[.8.D..
+ 000470  2861 2257 0702 fa47 6ebd a9b7 d23b 782f  (a"W...Gn....;x/
+ 000480  49d9 44c9 a96d 668c 67ee b197 0b45 5be9  I.D..mf.g....E[.
+ 000490  38e4 44b7 1628 6122 5707 033a 476e bda9  8.D..(a"W..:Gn..
+ 0004a0  b7d2 3b78 2f49 d944 c9a9 6d66 8c67 eeb1  ..;x/I.D..mf.g..
+ 0004b0  970b 455b e938 e444 b716 2861 2257 0480  ..E[.8.D..(a"W..
+ 0004c0  dd23 b75e d4db e91d bc17 a4ec a264 d4b6  .#.^.........d..
+ 0004d0  b346 33f7 58cb 85a2 adf4 9c72 225b 8b14  .F3.X......r"[..
+ 0004e0  3005                                     0.
+file 644 /usr/man/man1/zz.1.z as /usr/man/man1/yy.1C.z
+== packed (zeus)
+host 0: exit=0
+step 1 /usr/bin/pack: exit=0
+~/usr/bin/pack: /usr/man/man1/zz.1: 42.5% Compression\x0d
+~/usr/bin/pack: /usr/man/man1/yy.1C: 42.5% Compression\x0d
+step 2 man: exit=0
+~/usr/man/man1/zz.1.z\x0d
+~/usr/man/man1/yy.1C.z\x0d
+step 3 man: exit=0
+~Reformatting zz.1.z\x0d
+~\x0d
+~\x0d
+~\x0d
+~ZZ(1)                         Zilog                         ZZ(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E\x0d
+~     zz - a page of the test\x0d
+~\x0d
+~S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NO\x08O\x08O\x08OP\x08P\x08P\x08PS\x08S\x08S\x08SI\x08I\x08I\x08IS\x08S\x08S\x08S\x0d
+~     zz [ name ]\x0d
+~\x0d
+~D\x08D\x08D\x08DE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CR\x08R\x08R\x08RI\x08I\x08I\x08IP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08N\x0d
+~     Line 1 of the text of this page, long enough to be worth\x0d
+~     packing it.  Line 2 of the text of this page, long enough to\x0d
+~     be worth packing it.  Line 3 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 4 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 5 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     6 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 7 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 8 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 9 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 10 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     11 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 12 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 13 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 14 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 15 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     16 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 17 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 18 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 19 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 20 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     21 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 22 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 23 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 24 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 25 of the\x0d
+~     text of this page, long enough to be worth packing it.  Line\x0d
+~     26 of the text of this page, long enough to be worth packing\x0d
+~     it.  Line 27 of the text of this page, long enough to be\x0d
+~     worth packing it.  Line 28 of the text of this page, long\x0d
+~     enough to be worth packing it.  Line 29 of the text of this\x0d
+~     page, long enough to be worth packing it.  Line 30 of the\x0d
+~     text of this page, long enough to be worth packing it.\x0d
+~\x0d
+\ 11 lines more, as the 1 above over and over
+~1                                                               1\x0d
+~\x0d
+~\x0d
+~\x0d
+~Reformatting ls.1\x0d
+~\x0d
+~\x0d
+~\x0d
+~          LS(1)                         Zilog                         LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~          N\x08N\x08N\x08NA\x08A\x08A\x08AM\x08M\x08M\x08ME\x08E\x08E\x08E\x0d
+~               ls  - list the contents of a directory\x0d
+~\x0d
+~          S\x08S\x08S\x08SY\x08Y\x08Y\x08YN\x08N\x08N\x08NO\x08O\x08O\x08OP\x08P\x08P\x08PS\x08S\x08S\x08SI\x08I\x08I\x08IS\x08S\x08S\x08S\x0d
+~               l\x08l\x08l\x08ls\x08s\x08s\x08s [ -\x08-\x08-\x08-a\x08a\x08a\x08aA\x08A\x08A\x08Ac\x08c\x08c\x08cC\x08C\x08C\x08Cd\x08d\x08d\x08dD\x08D\x08D\x08Df\x08f\x08f\x08fF\x08F\x08F\x08Fg\x08g\x08g\x08gi\x08i\x08i\x08il\x08l\x08l\x08lm\x08m\x08m\x08mn\x08n\x08n\x08nq\x08q\x08q\x08qr\x08r\x08r\x08rR\x08R\x08R\x08Rs\x08s\x08s\x08st\x08t\x08t\x08tu\x08u\x08u\x08ux\x08x\x08x\x08x1\x081\x081\x081 ] _\x08f_\x08i_\x08l_\x08e ...\x0d
+~\x0d
+~          D\x08D\x08D\x08DE\x08E\x08E\x08ES\x08S\x08S\x08SC\x08C\x08C\x08CR\x08R\x08R\x08RI\x08I\x08I\x08IP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08N\x0d
+~               For each file argument, l\x08l\x08l\x08ls\x08s\x08s\x08s repeats its name  and  any  other\x0d
+~               information  requested.   For  each  directory  argument, l\x08l\x08l\x08ls\x08s\x08s\x08s\x0d
+~               lists the contents of the directory.  The output  is  sorted\x0d
+~               alphabetically  by  default.  When no argument is given, the\x0d
+~               current directory is listed.   When  several  arguments  are\x0d
+~               given,  the  arguments  are  first sorted appropriately, but\x0d
+~               file arguments appear before directories and their contents.\x0d
+~\x0d
+~               The mode information printed under the -\x08-\x08-\x08-l\x08l\x08l\x08l option contains 10\x0d
+~               characters.  The first character is interpreted as follows:\x0d
+~\x0d
+~                     d   directory\x0d
+~                     b   block-type special file\x0d
+~                     c   character-type special file\x0d
+~                     p   named pipe\x0d
+~                     -   plain file\x0d
+~\x0d
+~               The next nine characters are interpreted as  three  sets  of\x0d
+~               permission bits.  The first set is permissions for the owner\x0d
+~               of the file or directory; the next set is for others in  the\x0d
+~               same  user-group;  and  the last set is for all other users.\x0d
+~               Within each set, the three  characters  indicate  permission\x0d
+~               respectively  to  read,  write  in, or execute the file as a\x0d
+~               program.  For a directory, execute permission is interpreted\x0d
+~               to  mean  permission to search the directory for a specified\x0d
+~               file.  The permissions are as follows:\x0d
+~\x0d
+~                     r   readable\x0d
+~                     w   writable\x0d
+~                     x   executable\x0d
+~                     -   permission is not granted\x0d
+~\x0d
+~               The group-execute permission character is given as s\x08s\x08s\x08s if  the\x0d
+~               file  has  set-group-ID mode; likewise the user-execute per-\x0d
+~               mission character is given as s\x08s\x08s\x08s if the file has  set-user-ID\x0d
+~               mode.\x0d
+~\x0d
+~               The last character of the mode (normally x or -) is t\x08t\x08t\x08t if the\x0d
+~               1000 bit of the mode is on.  See c\x08c\x08c\x08ch\x08h\x08h\x08hm\x08m\x08m\x08mo\x08o\x08o\x08od\x08d\x08d\x08d(1) for the meaning of\x0d
+~               this mode.\x0d
+~\x0d
+~               There are three possible listing formats.  The format chosen\x0d
+~               depends  on  whether  the output is going to a terminal, and\x0d
+~               can also be controlled by option  flags.   (1)  The  default\x0d
+~               format for a terminal is to list the contents of directories\x0d
+~\x0d
+~\x0d
+~\x0d
+~          1                              UCB                              1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~          LS(1)                         Zilog                         LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~               in multicolumn format, with  the  entries  sorted  down  the\x0d
+~               columns  (changed  with the -\x08-\x08-\x08-x\x08x\x08x\x08x option).  (2) If the standard\x0d
+~               output is not a terminal, the default format is to list  one\x0d
+~               entry  per line.  (3) Finally, there is a stream output for-\x0d
+~               mat in which files are listed across the page, separated  by\x0d
+~               commas  (changed  with  the -\x08-\x08-\x08-m\x08m\x08m\x08m option).  Files which are not\x0d
+~               the contents of a directory  being  interpreted  are  always\x0d
+~               sorted across the page rather than down the page in columns.\x0d
+~               This is because the individual file  names  are  arbitrarily\x0d
+~               long.\x0d
+~\x0d
+~          O\x08O\x08O\x08OP\x08P\x08P\x08PT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NS\x08S\x08S\x08S\x0d
+~               -\x08-\x08-\x08-a\x08a\x08a\x08a   List all entries.  Without this option, files beginning\x0d
+~                    with .\x08.\x08.\x08. are omitted.\x0d
+~\x0d
+~               -\x08-\x08-\x08-A\x08A\x08A\x08A   Like  -\x08-\x08-\x08-a\x08a\x08a\x08a,\x08,\x08,\x08,  but  .\x08.\x08.\x08.  and  .\x08.\x08.\x08..\x08.\x08.\x08.  are  suppressed.   For  the\x0d
+~                    superuser,  this  option  is  on  by  default,  and  -\x08-\x08-\x08-A\x08A\x08A\x08A\x0d
+~                    suppresses .\x08.\x08.\x08. listings.\x0d
+~\x0d
+~               -\x08-\x08-\x08-c\x08c\x08c\x08c   Use time of last modification to  i-node  (mode,  etc.)\x0d
+~                    instead  of  last modification to file for sorting (-\x08-\x08-\x08-t\x08t\x08t\x08t)\x0d
+~                    or printing (-\x08-\x08-\x08-l\x08l\x08l\x08l).\x0d
+~\x0d
+~               -\x08-\x08-\x08-C\x08C\x08C\x08C   Force multicolumn output (default if output device is a\x0d
+~                    terminal).\x0d
+~\x0d
+~               -\x08-\x08-\x08-d\x08d\x08d\x08d   If argument is a directory, list only its name, not its\x0d
+~                    contents  (mostly  used with -\x08-\x08-\x08-l\x08l\x08l\x08l to get status on direc-\x0d
+~                    tory).\x0d
+~\x0d
+~               -\x08-\x08-\x08-D\x08D\x08D\x08D   List only directories.\x0d
+~\x0d
+~               -\x08-\x08-\x08-f\x08f\x08f\x08f   Force each argument to be interpreted  as  a  directory\x0d
+~                    and  list  the  name  found  in each slot.  This option\x0d
+~                    turns off -\x08-\x08-\x08-l\x08l\x08l\x08l,\x08,\x08,\x08, -\x08-\x08-\x08-t\x08t\x08t\x08t,\x08,\x08,\x08, -\x08-\x08-\x08-s\x08s\x08s\x08s,\x08,\x08,\x08, and -\x08-\x08-\x08-r\x08r\x08r\x08r,\x08,\x08,\x08,  and  turns  on  -\x08-\x08-\x08-a\x08a\x08a\x08a;  the\x0d
+~                    order  is  the  order  in  which  entries appear in the\x0d
+~                    directory.\x0d
+~\x0d
+~               -\x08-\x08-\x08-F\x08F\x08F\x08F   Indicate directories by appending a /\x08/\x08/\x08/ to  the  filename\x0d
+~                    in  the listing, and executable files by appending a *\x08*\x08*\x08*.\x0d
+~                    It should be noted that a space is  appended  to  files\x0d
+~                    that  do not match the above.  This may affect programs\x0d
+~                    that use the output of l\x08l\x08l\x08ls\x08s\x08s\x08s as their input.  (see c\x08c\x08c\x08cp\x08p\x08p\x08pi\x08i\x08i\x08io\x08o\x08o\x08o ).\x0d
+~\x0d
+~               -\x08-\x08-\x08-g\x08g\x08g\x08g   Give group ID instead of owner ID in long listing;  use\x0d
+~                    only with the -\x08-\x08-\x08-l\x08l\x08l\x08l function.\x0d
+~\x0d
+~               -\x08-\x08-\x08-i\x08i\x08i\x08i   Print i-number in first column of the report  for  each\x0d
+~                    file listed.\x0d
+~\x0d
+~               -\x08-\x08-\x08-l\x08l\x08l\x08l   List in  long  format,  giving  permission  mode  bits,\x0d
+~                    number  of links, owner, group, size in bytes, and time\x0d
+~\x0d
+~\x0d
+~\x0d
+~          2                              UCB                              2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~          LS(1)                         Zilog                         LS(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~                    of last  modification  for  each  file.   The  year  is\x0d
+~                    printed  (instead of the time in hours and minutes) for\x0d
+~                    files older than six  months.   For  a  directory,  the\x0d
+~                    total  count  of  blocks (including indirect blocks) is\x0d
+~                    printed.  For a special file, the  size  field  instead\x0d
+~                    contains the major and minor device numbers.\x0d
+~\x0d
+~               -\x08-\x08-\x08-m\x08m\x08m\x08m   Force stream output format.\x0d
+~\x0d
+~               -\x08-\x08-\x08-n\x08n\x08n\x08n   In long listings, give numeric uid or group id  instead\x0d
+~                    of name of user or group.\x0d
+~\x0d
+~               -\x08-\x08-\x08-q\x08q\x08q\x08q   Force printing of nongraphic characters in  file  names\x0d
+~                    as  the character ? (default if output device is a ter-\x0d
+~                    minal).\x0d
+~\x0d
+~               -\x08-\x08-\x08-r\x08r\x08r\x08r   Reverse the order of sort to get reverse alphabetic  or\x0d
+~                    oldest first.\x0d
+~\x0d
+~               -\x08-\x08-\x08-R\x08R\x08R\x08R   Recursively list the contents of each directory found.\x0d
+~\x0d
+~               -\x08-\x08-\x08-s\x08s\x08s\x08s   Give size in blocks,  including  indirect  blocks,  for\x0d
+~                    each entry.\x0d
+~\x0d
+~               -\x08-\x08-\x08-t\x08t\x08t\x08t   Sort by time modified  (latest  first)  instead  of  by\x0d
+~                    name, as is normal.\x0d
+~\x0d
+~               -\x08-\x08-\x08-u\x08u\x08u\x08u   Use time of last access instead  of  last  modification\x0d
+~                    for sorting (-\x08-\x08-\x08-t\x08t\x08t\x08t) or printing (-\x08-\x08-\x08-l\x08l\x08l\x08l).\x0d
+~\x0d
+~               -\x08-\x08-\x08-x\x08x\x08x\x08x   Force columnar printing to be sorted across rather than\x0d
+~                    down  the  page  (default  if the last character of the\x0d
+~                    name the program is invoked with is not an l or an s).\x0d
+~\x0d
+~               -\x08-\x08-\x08-1\x081\x081\x081   (Dash one) Force  one  entry  per  line  output  format\x0d
+~                    (default if output is redirected or piped).\x0d
+~\x0d
+~          F\x08F\x08F\x08FI\x08I\x08I\x08IL\x08L\x08L\x08LE\x08E\x08E\x08ES\x08S\x08S\x08S\x0d
+~               /etc/passwd to get user ID's for "ls -l"\x0d
+~               /etc/group to get group ID's for "ls -lg"\x0d
+~\x0d
+~          S\x08S\x08S\x08SE\x08E\x08E\x08EE\x08E\x08E\x08E A\x08A\x08A\x08AL\x08L\x08L\x08LS\x08S\x08S\x08SO\x08O\x08O\x08O\x0d
+~               file(1), find(1), chmod(1), chown(1),  umask(1C),  chmog(M),\x0d
+~               chown(M).\x0d
+~\x0d
+~          L\x08L\x08L\x08LI\x08I\x08I\x08IM\x08M\x08M\x08MI\x08I\x08I\x08IT\x08T\x08T\x08TA\x08A\x08A\x08AT\x08T\x08T\x08TI\x08I\x08I\x08IO\x08O\x08O\x08ON\x08N\x08N\x08NS\x08S\x08S\x08S\x0d
+~               New line and tab are considered printing characters in  file\x0d
+~               names.\x0d
+~\x0d
+\ 6 lines more, as the 1 above over and over
+~          3                              UCB                              3\x0d
+~\x0d
+~\x0d
+~\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/yy.1C.z
+ 000000  1f1e 0000 087f 0c00 0100 0703 0b02 0203  ................
+ 000010  0c09 0420 6567 6869 6e6f 7461 6670 0a2c  ... eghinotafp.,
+ 000020  2e62 636b 6c72 7375 784c 7731 3233 537a  .bcklrsuxLw123Sz
+ 000030  3034 3536 3738 3945 4849 4e50 4143 444f  0456789EHINPACDO
+ 000040  5254 595a 5d2d 4d5b 5c6d 1404 01d8 0a01  RTYZ]-M[\m......
+ 000050  5830 6282 80ec 1000 6002 0686 0b05 e006  X0b.....`.......
+ 000060  0019 f49d 97a4 76eb da97 618a 0a03 b050  ......v...a....P
+ 000070  0904 0030 220a 03c1 4182 c178 0172 7004  ...0"...A..x.rp.
+ 000080  5c05 8628 280e c028 1a0a 0080 1c0f 0440  \..((..(.......@
+ 000090  401e 0181 00c2 44ae 0dd2 3b75 ed4d be91  @.....D...;u.M..
+ 0000a0  dbc1 7a4e ca26 4d4b 6b34 633f 758c b85a  ..zN.&MKk4c?u..Z
+ 0000b0  2adf 49c7 2225 b8b1 4309 12b8 3f48 edd7  *.I."%..C...?H..
+ 0000c0  b536 fa47 6f05 e93b 2899 352d acd1 8cfd  .6.Go..;(.5-....
+ 0000d0  d632 e168 ab7d 271c 8896 e2c5 0c24 4ae0  .2.h.}'......$J.
+ 0000e0  9e91 dbaf 6a6d f48e de0b d276 5132 6a5b  ....jm.....vQ2j[
+ 0000f0  59a3 19fb ac65 c2d1 56fa 4e39 112d c58a  Y....e..V.N9.-..
+ 000100  1848 95c0 7e91 dbaf 6a6d f48e de0b d276  .H..~...jm.....v
+ 000110  5132 6a5b 59a3 19fb ac65 c2d1 56fa 4e39  Q2j[Y....e..V.N9
+ 000120  112d c58a 1848 95c0 8e91 dbaf 6a6d f48e  .-...H......jm..
+ 000130  de0b d276 5132 6a5b 59a3 19fb ac65 c2d1  ...vQ2j[Y....e..
+ 000140  56fa 4e39 112d c58a 1848 95c0 9e91 dbaf  V.N9.-...H......
+ 000150  6a6d f48e de0b d276 5132 6a5b 59a3 19fb  jm.....vQ2j[Y...
+ 000160  ac65 c2d1 56fa 4e39 112d c58a 1848 95c0  .e..V.N9.-...H..
+ 000170  ae91 dbaf 6a6d f48e de0b d276 5132 6a5b  ....jm.....vQ2j[
+ 000180  59a3 19fb ac65 c2d1 56fa 4e39 112d c58a  Y....e..V.N9.-..
+ 000190  1848 95c0 be91 dbaf 6a6d f48e de0b d276  .H......jm.....v
+ 0001a0  5132 6a5b 59a3 19fb ac65 c2d1 56fa 4e39  Q2j[Y....e..V.N9
+ 0001b0  112d c58a 1848 95c0 ce91 dbaf 6a6d f48e  .-...H......jm..
+ 0001c0  de0b d276 5132 6a5b 59a3 19fb ac65 c2d1  ...vQ2j[Y....e..
+ 0001d0  56fa 4e39 112d c58a 1848 95c1 806e 91db  V.N9.-...H...n..
+ 0001e0  af6a 6df4 8ede 0bd2 7651 326a 5b59 a319  .jm.....vQ2j[Y..
+ 0001f0  fbac 65c2 d156 fa4e 3911 2dc5 8a18 4895  ..e..V.N9.-...H.
+ 000200  c181 ba47 6ebd a9b7 d23b 782f 49d9 44c9  ...Gn....;x/I.D.
+ 000210  a96d 668c 67ee b197 0b45 5be9 38e4 44b7  .mf.g....E[.8.D.
+ 000220  1628 6122 5706 07e9 1dba f6a6 df48 ede0  .(a"W........H..
+ 000230  bd27 6513 26a5 b59a 319f bac6 5c2d 156f  .'e.&...1...\-.o
+ 000240  a4e3 9112 dc58 a184 895c 1813 d23b 75ed  .....X...\...;u.
+ 000250  4dbe 91db c17a 4eca 264d 4b6b 3463 3f75  M....zN.&MKk4c?u
+ 000260  8cb8 5a2a df49 c722 25b8 b143 0912 b830  ..Z*.I."%..C...0
+ 000270  0fd2 3b75 ed4d be91 dbc1 7a4e ca26 4d4b  ..;u.M....zN.&MK
+ 000280  6b34 633f 758c b85a 2adf 49c7 2225 b8b1  k4c?u..Z*.I."%..
+ 000290  4309 12b8 3011 d23b 75ed 4dbe 91db c17a  C...0..;u.M....z
+ 0002a0  4eca 264d 4b6b 3463 3f75 8cb8 5a2a df49  N.&MKk4c?u..Z*.I
+ 0002b0  c722 25b8 b143 0912 b830 13d2 3b75 ed4d  ."%..C...0..;u.M
+ 0002c0  be91 dbc1 7a4e ca26 4d4b 6b34 633f 758c  ....zN.&MKk4c?u.
+ 0002d0  b85a 2adf 49c7 2225 b8b1 4309 12b8 3015  .Z*.I."%..C...0.
+ 0002e0  d23b 75ed 4dbe 91db c17a 4eca 264d 4b6b  .;u.M....zN.&MKk
+ 0002f0  3463 3f75 8cb8 5a2a df49 c722 25b8 b143  4c?u..Z*.I."%..C
+ 000300  0912 b830 17d2 3b75 ed4d be91 dbc1 7a4e  ...0..;u.M....zN
+ 000310  ca26 4d4b 6b34 633f 758c b85a 2adf 49c7  .&MKk4c?u..Z*.I.
+ 000320  2225 b8b1 4309 12b8 3019 d23b 75ed 4dbe  "%..C...0..;u.M.
+ 000330  91db c17a 4eca 264d 4b6b 3463 3f75 8cb8  ...zN.&MKk4c?u..
+ 000340  5a2a df49 c722 25b8 b143 0912 b838 0dd2  Z*.I."%..C...8..
+ 000350  3b75 ed4d be91 dbc1 7a4e ca26 4d4b 6b34  ;u.M....zN.&MKk4
+ 000360  633f 758c b85a 2adf 49c7 2225 b8b1 4309  c?u..Z*.I."%..C.
+ 000370  12b8 3837 48ed d7b5 36fa 476f 05e9 3b28  ..87H...6.Go..;(
+ 000380  9935 2dac d18c fdd6 32e1 68ab 7d27 1c88  .5-.....2.h.}'..
+ 000390  96e2 c50c 244a e0e0 fd23 b75e d4db e91d  ....$J...#.^....
+ 0003a0  bc17 a4ec a264 d4b6 b346 33f7 58cb 85a2  .....d...F3.X...
+ 0003b0  adf4 9c72 225b 8b14 3091 2b83 827a 476e  ...r"[..0.+..zGn
+ 0003c0  bda9 b7d2 3b78 2f49 d944 c9a9 6d66 8c67  ....;x/I.D..mf.g
+ 0003d0  eeb1 970b 455b e938 e444 b716 2861 2257  ....E[.8.D..(a"W
+ 0003e0  0701 fa47 6ebd a9b7 d23b 782f 49d9 44c9  ...Gn....;x/I.D.
+ 0003f0  a96d 668c 67ee b197 0b45 5be9 38e4 44b7  .mf.g....E[.8.D.
+ 000400  1628 6122 5707 023a 476e bda9 b7d2 3b78  .(a"W..:Gn....;x
+ 000410  2f49 d944 c9a9 6d66 8c67 eeb1 970b 455b  /I.D..mf.g....E[
+ 000420  e938 e444 b716 2861 2257 0702 7a47 6ebd  .8.D..(a"W..zGn.
+ 000430  a9b7 d23b 782f 49d9 44c9 a96d 668c 67ee  ...;x/I.D..mf.g.
+ 000440  b197 0b45 5be9 38e4 44b7 1628 6122 5707  ...E[.8.D..(a"W.
+ 000450  02ba 476e bda9 b7d2 3b78 2f49 d944 c9a9  ..Gn....;x/I.D..
+ 000460  6d66 8c67 eeb1 970b 455b e938 e444 b716  mf.g....E[.8.D..
+ 000470  2861 2257 0702 fa47 6ebd a9b7 d23b 782f  (a"W...Gn....;x/
+ 000480  49d9 44c9 a96d 668c 67ee b197 0b45 5be9  I.D..mf.g....E[.
+ 000490  38e4 44b7 1628 6122 5707 033a 476e bda9  8.D..(a"W..:Gn..
+ 0004a0  b7d2 3b78 2f49 d944 c9a9 6d66 8c67 eeb1  ..;x/I.D..mf.g..
+ 0004b0  970b 455b e938 e444 b716 2861 2257 0480  ..E[.8.D..(a"W..
+ 0004c0  dd23 b75e d4db e91d bc17 a4ec a264 d4b6  .#.^.........d..
+ 0004d0  b346 33f7 58cb 85a2 adf4 9c72 225b 8b14  .F3.X......r"[..
+ 0004e0  3005                                     0.
+file 644 /usr/man/man1/zz.1.z as /usr/man/man1/yy.1C.z
+== packed-beside-plain
+host 0: exit=0
+step 1 man: exit=0
+ /usr/man/man1/zz.1
+--- the tree (layer) ---
+file 644 /usr/man/man1/zz.1 as L/usr/man/man1/zz.1 given
+file 644 /usr/man/man1/zz.1.z as L/usr/man/man1/zz.1.z given
+== page-states
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+~new entry\x0d
+step 2 man: exit=0
+~kept page of yy\x0d
+step 3 man: exit=0
+~kept page of zz\x0d
+step 4 man: exit=0
+~kept page of zz\x0d
+host 5: exit=0
+step 6 man: exit=0
+~Reformatting zz.3\x0d
+~entry three\x0d
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+file 644 /usr/man/man1/yy.1C as L/usr/man/man1/yy.1C given
+file 644 /usr/man/man3/zz.3 as L/usr/man/man3/zz.3 given
+== show (wega)
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+~Cannot do ev_\x0d
+~Cannot do ev_\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+~<S>--More--(39%)--[Hit space to continue]<s>\x0d\x0d                                      \x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~<S>--More--(69%)--[Hit space to continue]<s>\x0d                                      \x0d
+\ no newline
+step 2 man: exit=0
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 3 man: exit=0
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         WEGA                          XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 4 man: exit=0
+~/usr/man/man1/xx.1\x0d
+step 5 man: exit=0
+ <23,0>"/tmp/man/xx.1C" 65 lines, 715 characters <C>
+ 
+ 
+~XX(1)<3,30>WEGA<3,60>XX(1)<8,0>1<8,64>1<15,0>XX(1)<15,30>WEGA<15,60>XX(1)<20,0>2<20,64>2\x0d<23,0>"/tmp/man/xx.1C" 65 lines, 715 characters\x0d<23,0>:\{  *20}\x0d:q\x0d
+file 644 k as given
+file 644 kq as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== show (zeus)
+host 0: exit=0
+step 1 man: exit=0
+~Reformatting xx.1\x0d
+~Cannot do ev_\x0d
+~Cannot do ev_\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+~<S>--More--(39%)--[Hit space to continue]<s>\x0d\x0d                                      \x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~<S>--More--(69%)--[Hit space to continue]<s>\x0d                                      \x0d
+\ no newline
+step 2 man: exit=0
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 3 man: exit=0
+~\x0d
+~\x0d
+~\x0d
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~1                                                               1\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~2                                                               2\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~3                                                               3\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~4                                                               4\x0d
+~\x0d
+\ 5 lines more, as the 1 above over and over
+~XX(1)                         Zilog                         XX(1)\x0d
+~\x0d
+~\x0d
+~\x0d
+~\x0d
+~5                                                               5\x0d
+~\x0d
+\ 7 lines more, as the 1 above over and over
+step 4 man: exit=0
+~/usr/man/man1/xx.1\x0d
+step 5 man: exit=0
+ <23,0>"/tmp/man/xx.1C" 65 lines, 715 characters <C>
+ 
+ 
+~XX(1)<3,30>Zilog<3,60>XX(1)<8,0>1<8,64>1<15,0>XX(1)<15,30>Zilog<15,60>XX(1)<20,0>2<20,64>2\x0d<23,0>"/tmp/man/xx.1C" 65 lines, 715 characters\x0d<23,0>:\{  *20}\x0d:q\x0d
+file 644 k as given
+file 644 kq as given
+--- the tree (layer) ---
+file 644 /usr/man/man1/xx.1 as L/usr/man/man1/xx.1 given
+== where
+step 0 man: exit=0
+ /usr/man/man1/ls.1
+== where-search-order
+step 0 man: exit=0
+ /usr/man/man1/chmod.1
+ /usr/man/man2/chmod.2
+== where-section
+step 0 man: exit=0
+ /usr/man/man2/read.2
+== where-section-M
+step 0 man: exit=0
+ /usr/man/manM/mount.M
+== where-two
+step 0 man: exit=0
+ /usr/man/man1/cat.1
+ /usr/man/man1/ls.1

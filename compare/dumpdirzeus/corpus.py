@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'dumpdirzeus'
 ORIG = 'etc/dumpdir'
 PROG = 'dumpdir'
-CANDIDATES = {'wega': 'src/zeus/cmd/dumpdir.sh'}
 SYSTEMS = ('zeus',)	# WEGA has a program of its own under the name
 VERSION = '3.21'
 INSTALLED = True

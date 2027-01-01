@@ -23,7 +23,7 @@ host: printf "second file\n" > f2
 host: touch -d '2020-01-02 03:04:05 UTC' f1 f2
 step: cpio -oc
 stdin: t.in
-expect: output contains ' 70707'
+expect: output contains '070707'
 
 == out_v
 # man: v prints the file names while saving
@@ -476,7 +476,7 @@ stdin: a.cpio
 expect: file a.txt contains 'alpha'
 
 == in_s
-# man: s swaps bytes (names are swapped: Cannot chdir)
+# man: s swaps the bytes of the data, the names stay (issue #219)
 -- a.cpio
 0707070000010000051006440000000000000000010000001360325664500000600000000013a.txt\000alpha
 beta
@@ -945,3 +945,83 @@ step: sh -c 'echo big | cpio -o > /dev/rct0'
 operator: at 'when ready' type '\n'
 host: rm d1
 expect: exit 2
+
+== short-archive
+# an archive that ends within a block of 512 bytes (made by another system) is read to its end (issue #220)
+-- case
+host: echo hello > f; echo f | cpio -oc 2>/dev/null >/dev/null; printf '0707070000010000051006440000000000000000010000001360325664500000200000000006f\000hello\n0707070000010000050000000000000000000000010000000000000000000001300000000000TRAILER!!!\000' > a.cpio; rm f
+step: cpio -icdv
+stdin: a.cpio
+step: cat f
+expect: exit 0
+
+== pipe-big-block
+# -B reads blocks of 5120 bytes from a pipe that hands them on in smaller pieces
+-- case
+host: i=0; while [ $i -lt 900 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '2020-01-02 03:04:05 UTC' big; mkdir d
+step: sh -c "echo big | cpio -oB | (cd d; cpio -idB)"
+host: cmp big d/big && echo same
+expect: file d/big contains 'line 899'
+
+== old-ascii
+# an ASCII header with blanks for its leading zeros, as cpio wrote it before 3.3
+-- case
+host: printf ' 70707     1   123100644     0     3     1     014360325664     2          6f\000hello\n0707070000010000050000000000000000000000010000000000000000000001300000000000TRAILER!!!\000' > a.cpio
+step: cpio -icdmv
+stdin: a.cpio
+step: ls -l f
+step: cat f
+expect: output is 'hello\n'
+
+== ascii-zeros
+# the numbers of an ASCII header have leading zeros (issue #218)
+f
+-- case
+host: echo f > l; touch -d '2020-01-02 03:04:05 UTC' f
+step: sh -c "cpio -oc <l >a.cpio"
+host: head -c 6 a.cpio; echo; tr -d ' ' <a.cpio | cmp - a.cpio && echo no blanks; rm a.cpio
+expect: output contains 'no blanks'
+
+== ascii-round-trip
+# what cpio -oc writes, cpio -ic reads
+f
+-- case
+host: mkdir d; echo hello > g; touch -d '2020-01-02 03:04:05 UTC' g; echo g > l
+step: sh -c "cpio -oc <l | (cd d; cpio -icdm)"
+host: cat d/g
+expect: file d/g contains 'hello'
+
+== hard-links
+# src postml: files with several names: linked again on -i and -p, in a directory that has to be made too
+-- a
+alpha
+-- names
+a
+b
+d/c
+-- case
+host: mkdir d p; ln a b; ln a d/c
+step: sh -c 'cpio -o < names > ar'
+step: sh -c '(cd /tmp; cpio -idv) < ar; ls -l /tmp/a /tmp/b /tmp/d/c | cut -c1-12'
+expect: output contains '-rw-r--r-- 3'
+step: sh -c 'cpio -pdv p < names'
+host: test p/a -ef p/b && test p/a -ef p/d/c && echo linked; rm ar
+expect: output contains 'linked'
+
+== patterns-ranges
+# src gmatch: [..] with a range, ? and no match
+-- a1
+one
+-- b2
+two
+-- c3
+three
+-- names
+a1
+b2
+c3
+-- case
+step: sh -c 'cpio -o < names > ar; rm a1 b2 c3'
+step: sh -c 'cpio -it "[a-b]?" < ar'
+step: sh -c 'cpio -it "[x]?" "?3" "[" "c[3" < ar'
+host: rm ar

@@ -6,7 +6,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../../..
@@ -15,22 +15,16 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvm
-CAS = casvw
-LD = ldvw
+CC = cc
+LD = ld
 CFLAGS = -O
-# nroff, the allocation list of 511 blocks with long offsets (tdef.h); not in CFLAGS: make shipped sets those
+# nroff, the allocation list of 511 blocks with long offsets (tdef.h)
 DEFS = -DNROFF -DBIG=511
 PREFIX = /
 STRIP = strip
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBC = ../../../../../old/lib/libc-v21.a
-# troffv7 (09/09/83) has the library of that time: libc-v9.a (ttyname, mktemp, strcat, strcpy differ)
-LIBC_V9 = ../../../../../old/lib/libc-v9.a
-CRT = ../../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
-# ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+# the libc of the system
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 NOBJS = n1.o n2.o n3.o n4.o n5.o n6.o n7.o n8.o n9.o n10.o ni.o nii.o ntab.o hytab.o suftab.o
 # troff: the shared sources are compiled a second time under the names tn1.c ... (without NROFF and without BIG:
 # the allocation list of TEMP blocks with unsigned offsets)
@@ -41,23 +35,11 @@ HDRS = tdef.h d.h v.h tw.h s.h
 
 all: nroffv7 troffv7
 
-nroffv7: crt0-nroffv7.o $(NOBJS)
-	$(LD) -i -e start -o $@ crt0-nroffv7.o $(NOBJS) $(LIBC)
+nroffv7: $(NOBJS)
+	$(LD) -i -e start -o $@ $(CRT0) $(NOBJS) $(LIBC)
 
-crt0-nroffv7.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh nroffv7 > $@
-
-crt0-nroffv7.o: crt0-nroffv7.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-nroffv7.s; fi
-
-troffv7: crt0-troffv7.o tobjs
-	$(LD) -i -e start -o $@ crt0-troffv7.o $(TOBJS) $(LIBC_V9)
-
-crt0-troffv7.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh troffv7 > $@
-
-crt0-troffv7.o: crt0-troffv7.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-troffv7.s; fi
+troffv7: tobjs
+	$(LD) -i -e start -o $@ $(CRT0) $(TOBJS) $(LIBC)
 
 tobjs: n1.c n2.c n3.c n4.c n5.c n7.c n8.c n9.c ni.c nii.c hytab.c suftab.c t6.c t10.c tab3.c $(HDRS)
 	for f in $(TSHARED) ; do cp $$f.c t$$f.c ; $(CC) $(CFLAGS) $(TDEFS) -c $(INC) t$$f.c || exit 1 ; rm -f t$$f.c ; done
@@ -77,9 +59,9 @@ install: nroffv7 troffv7
 	cp troffv7 $(PREFIX)/usr/bin/troffv7 ; $(STRIP) $(PREFIX)/usr/bin/troffv7 ; chmod 751 $(PREFIX)/usr/bin/troffv7
 
 clean:
-	rm -f nroffv7 troffv7 tobjs crt0-nroffv7.o crt0-troffv7.o hytab.o n1.o n10.o n2.o n3.o n4.o n5.o n6.o n7.o n8.o n9.o ni.o nii.o ntab.o suftab.o t10.o t6.o tab3.o thytab.o tn1.o tn2.o tn3.o tn4.o tn5.o tn7.o tn8.o tn9.o tni.o tnii.o tsuftab.o crt0-nroffv7.s crt0-troffv7.s tn1.c tn2.c tn3.c tn4.c tn5.c tn7.c tn8.c tn9.c tni.c tnii.c thytab.c tsuftab.c
+	rm -f nroffv7 troffv7 tobjs hytab.o n1.o n10.o n2.o n3.o n4.o n5.o n6.o n7.o n8.o n9.o ni.o nii.o ntab.o suftab.o t10.o t6.o tab3.o thytab.o tn1.o tn2.o tn3.o tn4.o tn5.o tn7.o tn8.o tn9.o tni.o tnii.o tsuftab.o tn1.c tn2.c tn3.c tn4.c tn5.c tn7.c tn8.c tn9.c tni.c tnii.c thytab.c tsuftab.c
 
 .PHONY: all install clean
 
-# the library of /lib is not made here (make shipped)
+# the library of /lib is not made here
 /lib/libc.a:

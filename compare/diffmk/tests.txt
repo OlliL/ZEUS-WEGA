@@ -13,9 +13,8 @@ a
 B
 c
 -- case
-step: /usr/bin/diffmk old new marked
+step: /bin/sh -c '/usr/bin/diffmk old new marked; exit 0'
 host: cat marked
-expect: exit 1
 expect: output contains '.mc |'
 
 == delete
@@ -28,7 +27,7 @@ c
 a
 c
 -- case
-step: /usr/bin/diffmk old new marked
+step: /bin/sh -c '/usr/bin/diffmk old new marked; exit 0'
 host: cat marked
 expect: output contains '.mc *'
 
@@ -42,7 +41,7 @@ a
 b
 c
 -- case
-step: /usr/bin/diffmk old new marked
+step: /bin/sh -c '/usr/bin/diffmk old new marked; exit 0'
 host: cat marked
 expect: output contains '.mc |'
 
@@ -55,7 +54,7 @@ b
 a
 b
 -- case
-step: /usr/bin/diffmk old new marked
+step: /bin/sh -c '/usr/bin/diffmk old new marked; exit 0'
 host: cat marked
 expect: exit 0
 

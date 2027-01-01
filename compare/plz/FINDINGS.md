@@ -12,20 +12,20 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x002a | the counters nz and nt are summed into nfiles but never counted (.z and .t files do not print their names when they are the only PLZ/SYS files); five ints, two strings ("nil", "u8000ns") and one list (unused7) are never used; initargs runs before the options, so cpp always gets -P. `addobj(*pp); pp++;`: the increment after the call. |
-| nothing | 0x0448 | an empty function, called before the link. |
+| main | 0x002a | five ints, two strings and one list of the original were never used and are gone; the lists take 99 entries each (issue #456). |
+| nothing | 0x0448 | an empty function of the original, called before the link; gone. |
 | suffix | 0x057e | an unused register variable (s: r12 stays free) and an unused int (x) give the frame of the original; `up = isup(*p); return(up ? 'P' : 'p')`. A name without a dot is taken as PLZ/SYS (upper = 1). |
 | dopfiles | 0x0660 | `err = cpp(f, c); if (err)` (the value tested from its frame word). |
-| doload | 0x09a2 | `*(v + n + 1)` for the address n*2+2 of the original (v[n + 1] gives (n+1)*2); `fprintf("%s: too many object files\n")` without the file (a bug of the original). |
+| doload | 0x09a2 | the original wrote its message for too many files without a stream (issue #456); the lists are checked in addarg now. |
 | addobj | 0x0e58 | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | run | 0x0f0a | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
-| libname | 0x104a | error("too many libraries\n"): error adds a second newline. |
+| libname | 0x104a | the original built the names in one buffer of 128 bytes, checked behind the end; now one malloc each (issue #456). |
 | newsuf | 0x10cc | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | zname | 0x1108 | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
-| mv | 0x1162 | fprintf without stderr (the format as the FILE); never called. |
-| rm | 0x11cc | fprintf without stderr (the format as the FILE). |
+| mv | 0x1162 | never called in the original; gone. |
+| rm | 0x11cc | the original wrote its message without a stream (issue #456). |
 | addsuf | 0x120c | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
-| salloc | 0x1250 | done() without its argument (the exit status is what r7 holds). |
+| salloc | 0x1250 | the original took 256 bytes at a time with sbrk, which malloc of stdio took too; now malloc (issue #456). |
 
 ## Not reached by the corpus
 

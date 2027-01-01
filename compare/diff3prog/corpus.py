@@ -1,6 +1,5 @@
-"""Corpus of diff3prog (host/recon/corpusrun.py): the original /usr/lib/diff3prog against the build (src/common/cmd/diff3prog.c:
-System III's, ccv0, oldv7 stdio.h, libc-v1), on the cases of compare/diff3prog/tests.txt (host/recon/casefile.py). main ends
-without exit: the exit status is not compared."""
+"""Corpus of diff3prog (host/recon/corpusrun.py): /usr/lib/diff3prog (src/common/cmd/diff3prog.c:
+System III's, oldv7 stdio.h), on the cases of compare/diff3prog/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 
@@ -11,10 +10,8 @@ import casefile  # noqa: E402
 NAME = 'diff3prog'
 ORIG = 'usr/lib/diff3prog'
 PROG = 'diff3prog'
-CANDIDATES = {'wega': 'src/common/cmd/diff3prog'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

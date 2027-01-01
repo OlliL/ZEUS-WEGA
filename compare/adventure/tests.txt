@@ -441,7 +441,7 @@ stdin: in
 host: rm -f sv
 
 == other
-# src: the saved game executes lib/adventure itself, without the set-user-id of adventure: mode 704, not for user 5 (exit status: that of write)
+# src: the saved game executes adventure, which may start lib/adventure for every user (issue #704)
 -- in
 no
 in
@@ -546,3 +546,16 @@ signal: INT at 'down a gully.'
 operator: type '\n'
 operator: at 'quit now' type 'y\n'
 expect: output contains 'You scored'
+
+== input-ends
+# src rdchar: the game ends with its input: in a question, in a command (issue #704)
+-- in
+no
+in
+-- case
+machine: time 600000200
+step: adventure
+stdin: /dev/null
+step: adventure
+stdin: in
+expect: exit 0

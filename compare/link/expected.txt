@@ -1,0 +1,67 @@
+== dir-not-root
+step 0 link: exit=126
+ -- stderr
+ z8k-emu: /etc/link: Permission denied
+d 755 d
+file 644 d/f as given
+== directory
+step 0 link: exit=0
+step 1 sh: exit=0
+ drwxr-xr-x 3
+ drwxr-xr-x 3
+step 2 sh: exit=0
+ same i-node
+step 3 cat: exit=0
+ text
+d 755 d
+d 755 d2 = d
+file 644 d/f as given
+== exists
+step 0 link: exit=2
+file 644 a as given
+file 644 b as given
+== file
+step 0 link: exit=0
+file 644 a links=2 as given
+file 644 b links=2 as a given
+== into-directory
+step 0 link: exit=0
+d 755 d
+file 644 a links=2 as given
+file 644 d/a2 links=2 as a given
+file 644 d/keep as given
+== missing
+step 0 link: exit=2
+== no-directory
+step 0 link: exit=2
+file 644 a as given
+== no-write
+host 0: exit=0
+step 1 link: exit=126
+ -- stderr
+ z8k-emu: /etc/link: Permission denied
+host 2: exit=0
+d 755 ro
+file 644 a as given
+file 644 ro/keep as given
+== root
+step 0 link: exit=0
+file 644 a links=2 as given
+file 644 b links=2 as a given
+== same-name
+step 0 link: exit=2
+file 644 a as given
+== usage-none
+step 0 link: exit=1
+ -- stderr
+ Usage: /etc/link from to
+== usage-one
+step 0 link: exit=1
+ -- stderr
+ Usage: /etc/link from to
+file 644 a as given
+== usage-three
+step 0 link: exit=1
+ -- stderr
+ Usage: /etc/link from to
+file 644 a as given

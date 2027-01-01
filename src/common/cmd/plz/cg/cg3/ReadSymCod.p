@@ -222,7 +222,6 @@ GLOBAL
     DO
       op := gettb
       size := gettb
-      IF curproc > %FF THEN fatal(255) FI
       IF op = %33 ANDIF regsused[curproc] = 0 THEN
         o := readopnd(op)
         o := readopnd(op)

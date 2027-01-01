@@ -54,7 +54,7 @@
    "size_orig": 324,
    "status": "exact",
    "kind": "proven",
-   "note": "The question has no end when the input ends (issue #680).",
+   "note": "The question has no end when the input ends (issue #680). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]

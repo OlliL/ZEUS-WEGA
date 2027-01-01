@@ -77,7 +77,7 @@ char **argv;
 	char *s0,*s1;
 	FILE *dopen();
 	status = 0;
-	if(*argv[1]=='-') {
+	if(argc>1 && argv[1][0]=='-' && argv[1][1]!=0) {
 		argc--;
 		argv++;
 		while(*++argv[0])

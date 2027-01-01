@@ -21,11 +21,11 @@
 
 The format (src/common/head/sys/filsys.h, ino.h, dir.h, param.h; read from the WEGA 3.1 disks with mame/tools/wegafs.py):
 - Blocks of 512 bytes (BSIZE); numbers are big-endian (Z8000); the file system starts at block 0 of the image.
-- Block 0: the boot block. Block 1: the super block: s_isize (2) the blocks of the i-list, s_fsize (4) the blocks of
+- Block 0: the boot block. Block 1: the super block: s_isize (2) the first block behind the i-list, s_fsize (4) the blocks of
   the file system, s_nfree (2) and s_free[50] (4 each) the free blocks at hand, s_ninode (2) and s_inode[100] (2 each)
   the free i-nodes at hand, s_flock, s_ilock, s_fmod, s_ronly (1 each), s_time (4), s_tfree (4), s_tinode (2), s_m,
   s_n (2 each), s_fname[6], s_fpack[6].
-- Blocks 2 .. s_isize+1: the i-nodes, 64 bytes each, numbered from 1 (the root directory is i-node 2): di_mode (2),
+- Blocks 2 .. s_isize-1: the i-nodes, 64 bytes each, numbered from 1 (the root directory is i-node 2): di_mode (2),
   di_nlink (2), di_uid (2), di_gid (2), di_size (4), di_addr (40: 13 block numbers of 3 bytes, 10 direct, one single,
   double and triple indirect), di_atime, di_mtime, di_ctime (4 each). A device file has its device number in the first
   address.
@@ -312,7 +312,7 @@ def format_fs(path, nblocks, t, m=1, n=72):
         put_be(sb, 8 + 4 * nfree, 4, b)
         put_be(sb, 6, 2, nfree + 1)
 
-    def alloc():	# WEGA's mkfs does not count the block it takes (s_tfree one too high: measured)
+    def alloc():	# the block is not taken off s_tfree, which is one too high (the mkfs of WEGA 3.1; that of the tree counts it)
         nfree = be(sb, 6, 2) - 1
         b = be(sb, 8 + 4 * nfree, 4)
         if nfree <= 0:

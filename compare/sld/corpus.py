@@ -1,50 +1,44 @@
 """Corpus of sld (host/recon/corpusrun.py): the fixed and random command lines of fixtures.py (SOPTS: every option with its errors) on the segmented test objects
 (made once by the original scc and cas; with the kernel objects of usr/sys when the tree has them); the original against the
 shipped build and the host build. The settings of the reconstruction tools stay in progcfg.py."""
-import glob
 import importlib.util
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_s = importlib.util.spec_from_file_location('ld_corpus', os.path.join(HERE, '..', 'ld', 'corpus.py'))
-_ld = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(_ld)
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+import casefile  # noqa: E402
+
+_s = importlib.util.spec_from_file_location('fixtures_sld', os.path.join(HERE, 'fixtures.py'))
+fx = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(fx)
 
 NAME = 'sld'
 ORIG = 'bin/sld'
 PROG = 'sld'
-CANDIDATES = {'wega': 'src/common/cmd/sld/sld', 'host': 'host/ld/sld'}
+CANDIDATES = {'host': 'host/ld/sld'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
-NATIVE_NA = ['u*']	# what the original leaves undefined (fixtures.py SUNDEF)
 VERSION = '3.21'
-INPUT_FILES = ['lib/slibc.a']	# what the cases work on: the original's on both sides
-ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a']
-PREP_FILES = ['bin/scc', 'bin/cas', 'lib/cpp', 'lib/scparse', 'lib/scodgen', 'lib/spopt', 'usr/include', 'usr/sys']
 
-
-def prepare(src, work):
-    return _ld.made_in(work, [(_ld.fixtures('sld'), 'setup_seg')], 'sbase')
-
-
-def sources():
-    return sorted(glob.glob(os.path.join(HERE, '..', 'ld', 'test', '*'))) + [os.path.join(HERE, 'fixtures.py')]
+LIBS = {'lib/scrt0.o': 'seg/crt0.o', 'lib/slibc.a': 'seg/slibc.a', 'lib/slibm.a': 'trees/binutils/a/slibm.a'}	# the libraries and the start-up file of the case, not those of the system
+PRE, POST = 'host: chmod 444 ro; mv lib $Z8K_OVERLAY/lib\n', 'host: rm -r $Z8K_OVERLAY/lib\n'
+PREP = casefile.Tree('trees/sld', LIBS)
 
 
 def generate(g):
-    fx = _ld.fixtures('sld')
-    kernel = os.path.isdir(os.path.join(fx.ROOT, 'usr', 'sys'))
-    lines = [l for l in fx.SFIXED if kernel or not l.startswith('-Ns -o wega')]
+    lines = list(fx.SFIXED)
     nfixed = len(lines)
     lines += [' '.join(a) for a in fx.rnd_seg(50, 1)]
     for i, l in enumerate(lines):
         text = 'step: sld %s\n' % l
         if i == 0:
             text += 'expect: exit 0\nexpect: file t contains _main\n'
-        yield g.case(None, prepare, text, name='%s%03d' % ('f' if i < nfixed else 'r', i), sources=sources(),
-                     prep_files=PREP_FILES)
+        yield g.case(None, PREP, PRE + text + POST, name='%s%03d' % ('f' if i < nfixed else 'r', i), sources=[])
     for i in range(0, len(fx.SOPTS), 6):	# six command lines a case, the output of each under a name of its own
         text = ''.join('step: sld %s\nhost: test ! -f t || mv t t%d; test ! -f a.out || mv a.out a.out%d\n' % (l, k, k) for k, l in enumerate(fx.SOPTS[i:i + 6]))
-        yield g.case(None, prepare, text, name='o%03d' % (i // 6), sources=sources(), prep_files=PREP_FILES)
+        yield g.case(None, PREP, PRE + text + POST, name='o%03d' % (i // 6), sources=[])
     for k, l in enumerate(fx.SUNDEF):
-        yield g.case(None, prepare, 'step: sld %s\nhost: test ! -f t || wc -c < t; test ! -f t || head -c 24 t | od -b; rm -f t\n' % l, name='u%03d' % k,
-                     sources=sources(), prep_files=PREP_FILES)
+        yield g.case(None, PREP, PRE + 'step: sld %s\nhost: test ! -f t || wc -c < t; test ! -f t || head -c 24 t | od -b; rm -f t\n' % l + POST, name='u%03d' % k,
+                     sources=[])
+    for i, l in enumerate(fx.SMORE):
+        yield g.case(None, PREP, PRE + 'step: sld %s\n' % l + POST, name='m%03d' % i, sources=[])

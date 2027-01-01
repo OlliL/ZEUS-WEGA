@@ -1,0 +1,155 @@
+== changed-page
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/makewhatis: exit=0
+host 3: exit=0
+ cat (1)                 - a changed text
+host 4: exit=0
+--- the tree (layer) ---
+file 664 /usr/lib/whatis
+ .TH SIN 3M              sin, cos - trigonometric functions
+ abs (3)                 - integer absolute value
+ ascii (7)               - map of ASCII character set
+ averyveryverylongname, another (1)  - a name that is wider than the column
+ bj (6)                  - the game of black jack
+ cat (1)                 - a changed text
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ hier (7)                - file system hierarchy
+ ls (1)                  - list the contents of a directory
+ read (2)                - read from file
+ star (1)                - another kind of dash
+ true, false (1)         - provide truth values
+ tty (4)                 - general terminal interface
+== empty-section
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/makewhatis: exit=0
+host 3: exit=0
+ 13
+host 4: exit=0
+--- the tree (layer) ---
+file 664 /usr/lib/whatis
+ .TH SIN 3M              sin, cos - trigonometric functions
+ abs (3)                 - integer absolute value
+ averyveryverylongname, another (1)  - a name that is wider than the column
+ bj (6)                  - the game of black jack
+ cat (1)                 - concatenate and print
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ ls (1)                  - list the contents of a directory
+ read (2)                - read from file
+ star (1)                - another kind of dash
+ true, false (1)         - provide truth values
+ tty (4)                 - general terminal interface
+== removed-page
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/makewhatis: exit=0
+host 3: exit=0
+ 0
+ 14
+host 4: exit=0
+--- the tree (layer) ---
+file 664 /usr/lib/whatis
+ .TH SIN 3M              sin, cos - trigonometric functions
+ abs (3)                 - integer absolute value
+ ascii (7)               - map of ASCII character set
+ averyveryverylongname, another (1)  - a name that is wider than the column
+ bj (6)                  - the game of black jack
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ hier (7)                - file system hierarchy
+ ls (1)                  - list the contents of a directory
+ read (2)                - read from file
+ star (1)                - another kind of dash
+ true, false (1)         - provide truth values
+ tty (4)                 - general terminal interface
+== section-letter
+host 0: exit=0
+step 1 /etc/makewhatis: exit=0
+host 2: exit=0
+ 1
+ 6
+host 3: exit=0
+--- the tree (layer) ---
+file 664 /usr/lib/whatis
+ .TH SIN 3M              sin, cos - trigonometric functions
+ abs (3)                 - integer absolute value
+ ascii (7)               - map of ASCII character set
+ averyveryverylongname, another (1)  - a name that is wider than the column
+ bj (6)                  - the game of black jack
+ cat (1)                 - concatenate and print
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ hier (7)                - file system hierarchy
+ ls (1)                  - list the contents of a directory
+ read (2)                - read from file
+ star (1)                - another kind of dash
+ true, false (1)         - provide truth values
+ tty (4)                 - general terminal interface
+== temporary-files
+host 0: exit=0
+step 1 /etc/makewhatis: exit=0
+host 2: exit=0
+ 0
+ 0
+host 3: exit=0
+--- the tree (layer) ---
+file 664 /usr/lib/whatis
+ .TH SIN 3M              sin, cos - trigonometric functions
+ abs (3)                 - integer absolute value
+ ascii (7)               - map of ASCII character set
+ averyveryverylongname, another (1)  - a name that is wider than the column
+ bj (6)                  - the game of black jack
+ cat (1)                 - concatenate and print
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ hier (7)                - file system hierarchy
+ ls (1)                  - list the contents of a directory
+ read (2)                - read from file
+ star (1)                - another kind of dash
+ true, false (1)         - provide truth values
+ tty (4)                 - general terminal interface
+== user
+host 0: exit=0
+step 1 /etc/makewhatis: exit=1
+ -- stderr
+ /etc/makewhatis: /etc/makewhatis: cannot execute
+host 2: exit=0
+--- the tree (layer) ---
+file 644 /usr/lib/whatis as /usr/lib/whatis
+== whatis
+host 0: exit=0
+step 1 /etc/makewhatis: exit=0
+host 2: exit=0
+ cat (1)                 - concatenate and print
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ sorted
+ 15
+ -rw-rw-r--
+host 3: exit=0
+--- the tree (layer) ---
+file 664 /usr/lib/whatis
+ .TH SIN 3M              sin, cos - trigonometric functions
+ abs (3)                 - integer absolute value
+ ascii (7)               - map of ASCII character set
+ averyveryverylongname, another (1)  - a name that is wider than the column
+ bj (6)                  - the game of black jack
+ cat (1)                 - concatenate and print
+ dc (1)                  - desk calculator
+ dump (5)                - incremental dump format
+ dump (M)                - incremental file system dump
+ hier (7)                - file system hierarchy
+ ls (1)                  - list the contents of a directory
+ read (2)                - read from file
+ star (1)                - another kind of dash
+ true, false (1)         - provide truth values
+ tty (4)                 - general terminal interface

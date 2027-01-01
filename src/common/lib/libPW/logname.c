@@ -1,5 +1,7 @@
 char *
 logname()
 {
-	return((char *)getenv("LOGNAME"));
+	char *getenv();
+
+	return(getenv("LOGNAME"));
 }

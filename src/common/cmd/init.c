@@ -113,9 +113,12 @@ char **argv;
 			rdstate = 0;
 			readttys();
 			if(state == '2' && lstate == '1') {
-				kill(-itab[lookid("co")].in_proc, SIGTERM);
-				sleep(1);
-				kill(-itab[lookid("co")].in_proc, SIGKILL);
+				i = itab[lookid("co")].in_proc;
+				if(i > NOPROC) {
+					kill(-i, SIGTERM);
+					sleep(1);
+					kill(-i, SIGKILL);
+				}
 			}
 			statecnt[state-'0']++;
 			runrc();
@@ -200,8 +203,12 @@ waitttys()
 	int pnum;
 	int deadind;
 
-	while(((pnum=wait(&status))==-1) && (rdstate==0) && (xstate==0))
+	while(((pnum=wait(&status))==-1) && (rdstate==0) && (xstate==0)) {
 		err(2, "no processes running", "");
+		/* the state changes and the shell of err still runs: no wait for it */
+		if((rdstate!=0) || (xstate!=0))
+			break;
+	}
 
 	deadind=lookproc(pnum);
 	if(deadind!=NOIND)

@@ -1,0 +1,468 @@
+== d-removed (wega)
+step 0 uulog: exit=0
+ -d option removed
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== d-removed (zeus)
+step 0 uulog: exit=0
+ -d option removed
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== debug (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ -- stderr
+ START
+ file-.
+ file-..
+ file-remotelines
+ file-LOG.00100.0
+ copy file LOG.00100.0
+ file-uucppublic
+ file-LOGFILE
+ file-LCK.LOG
+ file-LOGx
+ file-LOG.00102.0
+ copy file LOG.00102.0
+ u s root other  root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ u s hans other  hans other (1/5-5:41-101) DONE (WORK HERE)
+ u s hans third  hans third (1/5-5:42-101) DONE (WORK HERE)
+ u s root third  root third (1/5-5:43-102) x (y)
+step 2 sh: exit=0
+ unknown flag -z
+ -d option removed
+step 3 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== debug (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ -- stderr
+ START
+ file-.
+ file-..
+ file-remotelines
+ file-LOG.00100.0
+ copy file LOG.00100.0
+ file-uucppublic
+ file-LOGFILE
+ file-LCK.LOG
+ file-LOGx
+ file-LOG.00102.0
+ copy file LOG.00102.0
+ u s root other  root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ u s hans other  hans other (1/5-5:41-101) DONE (WORK HERE)
+ u s hans third  hans third (1/5-5:42-101) DONE (WORK HERE)
+ u s root third  root third (1/5-5:43-102) x (y)
+step 2 sh: exit=0
+ unknown flag -z
+ -d option removed
+step 3 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== gather (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+step 3 sh: exit=0
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+step 4 sh: exit=0
+ root third (1/5-5:43-102) x (y)
+step 5 sh: exit=0
+step 6 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== gather (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+step 3 sh: exit=0
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+step 4 sh: exit=0
+ root third (1/5-5:43-102) x (y)
+step 5 sh: exit=0
+step 6 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== locked (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+ LCK.LOG
+ LOG.00100.0
+ LOG.00102.0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LCK.LOG
+ == LOG.00100.0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ == LOG.00102.0
+ root third (1/5-5:43-102) x (y)
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/LCK.LOG empty
+file 644 /usr/spool/uucp/LOG.00100.0 as L/usr/spool/uucp/LOG.00100.0 given
+file 644 /usr/spool/uucp/LOG.00102.0 as L/usr/spool/uucp/LOG.00102.0 given
+file 644 /usr/spool/uucp/LOGFILE as L/usr/spool/uucp/LOGFILE given
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== locked (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+ LCK.LOG
+ LOG.00100.0
+ LOG.00102.0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LCK.LOG
+ == LOG.00100.0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ == LOG.00102.0
+ root third (1/5-5:43-102) x (y)
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/LCK.LOG empty
+file 644 /usr/spool/uucp/LOG.00100.0 as L/usr/spool/uucp/LOG.00100.0 given
+file 644 /usr/spool/uucp/LOG.00102.0 as L/usr/spool/uucp/LOG.00102.0 given
+file 644 /usr/spool/uucp/LOGFILE as L/usr/spool/uucp/LOGFILE given
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== no-log (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ a b
+step 3 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+ a b
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE as L/usr/spool/uucp/LOG.1 given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== no-log (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ a b
+step 3 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+ a b
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE as L/usr/spool/uucp/LOG.1 given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== not-writable (wega)
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+host 4: exit=0
+step 5 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== not-writable (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+host 4: exit=0
+step 5 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== old-lock (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+step 3 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== old-lock (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=0
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+step 3 sh: exit=0
+ LOGFILE
+ LOGx
+ remotelines
+ uucppublic
+ == LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+ == LOGx
+ not this
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-5:40-100) QUE'D (C.otherA0001)
+ hans other (1/5-5:41-101) DONE (WORK HERE)
+ hans third (1/5-5:42-101) DONE (WORK HERE)
+ root third (1/5-5:43-102) x (y)
+file 644 /usr/spool/uucp/LOGx as L/usr/spool/uucp/LOGx given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== s-only (wega)
+step 0 uulog: exit=0
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== s-only (zeus)
+step 0 uulog: exit=0
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== unknown (wega)
+step 0 uulog: exit=0
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== unknown (zeus)
+step 0 uulog: exit=0
+--- the tree (layer) ---
+file 666 /usr/spool/uucp/LOGFILE empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200

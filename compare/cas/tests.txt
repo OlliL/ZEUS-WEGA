@@ -9162,7 +9162,7 @@ step: cas -u -o a.o a.s
 step: cas -u -l -o b.o a.s
 
 == addr-list
-# parser.y, alist: .addr takes two expressions; a third replaces the second in the list, whose node stays allocated (issue #600)
+# parser.y, alist: .addr takes a list of any length (issue #600)
 -- a.s
 	.addr 1
 	.addr 1, 2
@@ -9178,3 +9178,446 @@ lab:	.addr lab, ext
 step: cas -u -o a.o a.s
 step: cas -u -o b.o b.s
 step: cas -u -o c.o c.s
+
+== odd-length
+# ofile.c: the object file is put together word by word: a single odd byte at its end is left out (the host copied it until 300)
+-- a.s
+	.code
+	.byte 1
+-- b.s
+	.code
+	.odd
+-- c.s
+	.code
+	.byte 1, 2, 3
+	.data
+	.byte 7
+-- case
+step: cas -u -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+
+== lists
+# lists, repeat counts, empty strings, .comm with several names, .stabl, .= (issues #498, #600)
+-- a.s
+	.byte 1, "", 2, "ab\n\%4", "c\"
+	.byte ""
+	.addr 1, 2, 3, 4(2), 5
+	.comm 10, aa, bb, cc
+	.word 4000(0)
+. = . + 4
+. = 8100
+dd:	.stabl 5
+	.word ee - dd
+	jpr ee
+	.blkb 300
+ee:	jpr dd
+{
+}
+-- case
+step: cas -u -l -o a.o a.s
+
+== errors-33
+# what used to be accepted or to overwrite memory: messages, and no object file (issues #58, #60, #63, #200)
+-- a.s
+	.word lab(2)
+	.word 1
+}
+. = 1
+	.stabl x
+	ld r1,#%
+	nop $
+	nop
+	.word <<
+	jpr eq
+	callr eq,x
+	jr z
+z:	.blkw 40000
+-- b.s
+	.comm 5,x1,6
+	.word 1
+-- c.s
+	jpr eq
+-- d.s
+}
+-- e.s
+	.word 1
+. = 1
+-- f.s
+	.blkl 30000
+-- case
+step: cas -u -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+step: cas -u -o d.o d.s
+step: cas -u -o e.o e.s
+step: cas -u -o f.o f.s
+
+== long-tokens
+# a string of 500 characters, a name of 126; one more than allowed is an error (issue #61)
+-- a.s
+	.byte "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:	nop
+	.word 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+-- b.s
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:	nop
+-- c.s
+	.byte "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+	nop
+-- case
+step: cas -u -l -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+
+== jpr-areas
+# jpr and callr to another section or subsection are long; djnz and ldr there are errors
+-- a.s
+	.psec one
+	nop
+back:	nop
+	.blkb 200
+	jpr back
+	.code
+	nop
+	.data
+	.word 5
+	.psec two
+	.code
+t2:	nop
+	.psec one
+	.code
+	jpr t2
+	callr t2
+	callr back
+-- b.s
+lab:	nop
+	.code
+	djnz r1,lab
+-- c.s
+	.code
+_main::	nop
+	jpr far
+here:	.word .
+	.word here
+	.blkb 600
+far:	nop
+	.word .
+	.word far
+	.data
+	.word 7
+d1:	.word .
+	.word d1
+	.code
+y := d1
+	.word y
+	.word d1
+-- d.s
+	.word 1,2,3
+lab:	.word 4
+x := lab - 2
+y := lab + 2
+	.word x, y, lab-2
+-- case
+step: cas -l -o a.o a.s
+step: cas -o b.o b.s
+step: cas -l -o c.o c.s
+step: cas -l -o d.o d.s
+
+== jpr-limit
+# jpr at the greatest distance of jr, forward and back, and one word more (issue #52)
+-- a.s
+	.code
+	jpr m
+	.blkb 254
+m:	nop
+-- b.s
+	.code
+	jpr m
+	.blkb 256
+m:	nop
+-- c.s
+	.code
+m:	nop
+	.blkb 250
+	jpr m
+-- d.s
+	.code
+m:	nop
+	.blkb 252
+	jpr m
+-- e.s
+	.code
+m:	nop
+	.blkb 254
+	jpr m
+-- case
+step: cas -l -o a.o a.s
+step: cas -l -o b.o b.s
+step: cas -l -o c.o c.s
+step: cas -l -o d.o d.s
+step: cas -l -o e.o e.s
+
+== jpr-many
+# 200 jpr of which some become long only because others do (issue #53)
+-- a.s
+l:
+	jpr ne,l
+m20:	inc r1
+	jpr eq,m0
+	jpr l
+	jpr eq,m0
+	jpr ne,l
+m21:	inc r1
+	jpr eq,m1
+	jpr l
+	jpr eq,m1
+	jpr ne,l
+m22:	inc r1
+	jpr eq,m2
+	jpr l
+	jpr eq,m2
+	jpr ne,l
+m23:	inc r1
+	jpr eq,m3
+	jpr l
+	jpr eq,m3
+	jpr ne,l
+m24:	inc r1
+	jpr eq,m4
+	jpr l
+	jpr eq,m4
+	jpr ne,l
+m25:	inc r1
+	jpr eq,m5
+	jpr l
+	jpr eq,m5
+	jpr ne,l
+m26:	inc r1
+	jpr eq,m6
+	jpr l
+	jpr eq,m6
+	jpr ne,l
+m27:	inc r1
+	jpr eq,m7
+	jpr l
+	jpr eq,m7
+	jpr ne,l
+m28:	inc r1
+	jpr eq,m8
+	jpr l
+	jpr eq,m8
+	jpr ne,l
+m29:	inc r1
+	jpr eq,m9
+	jpr l
+	jpr eq,m9
+	jpr ne,l
+m30:	inc r1
+	jpr eq,m10
+	jpr l
+	jpr eq,m10
+	jpr ne,l
+m31:	inc r1
+	jpr eq,m11
+	jpr l
+	jpr eq,m11
+	jpr ne,l
+m32:	inc r1
+	jpr eq,m12
+	jpr l
+	jpr eq,m12
+	jpr ne,l
+m33:	inc r1
+	jpr eq,m13
+	jpr l
+	jpr eq,m13
+	jpr ne,l
+m34:	inc r1
+	jpr eq,m14
+	jpr l
+	jpr eq,m14
+	jpr ne,l
+m35:	inc r1
+	jpr eq,m15
+	jpr l
+	jpr eq,m15
+	jpr ne,l
+m36:	inc r1
+	jpr eq,m16
+	jpr l
+	jpr eq,m16
+	jpr ne,l
+m37:	inc r1
+	jpr eq,m17
+	jpr l
+	jpr eq,m17
+	jpr ne,l
+m38:	inc r1
+	jpr eq,m18
+	jpr l
+	jpr eq,m18
+	jpr ne,l
+m39:	inc r1
+	jpr eq,m19
+	jpr l
+	jpr eq,m19
+	jpr ne,l
+m40:	inc r1
+	jpr eq,m20
+	jpr l
+	jpr eq,m20
+	jpr ne,l
+m41:	inc r1
+	jpr eq,m21
+	jpr l
+	jpr eq,m21
+	jpr ne,l
+m42:	inc r1
+	jpr eq,m22
+	jpr l
+	jpr eq,m22
+	jpr ne,l
+m43:	inc r1
+	jpr eq,m23
+	jpr l
+	jpr eq,m23
+	jpr ne,l
+m44:	inc r1
+	jpr eq,m24
+	jpr l
+	jpr eq,m24
+	jpr ne,l
+m45:	inc r1
+	jpr eq,m25
+	jpr l
+	jpr eq,m25
+	jpr ne,l
+m46:	inc r1
+	jpr eq,m26
+	jpr l
+	jpr eq,m26
+	jpr ne,l
+m47:	inc r1
+	jpr eq,m27
+	jpr l
+	jpr eq,m27
+	jpr ne,l
+m48:	inc r1
+	jpr eq,m28
+	jpr l
+	jpr eq,m28
+	jpr ne,l
+m49:	inc r1
+	jpr eq,m29
+	jpr l
+	jpr eq,m29
+	jpr l
+	jpr eq,m30
+	jpr l
+	jpr eq,m30
+	jpr l
+	jpr eq,m31
+	jpr l
+	jpr eq,m31
+	jpr l
+	jpr eq,m32
+	jpr l
+	jpr eq,m32
+	jpr l
+	jpr eq,m33
+	jpr l
+	jpr eq,m33
+	jpr l
+	jpr eq,m34
+	jpr l
+	jpr eq,m34
+	jpr l
+	jpr eq,m35
+	jpr l
+	jpr eq,m35
+	jpr l
+	jpr eq,m36
+	jpr l
+	jpr eq,m36
+	jpr l
+	jpr eq,m37
+	jpr l
+	jpr eq,m37
+	jpr l
+	jpr eq,m38
+	jpr l
+	jpr eq,m38
+	jpr l
+	jpr eq,m39
+	jpr l
+	jpr eq,m39
+	jpr l
+	jpr eq,m40
+	jpr l
+	jpr eq,m40
+	jpr l
+	jpr eq,m41
+	jpr l
+	jpr eq,m41
+	jpr l
+	jpr eq,m42
+	jpr l
+	jpr eq,m42
+	jpr l
+	jpr eq,m43
+	jpr l
+	jpr eq,m43
+	jpr l
+	jpr eq,m44
+	jpr l
+	jpr eq,m44
+	jpr l
+	jpr eq,m45
+	jpr l
+	jpr eq,m45
+	jpr l
+	jpr eq,m46
+	jpr l
+	jpr eq,m46
+	jpr l
+	jpr eq,m47
+	jpr l
+	jpr eq,m47
+	jpr l
+	jpr eq,m48
+	jpr l
+	jpr eq,m48
+	jpr l
+	jpr eq,m49
+	jpr l
+	jpr eq,m49
+m0:
+m1:
+m2:
+m3:
+m4:
+m5:
+m6:
+m7:
+m8:
+m9:
+m10:
+m11:
+m12:
+m13:
+m14:
+m15:
+m16:
+m17:
+m18:
+m19:
+	nop
+-- case
+step: cas -l -o a.o a.s
+
+== option-o
+# -o without a name (issue #62)
+-- a.s
+	nop
+-- case
+step: cas a.s -o

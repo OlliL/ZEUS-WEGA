@@ -1,0 +1,18 @@
+r_19.c	popt	-d o.s p.s	differs exit 0 0: stderr
+r_19.c	popt	-d -l o.s p.s	differs exit 0 0: stderr
+r_19.c	popt	+ -d -l o.s p.s	differs exit 0 0: stderr
+r_19.c	spopt	-d o.s p.s	differs exit 0 0: stderr
+r_19.c	spopt	-d -l o.s p.s	differs exit 0 0: stderr
+r_19.c	spopt	+ -d -l o.s p.s	differs exit 0 0: stderr
+r_30.c	popt	-d o.s p.s	differs exit 0 0: stderr
+r_30.c	popt	-d -l o.s p.s	differs exit 0 0: stderr
+r_30.c	popt	+ -d -l o.s p.s	differs exit 0 0: stderr
+r_30.c	spopt	-d o.s p.s	differs exit 0 0: stderr
+r_30.c	spopt	-d -l o.s p.s	differs exit 0 0: stderr
+r_30.c	spopt	+ -d -l o.s p.s	differs exit 0 0: stderr
+r_37.c	popt	-d o.s p.s	differs exit 0 0: stderr
+r_37.c	popt	-d -l o.s p.s	differs exit 0 0: stderr
+r_37.c	popt	+ -d -l o.s p.s	differs exit 0 0: stderr
+r_37.c	spopt	-d o.s p.s	differs exit 0 0: stderr
+r_37.c	spopt	-d -l o.s p.s	differs exit 0 0: stderr
+r_37.c	spopt	+ -d -l o.s p.s	differs exit 0 0: stderr

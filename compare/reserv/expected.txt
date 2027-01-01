@@ -1,0 +1,456 @@
+== bad-key (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 reserv: exit=0
+ reserv: Bad key character x
+ reserv: Tape drive 0 is free.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== busy (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/chown: exit=0
+step 6 /bin/chmod: exit=0
+step 7 sh: exit=0
+  status 1
+file 644 out
+ reserv: bin is using tape drive 0.
+file 644 st
+  status 1
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== busy-number (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/chown: exit=0
+step 6 /bin/chmod: exit=0
+step 7 reserv: exit=1
+ reserv: guest is using tape drive 1.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct1
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== f-and-q (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 reserv: exit=1
+ reserv: Use only one of '-r' '-f' or '-q' options.  More than one has been specified
+== free-free (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 reserv: exit=1
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== hangup (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 sh: exit=0
+step 8 sh: exit=0
+ b--------- 1 bin      system    1,  4 /dev/ct0
+ c--------- 1 bin      system    1,132 /dev/nrct0
+ c--------- 4 bin      system    1,  4 /dev/rct0
+file 644 out
+ reserv: Tape drive 0 is now reserved for zeus
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  5696 0000 0000 0000 0000 0000 0000       V.............
+== interval-0 (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 /bin/sleep: exit=0
+step 8 sh: exit=0
+ b--------- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 zeus     system    9,192 /dev/mt0
+ c--------- 1 bin      system    1,132 /dev/nrct0
+ c--------- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw-rw-rw- 1 zeus     system    3,192 /dev/rmt0
+file 644 out
+ reserv: Tape drive 0 is now reserved for zeus
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  5696 0000 0000 0000 0000 0000 0000       V.............
+== interval-none (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 reserv: exit=0
+file 644 out
+ reserv: No interval has been specified, 5 minutes will be used.
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== mag (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/chmod: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ brw------- 1 zeus     system    9,192 /dev/mt0
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw------- 1 zeus     system    3,192 /dev/rmt0
+step 8 reserv: exit=1
+ reserv: zeus is using tape drive 0.
+step 9 reserv: exit=0
+step 10 sh: exit=0
+ brw-rw-rw- 1 bin      system    1,  4 /dev/ct0
+ b--------- 1 bin      system    9,192 /dev/mt0
+ crw-rw-rw- 1 bin      system    1,132 /dev/nrct0
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ c--------- 1 bin      system    3,192 /dev/rmt0
+file 644 out empty
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qmt0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== no-drive (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 reserv: exit=3
+ Tape device /dev/rct7 does not exist
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct7
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== no-spool (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+host 5: exit=0
+step 6 reserv: exit=1
+ reserv: /usr/spool/reserv directory doesn't exist.
+        Run reservrc and resubmit.
+== other-user (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 su: exit=1
+ reserv: Can't free tape drive 0, currently reserved by zeus.
+ 1
+ reserv: zeus is using tape drive 0.
+ 1
+ reserv: zeus is using tape drive 0.
+step 8 reserv: exit=0
+file 644 out empty
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 11/4 16:53 + tty?? zeus-adm
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== q-and-r (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 reserv: exit=1
+ reserv: Use only one of '-r' '-f' or '-q' options.  More than one has been specified
+== query-busy (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/chown: exit=0
+step 6 /bin/chmod: exit=0
+step 7 reserv: exit=1
+ reserv: bin is using tape drive 0.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== query-free (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 reserv: exit=0
+ reserv: Tape drive 0 is free.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== query-free-1 (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/chmod: exit=0
+step 6 reserv: exit=0
+ reserv: Tape drive 1 is free.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct1
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== queue (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 sh: exit=0
+  status 0
+step 8 /bin/sleep: exit=0
+step 9 reserv: exit=0
+step 10 /bin/sleep: exit=0
+step 11 sh: exit=0
+ brw------- 1 zeus     system    1,  4 /dev/ct0
+ brw-rw-rw- 1 zeus     system    9,192 /dev/mt0
+ crw------- 1 zeus     system    1,132 /dev/nrct0
+ crw------- 4 zeus     system    1,  4 /dev/rct0
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw-rw-rw- 1 zeus     system    3,192 /dev/rmt0
+step 12 reserv: exit=0
+file 644 out
+ reserv: zeus is using tape drive 0.
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== queue-full (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+host 6: exit=0
+step 7 sh: exit=0
+  status 3
+ reserv: Queue is full.
+step 8 sh: exit=0
+  status 1
+file 644 out empty
+file 644 st
+  status 1
+--- the tree (layer) ---
+file 644 /usr/spool/reserv/qct0
+ 000000  0064 000a 0000 0000 0000 0000 0000       .d............
+== r-and-f (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 reserv: exit=1
+ reserv: Use only one of '-r' '-f' or '-q' options.  More than one has been specified
+== rc-remove (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /etc/reservrc: exit=0
+step 6 /etc/reservrc: exit=0
+ Remove the following from /etc/rc_csh (near the end):
+ 	/etc/reservrc -i
+step 7 sh: exit=0
+ crw-rw-rw- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 bin      system    3,192 /dev/rmt0
+host 8: exit=0
+== rc-start (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+host 5: exit=0
+step 6 /etc/reservrc: exit=0
+ Put the following in /etc/rc_csh (near the end):
+ 	/etc/reservrc -i
+step 7 sh: exit=0
+ c--------- 4 bin      system    1,  4 /dev/rct0
+ c--------- 1 bin      system    3,192 /dev/rmt0
+step 8 /etc/reservrc: exit=0
+== rc-usage (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /etc/reservrc: exit=0
+ usage: reservrc -i or reservrc -r
+step 6 /etc/reservrc: exit=0
+ usage: reservrc -i or reservrc -r
+== resdev (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/ln: exit=0
+step 6 /bin/chmod: exit=0
+step 7 reserv: exit=0
+ reserv: Tape drive 0 is free.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qmt0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== resdev-ct (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 /bin/ln: exit=0
+step 7 reserv: exit=0
+ reserv: Tape drive 0 is free.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== reserve (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 sh: exit=0
+ brw------- 1 zeus     system    1,  4 /dev/ct0
+ brw-rw-rw- 1 zeus     system    9,192 /dev/mt0
+ crw------- 1 zeus     system    1,132 /dev/nrct0
+ crw------- 4 zeus     system    1,  4 /dev/rct0
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw-rw-rw- 1 zeus     system    3,192 /dev/rmt0
+step 8 reserv: exit=1
+ reserv: zeus is using tape drive 0.
+step 9 reserv: exit=0
+step 10 sh: exit=0
+ b--------- 1 bin      system    1,  4 /dev/ct0
+ brw-rw-rw- 1 zeus     system    9,192 /dev/mt0
+ c--------- 1 bin      system    1,132 /dev/nrct0
+ c--------- 4 bin      system    1,  4 /dev/rct0
+ crw-rw-rw- 1 zeus     system    1, 12 /dev/rct1
+ crw-rw-rw- 1 zeus     system    3,192 /dev/rmt0
+file 644 out empty
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== taper-bad-key (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+ taper: Bad key character y
+ status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== taper-query (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+ taper: Tape drive 0 is free.
+ status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== taper-reserve (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+  status 0
+step 7 reserv: exit=1
+ reserv: zeus is using tape drive 0.
+step 8 sh: exit=0
+step 9 reserv: exit=0
+ reserv: Tape drive 0 is free.
+file 644 out empty
+file 644 st
+  status 0
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct0
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............
+== two-drives (zeus)
+host 0: exit=0
+step 1 /etc/mknod: exit=0
+step 2 /etc/mknod: exit=0
+step 3 /etc/mknod: exit=0
+step 4 /bin/chmod: exit=0
+step 5 /bin/chmod: exit=0
+step 6 reserv: exit=0
+ reserv: More than one drive has been specified, #1 will be used.
+ reserv: Tape drive 1 is free.
+--- the tree (layer) ---
+file 600 /usr/spool/reserv/qct1
+ 000000  ffff 0000 0000 0000 0000 0000 0000       ..............

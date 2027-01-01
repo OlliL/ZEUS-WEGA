@@ -26,6 +26,7 @@ char **argv;
 	time(&wb.ut_time6);
 	fseek(stdout, 0L, 2);
 	fwrite(&wb, sizeof(wb), 1, stdout);
+	exit(0);
 }
 #else
 #include <utmp.h>
@@ -44,5 +45,6 @@ char **argv;
 	time(&wb.ut_time);
 	fseek(stdout, 0L, 2);
 	fwrite(&wb, sizeof(wb), 1, stdout);
+	exit(0);
 }
 #endif

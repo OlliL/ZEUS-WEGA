@@ -1,10 +1,9 @@
-"""Corpus of dc (host/recon/corpusrun.py): the original /bin/dc against the shipped build. The cases are the blocks of
+"""Corpus of dc (host/recon/corpusrun.py): /bin/dc. The cases are the blocks of
 compare/dc/tests.txt (host/recon/casefile.py: the format; the default file is t.dc, the default step dc t.dc): the public interface of the man page (every command, the example,
 the diagnostics) and what the source has besides (Y, Q, K, !< !> !=, the registers of 0241 and above, the limits of the
 stack, the nesting and the symbol table, the syntax of numbers, the line continuation). Every case has an expectation on
 the original, written from the man page or the source, not taken from a run.
-Not in the corpus: an interrupt (SIGINT: onintr restarts the command loop; the emulator does not run guest signal handlers),
-"out of space" (it needs the whole data space and ends in abort()), Y on an empty stack (it dumps whatever lies at the
+Not in the corpus: "out of space" (it needs the whole data space and ends in abort()), Y on an empty stack (it dumps whatever lies at the
 address 0 of the data: different in every binary)."""
 import os
 import re
@@ -17,7 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'dc'
 ORIG = 'bin/dc'
 PROG = 'dc'
-CANDIDATES = {'wega': 'src/common/cmd/dc/dc'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')

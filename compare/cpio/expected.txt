@@ -1,0 +1,2992 @@
+== ascii-round-trip
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 1 blocks
+ 1 blocks
+host 2: exit=0
+ hello
+d 755 d
+file 644 g
+ hello
+file 644 l
+ g
+file 644 t.in as given
+file 644 d/g as g
+== ascii-zeros
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 1 blocks
+host 2: exit=0
+ 070707
+ no blanks
+file 644 f empty
+file 644 l as t.in given
+file 644 t.in as given
+== badopt
+step 0 cpio: exit=2
+ -- stderr
+ Usage: cpio -o[acvB] <name-list >collection
+        cpio -i[cdmrstuvB6] [pattern ...] <collection
+        cpio -p[adlmuv] directory <name-list
+file 644 t.in as given
+== hard-links
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 1 blocks
+step 2 sh: exit=0
+ a
+ a linked to b
+ b
+ a linked to d/c
+ d/c
+ -rw-r--r-- 3
+ -rw-r--r-- 3
+ -rw-r--r-- 3
+ -- stderr
+ 1 blocks
+step 3 sh: exit=0
+ p/a
+ p/a linked to p/b
+ p/a linked to p/d/c
+ -- stderr
+ 1 blocks
+host 4: exit=0
+ linked
+d 755 d
+d 755 p
+file 644 a links=3 as given
+file 644 b links=3 as a given
+file 644 names as given
+file 644 d/c links=3 as a given
+d 777 p/d
+file 644 p/a links=3 as a given
+file 644 p/b links=3 as a given
+file 644 p/d/c links=3 as a given
+== in_6
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_B
+step 0 cpio: exit=2
+ -- stderr
+ Cannot chdir (no `d' option)
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+== in_badmagic
+host 0: exit=0
+step 1 cpio: exit=2
+ -- stderr
+ Out of phase--get help
+file 644 a.cpio as given
+file 644 b.cpio as given
+file 644 t.cpio
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001760  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== in_bin
+step 0 cpio: exit=0
+ -- stderr
+ 1 blocks
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_bin_tv (wega)
+step 0 cpio: exit=0
+ 100644 wega       11  Jan  1 22:04:05 2020  a.txt
+ 100600 wega       10  Jan  1 22:05:45 2020  b.dat
+ 40755  wega        0  Jan  1 22:04:05 2020  d1
+ 100644 wega        7  Jan  1 22:04:10 2020  d1/c.txt
+ 100755 wega        7  Jan  1 22:04:05 2020  x.c
+ -- stderr
+ 1 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_bin_tv (zeus)
+step 0 cpio: exit=0
+ 100644 zeus       11  Jan  1 19:04:05 2020  a.txt
+ 100600 zeus       10  Jan  1 19:05:45 2020  b.dat
+ 40755  zeus        0  Jan  1 19:04:05 2020  d1
+ 100644 zeus        7  Jan  1 19:04:10 2020  d1/c.txt
+ 100755 zeus        7  Jan  1 19:04:05 2020  x.c
+ -- stderr
+ 1 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_c
+host 0: exit=0
+step 1 cpio: exit=0
+ -- stderr
+ 2 blocks
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_cbr
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_cd
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_cdv
+step 0 cpio: exit=0
+ a.txt
+ b.dat
+ d1
+ d1/c.txt
+ x.c
+ -- stderr
+ 2 blocks
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_cs
+step 0 cpio: exit=2
+ -- stderr
+ Swap flag is ignored with Cflag
+ Cannot chdir (no `d' option)
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+== in_ct
+step 0 cpio: exit=0
+ a.txt
+ b.dat
+ d1
+ d1/c.txt
+ x.c
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_ctv (wega)
+step 0 cpio: exit=0
+ 100644 wega       11  Jan  1 22:04:05 2020  a.txt
+ 100600 wega       10  Jan  1 22:05:45 2020  b.dat
+ 40755  wega        0  Jan  1 22:04:05 2020  d1
+ 100644 wega        7  Jan  1 22:04:10 2020  d1/c.txt
+ 100755 wega        7  Jan  1 22:04:05 2020  x.c
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_ctv (zeus)
+step 0 cpio: exit=0
+ 100644 zeus       11  Jan  1 19:04:05 2020  a.txt
+ 100600 zeus       10  Jan  1 19:05:45 2020  b.dat
+ 40755  zeus        0  Jan  1 19:04:05 2020  d1
+ 100644 zeus        7  Jan  1 19:04:10 2020  d1/c.txt
+ 100755 zeus        7  Jan  1 19:04:05 2020  x.c
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_empty_stdin
+host 0: exit=0
+step 1 cpio: exit=2
+ -- stderr
+ errno: 0, Can't read input
+file 644 a.cpio as given
+file 644 b.cpio as given
+file 644 empty empty
+== in_h
+host 0: exit=0
+step 1 cpio: exit=0
+ a.txt
+ -- stderr
+ 1 blocks
+step 2 cat: exit=0
+ hello
+ world
+step 3 cpio: exit=2
+ -- stderr
+ Out of phase--get help
+file 644 a.txt
+ hello
+ world
+file 644 h.cpio
+ 000000  c771 0100 0500 a481 0000 0000 0100 0000  .q..............
+ 000010  0d5e a55d 0600 0000 0c00 612e 7478 7400  .^.]......a.txt.
+ 000020  6865 6c6c 6f0a 776f 726c 640a c771 0100  hello.world..q..
+ 000030  0000 0000 0000 0000 0100 0000 0d5e a55d  .............^.]
+ 000040  0b00 0000 0000 5452 4149 4c45 5221 2121  ......TRAILER!!!
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000450  0000                                     ..
+== in_m
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+step 1 ls: exit=0
+ -rw-r--r-- 1 1000     1000         11 Jan  1  2020 a.txt
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_newer
+host 0: exit=0
+host 1: exit=0
+step 2 cpio: exit=2
+ -- stderr
+ current <a.txt> newer
+ Cannot chdir (no `d' option)
+file 644 a.cpio as given
+file 644 a.txt
+ newer
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+== in_nodir
+step 0 cpio: exit=2
+ -- stderr
+ Cannot chdir (no `d' option)
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+== in_nom
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+step 1 ls: exit=0
+ a.txt
+d 755 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+file 755 x.c
+ int x;
+file 644 d1/c.txt
+ in dir
+== in_pat
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+d 777 d1
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 644 d1/c.txt
+ in dir
+== in_pat_br
+step 0 cpio: exit=0
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_pat_q
+step 0 cpio: exit=0
+ b.dat
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_pat_slash
+step 0 cpio: exit=0
+ d1/c.txt
+ -- stderr
+ 2 blocks
+file 644 a.cpio as given
+file 644 b.cpio as given
+== in_s
+step 0 cpio: exit=2
+ -- stderr
+ Cannot chdir (no `d' option)
+file 644 a.cpio as given
+file 644 a.txt
+ 000000  6c61 6870 0a61 6562 6174 00              lahp.aebat.
+file 644 b.cpio as given
+file 600 b.dat
+ 1032547698
+\ no newline
+== in_u
+host 0: exit=0
+step 1 cpio: exit=2
+ -- stderr
+ Cannot chdir (no `d' option)
+file 644 a.cpio as given
+file 644 a.txt
+ alpha
+ beta
+file 644 b.cpio as given
+file 600 b.dat
+ 0123456789
+\ no newline
+== noargs
+step 0 cpio: exit=2
+ -- stderr
+ Usage: cpio -o[acvB] <name-list >collection
+        cpio -i[cdmrstuvB6] [pattern ...] <collection
+        cpio -p[adlmuv] directory <name-list
+file 644 t.in as given
+== nodash
+step 0 cpio: exit=2
+ -- stderr
+ Usage: cpio -o[acvB] <name-list >collection
+        cpio -i[cdmrstuvB6] [pattern ...] <collection
+        cpio -p[adlmuv] directory <name-list
+file 644 t.in as given
+== noopt
+step 0 cpio: exit=2
+ -- stderr
+ Options must include o|i|p
+file 644 t.in as given
+== old-ascii
+host 0: exit=0
+step 1 cpio: exit=0
+ f
+ -- stderr
+ 1 blocks
+step 2 ls: exit=0
+ -rw-r--r-- 1 1000     1000          6 Jan 13  2023 f
+step 3 cat: exit=0
+ hello
+file 644 a.cpio
+ 000000  2037 3037 3037 2020 2020 2031 2020 2031   70707     1   1
+ 000010  3233 3130 3036 3434 2020 2020 2030 2020  23100644     0  
+ 000020  2020 2033 2020 2020 2031 2020 2020 2030     3     1     0
+ 000030  3134 3336 3033 3235 3636 3420 2020 2020  14360325664     
+ 000040  3220 2020 2020 2020 2020 2036 6600 6865  2          6f.he
+ 000050  6c6c 6f0a 3037 3037 3037 3030 3030 3031  llo.070707000001
+ 000060  3030 3030 3035 3030 3030 3030 3030 3030  0000050000000000
+ 000070  3030 3030 3030 3030 3030 3030 3031 3030  0000000000000100
+ 000080  3030 3030 3030 3030 3030 3030 3030 3030  0000000000000000
+ 000090  3030 3031 3330 3030 3030 3030 3030 3030  0001300000000000
+ 0000a0  5452 4149 4c45 5221 2121 00              TRAILER!!!.
+file 644 f
+ hello
+== out_6
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+ 07070700000000000010064400175000175000000100000013603256645000013-- stderr
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_B
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+\ 55 lines more, as the 2 above over and over
+ 070707000000000000100644001750001750000001000-- stderr
+ 10 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_a
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+ 0707070000000000001006440017500017500000010000001360325664500-- stderr
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_bin
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00\x00\x0cf1\x00\x00hello
+ world
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00\x00\x0cf2\x00\x00second file
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x0b\x00\x00\x00\x00TRAILER!!!\x00\x00q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00\x00\x0cf1\x00\x00hello
+\ 8 lines more, as the 3 above over and over
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x0b\x00\x00\x00\x00TRAILER!!!\x00\x00q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00-- stderr
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_binary_v
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00\x00\x0cf1\x00\x00hello
+ world
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x0b\x00\x00\x00\x00TRAILER!!!\x00\x00q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00\x00\x0cf1\x00\x00hello
+\ 9 lines more, as the 2 above over and over
+~q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x0b\x00\x00\x00\x00TRAILER!!!\x00\x00q\xc7\x00\x00\x00\x00\x81\xa4\x03\xe8\x03\xe8\x00\x01\x00\x00^\x0d]\xa5\x00\x03\x00\x00\x00\x0cf1\x00\x00he-- stderr
+ f1
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_c
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+ 0707070000000000001006440017500017500000010000001360325664500-- stderr
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_dir
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 cpio: exit=0
+~0707070000000000000407550017500017500000020000001360325664500000400000000000dir\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000000407550017500017500000020000001360325664500000400000000000dir\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+ 0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER-- stderr
+ 1 blocks
+d 755 dir
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_empty
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~070707\{00*28}01300000000000TRAILER!!!\x00070707\{00*28}01300000000000TRAILER!!!\x00070707\{00*28}01300000000000TRAILER!!!\x00070707\{00*28}01300000000000TRAILER!!!\x00070707\{00*28}01300000000000TRAILER!!!\x00070707\{00*28}01300000000000T-- stderr
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_extra_arg
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=2
+ -- stderr
+ Usage: cpio -o[acvB] <name-list >collection
+        cpio -i[cdmrstuvB6] [pattern ...] <collection
+        cpio -p[adlmuv] directory <name-list
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_link
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000020000001360325664500000300000000007f1\x00linked
+~0707070000000000001006440017500017500000020000001360325664500000300000000007f2\x00linked
+~0707070000000000001006440017500017500000020000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000020000001360325664500000300000000007f1\x00linked
+~0707070000000000001006440017500017500000020000001360325664500000300000000007f2\x00linked
+ 0707070000000000001006440017500017500000020000001360325664500001300000000000TRAIL-- stderr
+ 1 blocks
+file 644 f1 links=2
+ linked
+file 644 f2 links=2 as f1
+file 644 t.in as given
+== out_missing
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+ 0707070000000000001006440017500017500000010000001360325664500-- stderr
+ < nofile > ?
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== out_v
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 cpio: exit=0
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+~0707070000000000001006440017500017500000010000001360325664500001300000000000TRAILER!!!\x000707070000000000001006440017500017500000010000001360325664500000300000000014f1\x00hello
+ world
+~0707070000000000001006440017500017500000010000001360325664500000300000000014f2\x00second file
+ 0707070000000000001006440017500017500000010000001360325664500-- stderr
+ f1
+ f2
+ 1 blocks
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+== pass_a
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 1 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 out/f1 as f1
+file 644 sub/s
+ x
+== pass_basic
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 2 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 out/f1 as f1
+file 644 out/f2 as f2
+file 644 sub/s
+ x
+== pass_d
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 1 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+d 755 out/sub
+file 644 out/sub/s
+ x
+file 644 sub/s as out/sub/s
+== pass_l
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 0 blocks
+d 755 out
+d 755 sub
+file 644 f1 links=2
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+d 777 out/sub
+file 644 out/f1 links=2 as f1
+file 644 out/sub/s links=2
+ x
+file 644 sub/s links=2 as out/sub/s
+== pass_m
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 2 blocks
+step 6 ls: exit=0
+ -rw-r--r-- 1 1000     1000         12 Jan  1  2020 out/f1
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+d 777 out/sub
+file 644 out/f1 as f1
+file 644 out/sub/s
+ x
+file 644 sub/s as out/sub/s
+== pass_missing
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ < nofile > ?
+ 2 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 out/f1 as f1
+file 644 out/f2 as f2
+file 644 sub/s
+ x
+== pass_multi
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 3 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+d 755 out/sub
+file 644 out/f1 as f1
+file 644 out/f2 as f2
+file 644 out/sub/s
+ x
+file 644 sub/s as out/sub/s
+== pass_newer
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ current <out/f1> newer
+ 0 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 out/f1
+ zzz
+file 644 sub/s
+ x
+== pass_noarg
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=2
+ -- stderr
+ Usage: cpio -o[acvB] <name-list >collection
+        cpio -i[cdmrstuvB6] [pattern ...] <collection
+        cpio -p[adlmuv] directory <name-list
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 sub/s
+ x
+== pass_nod
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ Cannot create <out/sub/s> (errno:2)
+ 0 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 sub/s
+ x
+== pass_nodir
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 cpio: exit=2
+ -- stderr
+ cannot write in <nodir>
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 sub/s
+ x
+== pass_notdir
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 cpio: exit=2
+ -- stderr
+ cannot write in <f2>
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 sub/s
+ x
+== pass_self
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 cpio: exit=2
+ -- stderr
+ Attempt to pass file to self!
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 sub/s
+ x
+== pass_u
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ -- stderr
+ 1 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 out/f1 as f1
+file 644 sub/s
+ x
+== pass_v
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 cpio: exit=0
+ out/f1
+ out/f2
+ -- stderr
+ 2 blocks
+d 755 out
+d 755 sub
+file 644 f1
+ hello
+ world
+file 644 f2
+ second file
+file 644 t.in as given
+file 644 out/f1 as f1
+file 644 out/f2 as f2
+file 644 sub/s
+ x
+== patterns-ranges
+step 0 sh: exit=0
+ -- stderr
+ 1 blocks
+step 1 sh: exit=0
+ a1
+ b2
+ -- stderr
+ 1 blocks
+step 2 sh: exit=0
+ c3
+ -- stderr
+ 1 blocks
+host 3: exit=0
+file 644 names as given
+== pipe-big-block
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 20 blocks
+ 20 blocks
+host 2: exit=0
+ same
+d 755 d
+file 644 big
+ line 0
+ line 1
+ line 2
+ line 3
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+ line 101
+ line 102
+ line 103
+ line 104
+ line 105
+ line 106
+ line 107
+ line 108
+ line 109
+ line 110
+ line 111
+ line 112
+ line 113
+ line 114
+ line 115
+ line 116
+ line 117
+ line 118
+ line 119
+ line 120
+ line 121
+ line 122
+ line 123
+ line 124
+ line 125
+ line 126
+ line 127
+ line 128
+ line 129
+ line 130
+ line 131
+ line 132
+ line 133
+ line 134
+ line 135
+ line 136
+ line 137
+ line 138
+ line 139
+ line 140
+ line 141
+ line 142
+ line 143
+ line 144
+ line 145
+ line 146
+ line 147
+ line 148
+ line 149
+ line 150
+ line 151
+ line 152
+ line 153
+ line 154
+ line 155
+ line 156
+ line 157
+ line 158
+ line 159
+ line 160
+ line 161
+ line 162
+ line 163
+ line 164
+ line 165
+ line 166
+ line 167
+ line 168
+ line 169
+ line 170
+ line 171
+ line 172
+ line 173
+ line 174
+ line 175
+ line 176
+ line 177
+ line 178
+ line 179
+ line 180
+ line 181
+ line 182
+ line 183
+ line 184
+ line 185
+ line 186
+ line 187
+ line 188
+ line 189
+ line 190
+ line 191
+ line 192
+ line 193
+ line 194
+ line 195
+ line 196
+ line 197
+ line 198
+ line 199
+ line 200
+ line 201
+ line 202
+ line 203
+ line 204
+ line 205
+ line 206
+ line 207
+ line 208
+ line 209
+ line 210
+ line 211
+ line 212
+ line 213
+ line 214
+ line 215
+ line 216
+ line 217
+ line 218
+ line 219
+ line 220
+ line 221
+ line 222
+ line 223
+ line 224
+ line 225
+ line 226
+ line 227
+ line 228
+ line 229
+ line 230
+ line 231
+ line 232
+ line 233
+ line 234
+ line 235
+ line 236
+ line 237
+ line 238
+ line 239
+ line 240
+ line 241
+ line 242
+ line 243
+ line 244
+ line 245
+ line 246
+ line 247
+ line 248
+ line 249
+ line 250
+ line 251
+ line 252
+ line 253
+ line 254
+ line 255
+ line 256
+ line 257
+ line 258
+ line 259
+ line 260
+ line 261
+ line 262
+ line 263
+ line 264
+ line 265
+ line 266
+ line 267
+ line 268
+ line 269
+ line 270
+ line 271
+ line 272
+ line 273
+ line 274
+ line 275
+ line 276
+ line 277
+ line 278
+ line 279
+ line 280
+ line 281
+ line 282
+ line 283
+ line 284
+ line 285
+ line 286
+ line 287
+ line 288
+ line 289
+ line 290
+ line 291
+ line 292
+ line 293
+ line 294
+ line 295
+ line 296
+ line 297
+ line 298
+ line 299
+ line 300
+ line 301
+ line 302
+ line 303
+ line 304
+ line 305
+ line 306
+ line 307
+ line 308
+ line 309
+ line 310
+ line 311
+ line 312
+ line 313
+ line 314
+ line 315
+ line 316
+ line 317
+ line 318
+ line 319
+ line 320
+ line 321
+ line 322
+ line 323
+ line 324
+ line 325
+ line 326
+ line 327
+ line 328
+ line 329
+ line 330
+ line 331
+ line 332
+ line 333
+ line 334
+ line 335
+ line 336
+ line 337
+ line 338
+ line 339
+ line 340
+ line 341
+ line 342
+ line 343
+ line 344
+ line 345
+ line 346
+ line 347
+ line 348
+ line 349
+ line 350
+ line 351
+ line 352
+ line 353
+ line 354
+ line 355
+ line 356
+ line 357
+ line 358
+ line 359
+ line 360
+ line 361
+ line 362
+ line 363
+ line 364
+ line 365
+ line 366
+ line 367
+ line 368
+ line 369
+ line 370
+ line 371
+ line 372
+ line 373
+ line 374
+ line 375
+ line 376
+ line 377
+ line 378
+ line 379
+ line 380
+ line 381
+ line 382
+ line 383
+ line 384
+ line 385
+ line 386
+ line 387
+ line 388
+ line 389
+ line 390
+ line 391
+ line 392
+ line 393
+ line 394
+ line 395
+ line 396
+ line 397
+ line 398
+ line 399
+ line 400
+ line 401
+ line 402
+ line 403
+ line 404
+ line 405
+ line 406
+ line 407
+ line 408
+ line 409
+ line 410
+ line 411
+ line 412
+ line 413
+ line 414
+ line 415
+ line 416
+ line 417
+ line 418
+ line 419
+ line 420
+ line 421
+ line 422
+ line 423
+ line 424
+ line 425
+ line 426
+ line 427
+ line 428
+ line 429
+ line 430
+ line 431
+ line 432
+ line 433
+ line 434
+ line 435
+ line 436
+ line 437
+ line 438
+ line 439
+ line 440
+ line 441
+ line 442
+ line 443
+ line 444
+ line 445
+ line 446
+ line 447
+ line 448
+ line 449
+ line 450
+ line 451
+ line 452
+ line 453
+ line 454
+ line 455
+ line 456
+ line 457
+ line 458
+ line 459
+ line 460
+ line 461
+ line 462
+ line 463
+ line 464
+ line 465
+ line 466
+ line 467
+ line 468
+ line 469
+ line 470
+ line 471
+ line 472
+ line 473
+ line 474
+ line 475
+ line 476
+ line 477
+ line 478
+ line 479
+ line 480
+ line 481
+ line 482
+ line 483
+ line 484
+ line 485
+ line 486
+ line 487
+ line 488
+ line 489
+ line 490
+ line 491
+ line 492
+ line 493
+ line 494
+ line 495
+ line 496
+ line 497
+ line 498
+ line 499
+ line 500
+ line 501
+ line 502
+ line 503
+ line 504
+ line 505
+ line 506
+ line 507
+ line 508
+ line 509
+ line 510
+ line 511
+ line 512
+ line 513
+ line 514
+ line 515
+ line 516
+ line 517
+ line 518
+ line 519
+ line 520
+ line 521
+ line 522
+ line 523
+ line 524
+ line 525
+ line 526
+ line 527
+ line 528
+ line 529
+ line 530
+ line 531
+ line 532
+ line 533
+ line 534
+ line 535
+ line 536
+ line 537
+ line 538
+ line 539
+ line 540
+ line 541
+ line 542
+ line 543
+ line 544
+ line 545
+ line 546
+ line 547
+ line 548
+ line 549
+ line 550
+ line 551
+ line 552
+ line 553
+ line 554
+ line 555
+ line 556
+ line 557
+ line 558
+ line 559
+ line 560
+ line 561
+ line 562
+ line 563
+ line 564
+ line 565
+ line 566
+ line 567
+ line 568
+ line 569
+ line 570
+ line 571
+ line 572
+ line 573
+ line 574
+ line 575
+ line 576
+ line 577
+ line 578
+ line 579
+ line 580
+ line 581
+ line 582
+ line 583
+ line 584
+ line 585
+ line 586
+ line 587
+ line 588
+ line 589
+ line 590
+ line 591
+ line 592
+ line 593
+ line 594
+ line 595
+ line 596
+ line 597
+ line 598
+ line 599
+ line 600
+ line 601
+ line 602
+ line 603
+ line 604
+ line 605
+ line 606
+ line 607
+ line 608
+ line 609
+ line 610
+ line 611
+ line 612
+ line 613
+ line 614
+ line 615
+ line 616
+ line 617
+ line 618
+ line 619
+ line 620
+ line 621
+ line 622
+ line 623
+ line 624
+ line 625
+ line 626
+ line 627
+ line 628
+ line 629
+ line 630
+ line 631
+ line 632
+ line 633
+ line 634
+ line 635
+ line 636
+ line 637
+ line 638
+ line 639
+ line 640
+ line 641
+ line 642
+ line 643
+ line 644
+ line 645
+ line 646
+ line 647
+ line 648
+ line 649
+ line 650
+ line 651
+ line 652
+ line 653
+ line 654
+ line 655
+ line 656
+ line 657
+ line 658
+ line 659
+ line 660
+ line 661
+ line 662
+ line 663
+ line 664
+ line 665
+ line 666
+ line 667
+ line 668
+ line 669
+ line 670
+ line 671
+ line 672
+ line 673
+ line 674
+ line 675
+ line 676
+ line 677
+ line 678
+ line 679
+ line 680
+ line 681
+ line 682
+ line 683
+ line 684
+ line 685
+ line 686
+ line 687
+ line 688
+ line 689
+ line 690
+ line 691
+ line 692
+ line 693
+ line 694
+ line 695
+ line 696
+ line 697
+ line 698
+ line 699
+ line 700
+ line 701
+ line 702
+ line 703
+ line 704
+ line 705
+ line 706
+ line 707
+ line 708
+ line 709
+ line 710
+ line 711
+ line 712
+ line 713
+ line 714
+ line 715
+ line 716
+ line 717
+ line 718
+ line 719
+ line 720
+ line 721
+ line 722
+ line 723
+ line 724
+ line 725
+ line 726
+ line 727
+ line 728
+ line 729
+ line 730
+ line 731
+ line 732
+ line 733
+ line 734
+ line 735
+ line 736
+ line 737
+ line 738
+ line 739
+ line 740
+ line 741
+ line 742
+ line 743
+ line 744
+ line 745
+ line 746
+ line 747
+ line 748
+ line 749
+ line 750
+ line 751
+ line 752
+ line 753
+ line 754
+ line 755
+ line 756
+ line 757
+ line 758
+ line 759
+ line 760
+ line 761
+ line 762
+ line 763
+ line 764
+ line 765
+ line 766
+ line 767
+ line 768
+ line 769
+ line 770
+ line 771
+ line 772
+ line 773
+ line 774
+ line 775
+ line 776
+ line 777
+ line 778
+ line 779
+ line 780
+ line 781
+ line 782
+ line 783
+ line 784
+ line 785
+ line 786
+ line 787
+ line 788
+ line 789
+ line 790
+ line 791
+ line 792
+ line 793
+ line 794
+ line 795
+ line 796
+ line 797
+ line 798
+ line 799
+ line 800
+ line 801
+ line 802
+ line 803
+ line 804
+ line 805
+ line 806
+ line 807
+ line 808
+ line 809
+ line 810
+ line 811
+ line 812
+ line 813
+ line 814
+ line 815
+ line 816
+ line 817
+ line 818
+ line 819
+ line 820
+ line 821
+ line 822
+ line 823
+ line 824
+ line 825
+ line 826
+ line 827
+ line 828
+ line 829
+ line 830
+ line 831
+ line 832
+ line 833
+ line 834
+ line 835
+ line 836
+ line 837
+ line 838
+ line 839
+ line 840
+ line 841
+ line 842
+ line 843
+ line 844
+ line 845
+ line 846
+ line 847
+ line 848
+ line 849
+ line 850
+ line 851
+ line 852
+ line 853
+ line 854
+ line 855
+ line 856
+ line 857
+ line 858
+ line 859
+ line 860
+ line 861
+ line 862
+ line 863
+ line 864
+ line 865
+ line 866
+ line 867
+ line 868
+ line 869
+ line 870
+ line 871
+ line 872
+ line 873
+ line 874
+ line 875
+ line 876
+ line 877
+ line 878
+ line 879
+ line 880
+ line 881
+ line 882
+ line 883
+ line 884
+ line 885
+ line 886
+ line 887
+ line 888
+ line 889
+ line 890
+ line 891
+ line 892
+ line 893
+ line 894
+ line 895
+ line 896
+ line 897
+ line 898
+ line 899
+file 644 d/big as big
+== pr_rename
+step 0 cpio: exit=2
+ -- stderr
+ cannot write in <out>
+file 644 t.in as given
+== reel-end (wega)
+host 0: exit=0
+step 1 sh: exit=2
+~errno: 5, Can't write output\x0d
+~If you want to go on, type device/file name when ready\x0d
+~\x0d
+host 2: exit=0
+file 644 big
+ 000000  0001 0203 0405 0607 0809 0a0b 0c0d 0e0f  ................
+ 000010  1011 1213 1415 1617 1819 1a1b 1c1d 1e1f  ................
+ 000020  2021 2223 2425 2627 2829 2a2b 2c2d 2e2f   !"#$%&'()*+,-./
+ 000030  3031 3233 3435 3637 3839 3a3b 3c3d 3e3f  0123456789:;<=>?
+ 000040  4041 4243 4445 4647 4849 4a4b 4c4d 4e4f  @ABCDEFGHIJKLMNO
+ 000050  5051 5253 5455 5657 5859 5a5b 5c5d 5e5f  PQRSTUVWXYZ[\]^_
+ 000060  6061 6263 6465 6667 6869 6a6b 6c6d 6e6f  `abcdefghijklmno
+ 000070  7071 7273 7475 7677 7879 7a7b 7c7d 7e7f  pqrstuvwxyz{|}~.
+ 000080  8081 8283 8485 8687 8889 8a8b 8c8d 8e8f  ................
+ 000090  9091 9293 9495 9697 9899 9a9b 9c9d 9e9f  ................
+ 0000a0  a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad aeaf  ................
+ 0000b0  b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd bebf  ................
+ 0000c0  c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd cecf  ................
+ 0000d0  d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf  ................
+ 0000e0  e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced eeef  ................
+ 0000f0  f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102 0304  ................
+ 000100  0506 0708 090a 0b0c 0d0e 0f10 1112 1314  ................
+ 000110  1516 1718 191a 1b1c 1d1e 1f20 2122 2324  ........... !"#$
+ 000120  2526 2728 292a 2b2c 2d2e 2f30 3132 3334  %&'()*+,-./01234
+ 000130  3536 3738 393a 3b3c 3d3e 3f40 4142 4344  56789:;<=>?@ABCD
+ 000140  4546 4748 494a 4b4c 4d4e 4f50 5152 5354  EFGHIJKLMNOPQRST
+ 000150  5556 5758 595a 5b5c 5d5e 5f60 6162 6364  UVWXYZ[\]^_`abcd
+ 000160  6566 6768 696a 6b6c 6d6e 6f70 7172 7374  efghijklmnopqrst
+ 000170  7576 7778 797a 7b7c 7d7e 7f80 8182 8384  uvwxyz{|}~......
+ 000180  8586 8788 898a 8b8c 8d8e 8f90 9192 9394  ................
+ 000190  9596 9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4  ................
+ 0001a0  a5a6 a7a8 a9aa abac adae afb0 b1b2 b3b4  ................
+ 0001b0  b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4  ................
+ 0001c0  c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4  ................
+ 0001d0  d5d6 d7d8 d9da dbdc ddde dfe0 e1e2 e3e4  ................
+ 0001e0  e5e6 e7e8 e9ea ebec edee eff0 f1f2 f3f4  ................
+ 0001f0  f5f6 f7f8 f9fa 0001 0203 0405 0607 0809  ................
+ 000200  0a0b 0c0d 0e0f 1011 1213 1415 1617 1819  ................
+ 000210  1a1b 1c1d 1e1f 2021 2223 2425 2627 2829  ...... !"#$%&'()
+ 000220  2a2b 2c2d 2e2f 3031 3233 3435 3637 3839  *+,-./0123456789
+ 000230  3a3b 3c3d 3e3f 4041 4243 4445 4647 4849  :;<=>?@ABCDEFGHI
+ 000240  4a4b 4c4d 4e4f 5051 5253 5455 5657 5859  JKLMNOPQRSTUVWXY
+ 000250  5a5b 5c5d 5e5f 6061 6263 6465 6667 6869  Z[\]^_`abcdefghi
+ 000260  6a6b 6c6d 6e6f 7071 7273 7475 7677 7879  jklmnopqrstuvwxy
+ 000270  7a7b 7c7d 7e7f 8081 8283 8485 8687 8889  z{|}~...........
+ 000280  8a8b 8c8d 8e8f 9091 9293 9495 9697 9899  ................
+ 000290  9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9  ................
+ 0002a0  aaab acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9  ................
+ 0002b0  babb bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9  ................
+ 0002c0  cacb cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9  ................
+ 0002d0  dadb dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9  ................
+ 0002e0  eaeb eced eeef f0f1 f2f3 f4f5 f6f7 f8f9  ................
+ 0002f0  fa00 0102 0304 0506 0708 090a 0b0c 0d0e  ................
+ 000300  0f10 1112 1314 1516 1718 191a 1b1c 1d1e  ................
+ 000310  1f20 2122 2324 2526 2728 292a 2b2c 2d2e  . !"#$%&'()*+,-.
+ 000320  2f30 3132 3334 3536 3738 393a 3b3c 3d3e  /0123456789:;<=>
+ 000330  3f40 4142 4344 4546 4748 494a 4b4c 4d4e  ?@ABCDEFGHIJKLMN
+ 000340  4f50 5152 5354 5556 5758 595a 5b5c 5d5e  OPQRSTUVWXYZ[\]^
+ 000350  5f60 6162 6364 6566 6768 696a 6b6c 6d6e  _`abcdefghijklmn
+ 000360  6f70 7172 7374 7576 7778 797a 7b7c 7d7e  opqrstuvwxyz{|}~
+ 000370  7f80 8182 8384 8586 8788 898a 8b8c 8d8e  ................
+ 000380  8f90 9192 9394 9596 9798 999a 9b9c 9d9e  ................
+ 000390  9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac adae  ................
+ 0003a0  afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe  ................
+ 0003b0  bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce  ................
+ 0003c0  cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde  ................
+ 0003d0  dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec edee  ................
+ 0003e0  eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203  ................
+ 0003f0  0405 0607 0809 0a0b 0c0d 0e0f 1011 1213  ................
+ 000400  1415 1617 1819 1a1b 1c1d 1e1f 2021 2223  ............ !"#
+ 000410  2425 2627 2829 2a2b 2c2d 2e2f 3031 3233  $%&'()*+,-./0123
+ 000420  3435 3637 3839 3a3b 3c3d 3e3f 4041 4243  456789:;<=>?@ABC
+ 000430  4445 4647 4849 4a4b 4c4d 4e4f 5051 5253  DEFGHIJKLMNOPQRS
+ 000440  5455 5657 5859 5a5b 5c5d 5e5f 6061 6263  TUVWXYZ[\]^_`abc
+ 000450  6465 6667 6869 6a6b 6c6d 6e6f 7071 7273  defghijklmnopqrs
+ 000460  7475 7677 7879 7a7b 7c7d 7e7f 8081 8283  tuvwxyz{|}~.....
+ 000470  8485 8687 8889 8a8b 8c8d 8e8f 9091 9293  ................
+ 000480  9495 9697 9899 9a9b 9c9d 9e9f a0a1 a2a3  ................
+ 000490  a4a5 a6a7 a8a9 aaab acad aeaf b0b1 b2b3  ................
+ 0004a0  b4b5 b6b7 b8b9 babb bcbd bebf c0c1 c2c3  ................
+ 0004b0  c4c5 c6c7 c8c9 cacb cccd cecf d0d1 d2d3  ................
+ 0004c0  d4d5 d6d7 d8d9 dadb dcdd dedf e0e1 e2e3  ................
+ 0004d0  e4e5 e6e7 e8e9 eaeb eced eeef f0f1 f2f3  ................
+ 0004e0  f4f5 f6f7 f8f9 fa00 0102 0304 0506 0708  ................
+ 0004f0  090a 0b0c 0d0e 0f10 1112 1314 1516 1718  ................
+ 000500  191a 1b1c 1d1e 1f20 2122 2324 2526 2728  ....... !"#$%&'(
+ 000510  292a 2b2c 2d2e 2f30 3132 3334 3536 3738  )*+,-./012345678
+ 000520  393a 3b3c 3d3e 3f40 4142 4344 4546 4748  9:;<=>?@ABCDEFGH
+ 000530  494a 4b4c 4d4e 4f50 5152 5354 5556 5758  IJKLMNOPQRSTUVWX
+ 000540  595a 5b5c 5d5e 5f60 6162 6364 6566 6768  YZ[\]^_`abcdefgh
+ 000550  696a 6b6c 6d6e 6f70 7172 7374 7576 7778  ijklmnopqrstuvwx
+ 000560  797a 7b7c 7d7e 7f80 8182 8384 8586 8788  yz{|}~..........
+ 000570  898a 8b8c 8d8e 8f90 9192 9394 9596 9798  ................
+ 000580  999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8  ................
+ 000590  a9aa abac adae afb0 b1b2 b3b4 b5b6 b7b8  ................
+ 0005a0  b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8  ................
+ 0005b0  c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8  ................
+ 0005c0  d9da dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8  ................
+ 0005d0  e9ea ebec edee eff0 f1f2 f3f4 f5f6 f7f8  ................
+ 0005e0  f9fa 0001 0203 0405 0607 0809 0a0b 0c0d  ................
+ 0005f0  0e0f 1011 1213 1415 1617 1819 1a1b 1c1d  ................
+ 000600  1e1f 2021 2223 2425 2627 2829 2a2b 2c2d  .. !"#$%&'()*+,-
+ 000610  2e2f 3031 3233 3435 3637 3839 3a3b 3c3d  ./0123456789:;<=
+ 000620  3e3f 4041 4243 4445 4647 4849 4a4b 4c4d  >?@ABCDEFGHIJKLM
+ 000630  4e4f 5051 5253 5455 5657 5859 5a5b 5c5d  NOPQRSTUVWXYZ[\]
+ 000640  5e5f 6061 6263 6465 6667 6869 6a6b 6c6d  ^_`abcdefghijklm
+ 000650  6e6f 7071 7273 7475 7677 7879 7a7b 7c7d  nopqrstuvwxyz{|}
+ 000660  7e7f 8081 8283 8485 8687 8889 8a8b 8c8d  ~...............
+ 000670  8e8f 9091 9293 9495 9697 9899 9a9b 9c9d  ................
+ 000680  9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad  ................
+ 000690  aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd  ................
+ 0006a0  bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd  ................
+ 0006b0  cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd  ................
+ 0006c0  dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced  ................
+ 0006d0  eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102  ................
+ 0006e0  0304 0506 0708 090a 0b0c 0d0e 0f10 1112  ................
+ 0006f0  1314 1516 1718 191a 1b1c 1d1e 1f20 2122  ............. !"
+ 000700  2324 2526 2728 292a 2b2c 2d2e 2f30 3132  #$%&'()*+,-./012
+ 000710  3334 3536 3738 393a 3b3c 3d3e 3f40 4142  3456789:;<=>?@AB
+ 000720  4344 4546 4748 494a 4b4c 4d4e 4f50 5152  CDEFGHIJKLMNOPQR
+ 000730  5354 5556 5758 595a 5b5c 5d5e 5f60 6162  STUVWXYZ[\]^_`ab
+ 000740  6364 6566 6768 696a 6b6c 6d6e 6f70 7172  cdefghijklmnopqr
+ 000750  7374 7576 7778 797a 7b7c 7d7e 7f80 8182  stuvwxyz{|}~....
+ 000760  8384 8586 8788 898a 8b8c 8d8e 8f90 9192  ................
+ 000770  9394 9596 9798 999a 9b9c 9d9e 9fa0 a1a2  ................
+ 000780  a3a4 a5a6 a7a8 a9aa abac adae afb0 b1b2  ................
+ 000790  b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2  ................
+ 0007a0  c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2  ................
+ 0007b0  d3d4 d5d6 d7d8 d9da dbdc ddde dfe0 e1e2  ................
+ 0007c0  e3e4 e5e6 e7e8 e9ea ebec edee eff0 f1f2  ................
+ 0007d0  f3f4 f5f6 f7f8 f9fa 0001 0203 0405 0607  ................
+ 0007e0  0809 0a0b 0c0d 0e0f 1011 1213 1415 1617  ................
+ 0007f0  1819 1a1b 1c1d 1e1f 2021 2223 2425 2627  ........ !"#$%&'
+ 000800  2829 2a2b 2c2d 2e2f 3031 3233 3435 3637  ()*+,-./01234567
+ 000810  3839 3a3b 3c3d 3e3f 4041 4243 4445 4647  89:;<=>?@ABCDEFG
+ 000820  4849 4a4b 4c4d 4e4f 5051 5253 5455 5657  HIJKLMNOPQRSTUVW
+ 000830  5859 5a5b 5c5d 5e5f 6061 6263 6465 6667  XYZ[\]^_`abcdefg
+ 000840  6869 6a6b 6c6d 6e6f 7071 7273 7475 7677  hijklmnopqrstuvw
+ 000850  7879 7a7b 7c7d 7e7f 8081 8283 8485 8687  xyz{|}~.........
+ 000860  8889 8a8b 8c8d 8e8f 9091 9293 9495 9697  ................
+ 000870  9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7  ................
+ 000880  a8a9 aaab acad aeaf b0b1 b2b3 b4b5 b6b7  ................
+ 000890  b8b9 babb bcbd bebf c0c1 c2c3 c4c5 c6c7  ................
+ 0008a0  c8c9 cacb cccd cecf d0d1 d2d3 d4d5 d6d7  ................
+ 0008b0  d8d9 dadb dcdd dedf e0e1 e2e3 e4e5 e6e7  ................
+ 0008c0  e8e9 eaeb eced eeef f0f1 f2f3 f4f5 f6f7  ................
+ 0008d0  f8f9 fa00 0102 0304 0506 0708 090a 0b0c  ................
+ 0008e0  0d0e 0f10 1112 1314 1516 1718 191a 1b1c  ................
+ 0008f0  1d1e 1f20 2122 2324 2526 2728 292a 2b2c  ... !"#$%&'()*+,
+ 000900  2d2e 2f30 3132 3334 3536 3738 393a 3b3c  -./0123456789:;<
+ 000910  3d3e 3f40 4142 4344 4546 4748 494a 4b4c  =>?@ABCDEFGHIJKL
+ 000920  4d4e 4f50 5152 5354 5556 5758 595a 5b5c  MNOPQRSTUVWXYZ[\
+ 000930  5d5e 5f60 6162 6364 6566 6768 696a 6b6c  ]^_`abcdefghijkl
+ 000940  6d6e 6f70 7172 7374 7576 7778 797a 7b7c  mnopqrstuvwxyz{|
+ 000950  7d7e 7f80 8182 8384 8586 8788 898a 8b8c  }~..............
+ 000960  8d8e 8f90 9192 9394 9596 9798 999a 9b9c  ................
+ 000970  9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac  ................
+ 000980  adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc  ................
+ 000990  bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc  ................
+ 0009a0  cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc  ................
+ 0009b0  ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec  ................
+ 0009c0  edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001  ................
+ 0009d0  0203 0405 0607 0809 0a0b 0c0d 0e0f 1011  ................
+ 0009e0  1213 1415 1617 1819 1a1b 1c1d 1e1f 2021  .............. !
+ 0009f0  2223 2425 2627 2829 2a2b 2c2d 2e2f 3031  "#$%&'()*+,-./01
+ 000a00  3233 3435 3637 3839 3a3b 3c3d 3e3f 4041  23456789:;<=>?@A
+ 000a10  4243 4445 4647 4849 4a4b 4c4d 4e4f 5051  BCDEFGHIJKLMNOPQ
+ 000a20  5253 5455 5657 5859 5a5b 5c5d 5e5f 6061  RSTUVWXYZ[\]^_`a
+ 000a30  6263 6465 6667 6869 6a6b 6c6d 6e6f 7071  bcdefghijklmnopq
+ 000a40  7273 7475 7677 7879 7a7b 7c7d 7e7f 8081  rstuvwxyz{|}~...
+ 000a50  8283 8485 8687 8889 8a8b 8c8d 8e8f 9091  ................
+ 000a60  9293 9495 9697 9899 9a9b 9c9d 9e9f a0a1  ................
+ 000a70  a2a3 a4a5 a6a7 a8a9 aaab acad aeaf b0b1  ................
+ 000a80  b2b3 b4b5 b6b7 b8b9 babb bcbd bebf c0c1  ................
+ 000a90  c2c3 c4c5 c6c7 c8c9 cacb cccd cecf d0d1  ................
+ 000aa0  d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf e0e1  ................
+ 000ab0  e2e3 e4e5 e6e7 e8e9 eaeb eced eeef f0f1  ................
+ 000ac0  f2f3 f4f5 f6f7 f8f9 fa00 0102 0304 0506  ................
+ 000ad0  0708 090a 0b0c 0d0e 0f10 1112 1314 1516  ................
+ 000ae0  1718 191a 1b1c 1d1e 1f20 2122 2324 2526  ......... !"#$%&
+ 000af0  2728 292a 2b2c 2d2e 2f30 3132 3334 3536  '()*+,-./0123456
+ 000b00  3738 393a 3b3c 3d3e 3f40 4142 4344 4546  789:;<=>?@ABCDEF
+ 000b10  4748 494a 4b4c 4d4e 4f50 5152 5354 5556  GHIJKLMNOPQRSTUV
+ 000b20  5758 595a 5b5c 5d5e 5f60 6162 6364 6566  WXYZ[\]^_`abcdef
+ 000b30  6768 696a 6b6c 6d6e 6f70 7172 7374 7576  ghijklmnopqrstuv
+ 000b40  7778 797a 7b7c 7d7e 7f80 8182 8384 8586  wxyz{|}~........
+ 000b50  8788 898a 8b8c 8d8e 8f90 9192 9394 9596  ................
+ 000b60  9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6  ................
+ 000b70  a7a8 a9aa abac adae afb0 b1b2 b3b4 b5b6  ................
+ 000b80  b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6  ................
+ 000b90  c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6  ................
+ 000ba0  d7d8 d9da dbdc ddde dfe0 e1e2 e3e4 e5e6  ................
+ 000bb0  e7e8 e9ea ebec edee eff0 f1f2 f3f4 f5f6  ................
+ 000bc0  f7f8 f9fa 0001 0203 0405 0607 0809 0a0b  ................
+ 000bd0  0c0d 0e0f 1011 1213 1415 1617 1819 1a1b  ................
+ 000be0  1c1d 1e1f 2021 2223 2425 2627 2829 2a2b  .... !"#$%&'()*+
+ 000bf0  2c2d 2e2f 3031 3233 3435 3637 3839 3a3b  ,-./0123456789:;
+ 000c00  3c3d 3e3f 4041 4243 4445 4647 4849 4a4b  <=>?@ABCDEFGHIJK
+ 000c10  4c4d 4e4f 5051 5253 5455 5657 5859 5a5b  LMNOPQRSTUVWXYZ[
+ 000c20  5c5d 5e5f 6061 6263 6465 6667 6869 6a6b  \]^_`abcdefghijk
+ 000c30  6c6d 6e6f 7071 7273 7475 7677 7879 7a7b  lmnopqrstuvwxyz{
+ 000c40  7c7d 7e7f 8081 8283 8485 8687 8889 8a8b  |}~.............
+ 000c50  8c8d 8e8f 9091 9293 9495 9697 9899 9a9b  ................
+ 000c60  9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab  ................
+ 000c70  acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb  ................
+ 000c80  bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb  ................
+ 000c90  cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb  ................
+ 000ca0  dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb  ................
+ 000cb0  eced eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00  ................
+ 000cc0  0102 0304 0506 0708 090a 0b0c 0d0e 0f10  ................
+ 000cd0  1112 1314 1516 1718 191a 1b1c 1d1e 1f20  ............... 
+ 000ce0  2122 2324 2526 2728 292a 2b2c 2d2e 2f30  !"#$%&'()*+,-./0
+ 000cf0  3132 3334 3536 3738 393a 3b3c 3d3e 3f40  123456789:;<=>?@
+ 000d00  4142 4344 4546 4748 494a 4b4c 4d4e 4f50  ABCDEFGHIJKLMNOP
+ 000d10  5152 5354 5556 5758 595a 5b5c 5d5e 5f60  QRSTUVWXYZ[\]^_`
+ 000d20  6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop
+ 000d30  7172 7374 7576 7778 797a 7b7c 7d7e 7f80  qrstuvwxyz{|}~..
+ 000d40  8182 8384 8586 8788 898a 8b8c 8d8e 8f90  ................
+ 000d50  9192 9394 9596 9798 999a 9b9c 9d9e 9fa0  ................
+ 000d60  a1a2 a3a4 a5a6 a7a8 a9aa abac adae afb0  ................
+ 000d70  b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0  ................
+ 000d80  c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0  ................
+ 000d90  d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde dfe0  ................
+ 000da0  e1e2 e3e4 e5e6 e7e8 e9ea ebec edee eff0  ................
+ 000db0  f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203 0405  ................
+ 000dc0  0607 0809 0a0b 0c0d 0e0f 1011 1213 1415  ................
+ 000dd0  1617 1819 1a1b 1c1d 1e1f 2021 2223 2425  .......... !"#$%
+ 000de0  2627 2829 2a2b 2c2d 2e2f 3031 3233 3435  &'()*+,-./012345
+ 000df0  3637 3839 3a3b 3c3d 3e3f 4041 4243 4445  6789:;<=>?@ABCDE
+ 000e00  4647 4849 4a4b 4c4d 4e4f 5051 5253 5455  FGHIJKLMNOPQRSTU
+ 000e10  5657 5859 5a5b 5c5d 5e5f 6061 6263 6465  VWXYZ[\]^_`abcde
+ 000e20  6667 6869 6a6b 6c6d 6e6f 7071 7273 7475  fghijklmnopqrstu
+ 000e30  7677 7879 7a7b 7c7d 7e7f 8081 8283 8485  vwxyz{|}~.......
+ 000e40  8687 8889 8a8b 8c8d 8e8f 9091 9293 9495  ................
+ 000e50  9697 9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5  ................
+ 000e60  a6a7 a8a9 aaab acad aeaf b0b1 b2b3 b4b5  ................
+ 000e70  b6b7 b8b9 babb bcbd bebf c0c1 c2c3 c4c5  ................
+ 000e80  c6c7 c8c9 cacb cccd cecf d0d1 d2d3 d4d5  ................
+ 000e90  d6d7 d8d9 dadb dcdd dedf e0e1 e2e3 e4e5  ................
+ 000ea0  e6e7 e8e9 eaeb eced eeef f0f1 f2f3 f4f5  ................
+ 000eb0  f6f7 f8f9 fa00 0102 0304 0506 0708 090a  ................
+ 000ec0  0b0c 0d0e 0f10 1112 1314 1516 1718 191a  ................
+ 000ed0  1b1c 1d1e 1f20 2122 2324 2526 2728 292a  ..... !"#$%&'()*
+ 000ee0  2b2c 2d2e 2f30 3132 3334 3536 3738 393a  +,-./0123456789:
+ 000ef0  3b3c 3d3e 3f40 4142 4344 4546 4748 494a  ;<=>?@ABCDEFGHIJ
+ 000f00  4b4c 4d4e 4f50 5152 5354 5556 5758 595a  KLMNOPQRSTUVWXYZ
+ 000f10  5b5c 5d5e 5f60 6162 6364 6566 6768 696a  [\]^_`abcdefghij
+ 000f20  6b6c 6d6e 6f70 7172 7374 7576 7778 797a  klmnopqrstuvwxyz
+ 000f30  7b7c 7d7e 7f80 8182 8384 8586 8788 898a  {|}~............
+ 000f40  8b8c 8d8e 8f90 9192 9394 9596 9798 999a  ................
+ 000f50  9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa  ................
+ 000f60  abac adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba  ................
+ 000f70  bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca  ................
+ 000f80  cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da  ................
+ 000f90  dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea  ................
+ 000fa0  ebec edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa  ................
+\ 15374 lines more, as the 251 above over and over
+== reel-end-tape (zeus)
+host 0: exit=0
+step 1 sh: exit=2
+~errno: 5, Can't write output\x0d
+~If you want to go on, type device/file name when ready\x0d
+~\x0d
+host 2: exit=0
+file 644 big
+ 000000  0001 0203 0405 0607 0809 0a0b 0c0d 0e0f  ................
+ 000010  1011 1213 1415 1617 1819 1a1b 1c1d 1e1f  ................
+ 000020  2021 2223 2425 2627 2829 2a2b 2c2d 2e2f   !"#$%&'()*+,-./
+ 000030  3031 3233 3435 3637 3839 3a3b 3c3d 3e3f  0123456789:;<=>?
+ 000040  4041 4243 4445 4647 4849 4a4b 4c4d 4e4f  @ABCDEFGHIJKLMNO
+ 000050  5051 5253 5455 5657 5859 5a5b 5c5d 5e5f  PQRSTUVWXYZ[\]^_
+ 000060  6061 6263 6465 6667 6869 6a6b 6c6d 6e6f  `abcdefghijklmno
+ 000070  7071 7273 7475 7677 7879 7a7b 7c7d 7e7f  pqrstuvwxyz{|}~.
+ 000080  8081 8283 8485 8687 8889 8a8b 8c8d 8e8f  ................
+ 000090  9091 9293 9495 9697 9899 9a9b 9c9d 9e9f  ................
+ 0000a0  a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad aeaf  ................
+ 0000b0  b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd bebf  ................
+ 0000c0  c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd cecf  ................
+ 0000d0  d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf  ................
+ 0000e0  e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced eeef  ................
+ 0000f0  f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102 0304  ................
+ 000100  0506 0708 090a 0b0c 0d0e 0f10 1112 1314  ................
+ 000110  1516 1718 191a 1b1c 1d1e 1f20 2122 2324  ........... !"#$
+ 000120  2526 2728 292a 2b2c 2d2e 2f30 3132 3334  %&'()*+,-./01234
+ 000130  3536 3738 393a 3b3c 3d3e 3f40 4142 4344  56789:;<=>?@ABCD
+ 000140  4546 4748 494a 4b4c 4d4e 4f50 5152 5354  EFGHIJKLMNOPQRST
+ 000150  5556 5758 595a 5b5c 5d5e 5f60 6162 6364  UVWXYZ[\]^_`abcd
+ 000160  6566 6768 696a 6b6c 6d6e 6f70 7172 7374  efghijklmnopqrst
+ 000170  7576 7778 797a 7b7c 7d7e 7f80 8182 8384  uvwxyz{|}~......
+ 000180  8586 8788 898a 8b8c 8d8e 8f90 9192 9394  ................
+ 000190  9596 9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4  ................
+ 0001a0  a5a6 a7a8 a9aa abac adae afb0 b1b2 b3b4  ................
+ 0001b0  b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4  ................
+ 0001c0  c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4  ................
+ 0001d0  d5d6 d7d8 d9da dbdc ddde dfe0 e1e2 e3e4  ................
+ 0001e0  e5e6 e7e8 e9ea ebec edee eff0 f1f2 f3f4  ................
+ 0001f0  f5f6 f7f8 f9fa 0001 0203 0405 0607 0809  ................
+ 000200  0a0b 0c0d 0e0f 1011 1213 1415 1617 1819  ................
+ 000210  1a1b 1c1d 1e1f 2021 2223 2425 2627 2829  ...... !"#$%&'()
+ 000220  2a2b 2c2d 2e2f 3031 3233 3435 3637 3839  *+,-./0123456789
+ 000230  3a3b 3c3d 3e3f 4041 4243 4445 4647 4849  :;<=>?@ABCDEFGHI
+ 000240  4a4b 4c4d 4e4f 5051 5253 5455 5657 5859  JKLMNOPQRSTUVWXY
+ 000250  5a5b 5c5d 5e5f 6061 6263 6465 6667 6869  Z[\]^_`abcdefghi
+ 000260  6a6b 6c6d 6e6f 7071 7273 7475 7677 7879  jklmnopqrstuvwxy
+ 000270  7a7b 7c7d 7e7f 8081 8283 8485 8687 8889  z{|}~...........
+ 000280  8a8b 8c8d 8e8f 9091 9293 9495 9697 9899  ................
+ 000290  9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9  ................
+ 0002a0  aaab acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9  ................
+ 0002b0  babb bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9  ................
+ 0002c0  cacb cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9  ................
+ 0002d0  dadb dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9  ................
+ 0002e0  eaeb eced eeef f0f1 f2f3 f4f5 f6f7 f8f9  ................
+ 0002f0  fa00 0102 0304 0506 0708 090a 0b0c 0d0e  ................
+ 000300  0f10 1112 1314 1516 1718 191a 1b1c 1d1e  ................
+ 000310  1f20 2122 2324 2526 2728 292a 2b2c 2d2e  . !"#$%&'()*+,-.
+ 000320  2f30 3132 3334 3536 3738 393a 3b3c 3d3e  /0123456789:;<=>
+ 000330  3f40 4142 4344 4546 4748 494a 4b4c 4d4e  ?@ABCDEFGHIJKLMN
+ 000340  4f50 5152 5354 5556 5758 595a 5b5c 5d5e  OPQRSTUVWXYZ[\]^
+ 000350  5f60 6162 6364 6566 6768 696a 6b6c 6d6e  _`abcdefghijklmn
+ 000360  6f70 7172 7374 7576 7778 797a 7b7c 7d7e  opqrstuvwxyz{|}~
+ 000370  7f80 8182 8384 8586 8788 898a 8b8c 8d8e  ................
+ 000380  8f90 9192 9394 9596 9798 999a 9b9c 9d9e  ................
+ 000390  9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac adae  ................
+ 0003a0  afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe  ................
+ 0003b0  bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce  ................
+ 0003c0  cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde  ................
+ 0003d0  dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec edee  ................
+ 0003e0  eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203  ................
+ 0003f0  0405 0607 0809 0a0b 0c0d 0e0f 1011 1213  ................
+ 000400  1415 1617 1819 1a1b 1c1d 1e1f 2021 2223  ............ !"#
+ 000410  2425 2627 2829 2a2b 2c2d 2e2f 3031 3233  $%&'()*+,-./0123
+ 000420  3435 3637 3839 3a3b 3c3d 3e3f 4041 4243  456789:;<=>?@ABC
+ 000430  4445 4647 4849 4a4b 4c4d 4e4f 5051 5253  DEFGHIJKLMNOPQRS
+ 000440  5455 5657 5859 5a5b 5c5d 5e5f 6061 6263  TUVWXYZ[\]^_`abc
+ 000450  6465 6667 6869 6a6b 6c6d 6e6f 7071 7273  defghijklmnopqrs
+ 000460  7475 7677 7879 7a7b 7c7d 7e7f 8081 8283  tuvwxyz{|}~.....
+ 000470  8485 8687 8889 8a8b 8c8d 8e8f 9091 9293  ................
+ 000480  9495 9697 9899 9a9b 9c9d 9e9f a0a1 a2a3  ................
+ 000490  a4a5 a6a7 a8a9 aaab acad aeaf b0b1 b2b3  ................
+ 0004a0  b4b5 b6b7 b8b9 babb bcbd bebf c0c1 c2c3  ................
+ 0004b0  c4c5 c6c7 c8c9 cacb cccd cecf d0d1 d2d3  ................
+ 0004c0  d4d5 d6d7 d8d9 dadb dcdd dedf e0e1 e2e3  ................
+ 0004d0  e4e5 e6e7 e8e9 eaeb eced eeef f0f1 f2f3  ................
+ 0004e0  f4f5 f6f7 f8f9 fa00 0102 0304 0506 0708  ................
+ 0004f0  090a 0b0c 0d0e 0f10 1112 1314 1516 1718  ................
+ 000500  191a 1b1c 1d1e 1f20 2122 2324 2526 2728  ....... !"#$%&'(
+ 000510  292a 2b2c 2d2e 2f30 3132 3334 3536 3738  )*+,-./012345678
+ 000520  393a 3b3c 3d3e 3f40 4142 4344 4546 4748  9:;<=>?@ABCDEFGH
+ 000530  494a 4b4c 4d4e 4f50 5152 5354 5556 5758  IJKLMNOPQRSTUVWX
+ 000540  595a 5b5c 5d5e 5f60 6162 6364 6566 6768  YZ[\]^_`abcdefgh
+ 000550  696a 6b6c 6d6e 6f70 7172 7374 7576 7778  ijklmnopqrstuvwx
+ 000560  797a 7b7c 7d7e 7f80 8182 8384 8586 8788  yz{|}~..........
+ 000570  898a 8b8c 8d8e 8f90 9192 9394 9596 9798  ................
+ 000580  999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8  ................
+ 000590  a9aa abac adae afb0 b1b2 b3b4 b5b6 b7b8  ................
+ 0005a0  b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8  ................
+ 0005b0  c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8  ................
+ 0005c0  d9da dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8  ................
+ 0005d0  e9ea ebec edee eff0 f1f2 f3f4 f5f6 f7f8  ................
+ 0005e0  f9fa 0001 0203 0405 0607 0809 0a0b 0c0d  ................
+ 0005f0  0e0f 1011 1213 1415 1617 1819 1a1b 1c1d  ................
+ 000600  1e1f 2021 2223 2425 2627 2829 2a2b 2c2d  .. !"#$%&'()*+,-
+ 000610  2e2f 3031 3233 3435 3637 3839 3a3b 3c3d  ./0123456789:;<=
+ 000620  3e3f 4041 4243 4445 4647 4849 4a4b 4c4d  >?@ABCDEFGHIJKLM
+ 000630  4e4f 5051 5253 5455 5657 5859 5a5b 5c5d  NOPQRSTUVWXYZ[\]
+ 000640  5e5f 6061 6263 6465 6667 6869 6a6b 6c6d  ^_`abcdefghijklm
+ 000650  6e6f 7071 7273 7475 7677 7879 7a7b 7c7d  nopqrstuvwxyz{|}
+ 000660  7e7f 8081 8283 8485 8687 8889 8a8b 8c8d  ~...............
+ 000670  8e8f 9091 9293 9495 9697 9899 9a9b 9c9d  ................
+ 000680  9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad  ................
+ 000690  aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd  ................
+ 0006a0  bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd  ................
+ 0006b0  cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd  ................
+ 0006c0  dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced  ................
+ 0006d0  eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102  ................
+ 0006e0  0304 0506 0708 090a 0b0c 0d0e 0f10 1112  ................
+ 0006f0  1314 1516 1718 191a 1b1c 1d1e 1f20 2122  ............. !"
+ 000700  2324 2526 2728 292a 2b2c 2d2e 2f30 3132  #$%&'()*+,-./012
+ 000710  3334 3536 3738 393a 3b3c 3d3e 3f40 4142  3456789:;<=>?@AB
+ 000720  4344 4546 4748 494a 4b4c 4d4e 4f50 5152  CDEFGHIJKLMNOPQR
+ 000730  5354 5556 5758 595a 5b5c 5d5e 5f60 6162  STUVWXYZ[\]^_`ab
+ 000740  6364 6566 6768 696a 6b6c 6d6e 6f70 7172  cdefghijklmnopqr
+ 000750  7374 7576 7778 797a 7b7c 7d7e 7f80 8182  stuvwxyz{|}~....
+ 000760  8384 8586 8788 898a 8b8c 8d8e 8f90 9192  ................
+ 000770  9394 9596 9798 999a 9b9c 9d9e 9fa0 a1a2  ................
+ 000780  a3a4 a5a6 a7a8 a9aa abac adae afb0 b1b2  ................
+ 000790  b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2  ................
+ 0007a0  c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2  ................
+ 0007b0  d3d4 d5d6 d7d8 d9da dbdc ddde dfe0 e1e2  ................
+ 0007c0  e3e4 e5e6 e7e8 e9ea ebec edee eff0 f1f2  ................
+ 0007d0  f3f4 f5f6 f7f8 f9fa 0001 0203 0405 0607  ................
+ 0007e0  0809 0a0b 0c0d 0e0f 1011 1213 1415 1617  ................
+ 0007f0  1819 1a1b 1c1d 1e1f 2021 2223 2425 2627  ........ !"#$%&'
+ 000800  2829 2a2b 2c2d 2e2f 3031 3233 3435 3637  ()*+,-./01234567
+ 000810  3839 3a3b 3c3d 3e3f 4041 4243 4445 4647  89:;<=>?@ABCDEFG
+ 000820  4849 4a4b 4c4d 4e4f 5051 5253 5455 5657  HIJKLMNOPQRSTUVW
+ 000830  5859 5a5b 5c5d 5e5f 6061 6263 6465 6667  XYZ[\]^_`abcdefg
+ 000840  6869 6a6b 6c6d 6e6f 7071 7273 7475 7677  hijklmnopqrstuvw
+ 000850  7879 7a7b 7c7d 7e7f 8081 8283 8485 8687  xyz{|}~.........
+ 000860  8889 8a8b 8c8d 8e8f 9091 9293 9495 9697  ................
+ 000870  9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7  ................
+ 000880  a8a9 aaab acad aeaf b0b1 b2b3 b4b5 b6b7  ................
+ 000890  b8b9 babb bcbd bebf c0c1 c2c3 c4c5 c6c7  ................
+ 0008a0  c8c9 cacb cccd cecf d0d1 d2d3 d4d5 d6d7  ................
+ 0008b0  d8d9 dadb dcdd dedf e0e1 e2e3 e4e5 e6e7  ................
+ 0008c0  e8e9 eaeb eced eeef f0f1 f2f3 f4f5 f6f7  ................
+ 0008d0  f8f9 fa00 0102 0304 0506 0708 090a 0b0c  ................
+ 0008e0  0d0e 0f10 1112 1314 1516 1718 191a 1b1c  ................
+ 0008f0  1d1e 1f20 2122 2324 2526 2728 292a 2b2c  ... !"#$%&'()*+,
+ 000900  2d2e 2f30 3132 3334 3536 3738 393a 3b3c  -./0123456789:;<
+ 000910  3d3e 3f40 4142 4344 4546 4748 494a 4b4c  =>?@ABCDEFGHIJKL
+ 000920  4d4e 4f50 5152 5354 5556 5758 595a 5b5c  MNOPQRSTUVWXYZ[\
+ 000930  5d5e 5f60 6162 6364 6566 6768 696a 6b6c  ]^_`abcdefghijkl
+ 000940  6d6e 6f70 7172 7374 7576 7778 797a 7b7c  mnopqrstuvwxyz{|
+ 000950  7d7e 7f80 8182 8384 8586 8788 898a 8b8c  }~..............
+ 000960  8d8e 8f90 9192 9394 9596 9798 999a 9b9c  ................
+ 000970  9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac  ................
+ 000980  adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc  ................
+ 000990  bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc  ................
+ 0009a0  cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc  ................
+ 0009b0  ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec  ................
+ 0009c0  edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001  ................
+ 0009d0  0203 0405 0607 0809 0a0b 0c0d 0e0f 1011  ................
+ 0009e0  1213 1415 1617 1819 1a1b 1c1d 1e1f 2021  .............. !
+ 0009f0  2223 2425 2627 2829 2a2b 2c2d 2e2f 3031  "#$%&'()*+,-./01
+ 000a00  3233 3435 3637 3839 3a3b 3c3d 3e3f 4041  23456789:;<=>?@A
+ 000a10  4243 4445 4647 4849 4a4b 4c4d 4e4f 5051  BCDEFGHIJKLMNOPQ
+ 000a20  5253 5455 5657 5859 5a5b 5c5d 5e5f 6061  RSTUVWXYZ[\]^_`a
+ 000a30  6263 6465 6667 6869 6a6b 6c6d 6e6f 7071  bcdefghijklmnopq
+ 000a40  7273 7475 7677 7879 7a7b 7c7d 7e7f 8081  rstuvwxyz{|}~...
+ 000a50  8283 8485 8687 8889 8a8b 8c8d 8e8f 9091  ................
+ 000a60  9293 9495 9697 9899 9a9b 9c9d 9e9f a0a1  ................
+ 000a70  a2a3 a4a5 a6a7 a8a9 aaab acad aeaf b0b1  ................
+ 000a80  b2b3 b4b5 b6b7 b8b9 babb bcbd bebf c0c1  ................
+ 000a90  c2c3 c4c5 c6c7 c8c9 cacb cccd cecf d0d1  ................
+ 000aa0  d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf e0e1  ................
+ 000ab0  e2e3 e4e5 e6e7 e8e9 eaeb eced eeef f0f1  ................
+ 000ac0  f2f3 f4f5 f6f7 f8f9 fa00 0102 0304 0506  ................
+ 000ad0  0708 090a 0b0c 0d0e 0f10 1112 1314 1516  ................
+ 000ae0  1718 191a 1b1c 1d1e 1f20 2122 2324 2526  ......... !"#$%&
+ 000af0  2728 292a 2b2c 2d2e 2f30 3132 3334 3536  '()*+,-./0123456
+ 000b00  3738 393a 3b3c 3d3e 3f40 4142 4344 4546  789:;<=>?@ABCDEF
+ 000b10  4748 494a 4b4c 4d4e 4f50 5152 5354 5556  GHIJKLMNOPQRSTUV
+ 000b20  5758 595a 5b5c 5d5e 5f60 6162 6364 6566  WXYZ[\]^_`abcdef
+ 000b30  6768 696a 6b6c 6d6e 6f70 7172 7374 7576  ghijklmnopqrstuv
+ 000b40  7778 797a 7b7c 7d7e 7f80 8182 8384 8586  wxyz{|}~........
+ 000b50  8788 898a 8b8c 8d8e 8f90 9192 9394 9596  ................
+ 000b60  9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6  ................
+ 000b70  a7a8 a9aa abac adae afb0 b1b2 b3b4 b5b6  ................
+ 000b80  b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6  ................
+ 000b90  c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6  ................
+ 000ba0  d7d8 d9da dbdc ddde dfe0 e1e2 e3e4 e5e6  ................
+ 000bb0  e7e8 e9ea ebec edee eff0 f1f2 f3f4 f5f6  ................
+ 000bc0  f7f8 f9fa 0001 0203 0405 0607 0809 0a0b  ................
+ 000bd0  0c0d 0e0f 1011 1213 1415 1617 1819 1a1b  ................
+ 000be0  1c1d 1e1f 2021 2223 2425 2627 2829 2a2b  .... !"#$%&'()*+
+ 000bf0  2c2d 2e2f 3031 3233 3435 3637 3839 3a3b  ,-./0123456789:;
+ 000c00  3c3d 3e3f 4041 4243 4445 4647 4849 4a4b  <=>?@ABCDEFGHIJK
+ 000c10  4c4d 4e4f 5051 5253 5455 5657 5859 5a5b  LMNOPQRSTUVWXYZ[
+ 000c20  5c5d 5e5f 6061 6263 6465 6667 6869 6a6b  \]^_`abcdefghijk
+ 000c30  6c6d 6e6f 7071 7273 7475 7677 7879 7a7b  lmnopqrstuvwxyz{
+ 000c40  7c7d 7e7f 8081 8283 8485 8687 8889 8a8b  |}~.............
+ 000c50  8c8d 8e8f 9091 9293 9495 9697 9899 9a9b  ................
+ 000c60  9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab  ................
+ 000c70  acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb  ................
+ 000c80  bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb  ................
+ 000c90  cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb  ................
+ 000ca0  dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb  ................
+ 000cb0  eced eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00  ................
+ 000cc0  0102 0304 0506 0708 090a 0b0c 0d0e 0f10  ................
+ 000cd0  1112 1314 1516 1718 191a 1b1c 1d1e 1f20  ............... 
+ 000ce0  2122 2324 2526 2728 292a 2b2c 2d2e 2f30  !"#$%&'()*+,-./0
+ 000cf0  3132 3334 3536 3738 393a 3b3c 3d3e 3f40  123456789:;<=>?@
+ 000d00  4142 4344 4546 4748 494a 4b4c 4d4e 4f50  ABCDEFGHIJKLMNOP
+ 000d10  5152 5354 5556 5758 595a 5b5c 5d5e 5f60  QRSTUVWXYZ[\]^_`
+ 000d20  6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop
+ 000d30  7172 7374 7576 7778 797a 7b7c 7d7e 7f80  qrstuvwxyz{|}~..
+ 000d40  8182 8384 8586 8788 898a 8b8c 8d8e 8f90  ................
+ 000d50  9192 9394 9596 9798 999a 9b9c 9d9e 9fa0  ................
+ 000d60  a1a2 a3a4 a5a6 a7a8 a9aa abac adae afb0  ................
+ 000d70  b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0  ................
+ 000d80  c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0  ................
+ 000d90  d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde dfe0  ................
+ 000da0  e1e2 e3e4 e5e6 e7e8 e9ea ebec edee eff0  ................
+ 000db0  f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203 0405  ................
+ 000dc0  0607 0809 0a0b 0c0d 0e0f 1011 1213 1415  ................
+ 000dd0  1617 1819 1a1b 1c1d 1e1f 2021 2223 2425  .......... !"#$%
+ 000de0  2627 2829 2a2b 2c2d 2e2f 3031 3233 3435  &'()*+,-./012345
+ 000df0  3637 3839 3a3b 3c3d 3e3f 4041 4243 4445  6789:;<=>?@ABCDE
+ 000e00  4647 4849 4a4b 4c4d 4e4f 5051 5253 5455  FGHIJKLMNOPQRSTU
+ 000e10  5657 5859 5a5b 5c5d 5e5f 6061 6263 6465  VWXYZ[\]^_`abcde
+ 000e20  6667 6869 6a6b 6c6d 6e6f 7071 7273 7475  fghijklmnopqrstu
+ 000e30  7677 7879 7a7b 7c7d 7e7f 8081 8283 8485  vwxyz{|}~.......
+ 000e40  8687 8889 8a8b 8c8d 8e8f 9091 9293 9495  ................
+ 000e50  9697 9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5  ................
+ 000e60  a6a7 a8a9 aaab acad aeaf b0b1 b2b3 b4b5  ................
+ 000e70  b6b7 b8b9 babb bcbd bebf c0c1 c2c3 c4c5  ................
+ 000e80  c6c7 c8c9 cacb cccd cecf d0d1 d2d3 d4d5  ................
+ 000e90  d6d7 d8d9 dadb dcdd dedf e0e1 e2e3 e4e5  ................
+ 000ea0  e6e7 e8e9 eaeb eced eeef f0f1 f2f3 f4f5  ................
+ 000eb0  f6f7 f8f9 fa00 0102 0304 0506 0708 090a  ................
+ 000ec0  0b0c 0d0e 0f10 1112 1314 1516 1718 191a  ................
+ 000ed0  1b1c 1d1e 1f20 2122 2324 2526 2728 292a  ..... !"#$%&'()*
+ 000ee0  2b2c 2d2e 2f30 3132 3334 3536 3738 393a  +,-./0123456789:
+ 000ef0  3b3c 3d3e 3f40 4142 4344 4546 4748 494a  ;<=>?@ABCDEFGHIJ
+ 000f00  4b4c 4d4e 4f50 5152 5354 5556 5758 595a  KLMNOPQRSTUVWXYZ
+ 000f10  5b5c 5d5e 5f60 6162 6364 6566 6768 696a  [\]^_`abcdefghij
+ 000f20  6b6c 6d6e 6f70 7172 7374 7576 7778 797a  klmnopqrstuvwxyz
+ 000f30  7b7c 7d7e 7f80 8182 8384 8586 8788 898a  {|}~............
+ 000f40  8b8c 8d8e 8f90 9192 9394 9596 9798 999a  ................
+ 000f50  9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa  ................
+ 000f60  abac adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba  ................
+ 000f70  bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca  ................
+ 000f80  cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da  ................
+ 000f90  dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea  ................
+ 000fa0  ebec edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa  ................
+\ 15374 lines more, as the 251 above over and over
+== reel-write (wega)
+host 0: exit=0
+step 1 sh: exit=0
+~errno: 5, Can't write output\x0d
+~If you want to go on, type device/file name when ready\x0d
+~/nodir/x\x0d
+~That didn't workIf you want to go on, type device/file name when ready\x0d
+~/dev/rfd148ss9\x0d
+~489 blocks\x0d
+host 2: exit=0
+ 184320
+ 66048
+step 3 sh: exit=0
+~errno: 5, Can't read input\x0d
+~If you want to go on, type device/file name when ready\x0d
+~/dev/rfd148ss9\x0d
+~489 blocks\x0d
+host 4: exit=0
+ same
+file 644 big
+ 000000  0001 0203 0405 0607 0809 0a0b 0c0d 0e0f  ................
+ 000010  1011 1213 1415 1617 1819 1a1b 1c1d 1e1f  ................
+ 000020  2021 2223 2425 2627 2829 2a2b 2c2d 2e2f   !"#$%&'()*+,-./
+ 000030  3031 3233 3435 3637 3839 3a3b 3c3d 3e3f  0123456789:;<=>?
+ 000040  4041 4243 4445 4647 4849 4a4b 4c4d 4e4f  @ABCDEFGHIJKLMNO
+ 000050  5051 5253 5455 5657 5859 5a5b 5c5d 5e5f  PQRSTUVWXYZ[\]^_
+ 000060  6061 6263 6465 6667 6869 6a6b 6c6d 6e6f  `abcdefghijklmno
+ 000070  7071 7273 7475 7677 7879 7a7b 7c7d 7e7f  pqrstuvwxyz{|}~.
+ 000080  8081 8283 8485 8687 8889 8a8b 8c8d 8e8f  ................
+ 000090  9091 9293 9495 9697 9899 9a9b 9c9d 9e9f  ................
+ 0000a0  a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad aeaf  ................
+ 0000b0  b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd bebf  ................
+ 0000c0  c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd cecf  ................
+ 0000d0  d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf  ................
+ 0000e0  e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced eeef  ................
+ 0000f0  f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102 0304  ................
+ 000100  0506 0708 090a 0b0c 0d0e 0f10 1112 1314  ................
+ 000110  1516 1718 191a 1b1c 1d1e 1f20 2122 2324  ........... !"#$
+ 000120  2526 2728 292a 2b2c 2d2e 2f30 3132 3334  %&'()*+,-./01234
+ 000130  3536 3738 393a 3b3c 3d3e 3f40 4142 4344  56789:;<=>?@ABCD
+ 000140  4546 4748 494a 4b4c 4d4e 4f50 5152 5354  EFGHIJKLMNOPQRST
+ 000150  5556 5758 595a 5b5c 5d5e 5f60 6162 6364  UVWXYZ[\]^_`abcd
+ 000160  6566 6768 696a 6b6c 6d6e 6f70 7172 7374  efghijklmnopqrst
+ 000170  7576 7778 797a 7b7c 7d7e 7f80 8182 8384  uvwxyz{|}~......
+ 000180  8586 8788 898a 8b8c 8d8e 8f90 9192 9394  ................
+ 000190  9596 9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4  ................
+ 0001a0  a5a6 a7a8 a9aa abac adae afb0 b1b2 b3b4  ................
+ 0001b0  b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4  ................
+ 0001c0  c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4  ................
+ 0001d0  d5d6 d7d8 d9da dbdc ddde dfe0 e1e2 e3e4  ................
+ 0001e0  e5e6 e7e8 e9ea ebec edee eff0 f1f2 f3f4  ................
+ 0001f0  f5f6 f7f8 f9fa 0001 0203 0405 0607 0809  ................
+ 000200  0a0b 0c0d 0e0f 1011 1213 1415 1617 1819  ................
+ 000210  1a1b 1c1d 1e1f 2021 2223 2425 2627 2829  ...... !"#$%&'()
+ 000220  2a2b 2c2d 2e2f 3031 3233 3435 3637 3839  *+,-./0123456789
+ 000230  3a3b 3c3d 3e3f 4041 4243 4445 4647 4849  :;<=>?@ABCDEFGHI
+ 000240  4a4b 4c4d 4e4f 5051 5253 5455 5657 5859  JKLMNOPQRSTUVWXY
+ 000250  5a5b 5c5d 5e5f 6061 6263 6465 6667 6869  Z[\]^_`abcdefghi
+ 000260  6a6b 6c6d 6e6f 7071 7273 7475 7677 7879  jklmnopqrstuvwxy
+ 000270  7a7b 7c7d 7e7f 8081 8283 8485 8687 8889  z{|}~...........
+ 000280  8a8b 8c8d 8e8f 9091 9293 9495 9697 9899  ................
+ 000290  9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9  ................
+ 0002a0  aaab acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9  ................
+ 0002b0  babb bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9  ................
+ 0002c0  cacb cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9  ................
+ 0002d0  dadb dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9  ................
+ 0002e0  eaeb eced eeef f0f1 f2f3 f4f5 f6f7 f8f9  ................
+ 0002f0  fa00 0102 0304 0506 0708 090a 0b0c 0d0e  ................
+ 000300  0f10 1112 1314 1516 1718 191a 1b1c 1d1e  ................
+ 000310  1f20 2122 2324 2526 2728 292a 2b2c 2d2e  . !"#$%&'()*+,-.
+ 000320  2f30 3132 3334 3536 3738 393a 3b3c 3d3e  /0123456789:;<=>
+ 000330  3f40 4142 4344 4546 4748 494a 4b4c 4d4e  ?@ABCDEFGHIJKLMN
+ 000340  4f50 5152 5354 5556 5758 595a 5b5c 5d5e  OPQRSTUVWXYZ[\]^
+ 000350  5f60 6162 6364 6566 6768 696a 6b6c 6d6e  _`abcdefghijklmn
+ 000360  6f70 7172 7374 7576 7778 797a 7b7c 7d7e  opqrstuvwxyz{|}~
+ 000370  7f80 8182 8384 8586 8788 898a 8b8c 8d8e  ................
+ 000380  8f90 9192 9394 9596 9798 999a 9b9c 9d9e  ................
+ 000390  9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac adae  ................
+ 0003a0  afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe  ................
+ 0003b0  bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce  ................
+ 0003c0  cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde  ................
+ 0003d0  dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec edee  ................
+ 0003e0  eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203  ................
+ 0003f0  0405 0607 0809 0a0b 0c0d 0e0f 1011 1213  ................
+ 000400  1415 1617 1819 1a1b 1c1d 1e1f 2021 2223  ............ !"#
+ 000410  2425 2627 2829 2a2b 2c2d 2e2f 3031 3233  $%&'()*+,-./0123
+ 000420  3435 3637 3839 3a3b 3c3d 3e3f 4041 4243  456789:;<=>?@ABC
+ 000430  4445 4647 4849 4a4b 4c4d 4e4f 5051 5253  DEFGHIJKLMNOPQRS
+ 000440  5455 5657 5859 5a5b 5c5d 5e5f 6061 6263  TUVWXYZ[\]^_`abc
+ 000450  6465 6667 6869 6a6b 6c6d 6e6f 7071 7273  defghijklmnopqrs
+ 000460  7475 7677 7879 7a7b 7c7d 7e7f 8081 8283  tuvwxyz{|}~.....
+ 000470  8485 8687 8889 8a8b 8c8d 8e8f 9091 9293  ................
+ 000480  9495 9697 9899 9a9b 9c9d 9e9f a0a1 a2a3  ................
+ 000490  a4a5 a6a7 a8a9 aaab acad aeaf b0b1 b2b3  ................
+ 0004a0  b4b5 b6b7 b8b9 babb bcbd bebf c0c1 c2c3  ................
+ 0004b0  c4c5 c6c7 c8c9 cacb cccd cecf d0d1 d2d3  ................
+ 0004c0  d4d5 d6d7 d8d9 dadb dcdd dedf e0e1 e2e3  ................
+ 0004d0  e4e5 e6e7 e8e9 eaeb eced eeef f0f1 f2f3  ................
+ 0004e0  f4f5 f6f7 f8f9 fa00 0102 0304 0506 0708  ................
+ 0004f0  090a 0b0c 0d0e 0f10 1112 1314 1516 1718  ................
+ 000500  191a 1b1c 1d1e 1f20 2122 2324 2526 2728  ....... !"#$%&'(
+ 000510  292a 2b2c 2d2e 2f30 3132 3334 3536 3738  )*+,-./012345678
+ 000520  393a 3b3c 3d3e 3f40 4142 4344 4546 4748  9:;<=>?@ABCDEFGH
+ 000530  494a 4b4c 4d4e 4f50 5152 5354 5556 5758  IJKLMNOPQRSTUVWX
+ 000540  595a 5b5c 5d5e 5f60 6162 6364 6566 6768  YZ[\]^_`abcdefgh
+ 000550  696a 6b6c 6d6e 6f70 7172 7374 7576 7778  ijklmnopqrstuvwx
+ 000560  797a 7b7c 7d7e 7f80 8182 8384 8586 8788  yz{|}~..........
+ 000570  898a 8b8c 8d8e 8f90 9192 9394 9596 9798  ................
+ 000580  999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8  ................
+ 000590  a9aa abac adae afb0 b1b2 b3b4 b5b6 b7b8  ................
+ 0005a0  b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8  ................
+ 0005b0  c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8  ................
+ 0005c0  d9da dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8  ................
+ 0005d0  e9ea ebec edee eff0 f1f2 f3f4 f5f6 f7f8  ................
+ 0005e0  f9fa 0001 0203 0405 0607 0809 0a0b 0c0d  ................
+ 0005f0  0e0f 1011 1213 1415 1617 1819 1a1b 1c1d  ................
+ 000600  1e1f 2021 2223 2425 2627 2829 2a2b 2c2d  .. !"#$%&'()*+,-
+ 000610  2e2f 3031 3233 3435 3637 3839 3a3b 3c3d  ./0123456789:;<=
+ 000620  3e3f 4041 4243 4445 4647 4849 4a4b 4c4d  >?@ABCDEFGHIJKLM
+ 000630  4e4f 5051 5253 5455 5657 5859 5a5b 5c5d  NOPQRSTUVWXYZ[\]
+ 000640  5e5f 6061 6263 6465 6667 6869 6a6b 6c6d  ^_`abcdefghijklm
+ 000650  6e6f 7071 7273 7475 7677 7879 7a7b 7c7d  nopqrstuvwxyz{|}
+ 000660  7e7f 8081 8283 8485 8687 8889 8a8b 8c8d  ~...............
+ 000670  8e8f 9091 9293 9495 9697 9899 9a9b 9c9d  ................
+ 000680  9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad  ................
+ 000690  aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd  ................
+ 0006a0  bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd  ................
+ 0006b0  cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd  ................
+ 0006c0  dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced  ................
+ 0006d0  eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102  ................
+ 0006e0  0304 0506 0708 090a 0b0c 0d0e 0f10 1112  ................
+ 0006f0  1314 1516 1718 191a 1b1c 1d1e 1f20 2122  ............. !"
+ 000700  2324 2526 2728 292a 2b2c 2d2e 2f30 3132  #$%&'()*+,-./012
+ 000710  3334 3536 3738 393a 3b3c 3d3e 3f40 4142  3456789:;<=>?@AB
+ 000720  4344 4546 4748 494a 4b4c 4d4e 4f50 5152  CDEFGHIJKLMNOPQR
+ 000730  5354 5556 5758 595a 5b5c 5d5e 5f60 6162  STUVWXYZ[\]^_`ab
+ 000740  6364 6566 6768 696a 6b6c 6d6e 6f70 7172  cdefghijklmnopqr
+ 000750  7374 7576 7778 797a 7b7c 7d7e 7f80 8182  stuvwxyz{|}~....
+ 000760  8384 8586 8788 898a 8b8c 8d8e 8f90 9192  ................
+ 000770  9394 9596 9798 999a 9b9c 9d9e 9fa0 a1a2  ................
+ 000780  a3a4 a5a6 a7a8 a9aa abac adae afb0 b1b2  ................
+ 000790  b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2  ................
+ 0007a0  c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2  ................
+ 0007b0  d3d4 d5d6 d7d8 d9da dbdc ddde dfe0 e1e2  ................
+ 0007c0  e3e4 e5e6 e7e8 e9ea ebec edee eff0 f1f2  ................
+ 0007d0  f3f4 f5f6 f7f8 f9fa 0001 0203 0405 0607  ................
+ 0007e0  0809 0a0b 0c0d 0e0f 1011 1213 1415 1617  ................
+ 0007f0  1819 1a1b 1c1d 1e1f 2021 2223 2425 2627  ........ !"#$%&'
+ 000800  2829 2a2b 2c2d 2e2f 3031 3233 3435 3637  ()*+,-./01234567
+ 000810  3839 3a3b 3c3d 3e3f 4041 4243 4445 4647  89:;<=>?@ABCDEFG
+ 000820  4849 4a4b 4c4d 4e4f 5051 5253 5455 5657  HIJKLMNOPQRSTUVW
+ 000830  5859 5a5b 5c5d 5e5f 6061 6263 6465 6667  XYZ[\]^_`abcdefg
+ 000840  6869 6a6b 6c6d 6e6f 7071 7273 7475 7677  hijklmnopqrstuvw
+ 000850  7879 7a7b 7c7d 7e7f 8081 8283 8485 8687  xyz{|}~.........
+ 000860  8889 8a8b 8c8d 8e8f 9091 9293 9495 9697  ................
+ 000870  9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7  ................
+ 000880  a8a9 aaab acad aeaf b0b1 b2b3 b4b5 b6b7  ................
+ 000890  b8b9 babb bcbd bebf c0c1 c2c3 c4c5 c6c7  ................
+ 0008a0  c8c9 cacb cccd cecf d0d1 d2d3 d4d5 d6d7  ................
+ 0008b0  d8d9 dadb dcdd dedf e0e1 e2e3 e4e5 e6e7  ................
+ 0008c0  e8e9 eaeb eced eeef f0f1 f2f3 f4f5 f6f7  ................
+ 0008d0  f8f9 fa00 0102 0304 0506 0708 090a 0b0c  ................
+ 0008e0  0d0e 0f10 1112 1314 1516 1718 191a 1b1c  ................
+ 0008f0  1d1e 1f20 2122 2324 2526 2728 292a 2b2c  ... !"#$%&'()*+,
+ 000900  2d2e 2f30 3132 3334 3536 3738 393a 3b3c  -./0123456789:;<
+ 000910  3d3e 3f40 4142 4344 4546 4748 494a 4b4c  =>?@ABCDEFGHIJKL
+ 000920  4d4e 4f50 5152 5354 5556 5758 595a 5b5c  MNOPQRSTUVWXYZ[\
+ 000930  5d5e 5f60 6162 6364 6566 6768 696a 6b6c  ]^_`abcdefghijkl
+ 000940  6d6e 6f70 7172 7374 7576 7778 797a 7b7c  mnopqrstuvwxyz{|
+ 000950  7d7e 7f80 8182 8384 8586 8788 898a 8b8c  }~..............
+ 000960  8d8e 8f90 9192 9394 9596 9798 999a 9b9c  ................
+ 000970  9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac  ................
+ 000980  adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc  ................
+ 000990  bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc  ................
+ 0009a0  cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc  ................
+ 0009b0  ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec  ................
+ 0009c0  edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001  ................
+ 0009d0  0203 0405 0607 0809 0a0b 0c0d 0e0f 1011  ................
+ 0009e0  1213 1415 1617 1819 1a1b 1c1d 1e1f 2021  .............. !
+ 0009f0  2223 2425 2627 2829 2a2b 2c2d 2e2f 3031  "#$%&'()*+,-./01
+ 000a00  3233 3435 3637 3839 3a3b 3c3d 3e3f 4041  23456789:;<=>?@A
+ 000a10  4243 4445 4647 4849 4a4b 4c4d 4e4f 5051  BCDEFGHIJKLMNOPQ
+ 000a20  5253 5455 5657 5859 5a5b 5c5d 5e5f 6061  RSTUVWXYZ[\]^_`a
+ 000a30  6263 6465 6667 6869 6a6b 6c6d 6e6f 7071  bcdefghijklmnopq
+ 000a40  7273 7475 7677 7879 7a7b 7c7d 7e7f 8081  rstuvwxyz{|}~...
+ 000a50  8283 8485 8687 8889 8a8b 8c8d 8e8f 9091  ................
+ 000a60  9293 9495 9697 9899 9a9b 9c9d 9e9f a0a1  ................
+ 000a70  a2a3 a4a5 a6a7 a8a9 aaab acad aeaf b0b1  ................
+ 000a80  b2b3 b4b5 b6b7 b8b9 babb bcbd bebf c0c1  ................
+ 000a90  c2c3 c4c5 c6c7 c8c9 cacb cccd cecf d0d1  ................
+ 000aa0  d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf e0e1  ................
+ 000ab0  e2e3 e4e5 e6e7 e8e9 eaeb eced eeef f0f1  ................
+ 000ac0  f2f3 f4f5 f6f7 f8f9 fa00 0102 0304 0506  ................
+ 000ad0  0708 090a 0b0c 0d0e 0f10 1112 1314 1516  ................
+ 000ae0  1718 191a 1b1c 1d1e 1f20 2122 2324 2526  ......... !"#$%&
+ 000af0  2728 292a 2b2c 2d2e 2f30 3132 3334 3536  '()*+,-./0123456
+ 000b00  3738 393a 3b3c 3d3e 3f40 4142 4344 4546  789:;<=>?@ABCDEF
+ 000b10  4748 494a 4b4c 4d4e 4f50 5152 5354 5556  GHIJKLMNOPQRSTUV
+ 000b20  5758 595a 5b5c 5d5e 5f60 6162 6364 6566  WXYZ[\]^_`abcdef
+ 000b30  6768 696a 6b6c 6d6e 6f70 7172 7374 7576  ghijklmnopqrstuv
+ 000b40  7778 797a 7b7c 7d7e 7f80 8182 8384 8586  wxyz{|}~........
+ 000b50  8788 898a 8b8c 8d8e 8f90 9192 9394 9596  ................
+ 000b60  9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6  ................
+ 000b70  a7a8 a9aa abac adae afb0 b1b2 b3b4 b5b6  ................
+ 000b80  b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6  ................
+ 000b90  c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6  ................
+ 000ba0  d7d8 d9da dbdc ddde dfe0 e1e2 e3e4 e5e6  ................
+ 000bb0  e7e8 e9ea ebec edee eff0 f1f2 f3f4 f5f6  ................
+ 000bc0  f7f8 f9fa 0001 0203 0405 0607 0809 0a0b  ................
+ 000bd0  0c0d 0e0f 1011 1213 1415 1617 1819 1a1b  ................
+ 000be0  1c1d 1e1f 2021 2223 2425 2627 2829 2a2b  .... !"#$%&'()*+
+ 000bf0  2c2d 2e2f 3031 3233 3435 3637 3839 3a3b  ,-./0123456789:;
+ 000c00  3c3d 3e3f 4041 4243 4445 4647 4849 4a4b  <=>?@ABCDEFGHIJK
+ 000c10  4c4d 4e4f 5051 5253 5455 5657 5859 5a5b  LMNOPQRSTUVWXYZ[
+ 000c20  5c5d 5e5f 6061 6263 6465 6667 6869 6a6b  \]^_`abcdefghijk
+ 000c30  6c6d 6e6f 7071 7273 7475 7677 7879 7a7b  lmnopqrstuvwxyz{
+ 000c40  7c7d 7e7f 8081 8283 8485 8687 8889 8a8b  |}~.............
+ 000c50  8c8d 8e8f 9091 9293 9495 9697 9899 9a9b  ................
+ 000c60  9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab  ................
+ 000c70  acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb  ................
+ 000c80  bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb  ................
+ 000c90  cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb  ................
+ 000ca0  dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb  ................
+ 000cb0  eced eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00  ................
+ 000cc0  0102 0304 0506 0708 090a 0b0c 0d0e 0f10  ................
+ 000cd0  1112 1314 1516 1718 191a 1b1c 1d1e 1f20  ............... 
+ 000ce0  2122 2324 2526 2728 292a 2b2c 2d2e 2f30  !"#$%&'()*+,-./0
+ 000cf0  3132 3334 3536 3738 393a 3b3c 3d3e 3f40  123456789:;<=>?@
+ 000d00  4142 4344 4546 4748 494a 4b4c 4d4e 4f50  ABCDEFGHIJKLMNOP
+ 000d10  5152 5354 5556 5758 595a 5b5c 5d5e 5f60  QRSTUVWXYZ[\]^_`
+ 000d20  6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop
+ 000d30  7172 7374 7576 7778 797a 7b7c 7d7e 7f80  qrstuvwxyz{|}~..
+ 000d40  8182 8384 8586 8788 898a 8b8c 8d8e 8f90  ................
+ 000d50  9192 9394 9596 9798 999a 9b9c 9d9e 9fa0  ................
+ 000d60  a1a2 a3a4 a5a6 a7a8 a9aa abac adae afb0  ................
+ 000d70  b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0  ................
+ 000d80  c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0  ................
+ 000d90  d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde dfe0  ................
+ 000da0  e1e2 e3e4 e5e6 e7e8 e9ea ebec edee eff0  ................
+ 000db0  f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203 0405  ................
+ 000dc0  0607 0809 0a0b 0c0d 0e0f 1011 1213 1415  ................
+ 000dd0  1617 1819 1a1b 1c1d 1e1f 2021 2223 2425  .......... !"#$%
+ 000de0  2627 2829 2a2b 2c2d 2e2f 3031 3233 3435  &'()*+,-./012345
+ 000df0  3637 3839 3a3b 3c3d 3e3f 4041 4243 4445  6789:;<=>?@ABCDE
+ 000e00  4647 4849 4a4b 4c4d 4e4f 5051 5253 5455  FGHIJKLMNOPQRSTU
+ 000e10  5657 5859 5a5b 5c5d 5e5f 6061 6263 6465  VWXYZ[\]^_`abcde
+ 000e20  6667 6869 6a6b 6c6d 6e6f 7071 7273 7475  fghijklmnopqrstu
+ 000e30  7677 7879 7a7b 7c7d 7e7f 8081 8283 8485  vwxyz{|}~.......
+ 000e40  8687 8889 8a8b 8c8d 8e8f 9091 9293 9495  ................
+ 000e50  9697 9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5  ................
+ 000e60  a6a7 a8a9 aaab acad aeaf b0b1 b2b3 b4b5  ................
+ 000e70  b6b7 b8b9 babb bcbd bebf c0c1 c2c3 c4c5  ................
+ 000e80  c6c7 c8c9 cacb cccd cecf d0d1 d2d3 d4d5  ................
+ 000e90  d6d7 d8d9 dadb dcdd dedf e0e1 e2e3 e4e5  ................
+ 000ea0  e6e7 e8e9 eaeb eced eeef f0f1 f2f3 f4f5  ................
+ 000eb0  f6f7 f8f9 fa00 0102 0304 0506 0708 090a  ................
+ 000ec0  0b0c 0d0e 0f10 1112 1314 1516 1718 191a  ................
+ 000ed0  1b1c 1d1e 1f20 2122 2324 2526 2728 292a  ..... !"#$%&'()*
+ 000ee0  2b2c 2d2e 2f30 3132 3334 3536 3738 393a  +,-./0123456789:
+ 000ef0  3b3c 3d3e 3f40 4142 4344 4546 4748 494a  ;<=>?@ABCDEFGHIJ
+ 000f00  4b4c 4d4e 4f50 5152 5354 5556 5758 595a  KLMNOPQRSTUVWXYZ
+ 000f10  5b5c 5d5e 5f60 6162 6364 6566 6768 696a  [\]^_`abcdefghij
+ 000f20  6b6c 6d6e 6f70 7172 7374 7576 7778 797a  klmnopqrstuvwxyz
+ 000f30  7b7c 7d7e 7f80 8182 8384 8586 8788 898a  {|}~............
+ 000f40  8b8c 8d8e 8f90 9192 9394 9596 9798 999a  ................
+ 000f50  9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa  ................
+ 000f60  abac adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba  ................
+ 000f70  bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca  ................
+ 000f80  cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da  ................
+ 000f90  dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea  ................
+ 000fa0  ebec edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa  ................
+\ 15374 lines more, as the 251 above over and over
+file 644 big.orig as big
+== reel-write-tape (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+~errno: 5, Can't write output\x0d
+~If you want to go on, type device/file name when ready\x0d
+~/nodir/x\x0d
+~That didn't workIf you want to go on, type device/file name when ready\x0d
+~/dev/rct0\x0d
+~489 blocks\x0d
+host 2: exit=0
+ 145616
+ 108692
+step 3 sh: exit=0
+~errno: 0, Can't read input\x0d
+~If you want to go on, type device/file name when ready\x0d
+~/dev/rct0\x0d
+~489 blocks\x0d
+host 4: exit=0
+ same
+file 644 big
+ 000000  0001 0203 0405 0607 0809 0a0b 0c0d 0e0f  ................
+ 000010  1011 1213 1415 1617 1819 1a1b 1c1d 1e1f  ................
+ 000020  2021 2223 2425 2627 2829 2a2b 2c2d 2e2f   !"#$%&'()*+,-./
+ 000030  3031 3233 3435 3637 3839 3a3b 3c3d 3e3f  0123456789:;<=>?
+ 000040  4041 4243 4445 4647 4849 4a4b 4c4d 4e4f  @ABCDEFGHIJKLMNO
+ 000050  5051 5253 5455 5657 5859 5a5b 5c5d 5e5f  PQRSTUVWXYZ[\]^_
+ 000060  6061 6263 6465 6667 6869 6a6b 6c6d 6e6f  `abcdefghijklmno
+ 000070  7071 7273 7475 7677 7879 7a7b 7c7d 7e7f  pqrstuvwxyz{|}~.
+ 000080  8081 8283 8485 8687 8889 8a8b 8c8d 8e8f  ................
+ 000090  9091 9293 9495 9697 9899 9a9b 9c9d 9e9f  ................
+ 0000a0  a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad aeaf  ................
+ 0000b0  b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd bebf  ................
+ 0000c0  c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd cecf  ................
+ 0000d0  d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf  ................
+ 0000e0  e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced eeef  ................
+ 0000f0  f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102 0304  ................
+ 000100  0506 0708 090a 0b0c 0d0e 0f10 1112 1314  ................
+ 000110  1516 1718 191a 1b1c 1d1e 1f20 2122 2324  ........... !"#$
+ 000120  2526 2728 292a 2b2c 2d2e 2f30 3132 3334  %&'()*+,-./01234
+ 000130  3536 3738 393a 3b3c 3d3e 3f40 4142 4344  56789:;<=>?@ABCD
+ 000140  4546 4748 494a 4b4c 4d4e 4f50 5152 5354  EFGHIJKLMNOPQRST
+ 000150  5556 5758 595a 5b5c 5d5e 5f60 6162 6364  UVWXYZ[\]^_`abcd
+ 000160  6566 6768 696a 6b6c 6d6e 6f70 7172 7374  efghijklmnopqrst
+ 000170  7576 7778 797a 7b7c 7d7e 7f80 8182 8384  uvwxyz{|}~......
+ 000180  8586 8788 898a 8b8c 8d8e 8f90 9192 9394  ................
+ 000190  9596 9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4  ................
+ 0001a0  a5a6 a7a8 a9aa abac adae afb0 b1b2 b3b4  ................
+ 0001b0  b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4  ................
+ 0001c0  c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4  ................
+ 0001d0  d5d6 d7d8 d9da dbdc ddde dfe0 e1e2 e3e4  ................
+ 0001e0  e5e6 e7e8 e9ea ebec edee eff0 f1f2 f3f4  ................
+ 0001f0  f5f6 f7f8 f9fa 0001 0203 0405 0607 0809  ................
+ 000200  0a0b 0c0d 0e0f 1011 1213 1415 1617 1819  ................
+ 000210  1a1b 1c1d 1e1f 2021 2223 2425 2627 2829  ...... !"#$%&'()
+ 000220  2a2b 2c2d 2e2f 3031 3233 3435 3637 3839  *+,-./0123456789
+ 000230  3a3b 3c3d 3e3f 4041 4243 4445 4647 4849  :;<=>?@ABCDEFGHI
+ 000240  4a4b 4c4d 4e4f 5051 5253 5455 5657 5859  JKLMNOPQRSTUVWXY
+ 000250  5a5b 5c5d 5e5f 6061 6263 6465 6667 6869  Z[\]^_`abcdefghi
+ 000260  6a6b 6c6d 6e6f 7071 7273 7475 7677 7879  jklmnopqrstuvwxy
+ 000270  7a7b 7c7d 7e7f 8081 8283 8485 8687 8889  z{|}~...........
+ 000280  8a8b 8c8d 8e8f 9091 9293 9495 9697 9899  ................
+ 000290  9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9  ................
+ 0002a0  aaab acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9  ................
+ 0002b0  babb bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9  ................
+ 0002c0  cacb cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9  ................
+ 0002d0  dadb dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9  ................
+ 0002e0  eaeb eced eeef f0f1 f2f3 f4f5 f6f7 f8f9  ................
+ 0002f0  fa00 0102 0304 0506 0708 090a 0b0c 0d0e  ................
+ 000300  0f10 1112 1314 1516 1718 191a 1b1c 1d1e  ................
+ 000310  1f20 2122 2324 2526 2728 292a 2b2c 2d2e  . !"#$%&'()*+,-.
+ 000320  2f30 3132 3334 3536 3738 393a 3b3c 3d3e  /0123456789:;<=>
+ 000330  3f40 4142 4344 4546 4748 494a 4b4c 4d4e  ?@ABCDEFGHIJKLMN
+ 000340  4f50 5152 5354 5556 5758 595a 5b5c 5d5e  OPQRSTUVWXYZ[\]^
+ 000350  5f60 6162 6364 6566 6768 696a 6b6c 6d6e  _`abcdefghijklmn
+ 000360  6f70 7172 7374 7576 7778 797a 7b7c 7d7e  opqrstuvwxyz{|}~
+ 000370  7f80 8182 8384 8586 8788 898a 8b8c 8d8e  ................
+ 000380  8f90 9192 9394 9596 9798 999a 9b9c 9d9e  ................
+ 000390  9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac adae  ................
+ 0003a0  afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe  ................
+ 0003b0  bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce  ................
+ 0003c0  cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde  ................
+ 0003d0  dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec edee  ................
+ 0003e0  eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203  ................
+ 0003f0  0405 0607 0809 0a0b 0c0d 0e0f 1011 1213  ................
+ 000400  1415 1617 1819 1a1b 1c1d 1e1f 2021 2223  ............ !"#
+ 000410  2425 2627 2829 2a2b 2c2d 2e2f 3031 3233  $%&'()*+,-./0123
+ 000420  3435 3637 3839 3a3b 3c3d 3e3f 4041 4243  456789:;<=>?@ABC
+ 000430  4445 4647 4849 4a4b 4c4d 4e4f 5051 5253  DEFGHIJKLMNOPQRS
+ 000440  5455 5657 5859 5a5b 5c5d 5e5f 6061 6263  TUVWXYZ[\]^_`abc
+ 000450  6465 6667 6869 6a6b 6c6d 6e6f 7071 7273  defghijklmnopqrs
+ 000460  7475 7677 7879 7a7b 7c7d 7e7f 8081 8283  tuvwxyz{|}~.....
+ 000470  8485 8687 8889 8a8b 8c8d 8e8f 9091 9293  ................
+ 000480  9495 9697 9899 9a9b 9c9d 9e9f a0a1 a2a3  ................
+ 000490  a4a5 a6a7 a8a9 aaab acad aeaf b0b1 b2b3  ................
+ 0004a0  b4b5 b6b7 b8b9 babb bcbd bebf c0c1 c2c3  ................
+ 0004b0  c4c5 c6c7 c8c9 cacb cccd cecf d0d1 d2d3  ................
+ 0004c0  d4d5 d6d7 d8d9 dadb dcdd dedf e0e1 e2e3  ................
+ 0004d0  e4e5 e6e7 e8e9 eaeb eced eeef f0f1 f2f3  ................
+ 0004e0  f4f5 f6f7 f8f9 fa00 0102 0304 0506 0708  ................
+ 0004f0  090a 0b0c 0d0e 0f10 1112 1314 1516 1718  ................
+ 000500  191a 1b1c 1d1e 1f20 2122 2324 2526 2728  ....... !"#$%&'(
+ 000510  292a 2b2c 2d2e 2f30 3132 3334 3536 3738  )*+,-./012345678
+ 000520  393a 3b3c 3d3e 3f40 4142 4344 4546 4748  9:;<=>?@ABCDEFGH
+ 000530  494a 4b4c 4d4e 4f50 5152 5354 5556 5758  IJKLMNOPQRSTUVWX
+ 000540  595a 5b5c 5d5e 5f60 6162 6364 6566 6768  YZ[\]^_`abcdefgh
+ 000550  696a 6b6c 6d6e 6f70 7172 7374 7576 7778  ijklmnopqrstuvwx
+ 000560  797a 7b7c 7d7e 7f80 8182 8384 8586 8788  yz{|}~..........
+ 000570  898a 8b8c 8d8e 8f90 9192 9394 9596 9798  ................
+ 000580  999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8  ................
+ 000590  a9aa abac adae afb0 b1b2 b3b4 b5b6 b7b8  ................
+ 0005a0  b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8  ................
+ 0005b0  c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8  ................
+ 0005c0  d9da dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8  ................
+ 0005d0  e9ea ebec edee eff0 f1f2 f3f4 f5f6 f7f8  ................
+ 0005e0  f9fa 0001 0203 0405 0607 0809 0a0b 0c0d  ................
+ 0005f0  0e0f 1011 1213 1415 1617 1819 1a1b 1c1d  ................
+ 000600  1e1f 2021 2223 2425 2627 2829 2a2b 2c2d  .. !"#$%&'()*+,-
+ 000610  2e2f 3031 3233 3435 3637 3839 3a3b 3c3d  ./0123456789:;<=
+ 000620  3e3f 4041 4243 4445 4647 4849 4a4b 4c4d  >?@ABCDEFGHIJKLM
+ 000630  4e4f 5051 5253 5455 5657 5859 5a5b 5c5d  NOPQRSTUVWXYZ[\]
+ 000640  5e5f 6061 6263 6465 6667 6869 6a6b 6c6d  ^_`abcdefghijklm
+ 000650  6e6f 7071 7273 7475 7677 7879 7a7b 7c7d  nopqrstuvwxyz{|}
+ 000660  7e7f 8081 8283 8485 8687 8889 8a8b 8c8d  ~...............
+ 000670  8e8f 9091 9293 9495 9697 9899 9a9b 9c9d  ................
+ 000680  9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab acad  ................
+ 000690  aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb bcbd  ................
+ 0006a0  bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb cccd  ................
+ 0006b0  cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb dcdd  ................
+ 0006c0  dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb eced  ................
+ 0006d0  eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00 0102  ................
+ 0006e0  0304 0506 0708 090a 0b0c 0d0e 0f10 1112  ................
+ 0006f0  1314 1516 1718 191a 1b1c 1d1e 1f20 2122  ............. !"
+ 000700  2324 2526 2728 292a 2b2c 2d2e 2f30 3132  #$%&'()*+,-./012
+ 000710  3334 3536 3738 393a 3b3c 3d3e 3f40 4142  3456789:;<=>?@AB
+ 000720  4344 4546 4748 494a 4b4c 4d4e 4f50 5152  CDEFGHIJKLMNOPQR
+ 000730  5354 5556 5758 595a 5b5c 5d5e 5f60 6162  STUVWXYZ[\]^_`ab
+ 000740  6364 6566 6768 696a 6b6c 6d6e 6f70 7172  cdefghijklmnopqr
+ 000750  7374 7576 7778 797a 7b7c 7d7e 7f80 8182  stuvwxyz{|}~....
+ 000760  8384 8586 8788 898a 8b8c 8d8e 8f90 9192  ................
+ 000770  9394 9596 9798 999a 9b9c 9d9e 9fa0 a1a2  ................
+ 000780  a3a4 a5a6 a7a8 a9aa abac adae afb0 b1b2  ................
+ 000790  b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0 c1c2  ................
+ 0007a0  c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0 d1d2  ................
+ 0007b0  d3d4 d5d6 d7d8 d9da dbdc ddde dfe0 e1e2  ................
+ 0007c0  e3e4 e5e6 e7e8 e9ea ebec edee eff0 f1f2  ................
+ 0007d0  f3f4 f5f6 f7f8 f9fa 0001 0203 0405 0607  ................
+ 0007e0  0809 0a0b 0c0d 0e0f 1011 1213 1415 1617  ................
+ 0007f0  1819 1a1b 1c1d 1e1f 2021 2223 2425 2627  ........ !"#$%&'
+ 000800  2829 2a2b 2c2d 2e2f 3031 3233 3435 3637  ()*+,-./01234567
+ 000810  3839 3a3b 3c3d 3e3f 4041 4243 4445 4647  89:;<=>?@ABCDEFG
+ 000820  4849 4a4b 4c4d 4e4f 5051 5253 5455 5657  HIJKLMNOPQRSTUVW
+ 000830  5859 5a5b 5c5d 5e5f 6061 6263 6465 6667  XYZ[\]^_`abcdefg
+ 000840  6869 6a6b 6c6d 6e6f 7071 7273 7475 7677  hijklmnopqrstuvw
+ 000850  7879 7a7b 7c7d 7e7f 8081 8283 8485 8687  xyz{|}~.........
+ 000860  8889 8a8b 8c8d 8e8f 9091 9293 9495 9697  ................
+ 000870  9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5 a6a7  ................
+ 000880  a8a9 aaab acad aeaf b0b1 b2b3 b4b5 b6b7  ................
+ 000890  b8b9 babb bcbd bebf c0c1 c2c3 c4c5 c6c7  ................
+ 0008a0  c8c9 cacb cccd cecf d0d1 d2d3 d4d5 d6d7  ................
+ 0008b0  d8d9 dadb dcdd dedf e0e1 e2e3 e4e5 e6e7  ................
+ 0008c0  e8e9 eaeb eced eeef f0f1 f2f3 f4f5 f6f7  ................
+ 0008d0  f8f9 fa00 0102 0304 0506 0708 090a 0b0c  ................
+ 0008e0  0d0e 0f10 1112 1314 1516 1718 191a 1b1c  ................
+ 0008f0  1d1e 1f20 2122 2324 2526 2728 292a 2b2c  ... !"#$%&'()*+,
+ 000900  2d2e 2f30 3132 3334 3536 3738 393a 3b3c  -./0123456789:;<
+ 000910  3d3e 3f40 4142 4344 4546 4748 494a 4b4c  =>?@ABCDEFGHIJKL
+ 000920  4d4e 4f50 5152 5354 5556 5758 595a 5b5c  MNOPQRSTUVWXYZ[\
+ 000930  5d5e 5f60 6162 6364 6566 6768 696a 6b6c  ]^_`abcdefghijkl
+ 000940  6d6e 6f70 7172 7374 7576 7778 797a 7b7c  mnopqrstuvwxyz{|
+ 000950  7d7e 7f80 8182 8384 8586 8788 898a 8b8c  }~..............
+ 000960  8d8e 8f90 9192 9394 9596 9798 999a 9b9c  ................
+ 000970  9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa abac  ................
+ 000980  adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba bbbc  ................
+ 000990  bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca cbcc  ................
+ 0009a0  cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da dbdc  ................
+ 0009b0  ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea ebec  ................
+ 0009c0  edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa 0001  ................
+ 0009d0  0203 0405 0607 0809 0a0b 0c0d 0e0f 1011  ................
+ 0009e0  1213 1415 1617 1819 1a1b 1c1d 1e1f 2021  .............. !
+ 0009f0  2223 2425 2627 2829 2a2b 2c2d 2e2f 3031  "#$%&'()*+,-./01
+ 000a00  3233 3435 3637 3839 3a3b 3c3d 3e3f 4041  23456789:;<=>?@A
+ 000a10  4243 4445 4647 4849 4a4b 4c4d 4e4f 5051  BCDEFGHIJKLMNOPQ
+ 000a20  5253 5455 5657 5859 5a5b 5c5d 5e5f 6061  RSTUVWXYZ[\]^_`a
+ 000a30  6263 6465 6667 6869 6a6b 6c6d 6e6f 7071  bcdefghijklmnopq
+ 000a40  7273 7475 7677 7879 7a7b 7c7d 7e7f 8081  rstuvwxyz{|}~...
+ 000a50  8283 8485 8687 8889 8a8b 8c8d 8e8f 9091  ................
+ 000a60  9293 9495 9697 9899 9a9b 9c9d 9e9f a0a1  ................
+ 000a70  a2a3 a4a5 a6a7 a8a9 aaab acad aeaf b0b1  ................
+ 000a80  b2b3 b4b5 b6b7 b8b9 babb bcbd bebf c0c1  ................
+ 000a90  c2c3 c4c5 c6c7 c8c9 cacb cccd cecf d0d1  ................
+ 000aa0  d2d3 d4d5 d6d7 d8d9 dadb dcdd dedf e0e1  ................
+ 000ab0  e2e3 e4e5 e6e7 e8e9 eaeb eced eeef f0f1  ................
+ 000ac0  f2f3 f4f5 f6f7 f8f9 fa00 0102 0304 0506  ................
+ 000ad0  0708 090a 0b0c 0d0e 0f10 1112 1314 1516  ................
+ 000ae0  1718 191a 1b1c 1d1e 1f20 2122 2324 2526  ......... !"#$%&
+ 000af0  2728 292a 2b2c 2d2e 2f30 3132 3334 3536  '()*+,-./0123456
+ 000b00  3738 393a 3b3c 3d3e 3f40 4142 4344 4546  789:;<=>?@ABCDEF
+ 000b10  4748 494a 4b4c 4d4e 4f50 5152 5354 5556  GHIJKLMNOPQRSTUV
+ 000b20  5758 595a 5b5c 5d5e 5f60 6162 6364 6566  WXYZ[\]^_`abcdef
+ 000b30  6768 696a 6b6c 6d6e 6f70 7172 7374 7576  ghijklmnopqrstuv
+ 000b40  7778 797a 7b7c 7d7e 7f80 8182 8384 8586  wxyz{|}~........
+ 000b50  8788 898a 8b8c 8d8e 8f90 9192 9394 9596  ................
+ 000b60  9798 999a 9b9c 9d9e 9fa0 a1a2 a3a4 a5a6  ................
+ 000b70  a7a8 a9aa abac adae afb0 b1b2 b3b4 b5b6  ................
+ 000b80  b7b8 b9ba bbbc bdbe bfc0 c1c2 c3c4 c5c6  ................
+ 000b90  c7c8 c9ca cbcc cdce cfd0 d1d2 d3d4 d5d6  ................
+ 000ba0  d7d8 d9da dbdc ddde dfe0 e1e2 e3e4 e5e6  ................
+ 000bb0  e7e8 e9ea ebec edee eff0 f1f2 f3f4 f5f6  ................
+ 000bc0  f7f8 f9fa 0001 0203 0405 0607 0809 0a0b  ................
+ 000bd0  0c0d 0e0f 1011 1213 1415 1617 1819 1a1b  ................
+ 000be0  1c1d 1e1f 2021 2223 2425 2627 2829 2a2b  .... !"#$%&'()*+
+ 000bf0  2c2d 2e2f 3031 3233 3435 3637 3839 3a3b  ,-./0123456789:;
+ 000c00  3c3d 3e3f 4041 4243 4445 4647 4849 4a4b  <=>?@ABCDEFGHIJK
+ 000c10  4c4d 4e4f 5051 5253 5455 5657 5859 5a5b  LMNOPQRSTUVWXYZ[
+ 000c20  5c5d 5e5f 6061 6263 6465 6667 6869 6a6b  \]^_`abcdefghijk
+ 000c30  6c6d 6e6f 7071 7273 7475 7677 7879 7a7b  lmnopqrstuvwxyz{
+ 000c40  7c7d 7e7f 8081 8283 8485 8687 8889 8a8b  |}~.............
+ 000c50  8c8d 8e8f 9091 9293 9495 9697 9899 9a9b  ................
+ 000c60  9c9d 9e9f a0a1 a2a3 a4a5 a6a7 a8a9 aaab  ................
+ 000c70  acad aeaf b0b1 b2b3 b4b5 b6b7 b8b9 babb  ................
+ 000c80  bcbd bebf c0c1 c2c3 c4c5 c6c7 c8c9 cacb  ................
+ 000c90  cccd cecf d0d1 d2d3 d4d5 d6d7 d8d9 dadb  ................
+ 000ca0  dcdd dedf e0e1 e2e3 e4e5 e6e7 e8e9 eaeb  ................
+ 000cb0  eced eeef f0f1 f2f3 f4f5 f6f7 f8f9 fa00  ................
+ 000cc0  0102 0304 0506 0708 090a 0b0c 0d0e 0f10  ................
+ 000cd0  1112 1314 1516 1718 191a 1b1c 1d1e 1f20  ............... 
+ 000ce0  2122 2324 2526 2728 292a 2b2c 2d2e 2f30  !"#$%&'()*+,-./0
+ 000cf0  3132 3334 3536 3738 393a 3b3c 3d3e 3f40  123456789:;<=>?@
+ 000d00  4142 4344 4546 4748 494a 4b4c 4d4e 4f50  ABCDEFGHIJKLMNOP
+ 000d10  5152 5354 5556 5758 595a 5b5c 5d5e 5f60  QRSTUVWXYZ[\]^_`
+ 000d20  6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop
+ 000d30  7172 7374 7576 7778 797a 7b7c 7d7e 7f80  qrstuvwxyz{|}~..
+ 000d40  8182 8384 8586 8788 898a 8b8c 8d8e 8f90  ................
+ 000d50  9192 9394 9596 9798 999a 9b9c 9d9e 9fa0  ................
+ 000d60  a1a2 a3a4 a5a6 a7a8 a9aa abac adae afb0  ................
+ 000d70  b1b2 b3b4 b5b6 b7b8 b9ba bbbc bdbe bfc0  ................
+ 000d80  c1c2 c3c4 c5c6 c7c8 c9ca cbcc cdce cfd0  ................
+ 000d90  d1d2 d3d4 d5d6 d7d8 d9da dbdc ddde dfe0  ................
+ 000da0  e1e2 e3e4 e5e6 e7e8 e9ea ebec edee eff0  ................
+ 000db0  f1f2 f3f4 f5f6 f7f8 f9fa 0001 0203 0405  ................
+ 000dc0  0607 0809 0a0b 0c0d 0e0f 1011 1213 1415  ................
+ 000dd0  1617 1819 1a1b 1c1d 1e1f 2021 2223 2425  .......... !"#$%
+ 000de0  2627 2829 2a2b 2c2d 2e2f 3031 3233 3435  &'()*+,-./012345
+ 000df0  3637 3839 3a3b 3c3d 3e3f 4041 4243 4445  6789:;<=>?@ABCDE
+ 000e00  4647 4849 4a4b 4c4d 4e4f 5051 5253 5455  FGHIJKLMNOPQRSTU
+ 000e10  5657 5859 5a5b 5c5d 5e5f 6061 6263 6465  VWXYZ[\]^_`abcde
+ 000e20  6667 6869 6a6b 6c6d 6e6f 7071 7273 7475  fghijklmnopqrstu
+ 000e30  7677 7879 7a7b 7c7d 7e7f 8081 8283 8485  vwxyz{|}~.......
+ 000e40  8687 8889 8a8b 8c8d 8e8f 9091 9293 9495  ................
+ 000e50  9697 9899 9a9b 9c9d 9e9f a0a1 a2a3 a4a5  ................
+ 000e60  a6a7 a8a9 aaab acad aeaf b0b1 b2b3 b4b5  ................
+ 000e70  b6b7 b8b9 babb bcbd bebf c0c1 c2c3 c4c5  ................
+ 000e80  c6c7 c8c9 cacb cccd cecf d0d1 d2d3 d4d5  ................
+ 000e90  d6d7 d8d9 dadb dcdd dedf e0e1 e2e3 e4e5  ................
+ 000ea0  e6e7 e8e9 eaeb eced eeef f0f1 f2f3 f4f5  ................
+ 000eb0  f6f7 f8f9 fa00 0102 0304 0506 0708 090a  ................
+ 000ec0  0b0c 0d0e 0f10 1112 1314 1516 1718 191a  ................
+ 000ed0  1b1c 1d1e 1f20 2122 2324 2526 2728 292a  ..... !"#$%&'()*
+ 000ee0  2b2c 2d2e 2f30 3132 3334 3536 3738 393a  +,-./0123456789:
+ 000ef0  3b3c 3d3e 3f40 4142 4344 4546 4748 494a  ;<=>?@ABCDEFGHIJ
+ 000f00  4b4c 4d4e 4f50 5152 5354 5556 5758 595a  KLMNOPQRSTUVWXYZ
+ 000f10  5b5c 5d5e 5f60 6162 6364 6566 6768 696a  [\]^_`abcdefghij
+ 000f20  6b6c 6d6e 6f70 7172 7374 7576 7778 797a  klmnopqrstuvwxyz
+ 000f30  7b7c 7d7e 7f80 8182 8384 8586 8788 898a  {|}~............
+ 000f40  8b8c 8d8e 8f90 9192 9394 9596 9798 999a  ................
+ 000f50  9b9c 9d9e 9fa0 a1a2 a3a4 a5a6 a7a8 a9aa  ................
+ 000f60  abac adae afb0 b1b2 b3b4 b5b6 b7b8 b9ba  ................
+ 000f70  bbbc bdbe bfc0 c1c2 c3c4 c5c6 c7c8 c9ca  ................
+ 000f80  cbcc cdce cfd0 d1d2 d3d4 d5d6 d7d8 d9da  ................
+ 000f90  dbdc ddde dfe0 e1e2 e3e4 e5e6 e7e8 e9ea  ................
+ 000fa0  ebec edee eff0 f1f2 f3f4 f5f6 f7f8 f9fa  ................
+\ 15374 lines more, as the 251 above over and over
+file 644 big.orig as big
+== short-archive
+host 0: exit=0
+step 1 cpio: exit=0
+ f
+ -- stderr
+ 1 blocks
+step 2 cat: exit=0
+ hello
+file 644 a.cpio
+ 000000  3037 3037 3037 3030 3030 3031 3030 3030  0707070000010000
+ 000010  3035 3130 3036 3434 3030 3030 3030 3030  0510064400000000
+ 000020  3030 3030 3030 3030 3031 3030 3030 3030  0000000001000000
+ 000030  3133 3630 3332 3536 3634 3530 3030 3030  1360325664500000
+ 000040  3230 3030 3030 3030 3030 3036 6600 6865  200000000006f.he
+ 000050  6c6c 6f0a 3037 3037 3037 3030 3030 3031  llo.070707000001
+ 000060  3030 3030 3035 3030 3030 3030 3030 3030  0000050000000000
+ 000070  3030 3030 3030 3030 3030 3030 3031 3030  0000000000000100
+ 000080  3030 3030 3030 3030 3030 3030 3030 3030  0000000000000000
+ 000090  3030 3031 3330 3030 3030 3030 3030 3030  0001300000000000
+ 0000a0  5452 4149 4c45 5221 2121 00              TRAILER!!!.
+file 644 f
+ hello

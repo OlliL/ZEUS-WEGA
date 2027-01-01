@@ -1,15 +1,13 @@
 # libcurses: /usr/lib/libcurses.a and /usr/lib/slibcurses.a of ZEUS 3.21 (the screen library, nonsegmented and segmented; Library.SC
-# 05/26/84). The curses of 4.1cBSD (usr/src/usr.lib/libcurses of the unix-history-archive) in the older state of ../../../../old/lib/oldcurses
-# (zmenu); deleteln.c is that of V8. By vl (ccvl, sccvl) with -O, the segmented one with -DSEG; newwin.c 1.3 of 10/01/84 by vz (ccvz,
-# sccvz). WEGA 3.1 had the later one of 4.2BSD (tag v3.1-wega); no program links it. ZEUS's forms: compare/libcurses/SYSIII.md.
-# Headers: arhdr.s, sarhdr.s, mkar.sh.
+# 05/26/84). The curses of 4.1cBSD (usr/src/usr.lib/libcurses of the unix-history-archive) in the older state (zmenu); deleteln.c is that of V8. With -O, the segmented one with -DSEG; newwin.c is 1.3 of 10/01/84. WEGA 3.1 had the later one of 4.2BSD (tag v3.1-wega); no program links it. ZEUS's forms: compare/libcurses/SYSIII.md.
+#
 #
 #   make        libcurses.a slibcurses.a
 #   make install PREFIX=dir   dir/usr/lib/libcurses.a, dir/usr/lib/slibcurses.a
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -18,18 +16,12 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvl
-SCC = sccvl
+CC = cc
+SCC = scc
 # newwin.c (CCN: the one of the two in the build directory)
-CCZN = ccvz
-SCCZC = sccvz
-CAS = casvw
 PREFIX = /
-CFLAGS = -O $(SHIP)
-# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
-BUILDDIR =
-SHIP =
-MKAR = sh ../../mkar.sh
+CFLAGS = -O
+AR = ar
 OBJS = box.o clear.o clrtobot.o delch.o deleteln.o endwin.o initscr.o cr_tty.o delwin.o insch.o insertln.o longname.o \
 	mvprintw.o mvscanw.o mvwin.o newwin.o overlay.o overwrite.o printw.o addstr.o scanw.o getstr.o getch.o addch.o \
 	clrtoeol.o move.o standout.o unctrl.o refresh.o cr_put.o erase.o scroll.o curses.o touchwin.o
@@ -37,33 +29,33 @@ OBJS = box.o clear.o clrtobot.o delch.o deleteln.o endwin.o initscr.o cr_tty.o d
 all: build/nonseg/libcurses.a build/seg/slibcurses.a
 
 build/nonseg/libcurses.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CCN=$(CCZN) -f ../../Makefile libcurses.a
+	test -d build/nonseg || mkdir build/nonseg ; cd build/nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CCN=$(CC) -f ../../Makefile libcurses.a
 
 build/seg/slibcurses.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CCN=$(SCCZC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibcurses.a
+	test -d build/seg || mkdir build/seg ; cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CCN=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibcurses.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
-	cp build/$(BUILDDIR)nonseg/libcurses.a $(PREFIX)/usr/lib/libcurses.a
-	cp build/$(BUILDDIR)seg/slibcurses.a $(PREFIX)/usr/lib/slibcurses.a
+	cp build/nonseg/libcurses.a $(PREFIX)/usr/lib/libcurses.a
+	cp build/seg/slibcurses.a $(PREFIX)/usr/lib/slibcurses.a
 
 clean:
-	cd build/nonseg ; rm -f libcurses.a  arhdr.o $(OBJS) Library.SC
-	cd build/seg    ; rm -f slibcurses.a arhdr.o $(OBJS) Library.SC
+	cd build/nonseg ; rm -f libcurses.a  $(OBJS) Library.SC
+	cd build/seg    ; rm -f slibcurses.a $(OBJS) Library.SC
 
 ##################
 # bin targets
 ##################
 
-libcurses.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
+libcurses.a: $(OBJS) ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr.s
-	$(MKAR) libcurses.a arhdr.o $(OBJS) Library.SC
+	rm -f libcurses.a
+	$(AR) r libcurses.a $(OBJS) Library.SC
 
-slibcurses.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
+slibcurses.a: $(OBJS) ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../sarhdr.s
-	$(MKAR) slibcurses.a arhdr.o $(OBJS) Library.SC
+	rm -f slibcurses.a
+	$(AR) r slibcurses.a $(OBJS) Library.SC
 
 ###################
 # obj targets

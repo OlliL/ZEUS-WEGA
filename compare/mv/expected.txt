@@ -1,0 +1,354 @@
+== cp-big
+host 0: exit=0
+step 1 cp: exit=0
+step 2 cp: exit=0
+file 644 a
+~\{x*2600}
+\ no newline
+file 644 a2 as a
+file 644 b
+~\{y*1024}
+\ no newline
+file 644 b2 as b
+== cp-cannot-create
+host 0: exit=0
+step 1 cp: exit=2
+ -- stderr
+ cp: cannot create d/b: Permission denied
+host 2: exit=0
+d 755 d
+file 644 a as given
+== cp-directory
+step 0 cp: exit=2
+ -- stderr
+ Usage: cp file1 file2
+        cp f1...fn dir
+d 755 d
+file 644 d/f as given
+== cp-empty
+step 0 cp: exit=0
+file 644 a as given
+file 644 b empty
+== cp-existing
+host 0: exit=0
+step 1 cp: exit=0
+file 755 a as given
+file 600 b as a given
+== cp-into-dir
+host 0: exit=0
+step 1 cp: exit=0
+d 755 d
+file 644 a as given
+file 644 b as given
+file 644 d/a as a given
+file 644 d/b as b given
+== cp-itself
+step 0 cp: exit=2
+ -- stderr
+ cp: a and a are identical
+file 644 a as given
+== cp-new
+host 0: exit=0
+step 1 cp: exit=0
+file 751 a as given
+file 751 b as a given
+== cp-nonexistent
+step 0 cp: exit=2
+ -- stderr
+ cp: cannot access nosuch: No such file or directory
+== cp-protected-target
+host 0: exit=0
+step 1 cp: exit=2
+ -- stderr
+ cp: cannot create b: Permission denied
+file 644 a as given
+file 444 b as given
+== cp-unreadable
+host 0: exit=0
+step 1 cp: exit=2
+ -- stderr
+ cp: cannot open a: Permission denied
+host 2: exit=0
+file 644 a as given
+== ln-directory
+step 0 ln: exit=2
+ -- stderr
+ Usage: ln name1 name2
+d 755 d
+file 644 d/f as given
+== ln-into-dir
+host 0: exit=0
+step 1 ln: exit=0
+d 755 d
+file 644 a links=2 as given
+file 644 d/a links=2 empty
+== ln-itself
+step 0 ln: exit=2
+ -- stderr
+ ln: a and a are identical
+file 644 a as given
+== ln-link
+step 0 ln: exit=0
+file 644 a links=2 as given
+file 644 b links=2 as a given
+== ln-no-permission
+host 0: exit=0
+step 1 ln: exit=2
+ -- stderr
+ ln: no permission for d/b
+host 2: exit=0
+d 755 d
+file 644 a as given
+== ln-nonexistent
+step 0 ln: exit=2
+ -- stderr
+ ln: cannot access nosuch: No such file or directory
+== ln-replace
+step 0 ln: exit=0
+file 644 a links=2 as given
+file 644 b links=2 as a given
+== mv-dir
+step 0 mv: exit=0
+d 755 d2
+file 644 d2/f empty
+== mv-dir-among-files
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: d1 directory
+d 755 d1
+d 755 dest
+file 644 d1/f as given
+file 644 dest/a empty
+== mv-dir-dot
+step 0 mv: exit=2
+ -- stderr
+ mv: cannot rename .
+step 1 mv: exit=2
+ -- stderr
+ mv: cannot rename ..
+== mv-dir-exists
+step 0 mv: exit=2
+ -- stderr
+ mv: directory d2 exists
+d 755 d1
+d 755 d2
+file 644 d1/f as given
+file 644 d2/g as given
+== mv-dir-many
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ Usage: mv file1 file2
+        mv f1...fn dir
+        mv dir1 dir2
+d 755 d
+d 755 e
+file 644 a as given
+file 644 d/f as given
+== mv-dir-no-parent
+step 0 mv: exit=2
+ -- stderr
+ mv: cannot locate parent
+d 755 d
+file 644 d/f as given
+== mv-dir-no-write
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: no write access to p: Permission denied
+host 2: exit=0
+d 755 p
+d 755 p/d
+file 644 p/d/f as given
+== mv-dir-other-parent
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: directory rename only
+d 755 d
+d 755 e
+d 755 d/sub
+file 644 d/sub/f as given
+== mv-dir-trailing-slash
+step 0 mv: exit=2
+ -- stderr
+ mv: cannot rename d/
+d 755 d
+file 644 d/f as given
+== mv-force
+host 0: exit=0
+step 1 mv: exit=0
+file 644 b as a given
+== mv-into-dir
+host 0: exit=0
+step 1 mv: exit=0
+d 755 d
+file 644 d/a empty
+file 644 d/b empty
+== mv-itself
+step 0 mv: exit=2
+ -- stderr
+ mv: a and a are identical
+file 644 a as given
+== mv-itself-link
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: a and b are identical
+file 644 a links=2 as given
+file 644 b links=2 empty
+== mv-nonexistent
+step 0 mv: exit=2
+ -- stderr
+ mv: cannot access nosuch: No such file or directory
+== mv-rename
+host 0: exit=0
+step 1 mv: exit=0
+file 640 b as a given
+== mv-replace
+step 0 mv: exit=0
+file 644 b as a given
+== mv-replace-protected
+host 0: exit=0
+step 1 mv: exit=0
+file 644 b as a given
+== mv-source-no-write
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: cannot unlink p/a: Permission denied
+host 2: exit=0
+d 755 p
+file 644 p/a as given
+== mv-target-dir-no-write
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: cannot create d/a: Permission denied
+host 2: exit=0
+d 755 d
+file 644 a as given
+== mv-target-not-dir
+step 0 mv: exit=2
+ -- stderr
+ Usage: mv file1 file2
+        mv f1...fn dir
+        mv dir1 dir2
+file 644 a as given
+file 644 b as given
+file 644 c as given
+== mv-target-not-found
+step 0 mv: exit=2
+ -- stderr
+ mv: nosuch not found
+file 644 a as given
+file 644 b as given
+== mv-usage
+step 0 mv: exit=2
+ -- stderr
+ Usage: mv file1 file2
+        mv f1...fn dir
+        mv dir1 dir2
+file 644 a as given
+== other-name
+step 0 copy: exit=0
+ -- stderr
+ copy: command must be named cp | mv | ln -- defaults to `cp'
+file 644 a as given
+file 644 b as a given
+== read-error
+host 0: exit=0
+step 1 cp: exit=2
+ -- stderr
+ cp: bad copy to b2: I/O error
+file 644 big
+~\{x*5000}
+\ no newline
+== user-cp-owner
+step 0 cp: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+ -rw-r--r-- 1 100      10      
+file 644 a as given
+file 644 b as a given
+== user-cp-read-only
+host 0: exit=0
+step 1 cp: exit=2
+ -- stderr
+ cp: cannot create b: Permission denied
+host 2: exit=0
+ old
+file 644 a as given
+file 444 b as given
+== user-cp-root-read-only
+host 0: exit=0
+step 1 cp: exit=0
+host 2: exit=0
+ new
+file 644 a as given
+file 444 b as a given
+== user-ln-root
+host 0: exit=0
+step 1 ln: exit=0
+host 2: exit=0
+ b
+d 755 d
+file 644 a links=2 as given
+file 644 d/b links=2 empty
+== user-mv-question
+host 0: exit=0
+step 1 mv: exit=2
+ -- stderr
+ mv: b: 444 mode 
+\ no newline
+host 2: exit=0
+ old
+ a
+ b
+ n
+file 644 a as given
+file 444 b as given
+file 644 n as given
+== user-mv-question-yes
+host 0: exit=0
+step 1 mv: exit=0
+ -- stderr
+ mv: b: 444 mode 
+\ no newline
+host 2: exit=0
+ new
+ b
+ y
+file 644 b as a given
+file 644 y as given
+== user-mv-root-no-question
+host 0: exit=0
+step 1 mv: exit=0
+host 2: exit=0
+ new
+file 644 b as a given
+== user-mv-root-unwritable-dir
+host 0: exit=0
+step 1 mv: exit=0
+host 2: exit=0
+ x
+d 755 p
+file 644 b
+ x
+== user-mvdir
+host 0: exit=0
+step 1 mv: exit=0
+step 2 sh: exit=0
+host 3: exit=0
+ drwxr-xr-x 2 100      10      
+d 755 d2
+file 644 d2/f
+ x
+== user-mvdir-root-parent
+host 0: exit=0
+step 1 mv: exit=0
+host 2: exit=0
+ d2
+d 755 p
+d 755 p/d2

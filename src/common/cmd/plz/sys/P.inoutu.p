@@ -301,6 +301,7 @@ INTERNAL
   ! The next character of the source. !
   getch PROCEDURE RETURNS (n WORD, rc BYTE, c BYTE)
   ENTRY
+    c := 0
     IF incnt = 0 THEN
       DO
         IF inrc = %80 THEN

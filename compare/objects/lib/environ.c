@@ -1,0 +1,2 @@
+/* environ.c */
+char **environ;

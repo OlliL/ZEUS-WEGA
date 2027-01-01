@@ -1,0 +1,219 @@
+== append
+step 0 mkstr: exit=0
+step 1 mkstr: exit=0
+step 2 cat: exit=0
+ f()
+ {
+ 	error(0);
+ 	error(28);
+ }
+step 3 od: exit=0
+ 0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   s
+ 0000020   e   c   o   n   d  \t   o   n   e  \n  \0  \n   n   e   w    
+ 0000040   i   n       b  \0  \n
+ 0000046
+file 644 a.c as given
+file 644 b.c as given
+file 644 strs
+ 000000  6669 7273 7420 6d65 7373 6167 6500 0a73  first message..s
+ 000010  6563 6f6e 6409 6f6e 650a 000a 6e65 7720  econd.one...new 
+ 000020  696e 2062 000a                           in b..
+file 644 xa.c
+ main()
+ {
+ 	error(0);
+ 	error(15);
+ 	other("not this");
+ 	error(x);
+ 	errors("no");
+ }
+file 644 yb.c
+ f()
+ {
+ 	error(0);
+ 	error(28);
+ }
+== bad-prefix
+step 0 mkstr: exit=1
+ -- stderr
+ nodir/xa.c: No such file or directory
+file 644 a.c as given
+file 644 strs empty
+== continued
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+ g()
+ {
+ 	error(0);
+ }
+step 2 od: exit=0
+ 0000000   l   o   n   g       l   i   n   e  \0  \n  \0
+ 0000013
+file 644 a.c as given
+file 644 strs
+ 000000  6c6f 6e67 206c 696e 6500 0a              long line..
+file 644 xa.c
+ g()
+ {
+ 	error(0);
+ }
+== empty-file
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+file 644 a.c as given
+file 644 strs empty
+file 644 xa.c empty
+== error-prefix
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+ else e; erro; error ("x");
+file 644 a.c as given
+file 644 strs empty
+file 644 xa.c as a.c given
+== escapes
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+ g()
+ {
+ 	error(0);
+ }
+step 2 od: exit=0
+ 0000000   a  \b   b  \f   c  \n   d  \r   e  \t   f   \   g   "   h   A
+ 0000020  \0  \n
+ 0000022
+file 644 a.c as given
+file 644 strs
+ 000000  6108 620c 630a 640d 6509 665c 6722 6841  a.b.c.d.e.f\g"hA
+ 000010  000a                                     ..
+file 644 xa.c
+ g()
+ {
+ 	error(0);
+ }
+== missing-input
+step 0 mkstr: exit=1
+ -- stderr
+ nofile.c: No such file or directory
+file 644 strs empty
+file 644 xnofile.c empty
+== no-append
+step 0 mkstr: exit=0
+step 1 mkstr: exit=0
+step 2 cat: exit=0
+ f()
+ {
+ 	error(0);
+ 	error(15);
+ }
+step 3 od: exit=0
+ 0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   n
+ 0000020   e   w       i   n       b  \0  \n  \0
+ 0000031
+file 644 a.c as given
+file 644 b.c as given
+file 644 strs
+ 000000  6669 7273 7420 6d65 7373 6167 6500 0a6e  first message..n
+ 000010  6577 2069 6e20 6200 0a                   ew in b..
+file 644 xa.c
+ main()
+ {
+ 	error(0);
+ 	error(15);
+ 	other("not this");
+ 	error(x);
+ 	errors("no");
+ }
+file 644 yb.c
+ f()
+ {
+ 	error(0);
+ 	error(15);
+ }
+== no-error
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+ int x;
+ main(){ return 0; }
+step 2 od: exit=0
+ 0000000
+file 644 a.c as given
+file 644 strs empty
+file 644 xa.c as a.c given
+== one
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+ main()
+ {
+ 	error(0);
+ 	error(15);
+ 	other("not this");
+ 	error(x);
+ 	errors("no");
+ }
+step 2 od: exit=0
+ 0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   s
+ 0000020   e   c   o   n   d  \t   o   n   e  \n  \0  \n
+ 0000034
+file 644 a.c as given
+file 644 strs
+ 000000  6669 7273 7420 6d65 7373 6167 6500 0a73  first message..s
+ 000010  6563 6f6e 6409 6f6e 650a 000a            econd.one...
+file 644 xa.c
+ main()
+ {
+ 	error(0);
+ 	error(15);
+ 	other("not this");
+ 	error(x);
+ 	errors("no");
+ }
+== two-files
+step 0 mkstr: exit=0
+step 1 cat: exit=0
+ main()
+ {
+ 	error(0);
+ 	error(15);
+ 	other("not this");
+ 	error(x);
+ 	errors("no");
+ }
+ f()
+ {
+ 	error(0);
+ 	error(28);
+ }
+step 2 od: exit=0
+ 0000000   f   i   r   s   t       m   e   s   s   a   g   e  \0  \n   s
+ 0000020   e   c   o   n   d  \t   o   n   e  \n  \0  \n   n   e   w    
+ 0000040   i   n       b  \0  \n
+ 0000046
+file 644 a.c as given
+file 644 b.c as given
+file 644 strs
+ 000000  6669 7273 7420 6d65 7373 6167 6500 0a73  first message..s
+ 000010  6563 6f6e 6409 6f6e 650a 000a 6e65 7720  econd.one...new 
+ 000020  696e 2062 000a                           in b..
+file 644 xa.c
+ main()
+ {
+ 	error(0);
+ 	error(15);
+ 	other("not this");
+ 	error(x);
+ 	errors("no");
+ }
+file 644 xb.c
+ f()
+ {
+ 	error(0);
+ 	error(28);
+ }
+== usage
+step 0 mkstr: exit=1
+ -- stderr
+ usage: mkstr [ - ] mesgfile prefix file ...
+== usage-dash
+step 0 mkstr: exit=1
+ -- stderr
+ usage: mkstr [ - ] mesgfile prefix file ...

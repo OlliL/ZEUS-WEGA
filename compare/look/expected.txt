@@ -1,0 +1,66 @@
+== dict (wega)
+step 0 look: exit=0
+ Stromkreis
+ Stromschleife
+== dict (zeus)
+step 0 look: exit=0
+ Strom
+ Stromberg
+== dict-lower (wega)
+step 0 look: exit=0
+ Stromkreis
+ Stromschleife
+== dict-lower (zeus)
+step 0 look: exit=0
+ Strom
+ Stromberg
+== dict-none
+step 0 look: exit=0
+== file
+step 0 look: exit=0
+ banana
+ band
+ bandit
+file 644 f as given
+== file-case
+step 0 look: exit=0
+ band
+ bandit
+file 644 f as given
+== file-dict
+step 0 look: exit=0
+ a-b
+ ab
+ abc
+file 644 f as given
+== file-fold
+step 0 look: exit=0
+ Band
+ band
+ bandit
+file 644 f as given
+== first
+step 0 look: exit=0
+ aaa
+file 644 f as given
+== last
+step 0 look: exit=0
+ ccc
+file 644 f as given
+== missing
+step 0 look: exit=2
+ -- stderr
+ look: can't open nosuch
+== no-word
+step 0 look: exit=1
+ -- stderr
+ usage: look [-df] string [file]
+== options-only
+step 0 look: exit=0
+ xa
+file 644 f as given
+== tab
+step 0 look: exit=0
+ key:one
+ keyed:two
+file 644 f as given

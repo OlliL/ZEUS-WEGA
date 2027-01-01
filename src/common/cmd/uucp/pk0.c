@@ -7,7 +7,6 @@ static char Sccsid[] = "@[$]pk0.c\t2.1 05/31/84 16:39:33 -Zilog Inc";
 #include "pk.h"
 #include <sys/buf.h>
 #include "uucp.h"
-#include <sgtty.h>
 
 
 /*

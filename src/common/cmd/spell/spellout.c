@@ -40,4 +40,5 @@ char **argv;
 		if (dflag == indict)
 			fputs(word, stdout);
 	}
+	exit(0);
 }

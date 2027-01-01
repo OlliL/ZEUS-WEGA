@@ -13,15 +13,13 @@ import casefile  # noqa: E402
 NAME = 'acct'
 ORIG = 'usr/lib/acct/runacct'
 PROG = 'runacct'
-CANDIDATES = {'wega': 'src/common/cmd/acct/runacct.sh'}
 SYSTEMS = ('zeus', 'wega')
 VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 120
 ENV = {'TZ': 'EST5EDT'}
-INPUT_FILES = ['etc/passwd']	# the names loginlog gets
 ROOT_WRITES = ['usr/adm/', 'usr/spool/mail/', 'tmp/']
-PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console', 'machine: pace 20',
+PRE = ['machine: user 0 0', 'host: mkdir -p $Z8K_OVERLAY/etc && cp $CORPUS_OBJECTS/etc/passwd $Z8K_OVERLAY/etc/passwd', 'machine: pids', 'machine: time 600000000', 'machine: console', 'machine: pace 20',
        'host: cd $Z8K_OVERLAY && mkdir -p tmp usr/spool/mail usr/adm/acct/nite usr/adm/acct/sum usr/adm/acct/fiscal && chmod 777 tmp usr/spool/mail && : > usr/adm/wtmp && chmod 664 usr/adm/wtmp',
        # the holidays of the year of the clock (acctcon1 wants them edited once a year)
        'host: mkdir -p $Z8K_OVERLAY/usr/lib/acct && sed "1s/^19[0-9]*/1989/" $WEGA_ROOT/usr/lib/acct/holidays > $Z8K_OVERLAY/usr/lib/acct/holidays']

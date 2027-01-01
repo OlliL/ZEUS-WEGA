@@ -1,14 +1,14 @@
 # sh: /bin/sh (and its link /bin/rsh) from the Bourne shell of System III (usr/src/cmd/sh) as ZEUS 3.21 has it (SCCS lines
 # 05/27/84): the builtins unset (a name leaves the tree of names) and ESC B (empty), a script is run by the
-# shell its first line names (#!), a login flag of argv[0], setret/longret for setjmp; profile.c (monitor) of Zilog.
-# ccvm, the libc of the system, separate I and D (-i), the files in alphabetical order with test.c last (sh.mk).
+# shell its first line names (#!), a login flag of argv[0], setret/longret for setjmp.
+# Separate I and D (-i), the files in alphabetical order with test.c last (sh.mk).
 #
 #   make              build ./sh
 #   make install PREFIX=dir    (bin/sh and its link bin/rsh)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
-# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# behind the -I of a rule; SRCTOP: the way to src from the directory make runs in (a make in a build
 # directory gets it from its caller)
 VARIANT = wega
 SRCTOP = ../../..
@@ -17,31 +17,21 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvm
-CAS = casvw
-LD = ldvw
+CC = cc
+LD = ld
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc/build/nonseg/libc.a
-CRT = ../../lib/libc/nonseg/crt
-# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
-# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
-CRT0MODE =
+LIBC = /lib/libc.a
+CRT0 = /lib/crt0.o
 
 OBJECTS = args.o blok.o builtin.o cmd.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o \
-	profile.o service.o setbrk.o stak.o string.o word.o xec.o test.o
+	service.o setbrk.o stak.o string.o word.o xec.o test.o
 
 all: sh
 
-sh: crt0.o $(OBJECTS) $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(OBJECTS) $(LIBC)
-
-crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh sh > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+sh: $(OBJECTS) $(LIBC)
+	$(LD) -i -e start -o $@ $(CRT0) $(OBJECTS) $(LIBC)
 
 $(OBJECTS): defs.h mac.h mode.h name.h stak.h brkincr.h ctype.h
 
@@ -56,10 +46,9 @@ install: sh
 	ln $(PREFIX)/bin/sh $(PREFIX)/bin/rsh
 
 clean:
-	rm -f args.o blok.o builtin.o cmd.o crt0.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o profile.o service.o setbrk.o stak.o string.o test.o word.o xec.o crt0.s sh
+	rm -f args.o blok.o builtin.o cmd.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o service.o setbrk.o stak.o string.o test.o word.o xec.o sh
 
 .PHONY: all install clean
 
-
-# the library of /lib is not made here (the shipped build)
+# the library of /lib is not made here
 /lib/libc.a:

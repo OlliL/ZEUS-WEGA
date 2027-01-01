@@ -49,10 +49,11 @@ int	*fp;
 			if ((i = readsym(&e, fp)) == n && e.e_name[0] == len) {
 				p = sp->s_name;
 				q = &e.e_name[1];
-				/* only the length counts, the characters are not compared (issue #608) */
-				while (*p++ && *q++ && *q)
-					;
-				if (*q == 0)
+				while (*p && *p == *q) {
+					p++;
+					q++;
+				}
+				if (*p == 0)	/* the length is the same */
 					break;
 			}
 		} while (i >= 0);

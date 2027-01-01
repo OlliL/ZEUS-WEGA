@@ -42,6 +42,7 @@
 #define	EDEADLOCK 35	/* Deadlock detected (possibly in file locking)	*/
 #define	ENOSEG	36	/* Segment not available       	        */
 #define	ENOPROF	37	/* Tried to profile too many segments	*/
+#define	ETSN2BIG 38	/* Text segment number too big		*/
 
 /*
  * Device error codes

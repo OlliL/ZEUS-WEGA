@@ -1,6 +1,6 @@
 # The cases of the corpus of strings (compare/strings/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: man = src/wega/man/man1/strings.1, src = src/common/cmd/strings.c (3BSD for s.out: N_MAGIC1, N_MAGIC3, N_MAGIC4; the
-# code is skipped, the data of segment 0 searched, also for separate I&D: `? 0 : 0`). The exit status is not compared.
+# code is skipped, the data of segment 0 searched, also for separate I&D: `? 0 : 0`).
 
 == text
 # man: the strings of 4 and more characters of a file that is no object
@@ -12,18 +12,21 @@ expect: output is 'hello world\nlonger one\n'
 
 == object
 # man: of an object file only the data
+-- words < ns/words
 -- case
-step: strings /usr/bin/whoami
+step: strings words
 
 == object-all
 # man: - : the whole file
+-- words < ns/words
 -- case
-step: strings - /usr/bin/whoami
+step: strings - words
 
 == offset
 # man: -o: the offset in front of each string
+-- words < ns/words
 -- case
-step: strings -o /usr/bin/whoami
+step: strings -o words
 
 == length
 # man: -N: the minimal length
@@ -42,8 +45,9 @@ expect: output is 'abcdefghijkl\n'
 
 == separate
 # src: a file with separate I&D (E711): the data of segment 0 (the code), not segment 1 (`? 0 : 0`)
+-- wordsi < ns/wordsi
 -- case
-step: strings /usr/bin/neqn
+step: strings wordsi
 
 == newline
 # src: a newline ends a string and is not printed; a form feed is no dirt
@@ -89,3 +93,10 @@ expect: output contains 'nosuch'
 -- case
 step: strings a b
 expect: output is 'first file\nsecond file\n'
+
+== separate-data
+# man: of an object only the initialized data are searched: with separate I&D that of the segment 1 (issue #414)
+-- case
+host: python3 -c "import struct,sys; c=b'textstring' + bytes(6); d=b'datastring' + bytes(6); sys.stdout.buffer.write(struct.pack('>HLLHHLHHH', 0xe711, 32, 0, 32, 0, 0, 0, 0, 0) + struct.pack('>LHHHHL', 0, 16, 0, 0, 0, 0) + struct.pack('>LHHHHL', 0, 0, 16, 0, 0, 0) + c + d)" > p
+step: strings p
+expect: output is 'datastring\n'

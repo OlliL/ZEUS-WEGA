@@ -35,9 +35,6 @@
  "src/common/cmd/acct/fwtmp.c": {
   "base": "sys3 usr/src/cmd/acct/fwtmp.c"
  },
- "src/common/cmd/acct/lib/cat.c": {
-  "base": null
- },
  "src/common/cmd/acct/lib/copyn.c": {
   "base": "sys3 usr/src/cmd/acct/lib/copyn.c"
  },
@@ -58,16 +55,6 @@
  },
  "src/common/cmd/acct/lib/pnpsplit2.c": {
   "base": "sys3 usr/src/cmd/acct/lib/pnpsplit.c"
- },
- "src/common/cmd/acct/lib/regcmp.c": {
-  "base": "sys3 usr/src/cmd/acct/lib/regcmp.c"
- },
- "src/common/cmd/acct/lib/regex.c": {
-  "base": "sys3 usr/src/cmd/acct/lib/regex.c",
-  "none": [
-   "regex",
-   "_zregex"
-  ]
  },
  "src/common/cmd/acct/lib/substr.c": {
   "base": "sys3 usr/src/cmd/acct/lib/substr.c"
@@ -739,28 +726,7 @@
  "src/common/cmd/cc/gopt/wrtil2.c": {
   "base": null
  },
- "src/common/cmd/cc/mip/common.2.4": {
-  "base": "4.3BSD usr/src/lib/mip/common.c",
-  "other": {
-   "szty": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
-   "where": "sys3 usr/src/cmd/cc/vax/pcc/code.c",
-   "dexit": "sys3 usr/src/cmd/cc/pcc/mdp/code.c",
-   "branch": "sysv-pdp11 src/common/cmd/cc/pcc/pdp11/code.c",
-   "tcopy": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
-   "ispow2": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
-   "nncon": "sys3 usr/src/cmd/cc/vax/mip/optim.c"
-  },
-  "none": [
-   "bsize",
-   "argsize",
-   "tbytes",
-   "ncopy",
-   "taballoc",
-   "tabfree",
-   "tabavail"
-  ]
- },
- "src/common/cmd/cc/mip/common.2.5": {
+ "src/common/cmd/cc/mip/common": {
   "base": "4.3BSD usr/src/lib/mip/common.c",
   "other": {
    "szty": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
@@ -782,7 +748,7 @@
    "allocinit"
   ]
  },
- "src/common/cmd/cc/mip/optim.2.5": {
+ "src/common/cmd/cc/mip/optim.c": {
   "base": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
   "other": {
    "conval": "sys3 usr/src/cmd/cc/vax/mip/trees.c"
@@ -793,27 +759,7 @@
    "notflt"
   ]
  },
- "src/common/cmd/cc/mip/rdr.2.4": {
-  "base": "sys3 usr/src/cmd/cc/vax/mip/reader.c",
-  "none": [
-   "rdsym",
-   "readsyms",
-   "readtab",
-   "readnums",
-   "readmems",
-   "sortsyms",
-   "prtags",
-   "tagfind",
-   "mapn",
-   "mapsym",
-   "mapnm",
-   "mkhash",
-   "nlcheck",
-   "rdin",
-   "rdin2"
-  ]
- },
- "src/common/cmd/cc/mip/rdr.2.5": {
+ "src/common/cmd/cc/mip/rdr": {
   "base": "sys3 usr/src/cmd/cc/vax/mip/reader.c",
   "none": [
    "d3slook",
@@ -1286,14 +1232,8 @@
  "src/common/cmd/ex/ex_vwind.c": {
   "base": "plexus cmd/plx/ex/ex_vwind.c"
  },
- "src/common/cmd/ex/exbss.c": {
-  "base": null
- },
  "src/common/cmd/ex/expreserve.c": {
   "base": "plexus cmd/plx/ex/expreserve.c"
- },
- "src/common/cmd/ex/exrecbss.c": {
-  "base": null
  },
  "src/common/cmd/ex/exrecover.c": {
   "base": "plexus cmd/plx/ex/exrecover.c"
@@ -3693,15 +3633,6 @@
  "src/wega/uts/dev/udev6.c": {
   "base": null
  },
- "src/wega/uts/dev/wega/cpu2.c": {
-  "base": null
- },
- "src/wega/uts/dev/wega/lp.c": {
-  "base": null
- },
- "src/wega/uts/dev/wega/siok.c": {
-  "base": null
- },
  "src/common/lib/libacu/getconfig.c": {
   "base": null
  },
@@ -3806,6 +3737,12 @@
   "none": [
    "makedir"
   ]
+ },
+ "src/common/cmd/hp.c": {
+  "base": "sys3 usr/src/cmd/hp.c"
+ },
+ "src/common/cmd/4014.c": {
+  "base": "sys3 usr/src/cmd/4014.c"
  },
  "src/common/cmd/300.c": {
   "base": "sys3 usr/src/cmd/300.c"

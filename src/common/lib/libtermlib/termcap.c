@@ -5,7 +5,7 @@
  */
 
 #define	BUFSIZ		1024
-#define MAXHOP	32	/* max number of tc= indirections */
+#define MAXHOP	8	/* max number of tc= indirections: each takes 2 kB of a stack of 64 kB at most */
 
 #include <ctype.h>
 #include "local/uparm.h"
@@ -94,7 +94,7 @@ tgetent(bp, name)
 				}
 				break;
 			}
-			if (cp >= bp+BUFSIZ) {
+			if (cp >= bp+BUFSIZ-1) {
 				write(2,"Termcap entry too long\n", 23);
 				break;
 			} else
@@ -137,16 +137,21 @@ tnchktc()
 	/* p now points to beginning of last field */
 	if (p[0] != 't' || p[1] != 'c')
 		return(1);
-	strcpy(tcname,p+3);
+	strncpy(tcname, p+3, sizeof tcname - 1);
+	tcname[sizeof tcname - 1] = 0;
 	q = tcname;
-	while (q && *q != ':')
+	while (*q && *q != ':')
 		q++;
 	*q = 0;
-	if (++hopcount > MAXHOP) {
+	if (hopcount >= MAXHOP) {
 		write(2, "Infinite tc= loop\n", 18);
 		return (0);
 	}
-	if (tgetent(tcbuf, tcname) != 1)
+	hopcount++;		/* the depth, not the number of all calls */
+	l = tgetent(tcbuf, tcname);
+	hopcount--;
+	tbuf = holdtbuf;
+	if (l != 1)
 		return(0);
 	for (q=tcbuf; *q != ':'; q++)
 		;
@@ -156,7 +161,6 @@ tnchktc()
 		q[BUFSIZ - (p-tbuf)] = 0;
 	}
 	strcpy(p, q+1);
-	tbuf = holdtbuf;
 	return(1);
 }
 

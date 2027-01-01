@@ -1,4 +1,4 @@
-"""Corpus of ncheck (host/recon/corpusrun.py): the original /etc/ncheck against the build (src/common/cmd/ncheck.c: System III
+"""Corpus of ncheck (host/recon/corpusrun.py): /etc/ncheck (src/common/cmd/ncheck.c: System III
 ncheck.c with the WEGA sccsid, the shipped cc, libc.a), on the cases of compare/ncheck/tests.txt (host/recon/casefile.py):
 the man page (ncheck.M) and every message, exit status and branch of the source; file systems of host/tools/wegafs.py."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'ncheck'
 ORIG = 'etc/ncheck'
 PROG = 'ncheck'
-CANDIDATES = {'wega': 'src/common/cmd/ncheck'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120

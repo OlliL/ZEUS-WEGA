@@ -10,7 +10,6 @@
    "size_orig": 426,
    "status": "exact",
    "kind": "proven",
-   "note": "r, R and t set the flag of l (issue #652).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -384,7 +383,6 @@
    "size_orig": 416,
    "status": "exact",
    "kind": "proven",
-   "note": "Loops at the end of the input (issue #651).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -402,7 +400,6 @@
    "size_orig": 268,
    "status": "exact",
    "kind": "proven",
-   "note": "The blocks are counted from the sizes of the files (issue #653).",
    "symptoms": [
     "S-QUIRK"
    ]

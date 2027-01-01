@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0: the original makes the compare and stores 0, a separate I&D file is searched in the data of segment 0; the struct of header and the name sep are guessed; main ends without exit |
+| main | 0x0042 | sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0: the original makes the compare and stores 0, a separate I&D file is searched in the data of segment 0; the struct of header and the name sep are guessed; main ends without exit 3.3 (306): sep is gone, the data of segment 0 are searched, as before. |
 
 ## Differences from the base
 

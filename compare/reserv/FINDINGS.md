@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| doit | 0x01e8 | wait(status) gets the value of a local that was never set (issue #697); -f kills the process of the queue file unseen, -1 in a new one (issue #696). |
+| doit | 0x01e8 | wait(status) gets the value of a local that was never set (issue #697); -f kills the process of the queue file unseen, -1 in a new one (issue #696). Mended in 3.3. |
 | enqueue | 0x0858 | place = 0 in front of the loop: its body is dead code; the waiting is done by the read of a locked byte. |
 | lockpid | 0x0b00 | &q.q_pid - &q is computed (sub r2,r2): only ccvq does that. |
 | nblock | 0x0b34 | The name is a guess, as all names here. |

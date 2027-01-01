@@ -176,13 +176,13 @@ bread(bno, buf, cnt)
 daddr_t bno;
 char *buf;
 {
-	int n;
+	int n, err;
 	extern errno;
-
 	lseek(fd, bno<<bshift, 0);
 	if((n=read(fd, buf, cnt)) != cnt) {
+		err = errno;	/* printf may change it */
 		printf("read error %ld\n", bno);
-		printf("count = %d; errno = %d\n", n, errno);
+		printf("count = %d; errno = %d\n", n, err);
 		exit(0);
 	}
 }

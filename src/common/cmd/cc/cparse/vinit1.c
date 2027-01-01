@@ -108,10 +108,8 @@ instk( id, t, d, s, off ) struct symtab *id; OFFSZ off; TWORD t; {
 			continue;
 			}
 		else if( t == STRTY ){
-#ifdef SHIPPED
 			/* a structure that is never defined has no member list, its index is -1 (issue #154) */
 			if( pstk->in_x < 0 ) cerror( "insane structure member list" );
-#endif
 			id = (struct symtab *) dimtab[pstk->in_x];
 			p = id;
 			if( p->sclass != MOS && !(p->sclass&FIELD) ) cerror( "insane structure member list" );
@@ -181,7 +179,6 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 	char *s;
 	int n, i, c;
 	long end;
-	char *p;
 
 	end = ftell( strfile );
 	fseek( strfile, 0L, 0 );
@@ -310,6 +307,11 @@ doinit( p ) register NODE *p; {
 
 	if( ibseen ){
 		uerror( "} expected");
+		goto leave;
+		}
+
+	if( pstk == 0 ){	/* behind a syntax error */
+		uerror( "illegal initialization" );
 		goto leave;
 		}
 

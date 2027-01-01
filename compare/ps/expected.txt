@@ -1,0 +1,332 @@
+== all
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+     31  2   1:23 cat
+     40     0:03 <defunct>
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== badcore
+host 0: exit=0
+step 1 ps: exit=1
+ -- stderr
+ ps: error on kvseek
+file 644 core
+ x
+\ no newline
+== every
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+      0  ?   0:00 swapper
+      1  ?   0:01 init
+     30 co   0:15 sh
+     31  2   1:23 cat
+     40     0:03 <defunct>
+     50
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== extra
+step 0 ps: exit=1
+ -- stderr
+ usage: ps [ -edalf ] [ -n namelist ] [ -t tlist ] [ -p plist ] [ -u ulist ]
+           [ -g glist ] [-k kcore]
+== full (wega)
+step 0 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    wega     0     0   0  Jun 19   ?   0:00 swapper
+    wega     1     0   0  Jun 19   ?   0:01 [ init ]
+     100    30     1  12 19:23:20 co   0:15 [ sh ]
+     100    31    30   3 19:32:50  2   1:23 [ cat ]
+     100    40    30  2              0:03 <defunct>
+    uucp    50     1   0
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== full (zeus)
+step 0 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    zeus     0     0   0  Jun 19   ?   0:00 swapper
+    zeus     1     0   0  Jun 19   ?   0:01 [ init ]
+     100    30     1  12 16:23:20 co   0:15 [ sh ]
+     100    31    30   3 16:32:50  2   1:23 [ cat ]
+     100    40    30  2              0:03 <defunct>
+    uucp    50     1   0
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== fulllong (wega)
+step 0 ps: exit=0
+   F S    UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN   STIME  TTY  TIME COMD
+   3 S   wega     0     0   0   0 20   400  20  300a000  Jun 19   ?   0:00 swapper
+   1 S   wega     1     0   0  30 20   420  20  300b010  Jun 19   ?   0:01 [ init ]
+   1 R    100    30     1  12  60 20   440  20          19:23:20 co   0:15 [ sh ]
+   1 S    100    31    30   3  40 24   460  20  100c000 19:32:50  2   1:23 [ cat ]
+   0 Z    100    40    30  2  50 20                                  0:03 <defunct>
+   0 S   uucp    50     1   0  70 20    20  20  300d000
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== fulllong (zeus)
+step 0 ps: exit=0
+   F S    UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN   STIME  TTY  TIME COMD
+   3 S   zeus     0     0   0   0 20   400  20  300a000  Jun 19   ?   0:00 swapper
+   1 S   zeus     1     0   0  30 20   420  20  300b010  Jun 19   ?   0:01 [ init ]
+   1 R    100    30     1  12  60 20   440  20          16:23:20 co   0:15 [ sh ]
+   1 S    100    31    30   3  40 24   460  20  100c000 16:32:50  2   1:23 [ cat ]
+   0 Z    100    40    30  2  50 20                                  0:03 <defunct>
+   0 S   uucp    50     1   0  70 20    20  20  300d000
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== group
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+     30 co   0:15 sh
+     31  2   1:23 cat
+     40     0:03 <defunct>
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-beside (wega)
+step 0 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    wega     0     0   0  Jun 19   ?   0:00 swapper
+    wega     1     0   0  Jun 19   ?   0:01 [ init ]
+     100    30     1  12 19:23:20 co   0:15 [ sh ]
+     100    31    30   3 19:32:50  2   1:23 [ cat ]
+     100    40    30  2              0:03 <defunct>
+    uucp    50     1   0 18:43:20  3   0:01 [ uucico ]
+    1000   100     1   0 19:33:20  ?   0:00 ps -ef
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-beside (zeus)
+step 0 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    zeus     0     0   0  Jun 19   ?   0:00 swapper
+    zeus     1     0   0  Jun 19   ?   0:01 [ init ]
+     100    30     1  12 16:23:20 co   0:15 [ sh ]
+     100    31    30   3 16:32:50  2   1:23 [ cat ]
+     100    40    30  2              0:03 <defunct>
+    uucp    50     1   0 15:43:20  3   0:01 [ uucico ]
+    1000   100     1   0 16:33:20  ?   0:00 ps -ef
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-e
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+      0  ?   0:00 swapper
+      1  ?   0:01 init
+     30 co   0:15 sh
+     31  2   1:23 cat
+     40     0:03 <defunct>
+     50  3   0:01 uucico
+    100  ?   0:00 ps
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-efl (wega)
+step 0 ps: exit=0
+   F S    UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN   STIME  TTY  TIME COMD
+   3 S   wega     0     0   0   0 20   400  20  300a000  Jun 19   ?   0:00 swapper
+   1 S   wega     1     0   0  30 20   420  20  300b010  Jun 19   ?   0:01 [ init ]
+   1 R    100    30     1  12  60 20   440  20          19:23:20 co   0:15 [ sh ]
+   1 S    100    31    30   3  40 24   460  20  100c000 19:32:50  2   1:23 [ cat ]
+   0 Z    100    40    30  2  50 20                                  0:03 <defunct>
+   0 S   uucp    50     1   0  70 20    20  20  300d000 18:43:20  3   0:01 [ uucico ]
+   1 R   1000   100     1   0   0 20   560  20          19:33:20  ?   0:00 ps -efl
+step 1 ps: exit=0
+   F S    UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN   STIME  TTY  TIME COMD
+   3 S   wega     0     0   0   0 20   400  20  300a000  Jun 19   ?   0:00 swapper
+   1 S   wega     1     0   0  30 20   420  20  300b010  Jun 19   ?   0:01 [ init ]
+   1 R    100    30     1  12  60 20   440  20          19:23:20 co   0:15 [ sh ]
+   1 S    100    31    30   3  40 24   460  20  100c000 19:32:50  2   1:23 [ cat ]
+   0 Z    100    40    30  2  50 20                                  0:03 <defunct>
+   0 S   uucp    50     1   0  70 20    20  20  300d000
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-efl (zeus)
+step 0 ps: exit=0
+   F S    UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN   STIME  TTY  TIME COMD
+   3 S   zeus     0     0   0   0 20   400  20  300a000  Jun 19   ?   0:00 swapper
+   1 S   zeus     1     0   0  30 20   420  20  300b010  Jun 19   ?   0:01 [ init ]
+   1 R    100    30     1  12  60 20   440  20          16:23:20 co   0:15 [ sh ]
+   1 S    100    31    30   3  40 24   460  20  100c000 16:32:50  2   1:23 [ cat ]
+   0 Z    100    40    30  2  50 20                                  0:03 <defunct>
+   0 S   uucp    50     1   0  70 20    20  20  300d000 15:43:20  3   0:01 [ uucico ]
+   1 R   1000   100     1   0   0 20   560  20          16:33:20  ?   0:00 ps -efl
+step 1 ps: exit=0
+   F S    UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN   STIME  TTY  TIME COMD
+   3 S   zeus     0     0   0   0 20   400  20  300a000  Jun 19   ?   0:00 swapper
+   1 S   zeus     1     0   0  30 20   420  20  300b010  Jun 19   ?   0:01 [ init ]
+   1 R    100    30     1  12  60 20   440  20          16:23:20 co   0:15 [ sh ]
+   1 S    100    31    30   3  40 24   460  20  100c000 16:32:50  2   1:23 [ cat ]
+   0 Z    100    40    30  2  50 20                                  0:03 <defunct>
+   0 S   uucp    50     1   0  70 20    20  20  300d000
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-limit
+step 0 ps: exit=1
+    PID TTY  TIME COMMAND
+ -- stderr
+ ps: error on read
+step 1 ps: exit=1
+ -- stderr
+ ps: error on kvseek
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== live-noswap (wega)
+host 0: exit=0
+step 1 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    wega     0     0   0  Jun 19   ?   0:00 swapper
+    wega     1     0   0  Jun 19   ?   0:01 [ init ]
+     100    30     1  12 19:23:20 co   0:15 [ sh ]
+     100    31    30   3 19:32:50  2   1:23 [ cat ]
+     100    40    30  2              0:03 <defunct>
+    uucp    50     1   0  Dec 31   ?   0:00 [  ]
+    1000   100     1   0 19:33:20  ?   0:00 ps -ef
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+file 644 noswap empty
+== live-noswap (zeus)
+host 0: exit=0
+step 1 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    zeus     0     0   0  Jun 19   ?   0:00 swapper
+    zeus     1     0   0  Jun 19   ?   0:01 [ init ]
+     100    30     1  12 16:23:20 co   0:15 [ sh ]
+     100    31    30   3 16:32:50  2   1:23 [ cat ]
+     100    40    30  2              0:03 <defunct>
+    uucp    50     1   0  Dec 31   ?   0:00 [  ]
+    1000   100     1   0 16:33:20  ?   0:00 ps -ef
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+file 644 noswap empty
+== live-own (wega)
+step 0 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    1000   100     1   0 19:33:20  ?   0:00 ps -ef
+step 1 ps: exit=0
+   F S   UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN TTY  TIME COMD
+   1 R  1000   100     1   0   0 20   200  20           ?   0:00 ps
+== live-own (zeus)
+step 0 ps: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    1000   100     1   0 16:33:20  ?   0:00 ps -ef
+step 1 ps: exit=0
+   F S   UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN TTY  TIME COMD
+   1 R  1000   100     1   0   0 20   300  20           ?   0:00 ps
+== live-shell (wega)
+host 0: exit=0
+step 1 sh: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    1000   100     1   0 19:33:20 co   0:00 sh t.sh
+    1000 24051   100   0 19:33:20 co   0:00 ps -ef
+    PID TTY  TIME COMMAND
+  24209 co   0:00 ps
+file 644 t.sh
+ ps -ef
+ ps -a
+== live-shell (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+     UID   PID  PPID   C    STIME TTY  TIME COMMAND
+    1000   100     1   0 16:33:20 co   0:00 sh t.sh
+    1000 24051   100   0 16:33:20 co   0:00 ps -ef
+    PID TTY  TIME COMMAND
+  24209 co   0:00 ps
+file 644 t.sh
+ ps -ef
+ ps -a
+== long
+step 0 ps: exit=0
+   F S   UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN TTY  TIME COMD
+   3 S     0     0     0   0   0 20   400  20  300a000  ?   0:00 swapper
+   1 S     0     1     0   0  30 20   420  20  300b010  ?   0:01 init
+   1 R   100    30     1  12  60 20   440  20          co   0:15 sh
+   1 S   100    31    30   3  40 24   460  20  100c000  2   1:23 cat
+   0 Z   100    40    30  2  50 20                         0:03 <defunct>
+   0 S     2    50     1   0  70 20    20  20  300d000
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== namelist (wega)
+step 0 ps: exit=1
+   F S   UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN TTY  TIME COMD
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== namelist-zeus (zeus)
+step 0 ps: exit=1
+   F S   UID   PID  PPID   C PRI NI  ADDR  SZ    WCHAN TTY  TIME COMD
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== nocore
+step 0 ps: exit=1
+ -- stderr
+ ps: no mem
+== nolead
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+      1  ?   0:01 init
+     31  2   1:23 cat
+     40     0:03 <defunct>
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== nomem
+step 0 /bin/rm: exit=0
+step 1 ps: exit=1
+ -- stderr
+ ps: no mem
+== nonamelist
+step 0 ps: exit=1
+ -- stderr
+ ps: no namelist
+== pid
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+     30 co   0:15 sh
+     31  2   1:23 cat
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== pidmany
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+      1  ?   0:01 init
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== tty
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+     30 co   0:15 sh
+     31  2   1:23 cat
+file 644 core
+ the memory, 1049600 bytes
+\ no newline
+== usage
+step 0 ps: exit=1
+ -- stderr
+ ps: illegal option -- x
+ usage: ps [ -edalf ] [ -n namelist ] [ -t tlist ] [ -p plist ] [ -u ulist ]
+           [ -g glist ] [-k kcore]
+== user
+step 0 ps: exit=0
+    PID TTY  TIME COMMAND
+      0  ?   0:00 swapper
+      1  ?   0:01 init
+     50
+file 644 core
+ the memory, 1049600 bytes
+\ no newline

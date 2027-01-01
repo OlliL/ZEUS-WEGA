@@ -45,7 +45,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "wait(status) gets the value of a local that was never set (issue #697); -f kills the process of the queue file unseen, -1 in a new one (issue #696).",
+   "note": "wait(status) gets the value of a local that was never set (issue #697); -f kills the process of the queue file unseen, -1 in a new one (issue #696). Mended in 3.3.",
    "symptoms": []
   },
   "intr": {

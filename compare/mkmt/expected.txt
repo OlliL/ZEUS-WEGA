@@ -1,0 +1,88 @@
+== again (zeus)
+step 0 /etc/mkmt: exit=0
+ making device entries for mt1
+step 1 /etc/mkmt: exit=0
+ making device entries for mt1
+ -- stderr
+ mknod: File exists
+\ 15 lines more, as the 1 above over and over
+== all (zeus)
+step 0 /etc/mkmt: exit=0
+ making device entries for mt0
+ making device entries for mt1
+ making device entries for mt2
+ making device entries for mt3
+step 1 sh: exit=0
+ brw-rw-rw- 1 bin      system    9,224 /dev/fmt0
+ brw-rw-rw- 1 bin      system    9,228 /dev/fmt1
+ brw-rw-rw- 1 bin      system    9,232 /dev/fmt2
+ brw-rw-rw- 1 bin      system    9,236 /dev/fmt3
+ brw-rw-rw- 1 bin      system    9,160 /dev/fnmt0
+ brw-rw-rw- 1 bin      system    9,164 /dev/fnmt1
+ brw-rw-rw- 1 bin      system    9,168 /dev/fnmt2
+ brw-rw-rw- 1 bin      system    9,172 /dev/fnmt3
+ crw-rw-rw- 1 bin      system    3,160 /dev/fnrmt0
+ crw-rw-rw- 1 bin      system    3,164 /dev/fnrmt1
+ crw-rw-rw- 1 bin      system    3,168 /dev/fnrmt2
+ crw-rw-rw- 1 bin      system    3,172 /dev/fnrmt3
+ crw-rw-rw- 1 bin      system    3,224 /dev/frmt0
+ crw-rw-rw- 1 bin      system    3,228 /dev/frmt1
+ crw-rw-rw- 1 bin      system    3,232 /dev/frmt2
+ crw-rw-rw- 1 bin      system    3,236 /dev/frmt3
+ brw-rw-rw- 1 bin      system    9, 96 /dev/fsmt0
+ brw-rw-rw- 1 bin      system    9,100 /dev/fsmt1
+ brw-rw-rw- 1 bin      system    9,104 /dev/fsmt2
+ brw-rw-rw- 1 bin      system    9,108 /dev/fsmt3
+ brw-rw-rw- 1 bin      system    9, 32 /dev/fsnmt0
+ brw-rw-rw- 1 bin      system    9, 36 /dev/fsnmt1
+ brw-rw-rw- 1 bin      system    9, 40 /dev/fsnmt2
+ brw-rw-rw- 1 bin      system    9, 44 /dev/fsnmt3
+ crw-rw-rw- 1 bin      system    3, 32 /dev/fsnrmt0
+ crw-rw-rw- 1 bin      system    3, 36 /dev/fsnrmt1
+ crw-rw-rw- 1 bin      system    3, 40 /dev/fsnrmt2
+ crw-rw-rw- 1 bin      system    3, 44 /dev/fsnrmt3
+ crw-rw-rw- 1 bin      system    3, 96 /dev/fsrmt0
+ crw-rw-rw- 1 bin      system    3,100 /dev/fsrmt1
+ crw-rw-rw- 1 bin      system    3,104 /dev/fsrmt2
+ crw-rw-rw- 1 bin      system    3,108 /dev/fsrmt3
+ brw-rw-rw- 1 bin      system    9,192 /dev/mt0
+ brw-rw-rw- 1 bin      system    9,196 /dev/mt1
+ brw-rw-rw- 1 bin      system    9,200 /dev/mt2
+ brw-rw-rw- 1 bin      system    9,204 /dev/mt3
+ brw-rw-rw- 1 bin      system    9,128 /dev/nmt0
+ brw-rw-rw- 1 bin      system    9,132 /dev/nmt1
+ brw-rw-rw- 1 bin      system    9,136 /dev/nmt2
+ brw-rw-rw- 1 bin      system    9,140 /dev/nmt3
+ crw-rw-rw- 1 bin      system    3,128 /dev/nrmt0
+ crw-rw-rw- 1 bin      system    3,132 /dev/nrmt1
+ crw-rw-rw- 1 bin      system    3,136 /dev/nrmt2
+ crw-rw-rw- 1 bin      system    3,140 /dev/nrmt3
+ crw-rw-rw- 1 bin      system    3,192 /dev/rmt0
+ crw-rw-rw- 1 bin      system    3,196 /dev/rmt1
+ crw-rw-rw- 1 bin      system    3,200 /dev/rmt2
+ crw-rw-rw- 1 bin      system    3,204 /dev/rmt3
+ brw-rw-rw- 1 bin      system    9, 64 /dev/smt0
+ brw-rw-rw- 1 bin      system    9, 68 /dev/smt1
+ brw-rw-rw- 1 bin      system    9, 72 /dev/smt2
+ brw-rw-rw- 1 bin      system    9, 76 /dev/smt3
+ brw-rw-rw- 1 bin      system    9,  0 /dev/snmt0
+ brw-rw-rw- 1 bin      system    9,  4 /dev/snmt1
+ brw-rw-rw- 1 bin      system    9,  8 /dev/snmt2
+ brw-rw-rw- 1 bin      system    9, 12 /dev/snmt3
+ crw-rw-rw- 1 bin      system    3,  0 /dev/snrmt0
+ crw-rw-rw- 1 bin      system    3,  4 /dev/snrmt1
+ crw-rw-rw- 1 bin      system    3,  8 /dev/snrmt2
+ crw-rw-rw- 1 bin      system    3, 12 /dev/snrmt3
+ crw-rw-rw- 1 bin      system    3, 64 /dev/srmt0
+ crw-rw-rw- 1 bin      system    3, 68 /dev/srmt1
+ crw-rw-rw- 1 bin      system    3, 72 /dev/srmt2
+ crw-rw-rw- 1 bin      system    3, 76 /dev/srmt3
+== invalid (zeus)
+step 0 /etc/mkmt: exit=1
+ mt4: invalid argument
+ usage: mkmt [mt0 mt1 . . .]
+== none (zeus)
+step 0 /etc/mkmt: exit=0
+== not-root (zeus)
+step 0 /etc/mkmt: exit=1
+ /etc/mkmt: /etc/mkmt: cannot execute

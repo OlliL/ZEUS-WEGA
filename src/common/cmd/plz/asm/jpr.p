@@ -175,7 +175,6 @@ GLOBAL
   shortjmp PROCEDURE (c BYTE, op BYTE)
   LOCAL
     opc WORD
-    n WORD
   ENTRY
     IF trace <> 0 THEN tcnt, trc := PUTSEQ(2, #msgshort[0], 22) FI
     opc := %29
@@ -190,7 +189,6 @@ GLOBAL
     section (g). !
   newlabel PROCEDURE RETURNS (r WORD)
   LOCAL
-    x WORD
     b WORD
     c WORD
     p PSYM

@@ -1,4 +1,4 @@
-"""Corpus of rmdir (host/recon/corpusrun.py): the original /bin/rmdir against the shipped build, on the cases of
+"""Corpus of rmdir (host/recon/corpusrun.py): /bin/rmdir, on the cases of
 compare/rmdir/tests.txt (host/recon/casefile.py): the man page (rm.1) and every message of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
-CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

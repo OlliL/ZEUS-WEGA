@@ -63,32 +63,6 @@ if ($i == "j") then
 	/etc/makelost+found /z
 endif
 
-echo
-echo Expandieren der Handbucheintraege in man0
-/usr/bin/unpack /usr/man/man0/* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in man1
-/usr/bin/unpack /usr/man/man1/INTRO* 2>/dev/null
-/usr/bin/unpack /usr/man/man1/[a-m]* 2>/dev/null
-/usr/bin/unpack /usr/man/man1/[n-z]* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in man2
-/usr/bin/unpack /usr/man/man2/* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in man3
-/usr/bin/unpack /usr/man/man3/* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in man4
-/usr/bin/unpack /usr/man/man4/* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in man5
-/usr/bin/unpack /usr/man/man5/* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in man7
-/usr/bin/unpack /usr/man/man7/* 2>/dev/null
-echo
-echo Expandieren der Handbucheintraege in manM
-/usr/bin/unpack /usr/man/manM/* 2>/dev/null
 /etc/umfs
 
 echo

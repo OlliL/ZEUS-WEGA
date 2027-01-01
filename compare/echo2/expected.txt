@@ -1,0 +1,19 @@
+== escape
+step 0 echo2: exit=0
+ -- stderr
+ a\tb
+== n
+step 0 echo2: exit=0
+ -- stderr
+ a b
+\ no newline
+== n-only
+step 0 echo2: exit=0
+== none
+step 0 echo2: exit=0
+ -- stderr
+ 
+== words
+step 0 echo2: exit=0
+ -- stderr
+ hello world

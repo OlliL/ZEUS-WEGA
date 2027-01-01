@@ -1,0 +1,224 @@
+== blocks (zeus)
+step 0 last: exit=0
+ u2        tty4      Sat Mar 11 14:02   still logged in
+ u1        tty3      Sat Mar 11 13:50   still logged in
+ u6        tty1      Sat Mar 11 13:27   still logged in
+ u5        tty0      Sat Mar 11 13:15   still logged in
+ u3        tty3      Sat Mar 11 12:52 - 13:50  (00:58)
+ u2        tty2      Sat Mar 11 12:40 - 13:39  (00:58)
+ u0        tty0      Sat Mar 11 12:17 - 13:15  (00:58)
+ u6        tty4      Sat Mar 11 12:05 - 13:04  (00:58)
+ u4        tty2      Sat Mar 11 11:42 - 12:40  (00:58)
+ u3        tty1      Sat Mar 11 11:30 - 12:29  (00:58)
+ u1        tty4      Sat Mar 11 11:07 - 12:05  (00:58)
+ u0        tty3      Sat Mar 11 10:55 - 11:54  (00:58)
+ u5        tty1      Sat Mar 11 10:32 - 11:30  (00:58)
+ u4        tty0      Sat Mar 11 10:20 - 11:19  (00:58)
+ u2        tty3      Sat Mar 11 09:57 - 10:55  (00:58)
+ u1        tty2      Sat Mar 11 09:45 - 10:44  (00:58)
+ u6        tty0      Sat Mar 11 09:22 - 10:20  (00:58)
+ u5        tty4      Sat Mar 11 09:10 - 10:09  (00:58)
+ u3        tty2      Sat Mar 11 08:47 - 09:45  (00:58)
+ u2        tty1      Sat Mar 11 08:35 - 09:34  (00:58)
+ u0        tty4      Sat Mar 11 08:12 - 09:10  (00:58)
+ u6        tty3      Sat Mar 11 08:00 - 08:59  (00:58)
+ u4        tty1      Sat Mar 11 07:37 - 08:35  (00:58)
+ u3        tty0      Sat Mar 11 07:25 - 08:24  (00:58)
+ u1        tty3      Sat Mar 11 07:02 - 08:00  (00:58)
+ u0        tty2      Sat Mar 11 06:50 - 07:49  (00:58)
+ u5        tty0      Sat Mar 11 06:27 - 07:25  (00:58)
+ u4        tty4      Sat Mar 11 06:15 - 07:14  (00:58)
+ u2        tty2      Sat Mar 11 05:52 - 06:50  (00:58)
+ u1        tty1      Sat Mar 11 05:40 - 06:39  (00:58)
+ u6        tty4      Sat Mar 11 05:17 - 06:15  (00:58)
+ u5        tty3      Sat Mar 11 05:05 - 06:04  (00:58)
+ u3        tty1      Sat Mar 11 04:42 - 05:40  (00:58)
+ u2        tty0      Sat Mar 11 04:30 - 05:29  (00:58)
+ u0        tty3      Sat Mar 11 04:07 - 05:05  (00:58)
+ u6        tty2      Sat Mar 11 03:55 - 04:54  (00:58)
+ u4        tty0      Sat Mar 11 03:32 - 04:30  (00:58)
+ u3        tty4      Sat Mar 11 03:20 - 04:19  (00:58)
+ u1        tty2      Sat Mar 11 02:57 - 03:55  (00:58)
+ u0        tty1      Sat Mar 11 02:45 - 03:44  (00:58)
+ u5        tty4      Sat Mar 11 02:22 - 03:20  (00:58)
+ u4        tty3      Sat Mar 11 02:10 - 03:09  (00:58)
+ u2        tty1      Sat Mar 11 01:47 - 02:45  (00:58)
+ u1        tty0      Sat Mar 11 01:35 - 02:34  (00:58)
+ u6        tty3      Sat Mar 11 01:12 - 02:10  (00:58)
+ u5        tty2      Sat Mar 11 01:00 - 01:59  (00:58)
+ u3        tty0      Sat Mar 11 00:37 - 01:35  (00:58)
+ u2        tty4      Sat Mar 11 00:25 - 01:24  (00:58)
+ u0        tty2      Sat Mar 11 00:02 - 01:00  (00:58)
+ u6        tty1      Fri Mar 10 23:50 - 00:49  (00:58)
+ u4        tty4      Fri Mar 10 23:27 - 00:25  (00:58)
+ u3        tty3      Fri Mar 10 23:15 - 00:14  (00:58)
+ u1        tty1      Fri Mar 10 22:52 - 23:50  (00:58)
+ u0        tty0      Fri Mar 10 22:40 - 23:39  (00:58)
+ u5        tty3      Fri Mar 10 22:17 - 23:15  (00:58)
+ u4        tty2      Fri Mar 10 22:05 - 23:04  (00:58)
+ u2        tty0      Fri Mar 10 21:42 - 22:40  (00:58)
+ u1        tty4      Fri Mar 10 21:30 - 22:29  (00:58)
+ u6        tty2      Fri Mar 10 21:07 - 22:05  (00:58)
+ u5        tty1      Fri Mar 10 20:55 - 21:54  (00:58)
+ u3        tty4      Fri Mar 10 20:32 - 21:30  (00:58)
+ u2        tty3      Fri Mar 10 20:20 - 21:19  (00:58)
+ u0        tty1      Fri Mar 10 19:57 - 20:55  (00:58)
+ u6        tty0      Fri Mar 10 19:45 - 20:44  (00:58)
+ u4        tty3      Fri Mar 10 19:22 - 20:20  (00:58)
+ u3        tty2      Fri Mar 10 19:10 - 20:09  (00:58)
+ u1        tty0      Fri Mar 10 18:47 - 19:45  (00:58)
+ u0        tty4      Fri Mar 10 18:35 - 19:34  (00:58)
+ u5        tty2      Fri Mar 10 18:12 - 19:10  (00:58)
+ u4        tty1      Fri Mar 10 18:00 - 18:59  (00:58)
+ u2        tty4      Fri Mar 10 17:37 - 18:35  (00:58)
+ u1        tty3      Fri Mar 10 17:25 - 18:24  (00:58)
+ u6        tty1      Fri Mar 10 17:02 - 18:00  (00:58)
+ u5        tty0      Fri Mar 10 16:50 - 17:49  (00:58)
+ u3        tty3      Fri Mar 10 16:27 - 17:25  (00:58)
+ u2        tty2      Fri Mar 10 16:15 - 17:14  (00:58)
+ u0        tty0      Fri Mar 10 15:52 - 16:50  (00:58)
+ u6        tty4      Fri Mar 10 15:40 - 16:39  (00:58)
+ u4        tty2      Fri Mar 10 15:17 - 16:15  (00:58)
+ u3        tty1      Fri Mar 10 15:05 - 16:04  (00:58)
+ u1        tty4      Fri Mar 10 14:42 - 15:40  (00:58)
+ u0        tty3      Fri Mar 10 14:30 - 15:29  (00:58)
+ u5        tty1      Fri Mar 10 14:07 - 15:05  (00:58)
+ u4        tty0      Fri Mar 10 13:55 - 14:54  (00:58)
+ u2        tty3      Fri Mar 10 13:32 - 14:30  (00:58)
+ u1        tty2      Fri Mar 10 13:20 - 14:19  (00:58)
+ u6        tty0      Fri Mar 10 12:57 - 13:55  (00:58)
+ u5        tty4      Fri Mar 10 12:45 - 13:44  (00:58)
+ u3        tty2      Fri Mar 10 12:22 - 13:20  (00:58)
+ u2        tty1      Fri Mar 10 12:10 - 13:09  (00:58)
+ u0        tty4      Fri Mar 10 11:47 - 12:45  (00:58)
+ u6        tty3      Fri Mar 10 11:35 - 12:34  (00:58)
+ u4        tty1      Fri Mar 10 11:12 - 12:10  (00:58)
+ u3        tty0      Fri Mar 10 11:00 - 11:59  (00:58)
+ u1        tty3      Fri Mar 10 10:37 - 11:35  (00:58)
+ u0        tty2      Fri Mar 10 10:25 - 11:24  (00:58)
+ u5        tty0      Fri Mar 10 10:02 - 11:00  (00:58)
+ u4        tty4      Fri Mar 10 09:50 - 10:49  (00:58)
+ u2        tty2      Fri Mar 10 09:27 - 10:25  (00:58)
+ u1        tty1      Fri Mar 10 09:15 - 10:14  (00:58)
+ 
+ w begins Fri Mar 10 09:04 
+step 1 last: exit=0
+ 
+ w begins Fri Mar 10 09:04 
+file 644 w as given
+== file (zeus)
+step 0 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ olli      tty4      Mon Mar 13 20:25   still logged in
+ root      tty1      Mon Mar 13 20:24   still logged in
+ anna      tty1      Fri Mar 10 11:40 - 19:14 (2+07:33)
+ reboot    ~         Fri Mar 10 11:35   still logged in
+ shutdown  ~         Fri Mar 10 11:34 - crash  (00:01)
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ olli      tty2      Fri Mar 10 09:10 - 10:10  (01:00)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ reboot    ~         Fri Mar 10 09:04 - down   (02:30)
+ 
+ w begins Fri Mar 10 09:04 
+file 644 w as given
+== missing (zeus)
+step 0 last: exit=1
+ -- stderr
+ nofile: No such file or directory
+step 1 last: exit=0
+ 
+ e begins Thu Jan  5 02:40 
+step 2 cp: exit=0
+step 3 last: exit=1
+ -- stderr
+ usage: last [-f file] [name ...] [tty ...]
+step 4 last: exit=0
+ 
+ wtmp begins Thu Jan  5 02:40 
+file 644 e as given
+--- the tree (layer) ---
+file 664 /usr/adm/wtmp empty
+== names (zeus)
+step 0 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ olli      tty4      Mon Mar 13 20:25   still logged in
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ olli      tty2      Fri Mar 10 09:10 - 10:10  (01:00)
+ 
+ w begins Fri Mar 10 09:04 
+step 1 last: exit=0
+ root      tty1      Mon Mar 13 20:24   still logged in
+ anna      tty1      Fri Mar 10 11:40 - 19:14 (2+07:33)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ 
+ w begins Fri Mar 10 09:04 
+step 2 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ anna      tty1      Fri Mar 10 11:40 - 19:14 (2+07:33)
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ 
+ w begins Fri Mar 10 09:04 
+step 3 last: exit=0
+ reboot    ~         Fri Mar 10 11:35   still logged in
+ shutdown  ~         Fri Mar 10 11:34 - crash  (00:01)
+ reboot    ~         Fri Mar 10 09:04 - down   (02:30)
+ 
+ w begins Fri Mar 10 09:04 
+step 4 last: exit=0
+ 
+ w begins Fri Mar 10 09:04 
+step 5 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ olli      tty4      Mon Mar 13 20:25   still logged in
+ root      tty1      Mon Mar 13 20:24   still logged in
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ olli      tty2      Fri Mar 10 09:10 - 10:10  (01:00)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ 
+ w begins Fri Mar 10 09:04 
+file 644 w as given
+== names-behind (zeus)
+step 0 last: exit=0
+ root      tty1      Mon Mar 13 20:24   still logged in
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ 
+ w begins Fri Mar 10 09:04 
+step 1 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ olli      tty4      Mon Mar 13 20:25   still logged in
+ root      tty1      Mon Mar 13 20:24   still logged in
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ olli      tty2      Fri Mar 10 09:10 - 10:10  (01:00)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ 
+ w begins Fri Mar 10 09:04 
+file 644 w as given
+== wtmp (zeus)
+step 0 cp: exit=0
+step 1 last: exit=0
+ olli      console   Mon Mar 13 20:27   still logged in
+ olli      tty4      Mon Mar 13 20:25   still logged in
+ root      tty1      Mon Mar 13 20:24   still logged in
+ anna      tty1      Fri Mar 10 11:40 - 19:14 (2+07:33)
+ reboot    ~         Fri Mar 10 11:35   still logged in
+ shutdown  ~         Fri Mar 10 11:34 - crash  (00:01)
+ olli      console   Fri Mar 10 10:27 - down   (01:06)
+ olli      tty2      Fri Mar 10 09:10 - 10:10  (01:00)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ reboot    ~         Fri Mar 10 09:04 - down   (02:30)
+ 
+ wtmp begins Fri Mar 10 09:04 
+step 2 last: exit=0
+ root      tty1      Mon Mar 13 20:24   still logged in
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ 
+ wtmp begins Fri Mar 10 09:04 
+step 3 last: exit=0
+ root      tty1      Mon Mar 13 20:24   still logged in
+ anna      tty1      Fri Mar 10 11:40 - 19:14 (2+07:33)
+ root      tty1      Fri Mar 10 09:05 - down   (02:29)
+ 
+ wtmp begins Fri Mar 10 09:04 
+file 644 w as given
+--- the tree (layer) ---
+file 664 /usr/adm/wtmp as w given

@@ -11,7 +11,7 @@ EXTERNAL
   empty3 PROCEDURE
   nextch PROCEDURE
   noext BYTE
-  nextlen BYTE
+  nextlen WORD
   tok BYTE
   tokval WORD
   ch BYTE
@@ -27,7 +27,7 @@ GLOBAL
   ! An error at the current character. !
   scanerr PROCEDURE (err BYTE)
   ENTRY
-    tokpos := nextlen - 1
+    tokpos := BYTE (nextlen - 1)
     error(err)
   END scanerr
 
@@ -78,6 +78,7 @@ GLOBAL
   ! The value of a hexadecimal digit. !
   digit PROCEDURE RETURNS (v BYTE, bad BYTE)
   ENTRY
+    v := 0
     empty3
     bad := 0
     IF cclass[ch] = 8 THEN

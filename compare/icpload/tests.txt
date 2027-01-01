@@ -21,7 +21,7 @@ step: icpload 4
 step: icpload -1
 
 == number-3
-# src: 3 is let through though there are only 0 to 2 (issue #719): no such device
+# src: there are only the numbers 0 to 2 (issue #719)
 -- case
 step: icpload 3
 
@@ -36,7 +36,7 @@ step: icpload 0
 step: icpload 1 -k icp.kernel
 
 == long-number
-# src: the first digit names the device
+# src: the number names the device, however it is written
 -- case
 step: icpload 02
 

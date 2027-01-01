@@ -95,7 +95,7 @@ host: mkdir d d/s && : > d/.contents && : > d/a && : > d/b && chmod 644 d/a && c
 step: upkeep -i d
 host: chmod 600 d/a && rm d/b && : > d/new && mkdir d/x && : > d/x/y
 step: upkeep -f d
-host: ls -l d | awk '{print $1, $NF}'
+host: ls -l d | grep -v '^total' | awk '{print $1, $NF}'
 expect: exit 0
 expect: output contains 'new:	should not be in directory'
 expect: output contains 'new:	[removed]'
@@ -125,13 +125,13 @@ expect: output contains 'What ? Try again'
 expect: output contains '[removed]'
 
 == modify-relative
-# src modify (a bug of the original): after chdir(d) the file d/.contents is looked for in d
+# src: -m with a relative directory: its .contents is found (issue #297); the end of the input ends it
 -- case
 host: mkdir d && : > d/.contents && : > d/a
 step: upkeep -i d
 step: upkeep -m d
-expect: exit 1
-expect: output contains 'd/.contents: does not exist'
+expect: exit 0
+expect: output contains 'Exit'
 
 == modify-delete-add
 # man: -m add takes a file of the directory into .contents, delete removes it from both (at the end of the input);
@@ -176,7 +176,7 @@ step: upkeep -i .
 step: upkeep -m .
 stdin: in
 step: upkeep -l .
-host: ls -l a | awk '{print $1}'
+host: ls -l a | grep -v '^total' | awk '{print $1}'
 expect: exit 0
 expect: output contains 'enter field(mode, uid, gid or done):'
 expect: output contains 'illegal mode'
@@ -197,7 +197,7 @@ step: upkeep -i .
 host: chmod 600 a
 step: upkeep -m .
 stdin: in
-host: ls -l a | awk '{print $1}'
+host: ls -l a | grep -v '^total' | awk '{print $1}'
 expect: exit 0
 expect: output contains 'make correction (yes or no) ?'
 expect: output contains 'b: same in both .contents and directory'
@@ -231,3 +231,97 @@ expect: output contains 'zz ? but its not in the .contents file !!!'
 host: mkdir d; : > d/a; chmod 644 d/a
 step: upkeep -i d
 host: cut -c1-40 d/.contents
+
+== flags-two
+# src main: several flags, in one argument or in two, are done one after the other (issue #291); man: -i, -d, -l
+-- case
+host: mkdir d && : > d/b && : > d/a
+step: upkeep -id d
+step: upkeep -d -l d
+step: upkeep -xl d
+expect: exit 1
+expect: output contains 'name b'
+expect: output contains "Unknown flag '-xl'"
+
+== slow-no-answer
+# src ask: at the end of the input the answer is no, the file stays (issue #294)
+-- in
+no
+-- case
+host: mkdir d && : > d/.contents
+step: upkeep -i d
+host: : > d/new1 && : > d/new2
+step: upkeep -s d
+stdin: in
+host: ls d
+expect: output contains 'new1'
+expect: output contains 'new2'
+
+== modify-gid-fails
+# src change: chown fails (the file is gone): the name stands in the message for the gid too (issue #295)
+-- in
+a
+ch
+gid
+7
+done
+-- case
+host: : > .contents && : > a && chmod 644 a in
+step: upkeep -i .
+host: rm a
+step: upkeep -m .
+stdin: in
+expect: output contains 'a: cannot chown'
+
+== modify-owner
+# man: -m change of uid and gid; src change: empty and negative answers, a file marked DELETE, one that is not there
+-- in
+a
+ch
+uid
+
+uid
+-5
+uid
+7
+gid
+
+gid
+-5
+gid
+8
+mode
+
+done
+nosuch
+b
+de
+yes
+-- case
+machine: user 0 0
+host: : > .contents && : > a && : > b && chmod 644 a b in
+step: upkeep -i .
+step: upkeep -m .
+stdin: in
+step: upkeep -l .
+
+== slow-owner
+# src update: the owner and the group are put back, a directory that does not belong there is removed; -s asks, -f does not
+-- in
+yes
+yes
+yes
+yes
+-- case
+machine: user 0 0
+host: mkdir d; : > d/.contents; : > d/a; chmod 644 d/a
+step: upkeep -i d
+step: chown 7 d/a
+step: chgrp 8 d/a
+host: chmod 600 d/a; mkdir d/x
+step: upkeep -s d
+stdin: in
+step: chown 7 d/a
+step: chgrp 8 d/a
+host: mkdir d/x; : > d/x/f
+step: upkeep -f d

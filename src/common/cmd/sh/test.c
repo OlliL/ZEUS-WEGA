@@ -10,13 +10,11 @@ static char sccsid[] = "@[$]test.c\t2.3  05/27/84 07:44:54 - Zilog Inc";
 
 INT	ap, ac;
 STRING	*av;
-INT	spare;
 
 test(argn, com)
 	STRING com[];
 	INT argn;
 {
-
 
         ac = argn; av = com; ap = 1;
         IF eq(com[0],"[")
@@ -78,7 +76,6 @@ e3() {
 	STRING	p2;
 	L_INT	atol();
         L_INT int1, int2;
-	INT	unused;
 
         a=nxtarg(0);
         IF eq(a, "(")

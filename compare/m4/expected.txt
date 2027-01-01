@@ -1,0 +1,165 @@
+== changequote-default
+step 0 m4: exit=0
+  x
+file 644 t.in as given
+== define
+step 0 m4: exit=0
+ Hello you and me
+file 644 t.in as given
+== define-args
+step 0 m4: exit=0
+ [a||] [||]
+file 644 t.in as given
+== divert
+step 0 m4: exit=0
+ zero 0
+ two
+ one
+ 
+file 644 t.in as given
+== divert-end
+step 0 m4: exit=0
+ zero
+ one
+ two
+file 644 t.in as given
+== dnl
+step 0 m4: exit=0
+ a b
+file 644 t.in as given
+== dumpdef
+step 0 m4: exit=0
+ -- stderr
+ `a'	`x y'
+file 644 t.in as given
+== eof-in-call
+step 0 m4: exit=1
+ -- stderr
+ m4: unexpected EOF
+file 644 t.in as given
+== eof-in-string
+step 0 m4: exit=1
+ abc
+ -- stderr
+ m4: EOF in string
+file 644 t.in as given
+== errprint
+step 0 m4: exit=0
+ -- stderr
+ to stderr
+ 
+file 644 t.in as given
+== eval
+step 0 m4: exit=0
+ 7 9 1024 3 1 -5
+ 1 0 1 0 1 0 1 0 1
+file 644 t.in as given
+== eval-invalid
+step 0 m4: exit=0
+ 
+ -- stderr
+ m4: invalid expression in eval: 1+
+file 644 t.in as given
+== file-missing
+step 0 m4: exit=1
+ -- stderr
+ m4: file not found: nosuch
+== files
+step 0 m4: exit=0
+ first
+ second
+ third
+file 644 a as given
+file 644 b as given
+file 644 in2 as given
+== ifdef
+step 0 m4: exit=0
+ yes no
+file 644 t.in as given
+== ifelse
+step 0 m4: exit=0
+ same other 2
+file 644 t.in as given
+== include
+step 0 m4: exit=0
+ before
+ inside
+ after
+file 644 inc.m4 as given
+file 644 t.in as given
+== include-missing
+step 0 m4: exit=1
+ -- stderr
+ m4: file not found: nosuch
+file 644 t.in as given
+== incr
+step 0 m4: exit=0
+ 42 0
+file 644 t.in as given
+== index
+step 0 m4: exit=0
+ 2 -1
+file 644 t.in as given
+== len
+step 0 m4: exit=0
+ 6 0
+file 644 t.in as given
+== maketemp
+step 0 m4: exit=0
+ abc00100
+file 644 t.in as given
+== pushback-overflow
+step 0 m4: exit=1
+~\{[*4094}-- stderr
+ m4: pushback overflow
+file 644 t.in as given
+== quotes
+step 0 m4: exit=0
+ a b
+ a `b'
+file 644 t.in as given
+== recursive
+step 0 m4: exit=1
+ -- stderr
+ m4: a defined as itself
+file 644 t.in as given
+== shift
+step 0 m4: exit=0
+ b
+ b,c,d
+ <> <>
+ 3
+ x
+file 644 t.in as given
+== sinclude
+step 0 m4: exit=0
+ a b
+file 644 t.in as given
+== stdin
+step 0 m4: exit=0
+ b
+file 644 t.in as given
+== substr
+step 0 m4: exit=0
+ cde cdef 
+file 644 t.in as given
+== syscmd
+step 0 m4: exit=0
+ from sh
+file 644 t.in as given
+== translit
+step 0 m4: exit=0
+ heLLX heo
+file 644 t.in as given
+== undefine
+step 0 m4: exit=0
+ b a
+file 644 t.in as given
+== wega (wega)
+step 0 m4: exit=0
+ on  UNIX
+file 644 t.in as given
+== wega (zeus)
+step 0 m4: exit=0
+ not wega UNIX
+file 644 t.in as given

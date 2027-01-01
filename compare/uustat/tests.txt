@@ -241,7 +241,7 @@ step: uustat -k0002
 step: sh -c 'cd /usr/lib/uucp; cat R_stat L_stat; ls /usr/spool/uucp'
 
 == clean
-# -c: the entries older than N hours; every line is printed, the first old one ends the loop
+# -c: the entries older than N hours go, wherever they stand; nothing is printed (issue #629)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh

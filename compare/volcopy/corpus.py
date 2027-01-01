@@ -1,4 +1,4 @@
-"""Corpus of volcopy of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/volcopy against the shipped build of src/zeus/cmd/volcopy.c, on
+"""Corpus of volcopy of ZEUS 3.21 (host/recon/corpusrun.py): /etc/volcopy (src/zeus/cmd/volcopy.c), on
 the cases of compare/volcopy/tests.txt (host/recon/casefile.py). WEGA has no volcopy. The prefix is that of dump
 (host/recon/dumppre.py): the file system /dev/rmd4. The tape is /dev/rct0 of the
 emulator (host/z8k-emu/drv_tape.c), the streaming tape a special file made by mknod with the numbers of /etc/mkmt."""
@@ -13,7 +13,6 @@ import dumppre  # noqa: E402
 NAME = 'volcopy'
 ORIG = 'etc/volcopy'
 PROG = 'volcopy'
-CANDIDATES = {'wega': 'src/zeus/cmd/volcopy'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 TIMEOUT = 15

@@ -1,5 +1,5 @@
-"""Corpus of unpack (host/recon/corpusrun.py): the original /usr/bin/unpack against the build (src/common/cmd/unpack), on the cases of
-compare/unpack/tests.txt (host/recon/casefile.py): the man page (unpack.1) and every message, option and path of the source (System III unpack.c, ccv0p; the .z files are made by the original pack)."""
+"""Corpus of unpack (host/recon/corpusrun.py): /usr/bin/unpack (src/common/cmd/unpack), on the cases of
+compare/unpack/tests.txt (host/recon/casefile.py): the man page (unpack.1) and every message, option and path of the source (System III unpack.c; the .z files are made by the original pack)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'unpack'
 ORIG = 'usr/bin/unpack'
 PROG = 'unpack'
-CANDIDATES = {'wega': 'src/common/cmd/unpack'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

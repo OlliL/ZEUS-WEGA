@@ -1,5 +1,5 @@
-"""Corpus of str (host/recon/corpusrun.py): the original /usr/bin/str against the build (src/common/cmd/problems: str.c, getfield.c,
-written from the binary of ZEUS 3.21; ccvm), on the cases of compare/str/tests.txt (host/recon/casefile.py): the man
+"""Corpus of str (host/recon/corpusrun.py): /usr/bin/str (src/common/cmd/problems: str.c, getfield.c,
+written from the binary of ZEUS 3.21), on the cases of compare/str/tests.txt (host/recon/casefile.py): the man
 pages (str.M, strfile.5) and the messages of the source. The answers are the standard input; the description ends with DEL
 (the delimiter of that field). /usr/lib/problems/seqno and strfile are copies of the tree's files in the layer (ROOT_COPY), the
 report NNN.prob is written there (ROOT_WRITES); the time and the process numbers of the guest are fixed (machine: time,
@@ -14,7 +14,6 @@ import casefile  # noqa: E402
 NAME = 'str'
 ORIG = 'usr/bin/str'
 PROG = 'str'
-CANDIDATES = {'wega': 'src/common/cmd/problems/str'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ROOT_COPY = ['usr/lib/problems/seqno', 'usr/lib/problems/strfile']

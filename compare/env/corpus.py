@@ -1,5 +1,5 @@
-"""Corpus of env (host/recon/corpusrun.py): the original /bin/env against the build (src/common/cmd/env, env.c of System III with
-the WEGA sccsid, ccv0, libc-v1.a with execvp, getenv, index, strchr and the errlst of 07/82), on the cases of
+"""Corpus of env (host/recon/corpusrun.py): /bin/env (src/common/cmd/env, env.c of System III with
+the WEGA sccsid with execvp, getenv, index, strchr and the errlst of 07/82), on the cases of
 compare/env/tests.txt (host/recon/casefile.py): print, "-", NAME=VALUE, a command (found by execvp in PATH), the
 messages of the source."""
 import os
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'env'
 ORIG = 'bin/env'
 PROG = 'env'
-CANDIDATES = {'wega': 'src/common/cmd/env'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

@@ -116,6 +116,11 @@ char *file;
 		p1 = linebuf;
 		while ((c = getchar()) != '\n') {
 			if (c == EOF) {
+				if (ferror(stdin)) {
+					if (!sflag)
+						fprintf(stderr,"grep: read error on %s\n", file ? file : "-");
+					nsucc = 2;
+				}
 				if (cflag) {
 					if (nfile>1)
 						printf("%s:", file);

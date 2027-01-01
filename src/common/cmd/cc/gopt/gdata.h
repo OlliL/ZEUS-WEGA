@@ -1,24 +1,19 @@
 /*
- * gdata.h - gopt: the globals in the order of their places in the bss of the original (segment 8). reader2.c, the first
- * module linked, includes it and gives the commons their order; the other modules declare what they use (mfile2.h or their
- * own extern). Not in mfile2.h: in every module the list overflows the heap of the old scparse in lpinv2.c (its strings and
- * symbols, "malloc: Not enough core"). xNNNN: a place in the bss that no module of the rebuild uses, by its address.
- * environ (8:0000) is of the start-up code.
+ * gdata.h - gopt: the globals, commons. Only reader2.c includes it; the other modules declare what they use (mfile2.h or their own
+ * extern).
  */
 int nparm;
 long maxoff;
 struct quad *qhead;
 int nexttmp;
-char ctneg[1002];
+int ctneg[MAXTEMP + 1];
 NODE *curproc;
-int dope[129];
 int nlabsave;
 int ntmp;
 struct quad *qfree;
 int nconst;
 FILE *infile;
-char ctpos[1002];
-char *opst[DSIZE];
+int ctpos[MAXTEMP + 1];
 int vafc;
 int vafe;
 struct pos curpos;
@@ -48,8 +43,7 @@ int nnums;
 int nsyms;
 int gnumcount;
 FILE *stfile;
-struct nument numtab[500];
-int x4590;	/* the 1001st word of numtab (codgen: int numtab[1001], a word and a -1 per entry) */
+int numtab[MAXNUM + 1];
 int gnumbytes;
 struct tagent tagtab[550];
 long gasciibytes;
@@ -59,7 +53,6 @@ long gsymbytes;
 int nmembytes;
 long nsymbytes;
 int nnumbytes;
-NODE *lastfree;
 NODE node[TREESZ];
 struct quad **blks;
 struct edge *edges;
@@ -109,7 +102,6 @@ int *size;
 struct bl *pheaderlist;
 int *dom;
 int *bucket;
-int x7142;
 int dfwords;
 struct lv *lvtab;
 int nlv;
@@ -135,7 +127,6 @@ int ebbcalls;
 int nbeta;
 struct quad *phquad;
 int ivagain;
-long xa0dc;
 struct dl *lpdefs;
 int invset;
 int nqmoved;
@@ -151,11 +142,3 @@ int nivelim;
 struct dl *invdefs;
 struct nd *freend;
 int nbeta0;
-unsigned *regused;
-int ncolors;
-unsigned *adjmat;
-int bblockno;
-int nnodes;
-int matwords;
-struct gnn *gnodes;
-struct gn *cgraph;

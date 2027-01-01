@@ -12,10 +12,10 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | one text for the usage, reached by goto (the only copy of the string in the data); issue #720 |
-| disks | 0x029e | issue #720: endless at the end of the input |
-| configure | 0x0462 | case y falls into case n; strcat of an empty string at the end of the driver names; issue #720 |
-| build | 0x09ba | issue #720: 38 bytes for the commands; a changed sysparm.h removes z.o at the end |
+| main | 0x0042 | one text for the usage, reached by goto (the only copy of the string in the data); issue #720 Mended in 3.3. |
+| disks | 0x029e | issue #720: endless at the end of the input Mended in 3.3. |
+| configure | 0x0462 | case y falls into case n; strcat of an empty string at the end of the driver names; issue #720 Mended in 3.3. |
+| build | 0x09ba | issue #720: 38 bytes for the commands; a changed sysparm.h removes z.o at the end Mended in 3.3. |
 | clean | 0x0c5a | also the handler of the signals HUP, INT, QUIT |
 
 ## Not reached by the corpus

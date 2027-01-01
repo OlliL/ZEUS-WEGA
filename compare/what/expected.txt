@@ -1,0 +1,68 @@
+== at-end
+host 0: exit=0
+step 1 what: exit=0
+ t.in:
+file 644 t.in
+ a@(#
+\ no newline
+== binary
+host 0: exit=0
+step 1 what: exit=0
+ t.in:
+ 	prog.c 1.1
+ 	lib 2.0
+file 644 t.in
+ 000000  07e7 0000 4028 2329 7072 6f67 2e63 2031  ....@(#)prog.c 1
+ 000010  2e31 00ff 4028 2329 6c69 6220 322e 3000  .1..@(#)lib 2.0.
+== empty-id
+step 0 what: exit=0
+ t.in:
+ 	
+file 644 t.in as given
+== no-file
+step 0 what: exit=1
+ t.in:
+ 	ok
+ -- stderr
+ can't open nosuch
+file 644 t.in as given
+== none
+step 0 what: exit=0
+ t.in:
+file 644 t.in as given
+== old-pattern
+step 0 what: exit=0
+ t.in:
+ 	old id
+file 644 t.in as given
+== one-file
+step 0 what: exit=0
+ t.in:
+ 	what.c 6.6 more
+file 644 t.in as given
+== partial
+step 0 what: exit=0
+ t.in:
+ 	x
+ 	y
+file 644 t.in as given
+== stdin
+step 0 what: exit=0
+ 	in
+file 644 t.in as given
+== terminators
+step 0 what: exit=0
+ t.in:
+ 	a
+ 	c
+ 	e
+ 	g
+file 644 t.in as given
+== two-files
+step 0 what: exit=0
+ t.in:
+ 	first
+ b.in:
+ 	second y
+file 644 b.in as given
+file 644 t.in as given

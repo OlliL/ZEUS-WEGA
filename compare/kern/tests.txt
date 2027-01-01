@@ -1,0 +1,254 @@
+# The cases of the corpus of functions of the kernel (compare/kern/corpus.py); the format: host/recon/casefile.py. The program of a case holds u, proc and what else the
+# functions need, and calls them as syscall() does: the arguments in u.u_ap, the error in u.u_error.
+
+== locks
+-- t.c
+\043include <sys/param.h>
+\043include <sys/signal.h>
+\043include <sys/dir.h>
+\043include <sys/s.out.h>
+\043include <sys/mmu.h>
+\043include <sys/user.h>
+\043include <sys/proc.h>
+\043include <sys/inode.h>
+\043include <sys/file.h>
+\043include <sys/lockblk.h>
+struct user u;
+struct proc proc[3];
+char buffer1[1][512], buffer2[1][512], buffer3[1][512], buffer4[1][512], buffer5[1][512], canonb[256];
+int bad;
+num(s, x, v) char *s; long x, v; { printf("%s %ld", s, x); if (x != v) { printf(" WRONG, not %ld", v); bad++; } printf("\n"); }
+
+struct locklist locklist[8];
+int Nflock;
+struct inode node;
+struct file fil;
+int slept;
+struct file *getf(fd) { return &fil; }
+access() { return 0; }
+sleep() { slept++; u.u_error = EINTR; }
+wakeup() { }
+copyin(a, b, n) char *a, *b; { while (n--) *b++ = *a++; return 0; }
+
+/* what stands in the list, and are all cells there: those of the file and the free ones */
+char *show() {
+	static char b[200];
+	register struct locklist *l;
+	int n;
+	b[0] = 0; n = 0;
+	for (l = node.i_locklist; l && n < 20; l = l->ll_link, n++) sprintf(b + strlen(b), "%s%d:%c%ld-%ld", n ? " " : "", (int)(l->ll_proc - proc), l->ll_flag & 0x100 ? 'r' : 'w', l->ll_start, l->ll_end);
+	for (l = locklist[0].ll_link; l && n < 20; l = l->ll_link) n++;
+	if (n != Nflock - 1) sprintf(b + strlen(b), " cells %d", n);
+	return b;
+}
+str(s, r) char *s, *r; { printf("%s <%s> errno %d", s, show(), u.u_error); if (strcmp(show(), r)) { printf(" WRONG, not <%s>", r); bad++; } printf("\n"); }
+
+int arg[6];
+req(p, flag, from, to) long from, to; {
+	struct lockblk k;
+	k.lklen = to - from; k.lkoff = from; k.lkwhnce = 0;
+	u.u_procp = &proc[p]; u.u_error = 0; u.u_ap = (int *)arg;
+	arg[0] = 3; arg[1] = flag | LKEXP; *(struct lockblk **)&arg[2] = &k;
+	if (flag >= 8) { arg[1] = LKEXP; unlk(); } else lkdata();
+}
+clear() { int i; for (i = 1; i < 3; i++) req(i, 8, 0L, 1000L); str("empty", ""); }
+main() {
+	fil.f_flag = FREAD|FWRITE; fil.f_inode = &node; node.i_mode = IFREG;
+	Nflock = 8;
+	req(1, 1, 10L, 20L); str("write", "1:w10-20"); req(1, 0, 12L, 15L); str("read in it", "1:w10-20"); req(2, 5, 15L, 25L); num("another process", (long)u.u_error, (long)EACCES);
+	req(1, 8, 13L, 16L); str("a hole", "1:w10-13 1:w16-20"); clear();
+	req(1, 0, 10L, 40L); req(1, 1, 20L, 30L); str("write in a read lock", "1:r10-20 1:w20-30 1:r30-40"); clear();
+	req(1, 0, 10L, 20L); req(1, 1, 5L, 15L); str("write over its start", "1:w5-15 1:r15-20"); clear();
+	req(1, 1, 10L, 20L); req(1, 0, 5L, 15L); str("read over the start of a write", "1:r5-10 1:w10-20"); clear();
+	/* the table is full: nothing may change, no cell may be lost (issue #194) */
+	Nflock = 8;
+	req(1, 0, 10L, 40L); req(2, 0, 50L, 60L); req(2, 0, 70L, 80L); req(2, 0, 90L, 100L); req(2, 0, 110L, 120L); req(2, 0, 130L, 140L); str("one free", "1:r10-40 2:r50-60 2:r70-80 2:r90-100 2:r110-120 2:r130-140");
+	req(1, 1, 20L, 30L); num("no cell for the second part", (long)u.u_error, (long)EDEADLOCK); str("as before", "1:r10-40 2:r50-60 2:r70-80 2:r90-100 2:r110-120 2:r130-140");
+	req(2, 0, 150L, 160L); req(1, 1, 5L, 20L); num("none for a write over the start", (long)u.u_error, (long)EDEADLOCK); str("as before", "1:r10-40 2:r50-60 2:r70-80 2:r90-100 2:r110-120 2:r130-140 2:r150-160");
+	req(1, 1, 20L, 30L); num("none for the first part", (long)u.u_error, (long)EDEADLOCK); str("as before", "1:r10-40 2:r50-60 2:r70-80 2:r90-100 2:r110-120 2:r130-140 2:r150-160");
+	clear();
+	req(1, 1, 10L, 20L); req(2, 0, 50L, 60L); req(2, 0, 70L, 80L); req(2, 0, 90L, 100L); req(2, 0, 110L, 120L); req(2, 0, 130L, 140L);
+	req(1, 0, 5L, 25L); num("a read over a write, the last cell", (long)u.u_error, (long)EDEADLOCK); str("as before", "1:w10-20 2:r50-60 2:r70-80 2:r90-100 2:r110-120 2:r130-140");
+	req(2, 0, 150L, 160L); req(1, 0, 5L, 25L); num("no cell", (long)u.u_error, (long)EDEADLOCK); str("as before", "1:w10-20 2:r50-60 2:r70-80 2:r90-100 2:r110-120 2:r130-140 2:r150-160");
+	clear();
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+step: /bin/ar x /usr/sys/sys/LIB1 lock.o
+step: sh -c '/bin/scc -O -o t t.c lock.o 2>/dev/null; ./t'
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== calls
+-- t.c
+\043include <sys/param.h>
+\043include <sys/signal.h>
+\043include <sys/dir.h>
+\043include <sys/s.out.h>
+\043include <sys/mmu.h>
+\043include <sys/user.h>
+\043include <sys/proc.h>
+\043include <sys/inode.h>
+\043include <sys/file.h>
+struct user u;
+struct proc proc[3];
+char buffer1[1][512], buffer2[1][512], buffer3[1][512], buffer4[1][512], buffer5[1][512], canonb[256];
+int bad;
+num(s, x, v) char *s; long x, v; { printf("%s %ld", s, x); if (x != v) { printf(" WRONG, not %ld", v); bad++; } printf("\n"); }
+
+extern lastseg;
+unsigned umemory = 2000;
+
+int Nproc = 3, Nmount, Dstflag, run_q, uchar; long Timezone;
+suser() { if (u.u_uid == 0) return 1; u.u_error = EPERM; return 0; }
+int shuffled;
+shufflecore() { shuffled++; }
+sestabur(nt, nd, ns, sep) unsigned nt, ns, sep; char nd; { if ((nd & 0x7f) == u.u_stakseg) printf("the stack got a new size: WRONG\n"), bad++; u.u_segmts[ns].sg_limit = nt - 1; return 0; }
+sleep() { }
+panic() { } update() { } namei() { } iget() { } xrele() { } writei() { } iput() { } prele() { } plock() { } owner() { } psignal() { } iupdat() { }
+copyin(a, b, n) char *a, *b; { while (n--) *b++ = *a++; return 0; }
+copyout(a, b, n) char *a, *b; { while (n--) *b++ = *a++; return 0; }
+min(a, b) unsigned a, b; { return a < b ? a : b; }
+dvi() { return 0; } evi() { } rvi() { }
+int arg[8];
+long call(f, n) int (*f)(); { u.u_ap = arg; u.u_error = 0; u.u_r.r_off = 0; (*f)(); return u.u_error ? -(long)u.u_error : u.u_r.r_off; }
+int mkseg(), setuid(), setgid(), ulimit(), sprofil();
+main() {
+	int i;
+
+	u.u_procp = &proc[1]; u.u_segmented = 1; u.u_stakseg = 0x7f; u.u_nsegs = 2; u.u_segno[0] = 0200; u.u_segno[1] = 4;
+	/* mkseg: the stack and the segments of the program are taken (issue #728) */
+	arg[0] = 5; arg[1] = 1000; num("mkseg 5", call(mkseg), 0x05000000L);
+	arg[0] = 5; num("mkseg 5 again", call(mkseg), (long)-ENOSEG); arg[0] = 0x7f; num("mkseg of the stack", call(mkseg), (long)-ENOSEG); arg[0] = 0; num("mkseg, the next free", call(mkseg), 0x06000000L);
+	u.u_stakseg = 0x3f; arg[0] = 0x3f; num("the old stack", call(mkseg), (long)-ENOSEG);
+	umemory = 32000; arg[0] = 0; arg[1] = 2; for (i = 0; call(mkseg) > 0; i++) ; num("the others", (long)i, 120L); num("then", (long)u.u_error, (long)ENOSEG);
+	for (i = 0; i < u.u_nsegs && u.u_segno[i] != 0x3f; i++) ; num("the stack among them", (long)(i < u.u_nsegs), 0L); num("segments", (long)u.u_nsegs, 124L);
+	/* ulimit(3): an address (issue #637) */
+	u.u_stakseg = 0x7f; u.u_nsegs = 2; umemory = 2000; u.u_tsize = u.u_dsize = u.u_ssize = 4; arg[0] = 3; num("ulimit 3", call(ulimit), 0x0400fffeL); u.u_segmented = 0; num("ulimit 3 nonsegmented", call(ulimit), 0xfc00L); u.u_segmented = 1;
+	/* user numbers without a sign (issue #492) */
+	arg[0] = 40000; num("setuid 40000", call(setuid), 0L); num("it", (long)(unsigned)u.u_uid, 40000L); u.u_uid = 0;
+	arg[0] = 65000; num("setuid 65000", call(setuid), (long)-EINVAL); num("setgid 65000", call(setgid), (long)-EINVAL); arg[0] = 60000; num("setgid 60000", call(setgid), (long)-EINVAL); arg[0] = 59999; num("setgid 59999", call(setgid), 0L);
+	/* segment 0 can be profiled, with the scale 0 it is the end (issue #476) */
+	arg[0] = 0; arg[1] = 0x500; arg[2] = 0; arg[3] = 100; arg[4] = 0; arg[5] = 0x7fff; call(sprofil); num("sprofil of segment 0", (long)u.u_nprof, 1L); num("its scale", (long)u.u_prof[0].pr_scale, 0x7fffL);
+	arg[5] = 0; call(sprofil); num("its end", (long)u.u_prof[0].pr_scale, 0L);
+	/* sread, swrite: 8 words of arguments, in struct user too (issue #753) */
+	num("room for the arguments", (long)(sizeof u.u_arg / sizeof(int)), 8L);
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+step: /bin/ar x /usr/sys/sys/LIB1 mkseg.o sys4.o
+step: sh -c '/bin/scc -O -o t t.c mkseg.o sys4.o 2>/dev/null; ./t'
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== clock
+-- t.c
+int bad;
+num(s, x, v) char *s; long x, v; { printf("%s %ld", s, x); if (x != v) { printf(" WRONG, not %ld", v); bad++; } printf("\n"); }
+/* the clock module U130: a digit (seven segments) at every port, the date or the time; -1 is a pattern that is no digit */
+int seg7[] = { 0x0f, 0x02, 0x17, 0x13, 0x1a, 0x19, 0x1d, 0x03, 0x1f, 0x1b };
+int date, midnight, still, reads;
+int d[6], t[6], d2[6], t2[6];
+inb(a) unsigned a; {
+	int n, *p;
+	if (a == 0xfef1) return 0xbf;
+	n = (a - 0xfef5) >> 1;
+	p = date ? d : t;
+	if (midnight && ++reads > 13) p = date ? d2 : t2;
+	if (a == 0xfef5 && !date && !still && t[0] == 9 && t[1] == 5 && ++reads > 100) t[0] = t[1] = 0;
+	if (n == 5) return p[5] == 0 ? 0 : p[5] == 1 ? 2 : 5;	/* the sixth has three segments only */
+	n = p[n];
+	return n < 0 ? 0x04 : seg7[n];
+}
+outb(a, v) unsigned a; { if (v == 2) date = 1; else if (v == 0) date = 0; }
+set(p, a, b, c) int *p; { p[0] = a % 10; p[1] = a / 10; p[2] = b % 10; p[3] = b / 10; p[4] = c % 10; p[5] = c / 10; reads = 0; }	/* year day month, seconds minutes hours */
+long gettime();
+main() {
+	set(d, 88, 10, 5); set(t, 7, 30, 12); num("10.5.1988 12:30:07", gettime(), 579270607L);
+	set(d, 0, 1, 3); set(t, 0, 0, 0); num("1.3.2000", gettime(), 951868800L); set(d, 70, 1, 1); num("1.1.1970", gettime(), 0L); set(d, 37, 31, 12); num("31.12.2037", gettime(), 2145830400L);
+	/* what no date is gives 0: the time of the super block (issue #735) */
+	set(d, 88, 0, 5); num("day 0", gettime(), 0L); set(d, 88, 10, 0); num("month 0", gettime(), 0L); set(d, 88, 10, 5); d[4] = -1; num("an unreadable month", gettime(), 0L); set(d, 88, 10, 5); d[2] = -1; num("an unreadable day", gettime(), 0L);
+	set(d, 88, 10, 5); d[0] = -1; num("an unreadable year", gettime(), 0L); set(d, 88, 10, 5); t[2] = -1; num("unreadable minutes", gettime(), 0L);
+	set(t, 59, 30, 12); num("it waits for the end of second 59", gettime(), 579270600L);
+	still = 1; set(t, 59, 30, 12); num("a clock that stands", gettime(), 0L); still = 0;
+	set(d, 88, 10, 5); set(d2, 88, 11, 5); set(t, 58, 59, 23); set(t2, 1, 0, 0); midnight = 1; num("midnight between the date and the time", gettime(), 579312001L);
+	midnight = 0; set(d, 87, 29, 2); set(t, 0, 0, 0); num("29.2.1987", gettime(), 0L);
+	/* without a battery it starts at 1.1.2000, 0:00: not set (issue #899); any other day is taken */
+	set(d, 0, 1, 1); set(t, 10, 1, 0); num("1.1.2000", gettime(), 0L); set(d, 0, 2, 1); num("2.1.2000", gettime(), 946771270L); set(d, 89, 1, 1); num("1.1.1989", gettime(), 599616070L);
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+system: wega
+step: /bin/ar x /usr/sys/dev/LIB2 gettime.o u130.o rtc72421.o
+step: sh -c '/bin/scc -O -o t t.c gettime.o u130.o rtc72421.o 2>/dev/null; ./t'
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o
+
+== rtc
+-- t.c
+int bad;
+num(s, x, v) char *s; long x, v; { printf("%s %ld", s, x); if (x != v) { printf(" WRONG, not %ld", v); bad++; } printf("\n"); }
+/* the clock module RTC-72421: 16 registers of 4 bits, the upper bits of the bus open. Without HOLD a second passes at every access (run) */
+int r[16], none, u130, busy, run, fwrites, writes, open = 0x30;
+int lim[] = { 60, 60, 24 };
+tick() {
+	int i, v;
+	for (i = 0; i < 3; i++) {
+		v = r[2*i] + 10*r[2*i+1] + 1; if (v == lim[i]) v = 0;
+		r[2*i] = v % 10; r[2*i+1] = v / 10;
+		if (v) return;
+	}
+	v = r[6] + 10*r[7] + 1; r[6] = v % 10; r[7] = v / 10;
+}
+inb(a) unsigned a; {
+	int n;
+	if (a == 0xfef1) return u130 ? 0xbf : 0x3c;
+	if (none || a < 0xfde1 || a > 0xfdff || (a & 1) == 0) return none;
+	n = (a - 0xfde1) >> 1;
+	if (run && (r[13] & 1) == 0) tick();
+	if (n == 13) { if (r[13] & 1) { if (busy > 0) busy--; return open | (r[13] & ~2) | (busy ? 2 : 0); } return open | r[13] | 2; }
+	return open | r[n];
+}
+outb(a, v) unsigned a; {
+	int n;
+	writes++;
+	if (none || a < 0xfde1 || a > 0xfdff) return;
+	n = (a - 0xfde1) >> 1;
+	if (n == 15) fwrites++;
+	r[n] = v & 15;
+}
+set(y, mo, d, h, mi, s) { int v[6], i; v[0] = s; v[1] = mi; v[2] = h; v[3] = d; v[4] = mo; v[5] = y; for (i = 0; i < 6; i++) { r[2*i] = v[i] % 10; r[2*i+1] = v[i] / 10; } r[13] = 0; r[15] = 4; busy = 0; }
+long gettime();
+main() {
+	long l;
+	set(88, 5, 10, 12, 30, 7); num("10.5.1988 12:30:07", gettime(), 579270607L);
+	open = 0xf0; num("other open bits", gettime(), 579270607L); open = 0x30;
+	set(0, 2, 29, 23, 59, 59); num("29.2.2000", gettime(), 951868799L); set(0, 3, 1, 0, 0, 0); num("1.3.2000", gettime(), 951868800L);
+	set(26, 12, 31, 8, 9, 10); num("31.12.2026", gettime(), 1798704550L); set(37, 12, 31, 0, 0, 0); num("31.12.2037", gettime(), 2145830400L);
+	set(24, 12, 31, 0, 0, 0); num("31.12.2024", gettime(), 1735603200L); set(26, 3, 1, 0, 0, 0); num("1.3.2026", gettime(), 1772323200L);
+	/* no valid time: 0, the time of the super block */
+	set(26, 2, 29, 0, 0, 0); num("29.2.2026", gettime(), 0L); set(26, 4, 31, 0, 0, 0); num("31.4.2026", gettime(), 0L); set(38, 1, 1, 0, 0, 0); num("1.1.2038", gettime(), 0L);
+	set(26, 0, 1, 0, 0, 0); num("month 0", gettime(), 0L); set(26, 1, 1, 24, 0, 0); num("24 o'clock", gettime(), 0L); set(26, 1, 1, 0, 0, 0); r[0] = 15; num("a digit 15", gettime(), 0L);
+	set(26, 1, 1, 0, 0, 0); r[15] = 0; num("12 hours", gettime(), 0L); r[15] = 7; num("stopped", gettime(), 0L);
+	set(88, 5, 10, 12, 30, 7); busy = 5; num("busy for a while", gettime(), 579270607L); busy = -1; num("busy for ever", gettime(), 0L); num("not held", (long)(r[13] & 1), 0L);
+	/* the digits belong together, also while the clock runs */
+	set(88, 5, 10, 23, 59, 50); run = 1; l = gettime(); num("midnight while it is read", (long)(l >= 579311990L && l <= 579312010L), 1L); run = 0;
+	num("the hour mode is not touched", (long)fwrites, 0L);
+	none = 0x3c; num("no clock", gettime(), 0L); none = 0x3f; num("no clock", gettime(), 0L); none = 0xff; num("no clock", gettime(), 0L); none = 0x31; num("no clock", gettime(), 0L);
+	none = 0; set(88, 5, 10, 12, 30, 7); num("there", (long)r421fnd(), 1L);
+	printf("result: %d wrong\n", bad);
+	return 0;
+}
+-- case
+system: wega
+step: /bin/ar x /usr/sys/dev/LIB2 gettime.o u130.o rtc72421.o
+step: sh -c '/bin/scc -O -o t t.c gettime.o u130.o rtc72421.o 2>/dev/null; ./t'
+expect: exit 0
+expect: output contains 'result: 0 wrong'
+host: rm -f t *.o

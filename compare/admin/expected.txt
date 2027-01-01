@@ -1,0 +1,3059 @@
+== bad-flag (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: unknown flag (ad3)
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== bad-flag (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: unknown flag (ad3)
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== broken
+host 0: exit=0
+step 1 sh: exit=0
+ == s.a
+ == s.b
+ ERROR [s.b]: corrupted file (co6)
+ ERROR [s.b]: corrupted file (co6)
+ == s.c
+ ERROR [s.c]: corrupted file (co6)
+ ERROR [s.c]: corrupted file (co6)
+ == s.d
+ ERROR [s.d]: corrupted file (co6)
+ ERROR [s.d]: corrupted file (co6)
+ == s.e
+ ERROR [s.e]: corrupted file (co6)
+ ERROR [s.e]: corrupted file (co6)
+ == s.f
+ ERROR [s.f]: corrupted file (co6)
+ ERROR [s.f]: format error at line 1 (co4)
+ ERROR [s.f]: format error at line 1 (co4)
+ ERROR [s.f]: corrupted file (co6)
+ == s.g
+ ERROR [s.g]: corrupted file (co6)
+ ERROR [s.g]: premature eof (co5)
+ ERROR [s.g]: premature eof (co5)
+ ERROR [s.g]: corrupted file (co6)
+ == s.h
+ ERROR [s.h]: corrupted file (co6)
+ ERROR [s.h]: premature eof (co5)
+ ERROR [s.h]: premature eof (co5)
+ ERROR [s.h]: corrupted file (co6)
+ == s.i
+ ERROR [s.i]: corrupted file (co6)
+ ERROR [s.i]: premature eof (co5)
+ ERROR [s.i]: premature eof (co5)
+ ERROR [s.i]: corrupted file (co6)
+ == s.j
+ ERROR [s.j]: corrupted file (co6)
+ ERROR [s.j]: corrupted file (co6)
+ == s.k
+ ERROR [s.k]: corrupted file (co6)
+ ERROR [s.k]: corrupted file (co6)
+ == s.l
+ ERROR [s.l]: corrupted file (co6)
+ ERROR [s.l]: premature eof (co5)
+ ERROR [s.l]: premature eof (co5)
+ ERROR [s.l]: corrupted file (co6)
+ == s.m
+ ERROR [s.m]: corrupted file (co6)
+ ERROR [s.m]: corrupted file (co6)
+ == s.n
+ ERROR [s.n]: corrupted file (co6)
+ ERROR [s.n]: corrupted file (co6)
+ == s.o
+ ERROR [s.o]: corrupted file (co6)
+ ERROR [s.o]: corrupted file (co6)
+ == s.p
+ == s.q
+ ERROR [s.q]: corrupted file (co6)
+ ERROR [s.q]: corrupted file (co6)
+ == s.r
+ == s.s
+ ERROR [s.s]: corrupted file (co6)
+ ERROR [s.s]: corrupted file (co6)
+file 644 s as given
+file 644 s.a
+~\x01h22232
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.b
+~\x01h37109
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01q fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.c
+~\x01h37102
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01K 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.d
+~\x01h36934
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+file 644 s.e
+~\x01h36852
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWo
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.f as given
+file 644 s.g as given
+file 644 s.h as given
+file 644 s.i as given
+file 644 s.j
+~\x01h36963
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+ fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.k
+~\x01h37117
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01z D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.l as given
+file 644 s.m
+~\x01h37094
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 4
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.n
+~\x01h37099
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 9
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.o
+~\x01h37092
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 2
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.p
+~\x01h37096
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/15/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.q
+~\x01h37098
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01w
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.r
+~\x01h36917
+~\x01s 00001/00000/00003
+~\x01d D 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 s.s
+~\x01h36119
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== ceiling (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: ceiling not numeric (ad24)
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== ceiling (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: ceiling not numeric (ad24)
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== check (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/admin: exit=0
+file 444 s.a
+~\x01h13339
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 05:40:00 wega 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== check (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+host 4: exit=0
+step 5 /usr/bin/delta: exit=0
+ 1.2
+ 2 inserted
+ 1 deleted
+ 1 unchanged
+ -- stderr
+ No id keywords (cm7)
+step 6 /usr/bin/admin: exit=0
+file 444 s.a
+~\x01h13435
+~\x01s 00002/00001/00001
+~\x01d D 1.2 89/01/05 02:40:00 zeus 2 1
+~\x01c second
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+ three
+~\x01E 2
+~\x01E 1
+== checksum (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.a]: corrupted file (co6)
+step 6 /usr/bin/admin: exit=0
+step 7 /usr/bin/admin: exit=0
+file 644 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== checksum (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.a]: corrupted file (co6)
+step 6 /usr/bin/admin: exit=0
+step 7 /usr/bin/admin: exit=0
+file 644 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== comment (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=0
+ first one
+ 
+file 644 a as given
+file 444 s.a
+~\x01h05476
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c first one
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== comment (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=0
+ first one
+ 
+file 644 a as given
+file 444 s.a
+~\x01h05508
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c first one
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== d-with-n
+host 0: exit=0
+step 1 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.a]: d not allowed with n (ad18)
+file 644 a as given
+== errors
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/admin -fb s.h
+ = 0
+step 2 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: USER ID not in password file (cm9)
+step 3 rm: exit=0
+host 4: exit=0
+step 5 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.h]: cannot create lock file (cm4)
+the case directory has the mode 555
+host 6: exit=0
+file 644 s as given
+file 644 s.h
+~\x01h37095
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== exists (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.a]: file s.a exists (ad19)
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== exists (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.a]: file s.a exists (ad19)
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== flags (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=0
+step 4 /usr/bin/prs: exit=0
+ hello mod typ
+step 5 /usr/bin/admin: exit=0
+step 6 /usr/bin/prs: exit=0
+ 
+file 444 s.a
+~\x01h09949
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01f m mod
+~\x01f t typ
+~\x01f v 
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== flags (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=0
+step 4 /usr/bin/prs: exit=0
+ hello mod typ
+step 5 /usr/bin/admin: exit=0
+step 6 /usr/bin/prs: exit=0
+ 
+file 444 s.a
+~\x01h10013
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01f m mod
+~\x01f t typ
+~\x01f v 
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== flags-all
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/admin -fb s.h
+ = 0
+ $ /usr/bin/admin -fi s.h
+ = 0
+ $ /usr/bin/admin -fn s.h
+ = 0
+ $ /usr/bin/admin -fj s.h
+ = 0
+ $ /usr/bin/admin -fv s.h
+ = 0
+ $ /usr/bin/admin -fvprog s.h
+ = 0
+ $ /usr/bin/admin -ff2 s.h
+ = 0
+ $ /usr/bin/admin -fc4 s.h
+ = 0
+ $ /usr/bin/admin -fd1.1 s.h
+ = 0
+ $ /usr/bin/admin -fttyp s.h
+ = 0
+ $ /usr/bin/admin -fmmod s.h
+ = 0
+ $ /usr/bin/admin -fqsec s.h
+ = 0
+~$ cat s.h | sed -n "/^\x01U/,/^\x01T/p"
+~\x01U
+~\x01f b 
+~\x01f c 4
+~\x01f d 1.1
+~\x01f f 2
+~\x01f i 
+~\x01f j 
+~\x01f m mod
+~\x01f n 
+~\x01f q sec
+~\x01f t typ
+~\x01f v prog
+~\x01t
+ about it
+~\x01T
+ = 0
+ $ /usr/bin/admin -fl1,2 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2
+ = 0
+ $ /usr/bin/admin -fl3 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2 3
+ = 0
+ $ /usr/bin/admin -dl1 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 2 3
+ = 0
+ $ /usr/bin/admin -dl2,3 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+ = 1
+ $ /usr/bin/admin -fl1 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1
+ = 0
+ $ /usr/bin/admin -fla s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l a
+ = 0
+ $ /usr/bin/admin -dl s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+ = 1
+ $ /usr/bin/admin -fl1,2,3 -dl2 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2 3
+ = 0
+ $ /usr/bin/admin -fl5,6,7 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2 3 5 6 7
+ = 0
+ $ /usr/bin/admin -dl6 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2 3 5 7
+ = 0
+ $ /usr/bin/admin -dl5,7 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2 3 
+ = 0
+ $ /usr/bin/admin -fl4,10 s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l 1 2 3  4 10
+ = 0
+ $ /usr/bin/admin -dla s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+ = 1
+ $ /usr/bin/admin -fl1,a s.h
+ = 0
+~$ cat s.h | grep "^\x01f l"
+~\x01f l a
+ = 0
+ $ /usr/bin/admin -di -dn -dj -dv -df -dc -dd -dt -dm -dq -db s.h
+ = 0
+~$ cat s.h | sed -n "/^\x01U/,/^\x01T/p"
+~\x01U
+~\x01f l a
+~\x01t
+ about it
+~\x01T
+ = 0
+file 644 s as given
+file 644 s.h
+~\x01h37202
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f l a
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+== flags-errors
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/admin -f s.h
+ ERROR: f has no argument (ad5)
+ = 1
+ $ /usr/bin/admin -d s.h
+ ERROR: d has no argument (ad1)
+ = 1
+ $ /usr/bin/admin -fz s.h
+ ERROR: unknown flag (ad3)
+ = 1
+ $ /usr/bin/admin -dz s.h
+ ERROR: unknown flag (ad3)
+ = 1
+ $ /usr/bin/admin -fb1 s.h
+ ERROR: value after b flag (ad13)
+ = 1
+ $ /usr/bin/admin -dbx s.h
+ ERROR: value after b flag (ad12)
+ = 1
+ $ /usr/bin/admin -fb -fb s.h
+ ERROR: flag twice (ad4)
+ = 1
+ $ /usr/bin/admin -db -db s.h
+ ERROR: flag twice (ad4)
+ = 1
+ $ /usr/bin/admin -ffx s.h
+ ERROR: floor not numeric (ad22)
+ = 1
+ $ /usr/bin/admin -ff123456 s.h
+ ERROR: floor out of range (ad23)
+ = 1
+ $ /usr/bin/admin -fcx s.h
+ ERROR: ceiling not numeric (ad24)
+ = 1
+ $ /usr/bin/admin -fc0 s.h
+ ERROR: ceiling out of range (ad25)
+ = 1
+ $ /usr/bin/admin -fc12345 s.h
+ ERROR: ceiling out of range (ad25)
+ = 1
+ $ /usr/bin/admin -fd s.h
+ ERROR: no default sid (ad14)
+ = 1
+ $ /usr/bin/admin -fdx s.h
+ ERROR: invalid sid (co8)
+ = 1
+ $ /usr/bin/admin -ft s.h
+ ERROR: flag t has no value (ad2)
+ = 1
+ $ /usr/bin/admin -fm s.h
+ ERROR: flag m has no value (ad2)
+ = 1
+ $ /usr/bin/admin -fq s.h
+ ERROR: flag q has no value (ad2)
+ = 1
+ $ /usr/bin/admin -flx s.h
+ ERROR: bad list format (ad27)
+ = 1
+ $ /usr/bin/admin -dlx s.h
+ ERROR: bad list format (ad27)
+ = 1
+ $ /usr/bin/admin -fl123456 s.h
+ ERROR: element in list out of range (ad28)
+ = 1
+ $ /usr/bin/admin -dl123456 s.h
+ ERROR: element in list out of range (ad28)
+ = 1
+ $ /usr/bin/admin -rx s.h
+ ERROR: r arg not numeric (ad6)
+ = 1
+ $ /usr/bin/admin -r0 s.h
+ ERROR: r out of range (ad7)
+ = 1
+ $ /usr/bin/admin -r123456 s.h
+ ERROR: r out of range (ad7)
+ = 1
+ $ /usr/bin/admin -a s.h
+ ERROR: bad a argument (ad8)
+ = 1
+ $ /usr/bin/admin -e s.h
+ ERROR: bad e argument (ad10)
+ = 1
+ $ /usr/bin/admin -z1 -z1 s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/admin -h -h s.h
+ ERROR: key letter twice (cm2)
+ = 1
+ $ /usr/bin/admin -k s.h
+ ERROR: unknown key letter (cm1)
+ = 1
+ $ /usr/bin/admin -y s.h
+ ERROR: illegal use of 'y' or 'm' keyletter (ad30)
+ = 1
+ $ /usr/bin/admin -m s.h
+ ERROR: illegal use of 'y' or 'm' keyletter (ad30)
+ = 1
+ $ /usr/bin/admin -ffx s.h
+ ERROR: floor not numeric (ad22)
+ = 1
+ $ /usr/bin/admin -r2 s.h
+ ERROR [s.h]: r only allowed with i (ad16)
+ = 1
+ $ /usr/bin/admin -n -fv -mx s.h
+ ERROR [s.h]: file s.h exists (ad19)
+ = 1
+ $ /usr/bin/admin -n s.h
+ ERROR [s.h]: file s.h exists (ad19)
+ = 1
+ $ /usr/bin/admin -aa -ab -ac -ad -ae -af -ag -ah -ai -aj -ak s.h
+ ERROR: too many 'a' keyletters (ad9)
+ = 1
+ $ /usr/bin/admin -ea -eb -ec -ed -ee -ef -eg -eh -ei -ej -ek s.h
+ ERROR: too many 'e' keyletters (ad11)
+ = 1
+file 644 s as given
+file 644 s.h as given
+== floor (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: floor out of range (ad23)
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== floor (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: floor out of range (ad23)
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== i-directory
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: directory `d' specified as `i' keyletter value (ad29)
+d 755 d
+file 644 a as given
+== many-names (wega)
+host 0: exit=0
+step 1 admin: exit=0
+step 2 admin: exit=0
+step 3 admin: exit=0
+step 4 cat: exit=0
+~\x01h08759
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+\ 15 lines more, as the 15 above over and over
+file 644 a as given
+file 444 s.d
+~\x01h08759
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.e as s.d
+file 444 s.f as s.d
+== many-names (zeus)
+host 0: exit=0
+step 1 admin: exit=0
+step 2 admin: exit=0
+step 3 admin: exit=0
+step 4 cat: exit=0
+~\x01h08823
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+\ 15 lines more, as the 15 above over and over
+file 644 a as given
+file 444 s.d
+~\x01h08823
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ joe
+ ann
+ bob
+ tom
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.e as s.d
+file 444 s.f as s.d
+== new (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/prs: exit=0
+ 1.1
+file 444 s.a
+~\x01h08131
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== new (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/prs: exit=0
+ 1.1
+file 444 s.a
+~\x01h08195
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== new-empty (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+step 2 /usr/bin/prs: exit=0
+ 1.1
+file 644 a as given
+file 444 s.b
+~\x01h07441
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+== new-empty (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+step 2 /usr/bin/prs: exit=0
+ 1.1
+file 644 a as given
+file 444 s.b
+~\x01h07505
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+== new-options (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ $ echo inp | /usr/bin/admin -i s.1
+ = 0
+ $ /usr/bin/admin -n -t s.2
+ ERROR [s.2]: t has no argument (ad17)
+ = 1
+ $ /usr/bin/admin -n -tt s.2
+ = 0
+ $ /usr/bin/admin -n -td s.3
+ ERROR: directory `d' specified as `t' keyletter value (ad29)
+ = 1
+ $ /usr/bin/admin -n -tnofile s.3
+ ERROR [s.3]: `nofile' nonexistent (ut4)
+ = 1
+ $ /usr/bin/admin -nofile s.3
+ = 0
+ $ /usr/bin/admin -inofile s.3
+ ERROR [s.3]: file s.3 exists (ad19)
+ = 1
+ $ /usr/bin/admin -ix s.3
+ ERROR [s.3]: file s.3 exists (ad19)
+ = 1
+ $ /usr/bin/admin -ia -r5 -y s.4
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/admin -ia -ttt -y"two
+ lines" s.5
+ ERROR [s.5]: `tt' nonexistent (ut4)
+ = 1
+ $ /usr/bin/admin -ia -fv -m"m1 m2 m3" -yx s.6
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/admin -ia -fvok -m"m1  m2 " -fttt s.7
+ (7) () (m1) (m2)
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/admin -ia -fvno -mm1 s.8
+ ERROR [s.8]: invalid MRs (de9)
+ = 1
+ $ /usr/bin/admin -ia -fv s.9
+ ERROR [s.9]: MRs required (de10)
+ = 1
+ $ /usr/bin/admin -ia -mm1 s.9
+ ERROR [s.9]: MRs not allowed (de8)
+ = 1
+ $ /usr/bin/admin -ia -fi s.9
+ ERROR [s.9]: no id keywords (cm6)
+ = 1
+ $ /usr/bin/admin -ii -fi -auser -fl -fmm s.9
+ = 0
+ $ /usr/bin/admin -ia s.10 s.11
+ ERROR: more than one file (ad15)
+ = 1
+ $ /usr/bin/admin -n s.12 s.13
+ = 0
+ $ /usr/bin/admin -n -db s.14
+ ERROR [s.14]: d not allowed with n (ad18)
+ = 1
+ $ /usr/bin/admin -ia d
+ = 0
+ $ /usr/bin/admin -n -t d
+ = 0
+ $ cat s.*
+~\x01h07779
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ inp
+~\x01E 1
+~\x01h07441
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+\ 12 lines more, as the 11 above over and over
+~\x01h08639
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ description
+~\x01T
+~\x01I 1
+~\x01E 1
+~\x01h07441
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+~\x01h04348
+~\x01s 00001/00000/00000
+~\x01d D 5.1 89/01/05 05:40:00 wega 1 0
+~\x01c 
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+~\x01h05692
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m m1
+~\x01m m2
+~\x01m m3
+~\x01c x
+~\x01e
+~\x01u
+~\x01U
+~\x01f v 
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+~\x01h09716
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m m1
+~\x01m m2
+~\x01m 
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f t tt
+~\x01f v ok
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+~\x01h09571
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
+ = 0
+ -- stderr
+ No id keywords (cm7)
+d 755 d
+file 644 a as given
+file 644 i as given
+file 755 no as given
+file 755 ok as given
+file 644 s as given
+file 444 s.1
+~\x01h07779
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ inp
+~\x01E 1
+file 444 s.12
+~\x01h07441
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.13 as s.12
+file 444 s.2
+~\x01h08639
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ description
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.3 as s.12
+file 444 s.4
+ 000000  0168 3034 3334 380a 0173 2030 3030 3031  .h04348..s 00001
+ 000010  2f30 3030 3030 2f30 3030 3030 0a01 6420  /00000/00000..d 
+ 000020  4420 352e 3120 3839 2f30 312f 3035 2030  D 5.1 89/01/05 0
+ 000030  353a 3430 3a30 3020 7765 6761 2031 2030  5:40:00 wega 1 0
+ 000040  0a01 6320 0a01 650a 0175 0a01 550a 0174  ..c ..e..u..U..t
+ 000050  0a01 540a 0149 2031 0a74 6578 740a 0145  ..T..I 1.text..E
+ 000060  2031 0a                                   1.
+file 444 s.6
+ 000000  0168 3035 3639 320a 0173 2030 3030 3031  .h05692..s 00001
+ 000010  2f30 3030 3030 2f30 3030 3030 0a01 6420  /00000/00000..d 
+ 000020  4420 312e 3120 3839 2f30 312f 3035 2030  D 1.1 89/01/05 0
+ 000030  353a 3430 3a30 3020 7765 6761 2031 2030  5:40:00 wega 1 0
+ 000040  0a01 6d20 6d31 0a01 6d20 6d32 0a01 6d20  ..m m1..m m2..m 
+ 000050  6d33 0a01 6320 780a 0165 0a01 750a 0155  m3..c x..e..u..U
+ 000060  0a01 6620 7620 0a01 740a 0154 0a01 4920  ..f v ..t..T..I 
+ 000070  310a 7465 7874 0a01 4520 310a            1.text..E 1.
+file 444 s.7
+~\x01h09716
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01m m1
+~\x01m m2
+~\x01m 
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f t tt
+~\x01f v ok
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+file 444 s.9
+~\x01h09571
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
+file 644 t as given
+file 644 d/q as given
+== new-options (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ $ echo inp | /usr/bin/admin -i s.1
+ = 0
+ $ /usr/bin/admin -n -t s.2
+ ERROR [s.2]: t has no argument (ad17)
+ = 1
+ $ /usr/bin/admin -n -tt s.2
+ = 0
+ $ /usr/bin/admin -n -td s.3
+ ERROR: directory `d' specified as `t' keyletter value (ad29)
+ = 1
+ $ /usr/bin/admin -n -tnofile s.3
+ ERROR [s.3]: `nofile' nonexistent (ut4)
+ = 1
+ $ /usr/bin/admin -nofile s.3
+ = 0
+ $ /usr/bin/admin -inofile s.3
+ ERROR [s.3]: file s.3 exists (ad19)
+ = 1
+ $ /usr/bin/admin -ix s.3
+ ERROR [s.3]: file s.3 exists (ad19)
+ = 1
+ $ /usr/bin/admin -ia -r5 -y s.4
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/admin -ia -ttt -y"two
+ lines" s.5
+ ERROR [s.5]: `tt' nonexistent (ut4)
+ = 1
+ $ /usr/bin/admin -ia -fv -m"m1 m2 m3" -yx s.6
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/admin -ia -fvok -m"m1  m2 " -fttt s.7
+ (7) () (m1) (m2)
+ No id keywords (cm7)
+ = 0
+ $ /usr/bin/admin -ia -fvno -mm1 s.8
+ ERROR [s.8]: invalid MRs (de9)
+ = 1
+ $ /usr/bin/admin -ia -fv s.9
+ ERROR [s.9]: MRs required (de10)
+ = 1
+ $ /usr/bin/admin -ia -mm1 s.9
+ ERROR [s.9]: MRs not allowed (de8)
+ = 1
+ $ /usr/bin/admin -ia -fi s.9
+ ERROR [s.9]: no id keywords (cm6)
+ = 1
+ $ /usr/bin/admin -ii -fi -auser -fl -fmm s.9
+ = 0
+ $ /usr/bin/admin -ia s.10 s.11
+ ERROR: more than one file (ad15)
+ = 1
+ $ /usr/bin/admin -n s.12 s.13
+ = 0
+ $ /usr/bin/admin -n -db s.14
+ ERROR [s.14]: d not allowed with n (ad18)
+ = 1
+ $ /usr/bin/admin -ia d
+ = 0
+ $ /usr/bin/admin -n -t d
+ = 0
+ $ cat s.*
+~\x01h07843
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ inp
+~\x01E 1
+~\x01h07505
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+\ 12 lines more, as the 11 above over and over
+~\x01h08703
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ description
+~\x01T
+~\x01I 1
+~\x01E 1
+~\x01h07505
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+~\x01h04380
+~\x01s 00001/00000/00000
+~\x01d D 5.1 89/01/05 02:40:00 zeus 1 0
+~\x01c 
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+~\x01h05724
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m m1
+~\x01m m2
+~\x01m m3
+~\x01c x
+~\x01e
+~\x01u
+~\x01U
+~\x01f v 
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+~\x01h09780
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m m1
+~\x01m m2
+~\x01m 
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01f t tt
+~\x01f v ok
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+~\x01h09635
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
+ = 0
+ -- stderr
+ No id keywords (cm7)
+d 755 d
+file 644 a as given
+file 644 i as given
+file 755 no as given
+file 755 ok as given
+file 644 s as given
+file 444 s.1
+~\x01h07843
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ inp
+~\x01E 1
+file 444 s.12
+~\x01h07505
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.13 as s.12
+file 444 s.2
+~\x01h08703
+~\x01s 00000/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ description
+~\x01T
+~\x01I 1
+~\x01E 1
+file 444 s.3 as s.12
+file 444 s.4
+ 000000  0168 3034 3338 300a 0173 2030 3030 3031  .h04380..s 00001
+ 000010  2f30 3030 3030 2f30 3030 3030 0a01 6420  /00000/00000..d 
+ 000020  4420 352e 3120 3839 2f30 312f 3035 2030  D 5.1 89/01/05 0
+ 000030  323a 3430 3a30 3020 7a65 7573 2031 2030  2:40:00 zeus 1 0
+ 000040  0a01 6320 0a01 650a 0175 0a01 550a 0174  ..c ..e..u..U..t
+ 000050  0a01 540a 0149 2031 0a74 6578 740a 0145  ..T..I 1.text..E
+ 000060  2031 0a                                   1.
+file 444 s.6
+ 000000  0168 3035 3732 340a 0173 2030 3030 3031  .h05724..s 00001
+ 000010  2f30 3030 3030 2f30 3030 3030 0a01 6420  /00000/00000..d 
+ 000020  4420 312e 3120 3839 2f30 312f 3035 2030  D 1.1 89/01/05 0
+ 000030  323a 3430 3a30 3020 7a65 7573 2031 2030  2:40:00 zeus 1 0
+ 000040  0a01 6d20 6d31 0a01 6d20 6d32 0a01 6d20  ..m m1..m m2..m 
+ 000050  6d33 0a01 6320 780a 0165 0a01 750a 0155  m3..c x..e..u..U
+ 000060  0a01 6620 7620 0a01 740a 0154 0a01 4920  ..f v ..t..T..I 
+ 000070  310a 7465 7874 0a01 4520 310a            1.text..E 1.
+file 444 s.7
+~\x01h09780
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01m m1
+~\x01m m2
+~\x01m 
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01f t tt
+~\x01f v ok
+~\x01t
+~\x01T
+~\x01I 1
+ text
+~\x01E 1
+file 444 s.9
+~\x01h09635
+~\x01s 00001/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ user
+~\x01U
+~\x01f i 
+~\x01f l a
+~\x01f m m
+~\x01t
+~\x01T
+~\x01I 1
+ %I% line
+~\x01E 1
+file 644 t as given
+file 644 d/q as given
+== no-file
+host 0: exit=0
+step 1 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: missing file arg (cm3)
+file 644 a as given
+== not-exist
+host 0: exit=0
+step 1 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [s.x]: file s.x does not exist (ad20)
+file 644 a as given
+== not-sccs
+host 0: exit=0
+step 1 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR [a.b]: not an SCCS file (co1)
+file 644 a as given
+file 444 a.b empty
+== release (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=0
+ 3.1
+file 644 a as given
+file 444 s.a
+~\x01h08133
+~\x01s 00002/00000/00000
+~\x01d D 3.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== release (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+step 2 /usr/bin/prs: exit=0
+ 3.1
+file 644 a as given
+file 444 s.a
+~\x01h08197
+~\x01s 00002/00000/00000
+~\x01d D 3.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== text (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 3: exit=0
+~\x01h08933
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 644 a as given
+file 444 s.a
+~\x01h08933
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 644 t
+ about it
+== text (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 3: exit=0
+~\x01h08997
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 644 a as given
+file 444 s.a
+~\x01h08997
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 644 t
+ about it
+== too-many-mrs
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/admin -n -fv -m"$i" s.a
+ ERROR [s.a]: too many MRs (co21)
+ = 1
+ $ /usr/bin/admin -n -fv -m"$i" s.b
+ ERROR [s.b]: out of space (co22)
+ = 1
+file 644 s as given
+== twice
+host 0: exit=0
+step 1 /usr/bin/admin: exit=1
+ -- stderr
+ ERROR: key letter twice (cm2)
+file 644 a as given
+== users (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=0
+step 4 /usr/bin/admin: exit=0
+host 5: exit=0
+~\x01h08593
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 444 s.a
+~\x01h08593
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== users (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=0
+step 4 /usr/bin/admin: exit=0
+host 5: exit=0
+~\x01h08657
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 444 s.a
+~\x01h08657
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== users-text
+host 0: exit=0
+step 1 sh: exit=0
+ $ /usr/bin/admin -auucp -adoc -ejoe -ebin s.h
+ = 0
+~$ cat s.h | sed -n "/^\x01U/,/^\x01T/p"
+~\x01U
+~\x01t
+ about it
+~\x01T
+ = 0
+ $ /usr/bin/admin -ejoe s.h
+ = 0
+ $ /usr/bin/admin -tt s.h
+ = 0
+~$ cat s.h | sed -n "/^\x01U/,/^\x01T/p"
+~\x01U
+~\x01t
+ new text
+~\x01T
+ = 0
+ $ /usr/bin/admin -t s.h
+ = 0
+~$ cat s.h | sed -n "/^\x01U/,/^\x01T/p"
+~\x01U
+~\x01t
+~\x01T
+ = 0
+ $ /usr/bin/admin -fb d
+ = 0
+~$ cat d/s.a d/s.b | grep "^\x01f"
+~\x01f b 
+~\x01f b 
+ = 0
+ $ echo s.h | /usr/bin/admin -fn -
+ = 0
+~$ cat s.h | sed -n "/^\x01U/,/^\x01T/p"
+~\x01U
+~\x01f n 
+~\x01t
+~\x01T
+ = 0
+d 755 d
+file 644 s as given
+file 644 s.h
+~\x01h37396
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+ uucp
+ doc
+ adm
+~\x01U
+~\x01f n 
+~\x01t
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 t as given
+file 644 d/s.a
+~\x01h37095
+~\x01s 00001/00000/00003
+~\x01d D 2.2 83/06/07 08:09:10 wega 6 5
+~\x01x 3
+~\x01g 2
+~\x01m mr6
+~\x01c sixth
+~\x01c second line
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 2.1 83/05/06 10:11:12 joe 5 2
+~\x01i 3
+~\x01m mr5
+~\x01m mr5b
+~\x01c fifth
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d R 1.3 83/03/15 00:00:00 wega 4 2
+~\x01c removed
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+~\x01c comment
+~\x01e
+~\x01s 00001/00000/00003
+~\x01d D 1.2 83/02/01 01:02:03 wega 2 1
+~\x01m mr2
+~\x01c comment
+~\x01e
+~\x01s 00005/00000/00000
+~\x01d D 1.1 83/01/01 00:00:00 wega 1 0
+~\x01c date and time created 83/01/01 00:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01f b 
+~\x01t
+ about it
+~\x01T
+~\x01I 1
+ one
+~\x01I 3
+ branch line
+~\x01E 3
+~\x01D 2
+ two
+~\x01E 2
+~\x01I 2
+ TWO
+~\x01I 5
+ five
+~\x01E 5
+~\x01E 2
+ %M% %I% line
+~\x01D 6
+ last
+~\x01E 6
+~\x01I 6
+ six
+~\x01E 6
+~\x01E 1
+file 644 d/s.b as d/s.a
+== users-twice (wega)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=0
+step 4 /usr/bin/admin: exit=0
+host 5: exit=0
+~\x01h09277
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ bin
+ sys
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 444 s.a
+~\x01h09277
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 05:40:00 wega 1 0
+~\x01c date and time created 89/01/05 05:40:00 by wega
+~\x01e
+~\x01u
+ bin
+ sys
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== users-twice (zeus)
+host 0: exit=0
+step 1 /usr/bin/admin: exit=0
+ -- stderr
+ No id keywords (cm7)
+host 2: exit=0
+step 3 /usr/bin/admin: exit=0
+step 4 /usr/bin/admin: exit=0
+host 5: exit=0
+~\x01h09341
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ bin
+ sys
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+file 444 s.a
+~\x01h09341
+~\x01s 00002/00000/00000
+~\x01d D 1.1 89/01/05 02:40:00 zeus 1 0
+~\x01c date and time created 89/01/05 02:40:00 by zeus
+~\x01e
+~\x01u
+ bin
+ sys
+ root
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ two
+~\x01E 1
+== year-2026 (wega)
+host 0: exit=0
+step 1 admin: exit=0
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 sh: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 2 unchanged
+host 5: exit=0
+step 6 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 7 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 8 /usr/bin/get: exit=0
+ -- stderr
+ 1.2
+ 0 lines
+ No id keywords (cm7)
+step 9 /usr/bin/prs: exit=0
+ D 1.2 26/12/26 19:00:00 wega 2 1 26 26/12/26
+file 444 s.a
+~\x01h12188
+~\x01s 00001/00000/00002
+~\x01d D 1.2 26/12/26 19:00:00 wega 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 26/12/26 19:00:00 wega 1 0
+~\x01c date and time created 26/12/26 19:00:00 by wega
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ %E% %G% %D%
+~\x01I 2
+ two
+~\x01E 2
+~\x01E 1
+== year-2026 (zeus)
+host 0: exit=0
+step 1 admin: exit=0
+host 2: exit=0
+step 3 /usr/bin/get: exit=0
+ 1.1
+ new delta 1.2
+ 2 lines
+step 4 sh: exit=0
+ 1.2
+ 1 inserted
+ 0 deleted
+ 2 unchanged
+host 5: exit=0
+step 6 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 7 /usr/bin/get: exit=0
+ one
+ 26/12/26 12/26/26 26/12/26
+ two
+ -- stderr
+ 1.2
+ 3 lines
+step 8 /usr/bin/get: exit=0
+ -- stderr
+ 1.2
+ 0 lines
+ No id keywords (cm7)
+step 9 /usr/bin/prs: exit=0
+ D 1.2 26/12/26 16:00:00 zeus 2 1 26 26/12/26
+file 444 s.a
+~\x01h12284
+~\x01s 00001/00000/00002
+~\x01d D 1.2 26/12/26 16:00:00 zeus 2 1
+~\x01c x
+~\x01e
+~\x01s 00002/00000/00000
+~\x01d D 1.1 26/12/26 16:00:00 zeus 1 0
+~\x01c date and time created 26/12/26 16:00:00 by zeus
+~\x01e
+~\x01u
+~\x01U
+~\x01t
+~\x01T
+~\x01I 1
+ one
+ %E% %G% %D%
+~\x01I 2
+ two
+~\x01E 2
+~\x01E 1

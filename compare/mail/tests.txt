@@ -1329,7 +1329,7 @@ expect: output contains '? d'
 
 == locked
 # the lock file cannot be made (a directory has its name; mail runs as root, so a file without permissions is no hindrance): ten tries,
-# # two seconds each
+# two seconds each
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 hans::50:7::/usr/hans:/bin/sh

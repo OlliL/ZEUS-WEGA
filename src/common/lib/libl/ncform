@@ -44,6 +44,10 @@ yylook(){
 				if(yyz == 0)break;
 				if(yyz->yystoff == yycrank)break;
 				}
+			if(yylastch >= &yytext[YYLMAX-1]){	/* System V */
+				fprintf(stderr,"Input string too long, limit %d\n",YYLMAX);
+				exit(1);
+				}
 			*yylastch++ = yych = input();
 			yyfirst=0;
 		tryagain:

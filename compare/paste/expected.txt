@@ -1,0 +1,177 @@
+== cannot-open
+step 0 paste: exit=1
+ -- stderr
+ paste : nofilepaste :  : cannot open
+step 1 paste: exit=1
+ -- stderr
+ paste : nofilepaste :  : cannot open
+step 2 paste: exit=1
+ 
+ -- stderr
+ paste : nofilepaste :  : cannot open
+file 644 t.in as given
+== columns
+step 0 paste: exit=0
+ 1	2	3
+ 4	5	6
+ 7		
+file 644 t.in as given
+== delim-escapes
+step 0 paste: exit=0
+ a1X
+ b2Y
+step 1 paste: exit=0
+ a	1
+ b	2
+step 2 paste: exit=0
+ a
+ 1
+ b
+ 2
+step 3 paste: exit=0
+ a\1
+ b\2
+step 4 paste: exit=0
+ ax1
+ bx2
+file 644 b.in as given
+file 644 c.in as given
+file 644 t.in as given
+== delim-list
+step 0 paste: exit=0
+ a:1+X
+ b:2+Y
+file 644 b.in as given
+file 644 c.in as given
+file 644 t.in as given
+== empty-lines
+step 0 paste: exit=0
+ a	
+ 	2
+ c	
+step 1 paste: exit=0
+ a		c
+ 	2
+file 644 b.in as given
+file 644 t.in as given
+== line-too-long
+step 0 paste: exit=1
+ -- stderr
+ paste : line too long
+step 1 paste: exit=0
+~\{x*520}
+file 644 t.in as given
+== many-delims
+step 0 paste: exit=0
+ aaabacada
+file 644 t.in as given
+== no-delimiters
+step 0 paste: exit=1
+ -- stderr
+ paste : no delimiters
+file 644 t.in as given
+== no-files
+step 0 paste: exit=1
+ -- stderr
+ paste : Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...
+step 1 paste: exit=1
+ -- stderr
+ paste : Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...
+step 2 paste: exit=1
+ -- stderr
+ paste : Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...
+== no-newline-at-end
+step 0 sh: exit=0
+ a	b
+ b	a
+file 644 m.in
+ b
+file 644 n.in
+ a
+\ no newline
+== no-newline-last
+host 0: exit=0
+step 1 paste: exit=0
+ a	b
+step 2 paste: exit=1
+ -- stderr
+ paste : Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...
+file 644 t.in
+ a
+\ no newline
+file 644 u.in
+ b
+\ no newline
+== one-file
+step 0 paste: exit=0
+ a
+ b
+file 644 t.in as given
+== serial
+step 0 paste: exit=0
+ a	b	c
+ 1	2
+file 644 b.in as given
+file 644 t.in as given
+== serial-delim
+step 0 paste: exit=0
+ a,b:c,d
+step 1 paste: exit=0
+ abcd
+step 2 paste: exit=0
+ a	b	c	d
+file 644 t.in as given
+== serial-no-newline
+step 0 sh: exit=0
+ a
+ 
+ a
+file 644 n.in
+ a
+\ no newline
+file 644 t.in as given
+file 644 x.in as given
+== stdin
+step 0 paste: exit=0
+ a	1
+ b	2
+step 1 paste: exit=0
+ 1	a
+ 2	b
+step 2 paste: exit=0
+ 1	2
+file 644 s.in as given
+file 644 t.in as given
+== three-files
+step 0 paste: exit=0
+ a	1	X
+ b	2	
+ 	3	
+file 644 b.in as given
+file 644 c.in as given
+file 644 t.in as given
+== too-many-files
+step 0 paste: exit=1
+ -- stderr
+ paste : too many files
+step 1 paste: exit=0
+ 1
+\ 12 lines more, as the 1 above over and over
+file 644 t.in as given
+== twelve-files
+step 0 paste: exit=0
+ 1	1	1	1	1	1	1	1	1	1	1	1
+ 2	2	2	2	2	2	2	2	2	2	2	2
+file 644 t.in as given
+== two-files
+step 0 paste: exit=0
+ a	1
+ b	2
+ c	
+file 644 b.in as given
+file 644 t.in as given
+== usage
+step 0 paste: exit=1
+ -- stderr
+ paste : Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...
+file 644 t.in as given

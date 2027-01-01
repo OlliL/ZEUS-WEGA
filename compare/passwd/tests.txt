@@ -489,7 +489,7 @@ expect: output contains 'Temporary file busy; try again later.'
 expect: exit 1
 
 == etc-full
-# no room for the new file: putpwent does not say it, the short file becomes /etc/passwd
+# no room for the new file: /etc/passwd stays as it is (issue #483)
 -- t.in
 Abc123
 Abc123
@@ -505,6 +505,7 @@ step: passwd hans
 stdin: t.in
 step: cat /etc/passwd
 step: ls /etc/opasswd /etc/ptmp
+expect: output contains 'No change made'
 
 == etc-no-inode
 # no i-node for the new file

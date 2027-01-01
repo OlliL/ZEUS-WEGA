@@ -10,8 +10,8 @@
 
 SHELL = /bin/sh
 
-CAS = casvx
-LD = ldvx
+CAS = cas
+LD = ld
 STRIP = strip
 TAPE = .
 

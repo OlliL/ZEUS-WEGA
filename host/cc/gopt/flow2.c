@@ -5,16 +5,18 @@
 static char sccsid[] __attribute__((unused)) = "@[$]flow2.c\t1.6  03/04/83 15:55:39 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
+#define NBLK	512	/* the basic blocks of a function */
+
 extern int nedge;
 
-/* the basic blocks of the quads: a quad of the op 0x3b is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
+/* the basic blocks of the quads: a quad QBBLOCK is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
 int flow_graph(void)
 {
 	struct quad *q, *r;
 	int lb, i,  n;
 	int nb, jmp;
-	int lab[512];
-	struct quad *last = 0;	/* host: = 0 (the original: what the frame holds) */
+	int lab[NBLK];
+	struct quad *last = 0;
 	struct qa s1, s2, s3;
 	int ret;
 
@@ -31,8 +33,9 @@ int flow_graph(void)
 			q = delquad(q);
 	for (q = qhead; q != 0; q = q->next) {
 		if (q->op != QLABEL && q->op != QBLOCK && q->op != QEBLOCK && nb != 0) {
-			if (blkno < 512)	/* host: WEGA writes on behind lab in the frame; the test after the loop stops (issue #581) */
-				lab[blkno] = -1;
+			if (blkno >= NBLK)
+				cerror("table overflow in flow_graph");
+			lab[blkno] = -1;
 			tabzalloc((int)sizeof(struct quad *), 4, 8);
 			blks[blkno] = last;
 			blkno++;
@@ -42,8 +45,9 @@ int flow_graph(void)
 		}
 		switch (q->op) {
 		case QLABEL:
-			if (blkno < 512)	/* host: as above */
-				lab[blkno] = q->a.w4;
+			if (blkno >= NBLK)
+				cerror("table overflow in flow_graph");
+			lab[blkno] = q->a.w4;
 			tabzalloc((int)sizeof(struct quad *), 4, 8);
 			blks[blkno] = last;
 			blkno++;
@@ -62,8 +66,6 @@ int flow_graph(void)
 	}
 	if (fdebug > 2)
 		printf("// number of basic blocks (blkno) %d\n", blkno);
-	if (blkno >= 512)
-		cerror("table overflow in flow_graph");
 	if (blkno < 10)
 		maxblk = blkno + 10;
 	else
@@ -71,12 +73,10 @@ int flow_graph(void)
 	tabzalloc((maxblk - blkno) * (int)sizeof(struct quad *), (maxblk - blkno) * 4, 8);
 	s1.w4 = -1;
 	s2.w4 = -1;
-#ifdef SHIPPED
-	/* the kinds of the operands are not set: the original has what its frame holds there; a kind 4 (a name) of the shipped build
+	/* the kinds of the operands are not set: the original has what its frame holds there; a kind 4 (a name) of today's build
 	   makes eqopnd() take the edge list in a.w4 for a name (usefirst(), reg2.c) */
 	s1.b2 = OANONE;
 	s2.b2 = OANONE;
-#endif
 	s3.b2 = OANONE;
 	for (i = 0; i < blkno; i++) {
 		s1.w0 = i;
@@ -145,7 +145,7 @@ int flow_graph(void)
 /* the optimizations of the flow graph (redundant labels, jumps, dead blocks) with the debug output; name guessed */
 void optflow(void)
 {
-	int tab[512];
+	int tab[NBLK];
 	int i;
 	struct quad *q;
 
@@ -329,7 +329,7 @@ void rmlabels(int *tab)
 	}
 }
 
-/* 1: the block of the header quad q contains no quad that does something (only the ops 6, 0xf and the labels); name guessed */
+/* 1: the block of the header quad q contains no quad that does something (only QBLOCK, QEBLOCK and the labels); name guessed */
 int blkempty(struct quad *q)
 {
 	for (q = q->next; q != 0; q = q->next) {
@@ -350,17 +350,19 @@ int blkempty(struct quad *q)
 /* blocks that only jump: the jumps to them are turned to the target, the block is removed; tab: the label of every block (name guessed) */
 void rmjumps(int *tab)
 {
-	int i, lbl, e;
+	int i, first, lbl, e;
 	int *pp __attribute__((unused)), *sp;
 	int ok, flag, pb, lb2;
 	struct quad *p;
 	int k;
 
-	for (i = 0; i < blkno - 1; i++) {
+	for (first = 0; first < blkno && blks[first] == 0; first++)
+		;
+	for (i = first; i < blkno - 1; i++) {
 		if (blks[i] == 0)
 			continue;
 		lbl = jmplabel(blks[i]);
-		if (lbl == 0)
+		if (lbl == 0 || i == first || blkof(lbl, tab) == i)	/* the entry and x: goto x; stay */
 			continue;
 		e = blks[i]->a.w4;
 		ok = 1;
@@ -411,24 +413,35 @@ void rmjumps(int *tab)
 /* the blocks that nothing leads to (except the first one) are removed until there are none */
 void rm_deadblks(void)
 {
+	char live[NBLK];
 	int i, x, again;
 
-	again = 1;
-	while (again) {
+	for (i = 0; i < blkno; i++)
+		live[i] = 0;
+	live[startblk] = 1;
+	do {
 		again = 0;
 		for (i = 0; i < blkno; i++) {
-			if (i == startblk || blks[i] == 0 || blks[i]->a.w4 >= 0)
+			if (!live[i])
 				continue;
-			if (fdebug > 4 && blks[i] != 0)
-				printf("// rm_deadblks :blk(%d,%d,%d)\n", i, blks[i]->a.w4, blks[i]->b.w4);
-			for (x = blks[i]->b.w4; x >= 0; x = edges[x].next) {
-				again = 1;
-				deledge(&blks[edges[x].blk]->a.w4, i);
-			}
-			delrun(blks[i]);
-			ndeadrm++;
-			blks[i] = 0;
+			for (x = blks[i]->b.w4; x >= 0; x = edges[x].next)
+				if (!live[edges[x].blk]) {
+					live[edges[x].blk] = 1;
+					again = 1;
+				}
 		}
+	} while (again);
+	for (i = 0; i < blkno; i++) {
+		if (live[i] || blks[i] == 0)
+			continue;
+		if (fdebug > 4)
+			printf("// rm_deadblks :blk(%d,%d,%d)\n", i, blks[i]->a.w4, blks[i]->b.w4);
+		for (x = blks[i]->b.w4; x >= 0; x = edges[x].next)
+			if (live[edges[x].blk])
+				deledge(&blks[edges[x].blk]->a.w4, i);
+		delrun(blks[i]);
+		ndeadrm++;
+		blks[i] = 0;
 	}
 }
 
@@ -464,7 +477,7 @@ void joinblk(int a, int b, int mode)
 			addedge(&blks[b]->a.w4, b);
 }
 
-/* the label of the jump (op 0x1a) the block of the header quad q consists of; 0 when it is something else (name guessed) */
+/* the label of the jump (QJP) the block of the header quad q consists of; 0 when it is something else (name guessed) */
 int jmplabel(struct quad *q)
 {
 	for (q = q->next; q != 0; q = q->next) {

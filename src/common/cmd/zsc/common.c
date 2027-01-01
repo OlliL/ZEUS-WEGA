@@ -1,12 +1,11 @@
 /* common.c: reading a chkfile and making a version from it (WEGA qcv(5), no System III source; reconstructed from
-   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT, ccv0), chkin that of
-   05/84 (ccvm); the source is the same. */
+   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT), chkin that of
+   05/84; the source is the same. */
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <time.h>
-#include <pwd.h>		/* not used: its entries in the symbol table give the frame of keyword (ccvm) */
 #include "chkout.h"
 
 #ifdef CHKOUT
@@ -36,6 +35,7 @@ FILE *fp;
 	pp = &head;
 	vp = 0;
 	r = 0;
+	l = 0;
 	body = 0;
 	off = 0;
 	for (; fgets(line, 512, fp); off += strlen(line)) {
@@ -76,10 +76,18 @@ FILE *fp;
 				break;
 			}
 		} else if (!body) {
+			if (vp == 0) {
+				fprintf(stderr, "%s: %s: corrupt chkfile\n", progname, chkname);
+				exit(1);
+			}
 			vp->start = off;
 			vp->pos = off;
 			body = 1;
 		}
+	}
+	if (head == 0) {
+		fprintf(stderr, "%s: %s: corrupt chkfile\n", progname, chkname);
+		exit(1);
 	}
 	if (rel) {
 		fprintf(stderr, "%s: %s: version %d.%d not found\n", progname, outname, rel, lev);
@@ -234,6 +242,7 @@ char *name;
 
 	if (stat(name, &st) == 0 && (st.st_mode & S_IFMT) != S_IFREG) {
 		fprintf(stderr, "%s: %s is not a plain file\n", progname, name);
+		errors++;
 		return (1);
 	}
 	return (0);
@@ -280,7 +289,7 @@ char *line;
 			case 'D':
 				t = time(0);
 				tm = localtime(&t);
-				wfprintf(out, "%02d/%02d/%02d %02d:%02d:%02d", tm->tm_mon + 1, tm->tm_mday, tm->tm_year,
+				wfprintf(out, "%02d/%02d/%02d %02d:%02d:%02d", tm->tm_mon + 1, tm->tm_mday, tm->tm_year % 100,
 				    tm->tm_hour, tm->tm_min, tm->tm_sec);
 				break;
 			case 'Z':

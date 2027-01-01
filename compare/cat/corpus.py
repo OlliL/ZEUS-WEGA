@@ -1,5 +1,5 @@
-"""Corpus of cat (host/recon/corpusrun.py): the original /bin/cat against the build (src/common/cmd/cat, cat.c of System III with
-the WEGA sccsid, ccv0, libc-v11.a), on the cases of compare/cat/tests.txt (host/recon/casefile.py): the options of the
+"""Corpus of cat (host/recon/corpusrun.py): /bin/cat (src/common/cmd/cat, cat.c of System III with
+the WEGA sccsid), on the cases of compare/cat/tests.txt (host/recon/casefile.py): the options of the
 source (-u, -s, -), files and the standard input, every message that can be reached. Not in the corpus: "input is
 output" and "Cannot stat stdout" (the standard output of a step is a pipe), "output error" and "close error"."""
 import os
@@ -13,7 +13,6 @@ NAME = 'cat'
 ORIG = 'bin/cat'
 PROG = 'cat'
 INSTALLED = True	# the steps through sh -c must find the candidate
-CANDIDATES = {'wega': 'src/common/cmd/cat'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

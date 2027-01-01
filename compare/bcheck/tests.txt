@@ -67,3 +67,13 @@ host: cp $WEGA_HOST/../compare/bcheck/data/rec.dat $WEGA_HOST/../compare/bcheck/
 step: bcheck rec
 stdin: in
 step: bcheck -n rec
+
+== damaged
+# src: one byte of the index file changed (offset.value): the dictionary, the lists of free nodes and records, the audit trail (issue #884); -n reports, -y mends what it can
+-- case
+host: python3 -c "import os; d=os.environ['WEGA_HOST']+'/../compare/bcheck/data/big.'; i=open(d+'idx','rb').read(); r=open(d+'dat','rb').read(); [(open('%d.%d.idx'%(o,v),'wb').write(i[:o]+bytes([v])+i[o+1:]), open('%d.%d.dat'%(o,v),'wb').write(r)) for o,v in ((6,0),(6,255),(8,3),(13,3),(14,0),(14,3),(15,3),(18,0),(25,3),(28,3),(30,3),(32,3),(33,255),(36,3),(37,3),(49,3),(51,255),(5121,3),(5122,3),(5125,3))]"
+step: sh -c 'for i in 6.0 8.3 13.3 18.0 25.3 28.3 30.3 32.3 33.255; do echo "## $i"; bcheck -n $i; bcheck -y $i; bcheck -n $i; done'
+step: sh -c 'for i in 36.3 37.3 49.3 51.255 5121.3 5122.3 5125.3; do echo "## $i"; bcheck -n $i; bcheck -y $i; bcheck -n $i; done'
+step: sh -c 'for i in 6.255 14.0 14.3 15.3; do echo "## $i"; bcheck -n $i; done; exit 0'
+host: rm *.idx *.dat
+expect: output contains 'bad index node of the audit trail'

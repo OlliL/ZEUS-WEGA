@@ -1,0 +1,130 @@
+== all-keys (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=A1
+~\x1b[=B3a b\x1b[=C2\x01\x1a\x1b[=D2\\x\x1b[=11\x0d\x1b[=23\x1b[A\x1b[=31	\x1b[=46123456\x1b[=51a\x1b[=61b\x1b[=71c\x1b[=81d\x1b[=91e\x1b[=01f\x1b[=E1g\x1b[=F1h\x1b[=G1i\x1b[=H1
+~\x1b[=~u1\x0b\x1b[=~d1
+~\x1b[=~l1\x08\x1b[=~r1\x0c\x1b[=^u11\x1b[=^d12\x1b[=^l13\x1b[=^r14\x1b[=~U15\x1b[=~D16\x1b[=~L17\x1b[=~R18\x1b[=^U19\x1b[=^D10\x1b[=^L1a\x1b[=^R1b-- stderr
+ terminal setup completed
+file 644 keys as given
+== backslash-pair (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=13\\\\\x1b[=21b-- stderr
+ terminal setup completed
+file 644 keys as given
+== bad-escape (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ invalid escape in 1 \q
+ 
+file 644 keys as given
+== blanks (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=11a\x1b[=21b-- stderr
+ terminal setup completed
+file 644 keys as given
+== caret-pair (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=12\x1ea\x1b[=21b-- stderr
+ terminal setup completed
+file 644 keys as given
+== control-key (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ ^x is an invalid key
+file 644 keys as given
+== empty (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ error in decoding 1 
+ 
+file 644 keys as given
+== enterx (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ entex is an invalid key
+file 644 keys as given
+== installed[/usr/lib/vtz/numpad] (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=A1 \x1b[=B1 \x1b[=C1 \x1b[=D1 \x1b[=010\x1b[=111\x1b[=212\x1b[=313\x1b[=414\x1b[=515\x1b[=616\x1b[=717\x1b[=818\x1b[=919\x1b[=E1-\x1b[=F1,\x1b[=G1.\x1b[=H1
+~\x1b[=~u1\x0b\x1b[=~d1
+~\x1b[=~l1\x08\x1b[=~r1 -- stderr
+ terminal setup completed
+== installed[/usr/lib/vtz/vipad] (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=A4:wq
+~\x1b[=B3:q
+~\x1b[=C2xp\x1b[=D6 beas\x1b\x1b[=71i\x1b[=81a\x1b[=91J\x1b[=E1P\x1b[=41o\x1b[=51O\x1b[=61r\x1b[=F2cw\x1b[=11x\x1b[=22dw\x1b[=32dd\x1b[=H1u\x1b[=01\x1b\x1b[=G1/\x1b[=~U1\x15\x1b[=^u1\x02\x1b[=^U21G\x1b[=^d1\x06\x1b[=~D1\x04\x1b[=^D1G\x1b[=~L4\x08\x08\x08\x08\x1b[=^l1B\x1b[=^L10\x1b[=~R4    \x1b[=^r1W\x1b[=^R1$-- stderr
+ terminal setup completed
+== long-key (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ abcdefg is an invalid key
+file 644 keys as given
+== much-too-long (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ sequence for 1 is too long
+file 644 keys as given
+== no-file (zeus)
+step 0 vtzset: exit=2
+ -- stderr
+ cannot open nofile
+== p1 (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=A1a\x1b[=21b-- stderr
+ terminal setup completed
+file 644 keys as given
+== pf5 (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ pf5 is an invalid key
+file 644 keys as given
+== terminal (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=11a-- stderr
+ terminal setup completed
+step 1 /bin/stty: exit=0
+ speed 9600 baud; -parity 
+ erase = #; kill = @; 
+ brkint -inpck icrnl -ixany onlcr 
+ echo echoe echok 
+file 644 keys as given
+== terminals[TERM=mcz-2/60] (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=11a-- stderr
+ terminal setup completed
+file 644 keys as given
+== terminals[TERM=vtz-2/10] (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=11a-- stderr
+ terminal setup completed
+file 644 keys as given
+== terminals[TERM=vtz] (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=11a-- stderr
+ terminal setup completed
+file 644 keys as given
+== terminals[TERM=vz] (zeus)
+step 0 vtzset: exit=0
+~\x1b=\x1b[?1h\x1b[=11a-- stderr
+ terminal setup completed
+file 644 keys as given
+== too-long (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ sequence for 1 is too long
+file 644 keys as given
+== unknown-key (zeus)
+step 0 vtzset: exit=0
+ -- stderr
+ x is an invalid key
+file 644 keys as given
+== usage (zeus)
+step 0 vtzset: exit=1
+ -- stderr
+ Usage: vtzset file
+== wrong-terminal (zeus)
+step 0 vtzset: exit=3
+ -- stderr
+ incorrect terminal type
+file 644 keys as given

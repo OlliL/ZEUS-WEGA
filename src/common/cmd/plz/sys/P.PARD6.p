@@ -81,6 +81,7 @@ GLOBAL
       itok := codeptr^
     ELSE
       errorp(243)
+      itok := RBRACK  ! the end of the list !
     FI
   END rdtok
 
@@ -117,8 +118,6 @@ GLOBAL
     IF runleft = 0 THEN
       itok := codeptr^
       iwide := 1
-    ELSE
-      IF runleft < 0 THEN errorp(241) FI
     FI
   END rdnum
 
@@ -198,6 +197,12 @@ GLOBAL
     u1 WORD
     op2 BYTE
   ENTRY
+    op := 0
+    kind := 0
+    t := NIL
+    o := NIL
+    v := 0
+    off := 0
     trace(%75)
     empty3
     bad := 0
@@ -244,10 +249,12 @@ GLOBAL
             RETURN
           FI
         FI
-        IF op2 = KINC THEN
-          off += base^.val
-        ELSE
-          off -= base^.val
+        IF base <> NIL THEN
+          IF op2 = KINC THEN
+            off += base^.val
+          ELSE
+            off -= base^.val
+          FI
         FI
       FI
     CASE IDENT THEN

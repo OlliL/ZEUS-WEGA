@@ -1,5 +1,5 @@
-"""Corpus of diffh (host/recon/corpusrun.py): the original /usr/lib/diffh against the build (src/common/cmd/diffh.c: System III's
-with the changes of WEGA 1.3, ccv1, libc-v4), on the cases of compare/diffh/tests.txt (host/recon/casefile.py): diffh [-b]
+"""Corpus of diffh (host/recon/corpusrun.py): /usr/lib/diffh (src/common/cmd/diffh.c: System III's
+with the changes of WEGA 1.3), on the cases of compare/diffh/tests.txt (host/recon/casefile.py): diffh [-b]
 file1 file2, the half-hearted diff (exit 1 when the files differ)."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'diffh'
 ORIG = 'usr/lib/diffh'
 PROG = 'diffh'
-CANDIDATES = {'wega': 'src/common/cmd/diffh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

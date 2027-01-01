@@ -1,5 +1,5 @@
-"""Corpus of upkeep (host/recon/corpusrun.py): the original /etc/upkeep against the build (src/common/cmd/upkeep.c: written from
-the binary, ccv0p, libc-v7), on the cases of compare/upkeep/tests.txt (host/recon/casefile.py): every flag (i, l, d, f, s,
+"""Corpus of upkeep (host/recon/corpusrun.py): /etc/upkeep (src/common/cmd/upkeep.c: written from
+the binary), on the cases of compare/upkeep/tests.txt (host/recon/casefile.py): every flag (i, l, d, f, s,
 m with add, change, delete, correct) on a directory d of the case, the answers on stdin, and the messages of the checks.
 Every case runs as root (upkeep changes modes and owners) with fixed process numbers (the temporary files /tmp/upk.a*).
 Not in the corpus: two flags in two arguments (-l -d: the dispatch loops for ever, KNOWLEDGE.md), the end of the input in
@@ -14,7 +14,6 @@ import casefile  # noqa: E402
 NAME = 'upkeep'
 ORIG = 'etc/upkeep'
 PROG = 'upkeep'
-CANDIDATES = {'wega': 'src/common/cmd/upkeep'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

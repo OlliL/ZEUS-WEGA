@@ -1,12 +1,6 @@
 static char sccsid[] = "@[$]t6.c\t1.1  09/09/83 13:29:38 - Zilog Inc";
 #include "tdef.h"
-#ifdef SHIPPED		/* issue #761: the shipped cparse hangs at the union v of s.out.h beside the struct v of v.h (SRC-7 b) */
-#define v	s_v
-#endif
 #include <s.out.h>
-#ifdef SHIPPED
-#undef v
-#endif
 extern
 #include "d.h"
 extern
@@ -514,7 +508,8 @@ casefp(){
 		prstr("\n");
 		done(-1);
 	}
-	if(lseek(k,(long)(sizeof(hd) + sizeof(int)),0) < 0)goto c1;
+	if(read(k,&hd,sizeof(hd)) != sizeof(hd))goto c1;
+	if(lseek(k,(long)(sizeof(hd) + hd.s_segt),0) < 0)goto c1;
 	if(read(k,fontab[i],256-32) != 256-32){
 	c1:
 		prstr("Cannot read ");

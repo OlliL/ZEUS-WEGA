@@ -1,0 +1,219 @@
+== already-packed
+step 0 pack: exit=1
+ pack: x.z: already packed
+file 644 x.z as given
+== cannot-open
+step 0 pack: exit=1
+ pack: nosuch: cannot open
+== compress
+step 0 pack: exit=0
+ pack: t.in: 79.3% Compression
+step 1 ls: exit=0
+ t.in.z
+file 644 t.in.z
+ 000000  1f1e 0000 0b18 0401 0100 0261 620a 6364  ...........ab.cd
+ 000010  b6da 36db 6db6 db6d b6db 6db6 db48 2db6  ..6.m..m..m..H-.
+ 000020  8db6 db6d b6db 6db6 db6d b6d2 0b6d a36d  ...m..m..m...m.m
+ 000030  b6db 6db6 db6d b6db 6db4 82db 68db 6db6  ..m..m..m...h.m.
+ 000040  db6d b6db 6db6 db6d 20b6 da36 db6d b6db  .m..m..m ..6.m..
+ 000050  6db6 db6d b6db 482d b68d b6db 6db6 db6d  m..m..H-....m..m
+ 000060  b6db 6db6 d20b 6da3 6db6 db6d b6db 6db6  ..m...m.m..m..m.
+ 000070  db6d b482 db68 db6d b6db 6db6 db6d b6db  .m...h.m..m..m..
+ 000080  6d20 b6da 36db 6db6 db6d b6db 6db6 db48  m ..6.m..m..m..H
+ 000090  2db6 8db6 db6d b6db 6db6 db6d b6d2 0b6d  -....m..m..m...m
+ 0000a0  a36d b6db 6db6 db6d b6db 6db4 82db 68db  .m..m..m..m...h.
+ 0000b0  6db6 db6d b6db 6db6 db6d 20b6 da36 db6d  m..m..m..m ..6.m
+ 0000c0  b6db 6db6 db6d b6db 482d b68d b6db 6db6  ..m..m..H-....m.
+ 0000d0  db6d b6db 6db6 d20b 6da3 6db6 db6d b6db  .m..m...m.m..m..
+ 0000e0  6db6 db6d b482 db68 db6d b6db 6db6 db6d  m..m...h.m..m..m
+ 0000f0  b6db 6d20 b6da 36db 6db6 db6d b6db 6db6  ..m ..6.m..m..m.
+ 000100  db48 2db6 8db6 db6d b6db 6db6 db6d b6d2  .H-....m..m..m..
+ 000110  0b6d a36d b6db 6db6 db6d b6db 6db4 82db  .m.m..m..m..m...
+ 000120  68db 6db6 db6d b6db 6db6 db6d 20b6 da36  h.m..m..m..m ..6
+ 000130  db6d b6db 6db6 db6d b6db 482d b68d b6db  .m..m..m..H-....
+ 000140  6db6 db6d b6db 6db6 d20b 6da3 6db6 db6d  m..m..m...m.m..m
+ 000150  b6db 6db6 db6d b482 db68 db6d b6db 6db6  ..m..m...h.m..m.
+ 000160  db6d b6db 6d20 b6da 36db 6db6 db6d b6db  .m..m ..6.m..m..
+ 000170  6db6 db48 2db6 8db6 db6d b6db 6db6 db6d  m..H-....m..m..m
+ 000180  b6d2 0b6d a36d b6db 6db6 db6d b6db 6db4  ...m.m..m..m..m.
+ 000190  82db 68db 6db6 db6d b6db 6db6 db6d 20b6  ..h.m..m..m..m .
+ 0001a0  da36 db6d b6db 6db6 db6d b6db 482d b68d  .6.m..m..m..H-..
+ 0001b0  b6db 6db6 db6d b6db 6db6 d20b 6da3 6db6  ..m..m..m...m.m.
+ 0001c0  db6d b6db 6db6 db6d b482 db68 db6d b6db  .m..m..m...h.m..
+ 0001d0  6db6 db6d b6db 6d20 b6da 36db 6db6 db6d  m..m..m ..6.m..m
+ 0001e0  b6db 6db6 db48 2db6 8db6 db6d b6db 6db6  ..m..H-....m..m.
+ 0001f0  db6d b6d2 0b6d a36d b6db 6db6 db6d b6db  .m...m.m..m..m..
+ 000200  6db4 82db 68db 6db6 db6d b6db 6db6 db6d  m...h.m..m..m..m
+ 000210  20b6 da36 db6d b6db 6db6 db6d b6db 482d   ..6.m..m..m..H-
+ 000220  b68d b6db 6db6 db6d b6db 6db6 d20b 6da3  ....m..m..m...m.
+ 000230  6db6 db6d b6db 6db6 db6d b482 db68 db6d  m..m..m..m...h.m
+ 000240  b6db 6db6 db6d b6db 6d20 30              ..m..m..m 0
+== directory
+step 0 pack: exit=1
+ pack: d: cannot pack a directory
+d 755 d
+file 644 d/f as given
+== exists
+step 0 pack: exit=1
+ pack: t.in.z: already exists
+file 644 t.in as given
+file 644 t.in.z as given
+== name-too-long
+step 0 pack: exit=1
+ pack: abcdefghijklmn: file name too long
+file 644 abcdefghijklmn as given
+== no-saving
+step 0 pack: exit=1
+ pack: t.in: no saving - file unchanged
+file 644 t.in as given
+== statistics
+step 0 pack: exit=0
+ pack: t.in: 79.3% Compression
+ 	from 2840 to 587 bytes
+ 	Huffman tree has 4 levels below root
+ 	5 distinct bytes in input
+ 	dictionary overhead = 16 bytes
+ 	effective  entropy  = 1.65 bits/byte
+ 	asymptotic entropy  = 1.61 bits/byte
+file 644 t.in.z
+ 000000  1f1e 0000 0b18 0401 0100 0261 620a 6364  ...........ab.cd
+ 000010  b6da 36db 6db6 db6d b6db 6db6 db48 2db6  ..6.m..m..m..H-.
+ 000020  8db6 db6d b6db 6db6 db6d b6d2 0b6d a36d  ...m..m..m...m.m
+ 000030  b6db 6db6 db6d b6db 6db4 82db 68db 6db6  ..m..m..m...h.m.
+ 000040  db6d b6db 6db6 db6d 20b6 da36 db6d b6db  .m..m..m ..6.m..
+ 000050  6db6 db6d b6db 482d b68d b6db 6db6 db6d  m..m..H-....m..m
+ 000060  b6db 6db6 d20b 6da3 6db6 db6d b6db 6db6  ..m...m.m..m..m.
+ 000070  db6d b482 db68 db6d b6db 6db6 db6d b6db  .m...h.m..m..m..
+ 000080  6d20 b6da 36db 6db6 db6d b6db 6db6 db48  m ..6.m..m..m..H
+ 000090  2db6 8db6 db6d b6db 6db6 db6d b6d2 0b6d  -....m..m..m...m
+ 0000a0  a36d b6db 6db6 db6d b6db 6db4 82db 68db  .m..m..m..m...h.
+ 0000b0  6db6 db6d b6db 6db6 db6d 20b6 da36 db6d  m..m..m..m ..6.m
+ 0000c0  b6db 6db6 db6d b6db 482d b68d b6db 6db6  ..m..m..H-....m.
+ 0000d0  db6d b6db 6db6 d20b 6da3 6db6 db6d b6db  .m..m...m.m..m..
+ 0000e0  6db6 db6d b482 db68 db6d b6db 6db6 db6d  m..m...h.m..m..m
+ 0000f0  b6db 6d20 b6da 36db 6db6 db6d b6db 6db6  ..m ..6.m..m..m.
+ 000100  db48 2db6 8db6 db6d b6db 6db6 db6d b6d2  .H-....m..m..m..
+ 000110  0b6d a36d b6db 6db6 db6d b6db 6db4 82db  .m.m..m..m..m...
+ 000120  68db 6db6 db6d b6db 6db6 db6d 20b6 da36  h.m..m..m..m ..6
+ 000130  db6d b6db 6db6 db6d b6db 482d b68d b6db  .m..m..m..H-....
+ 000140  6db6 db6d b6db 6db6 d20b 6da3 6db6 db6d  m..m..m...m.m..m
+ 000150  b6db 6db6 db6d b482 db68 db6d b6db 6db6  ..m..m...h.m..m.
+ 000160  db6d b6db 6d20 b6da 36db 6db6 db6d b6db  .m..m ..6.m..m..
+ 000170  6db6 db48 2db6 8db6 db6d b6db 6db6 db6d  m..H-....m..m..m
+ 000180  b6d2 0b6d a36d b6db 6db6 db6d b6db 6db4  ...m.m..m..m..m.
+ 000190  82db 68db 6db6 db6d b6db 6db6 db6d 20b6  ..h.m..m..m..m .
+ 0001a0  da36 db6d b6db 6db6 db6d b6db 482d b68d  .6.m..m..m..H-..
+ 0001b0  b6db 6db6 db6d b6db 6db6 d20b 6da3 6db6  ..m..m..m...m.m.
+ 0001c0  db6d b6db 6db6 db6d b482 db68 db6d b6db  .m..m..m...h.m..
+ 0001d0  6db6 db6d b6db 6d20 b6da 36db 6db6 db6d  m..m..m ..6.m..m
+ 0001e0  b6db 6db6 db48 2db6 8db6 db6d b6db 6db6  ..m..H-....m..m.
+ 0001f0  db6d b6d2 0b6d a36d b6db 6db6 db6d b6db  .m...m.m..m..m..
+ 000200  6db4 82db 68db 6db6 db6d b6db 6db6 db6d  m...h.m..m..m..m
+ 000210  20b6 da36 db6d b6db 6db6 db6d b6db 482d   ..6.m..m..m..H-
+ 000220  b68d b6db 6db6 db6d b6db 6db6 d20b 6da3  ....m..m..m...m.
+ 000230  6db6 db6d b6db 6db6 db6d b482 db68 db6d  m..m..m..m...h.m
+ 000240  b6db 6db6 db6d b6db 6d20 30              ..m..m..m 0
+== statistics-toggle
+step 0 pack: exit=0
+ pack: t.in: 79.3% Compression
+ 	from 2840 to 587 bytes
+ 	Huffman tree has 4 levels below root
+ 	5 distinct bytes in input
+ 	dictionary overhead = 16 bytes
+ 	effective  entropy  = 1.65 bits/byte
+ 	asymptotic entropy  = 1.61 bits/byte
+ pack: b.in: 79.3% Compression
+file 644 b.in.z
+ 000000  1f1e 0000 0b18 0401 0100 0261 620a 6364  ...........ab.cd
+ 000010  b6da 36db 6db6 db6d b6db 6db6 db48 2db6  ..6.m..m..m..H-.
+ 000020  8db6 db6d b6db 6db6 db6d b6d2 0b6d a36d  ...m..m..m...m.m
+ 000030  b6db 6db6 db6d b6db 6db4 82db 68db 6db6  ..m..m..m...h.m.
+ 000040  db6d b6db 6db6 db6d 20b6 da36 db6d b6db  .m..m..m ..6.m..
+ 000050  6db6 db6d b6db 482d b68d b6db 6db6 db6d  m..m..H-....m..m
+ 000060  b6db 6db6 d20b 6da3 6db6 db6d b6db 6db6  ..m...m.m..m..m.
+ 000070  db6d b482 db68 db6d b6db 6db6 db6d b6db  .m...h.m..m..m..
+ 000080  6d20 b6da 36db 6db6 db6d b6db 6db6 db48  m ..6.m..m..m..H
+ 000090  2db6 8db6 db6d b6db 6db6 db6d b6d2 0b6d  -....m..m..m...m
+ 0000a0  a36d b6db 6db6 db6d b6db 6db4 82db 68db  .m..m..m..m...h.
+ 0000b0  6db6 db6d b6db 6db6 db6d 20b6 da36 db6d  m..m..m..m ..6.m
+ 0000c0  b6db 6db6 db6d b6db 482d b68d b6db 6db6  ..m..m..H-....m.
+ 0000d0  db6d b6db 6db6 d20b 6da3 6db6 db6d b6db  .m..m...m.m..m..
+ 0000e0  6db6 db6d b482 db68 db6d b6db 6db6 db6d  m..m...h.m..m..m
+ 0000f0  b6db 6d20 b6da 36db 6db6 db6d b6db 6db6  ..m ..6.m..m..m.
+ 000100  db48 2db6 8db6 db6d b6db 6db6 db6d b6d2  .H-....m..m..m..
+ 000110  0b6d a36d b6db 6db6 db6d b6db 6db4 82db  .m.m..m..m..m...
+ 000120  68db 6db6 db6d b6db 6db6 db6d 20b6 da36  h.m..m..m..m ..6
+ 000130  db6d b6db 6db6 db6d b6db 482d b68d b6db  .m..m..m..H-....
+ 000140  6db6 db6d b6db 6db6 d20b 6da3 6db6 db6d  m..m..m...m.m..m
+ 000150  b6db 6db6 db6d b482 db68 db6d b6db 6db6  ..m..m...h.m..m.
+ 000160  db6d b6db 6d20 b6da 36db 6db6 db6d b6db  .m..m ..6.m..m..
+ 000170  6db6 db48 2db6 8db6 db6d b6db 6db6 db6d  m..H-....m..m..m
+ 000180  b6d2 0b6d a36d b6db 6db6 db6d b6db 6db4  ...m.m..m..m..m.
+ 000190  82db 68db 6db6 db6d b6db 6db6 db6d 20b6  ..h.m..m..m..m .
+ 0001a0  da36 db6d b6db 6db6 db6d b6db 482d b68d  .6.m..m..m..H-..
+ 0001b0  b6db 6db6 db6d b6db 6db6 d20b 6da3 6db6  ..m..m..m...m.m.
+ 0001c0  db6d b6db 6db6 db6d b482 db68 db6d b6db  .m..m..m...h.m..
+ 0001d0  6db6 db6d b6db 6d20 b6da 36db 6db6 db6d  m..m..m ..6.m..m
+ 0001e0  b6db 6db6 db48 2db6 8db6 db6d b6db 6db6  ..m..H-....m..m.
+ 0001f0  db6d b6d2 0b6d a36d b6db 6db6 db6d b6db  .m...m.m..m..m..
+ 000200  6db4 82db 68db 6db6 db6d b6db 6db6 db6d  m...h.m..m..m..m
+ 000210  20b6 da36 db6d b6db 6db6 db6d b6db 482d   ..6.m..m..m..H-
+ 000220  b68d b6db 6db6 db6d b6db 6db6 d20b 6da3  ....m..m..m...m.
+ 000230  6db6 db6d b6db 6db6 db6d b482 db68 db6d  m..m..m..m...h.m
+ 000240  b6db 6db6 db6d b6db 6d20 30              ..m..m..m 0
+file 644 t.in.z as b.in.z
+== trivial
+step 0 dd: exit=0
+ -- stderr
+ 1+0 records in
+ 1+0 records out
+step 1 pack: exit=1
+ pack: u: trivial file - file unchanged
+file 644 t.in as given
+file 644 u
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+\ no newline
+== unpack-roundtrip
+step 0 pack: exit=0
+ pack: t.in: 79.3% Compression
+step 1 /usr/bin/pcat: exit=0
+ abababababcabababababababababababababababababababababababababababababd
+\ 39 lines more, as the 1 above over and over
+file 644 t.in.z
+ 000000  1f1e 0000 0b18 0401 0100 0261 620a 6364  ...........ab.cd
+ 000010  b6da 36db 6db6 db6d b6db 6db6 db48 2db6  ..6.m..m..m..H-.
+ 000020  8db6 db6d b6db 6db6 db6d b6d2 0b6d a36d  ...m..m..m...m.m
+ 000030  b6db 6db6 db6d b6db 6db4 82db 68db 6db6  ..m..m..m...h.m.
+ 000040  db6d b6db 6db6 db6d 20b6 da36 db6d b6db  .m..m..m ..6.m..
+ 000050  6db6 db6d b6db 482d b68d b6db 6db6 db6d  m..m..H-....m..m
+ 000060  b6db 6db6 d20b 6da3 6db6 db6d b6db 6db6  ..m...m.m..m..m.
+ 000070  db6d b482 db68 db6d b6db 6db6 db6d b6db  .m...h.m..m..m..
+ 000080  6d20 b6da 36db 6db6 db6d b6db 6db6 db48  m ..6.m..m..m..H
+ 000090  2db6 8db6 db6d b6db 6db6 db6d b6d2 0b6d  -....m..m..m...m
+ 0000a0  a36d b6db 6db6 db6d b6db 6db4 82db 68db  .m..m..m..m...h.
+ 0000b0  6db6 db6d b6db 6db6 db6d 20b6 da36 db6d  m..m..m..m ..6.m
+ 0000c0  b6db 6db6 db6d b6db 482d b68d b6db 6db6  ..m..m..H-....m.
+ 0000d0  db6d b6db 6db6 d20b 6da3 6db6 db6d b6db  .m..m...m.m..m..
+ 0000e0  6db6 db6d b482 db68 db6d b6db 6db6 db6d  m..m...h.m..m..m
+ 0000f0  b6db 6d20 b6da 36db 6db6 db6d b6db 6db6  ..m ..6.m..m..m.
+ 000100  db48 2db6 8db6 db6d b6db 6db6 db6d b6d2  .H-....m..m..m..
+ 000110  0b6d a36d b6db 6db6 db6d b6db 6db4 82db  .m.m..m..m..m...
+ 000120  68db 6db6 db6d b6db 6db6 db6d 20b6 da36  h.m..m..m..m ..6
+ 000130  db6d b6db 6db6 db6d b6db 482d b68d b6db  .m..m..m..H-....
+ 000140  6db6 db6d b6db 6db6 d20b 6da3 6db6 db6d  m..m..m...m.m..m
+ 000150  b6db 6db6 db6d b482 db68 db6d b6db 6db6  ..m..m...h.m..m.
+ 000160  db6d b6db 6d20 b6da 36db 6db6 db6d b6db  .m..m ..6.m..m..
+ 000170  6db6 db48 2db6 8db6 db6d b6db 6db6 db6d  m..H-....m..m..m
+ 000180  b6d2 0b6d a36d b6db 6db6 db6d b6db 6db4  ...m.m..m..m..m.
+ 000190  82db 68db 6db6 db6d b6db 6db6 db6d 20b6  ..h.m..m..m..m .
+ 0001a0  da36 db6d b6db 6db6 db6d b6db 482d b68d  .6.m..m..m..H-..
+ 0001b0  b6db 6db6 db6d b6db 6db6 d20b 6da3 6db6  ..m..m..m...m.m.
+ 0001c0  db6d b6db 6db6 db6d b482 db68 db6d b6db  .m..m..m...h.m..
+ 0001d0  6db6 db6d b6db 6d20 b6da 36db 6db6 db6d  m..m..m ..6.m..m
+ 0001e0  b6db 6db6 db48 2db6 8db6 db6d b6db 6db6  ..m..H-....m..m.
+ 0001f0  db6d b6d2 0b6d a36d b6db 6db6 db6d b6db  .m...m.m..m..m..
+ 000200  6db4 82db 68db 6db6 db6d b6db 6db6 db6d  m...h.m..m..m..m
+ 000210  20b6 da36 db6d b6db 6db6 db6d b6db 482d   ..6.m..m..m..H-
+ 000220  b68d b6db 6db6 db6d b6db 6db6 d20b 6da3  ....m..m..m...m.
+ 000230  6db6 db6d b6db 6db6 db6d b482 db68 db6d  m..m..m..m...h.m
+ 000240  b6db 6db6 db6d b6db 6d20 30              ..m..m..m 0

@@ -26,7 +26,7 @@
    "size_orig": 76,
    "status": "exact",
    "kind": "proven",
-   "note": "No end at the end of the input, exit() without an argument: issue #685.",
+   "note": "No end at the end of the input, exit() without an argument: issue #685. Mended in 3.3.",
    "symptoms": []
   },
   "rnum": {

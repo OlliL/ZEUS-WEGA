@@ -12,6 +12,7 @@ mdmctl module
 	ld	r1,r6
 	ld	r2,r5
 	sc	#62
+	ld	r2,r4
 	jp	c,cerror
 	xor	r2,r2
 	ret

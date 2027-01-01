@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original)."
+   "note": "while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original). Mended in 3.3."
   },
   "list": {
    "file": "upkeep.c",
@@ -45,7 +45,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted."
+   "note": "close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted. Mended in 3.3."
   },
   "init": {
    "file": "upkeep.c",
@@ -112,7 +112,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed.",
+   "note": "`n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed. Mended in 3.3.",
    "symptoms": [
     "S-ODD-FORM"
    ]
@@ -295,22 +295,22 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 1378,
-  "of": 1776,
+  "measured": "2026-12-30",
+  "reached": 1441,
+  "of": 1635,
   "reason": "onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input.",
   "functions": {
    "main": {
-    "reached": "162/168"
+    "reached": "147/156"
    },
    "init": {
-    "reached": "67/81"
+    "reached": "62/73"
    },
    "modify": {
-    "reached": "84/97"
+    "reached": "81/86"
    },
    "cmp": {
-    "reached": "0/22"
+    "reached": "17/23"
    },
    "usage": {
     "reached": "16/17"
@@ -322,49 +322,40 @@
     "reached": "0/16"
    },
    "readc": {
-    "reached": "37/45"
+    "reached": "52/63"
    },
    "diff": {
-    "reached": "114/137"
+    "reached": "109/128"
    },
    "show": {
-    "reached": "55/62"
+    "reached": "56/63"
    },
    "mktmps": {
     "reached": "33/35"
    },
    "getline": {
-    "reached": "72/131"
-   },
-   "do_input": {
-    "reached": "42/51"
+    "reached": "69/79"
    },
    "lower": {
     "reached": "11/12"
    },
    "finish": {
-    "reached": "71/98"
+    "reached": "76/100"
    },
    "add": {
     "reached": "47/53"
    },
    "change": {
-    "reached": "85/155"
+    "reached": "144/151"
    },
    "correct": {
-    "reached": "89/111"
-   },
-   "pentry": {
-    "reached": "26/29"
+    "reached": "89/108"
    },
    "setup": {
-    "reached": "18/20"
+    "reached": "15/17"
    },
    "update": {
-    "reached": "128/196"
-   },
-   "ask": {
-    "reached": "28/34"
+    "reached": "162/187"
    },
    "onintr": {
     "reached": "0/11"

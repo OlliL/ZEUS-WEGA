@@ -4,6 +4,12 @@
  * their use is known.
  */
 
+#define NAMEMAX	126
+#define NSYMB	0x923		/* entries of the symbol table */
+#define NHASH	2341		/* slots of the hash table */
+#define NLIB	256		/* entries of the library list */
+#define LIBNAME	64		/* the longest NAME of -lNAME */
+
 /* header of a page of the input buffer (sld: page); nuser counts the streams that use it */
 struct pghdr {
 	int nuser;
@@ -23,15 +29,6 @@ struct page {
 	int bno;
 	int nibuf;
 	int buff[256];
-};
-/* vnodes entry: the state of the load before an object, saved by record and restored by -v (Plexus struct overlay) */
-struct overlay {
-	int argsav;
-	int symsav;
-	long *libsav;
-	char *vname;
-	int ctsav, cdsav, cbsav;
-	int offt, offd, offb, offs;
 };
 /* output or input buffer with the byte count left (sld: struct buf) */
 struct buf {
@@ -58,8 +55,6 @@ struct local {
 extern struct page page[2];
 extern struct pghdr fpage;
 extern int infil;
-extern int vindex;
-extern struct overlay vnodes[16];
 extern int symindex;
 extern long *libp;
 extern int tsize, dsize, bsize, ssize;
@@ -85,12 +80,11 @@ struct symbol {
 	char sxtra;
 	char sname[8];
 };
-extern struct symbol cursym;
-extern struct symbol sym16[600];
-/* hash table of the symbols (sld: hshtab, indexed from 2; ld hashes with 0x0923), the name buffer of the
-   current symbol (sld: lnbuf) and the flag of the -N option (sld: nlflag) */
+extern struct symbol curbuf[];	/* the current symbol and the rest of its name: at most 127 characters */
+#define cursym	curbuf[0]
+extern struct symbol sym16[600 + 10];
+/* hash table of the symbols (sld: hshtab, indexed from 2; ld hashes with 0x0923) and the flag of the -N option (sld: nlflag) */
 extern struct symbol *hshtab[];
-extern char lnbuf[];
 extern int nlflag;
 struct symbol **lookup_name();
 /* symbol table (sld: symtab, nsym); entries are 14 bytes in ld */
@@ -168,7 +162,7 @@ extern int oflag, iflag, fttotal, fdtotal;
 extern struct symbol *entrypt;
 struct symbol **lookup_name();
 struct areas { char kind; char pad; int tstart; int tsize; int tend; };
-extern struct areas areas[4];
+extern struct areas areas[5];
 extern char secflg[5];
 extern char *secnam[4];
 extern int secorg[4];

@@ -8,7 +8,7 @@ FILE	*infile	= NULL;
 char	*file;
 #define	RECSIZE	512
 char	record[RECSIZE];
-char	fields[RECSIZE];
+char	fields[RECSIZE+2];
 
 #define	MAXFLD	50
 int	donefld;	/* 1 = implies rec broken into fields */
@@ -60,7 +60,8 @@ getrec()
 			sep = '\n';
 		for (rr = record; ; ) {
 			for (; (c=getc(infile)) != sep && c != EOF; *rr++ = c)
-				;
+				if (rr >= record+RECSIZE-3)	/* room for two more, and the end */
+					error(FATAL, "record `%.20s...' too long", record);
 			if (**RS == sep || c == EOF)
 				break;
 			if ((c = getc(infile)) == '\n' || c == EOF)	/* 2 in a row */
@@ -68,8 +69,6 @@ getrec()
 			*rr++ = '\n';
 			*rr++ = c;
 		}
-		if (rr > record+RECSIZE)
-			error(FATAL, "record `%.20s...' too long", record);
 		*rr = 0;
 		if (mustfld)
 			fldbld();
@@ -169,6 +168,8 @@ recbld()
 	r = record;
 	for (i = 1; i <= *NF; i++) {
 		p = getsval(&fldtab[i]);
+		if (strlen(p) + 2 > record+RECSIZE - r)
+			error(FATAL, "built giant record `%.20s...'", p);
 		while (*r++ = *p++)
 			;
 		*(r-1) = **OFS;
@@ -177,14 +178,12 @@ recbld()
 	dprintf("in recbld FS=%o, recloc=%o\n", **FS, recloc, NULL);
 	recloc->tval = STR | FLD;
 	dprintf("in recbld FS=%o, recloc=%o\n", **FS, recloc, NULL);
-	if (r > record+RECSIZE)
-		error(FATAL, "built giant record `%.20s...'", record);
 	dprintf("recbld = |%s|\n", record, NULL, NULL);
 }
 
 cell *fieldadr(n)
 {
-	if (n >= MAXFLD)
+	if (n < 0 || n >= MAXFLD)
 		error(FATAL, "trying to access field %d", n);
 	return(&fldtab[n]);
 }
@@ -200,11 +199,7 @@ error(f, s, a1, a2, a3, a4, a5, a6, a7) {
 	fprintf(stderr, "awk: ");
 	fprintf(stderr, s, a1, a2, a3, a4, a5, a6, a7);
 	fprintf(stderr, "\n");
-#ifdef SHIPPED
 	if (NR != 0 && *NR > 0)	/* NR is set by syminit; the usage message comes before it */
-#else
-	if (*NR > 0)
-#endif
 		fprintf(stderr, " record number %g\n", *NR);
 	if (f)
 		exit(2);

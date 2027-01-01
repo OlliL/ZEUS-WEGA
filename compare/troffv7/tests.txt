@@ -290,8 +290,6 @@ step: troffv7 -t t.in nofile
 
 == options
 # src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
-# (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
-# issue #438; host/increments/175-corpora-completeness.md)
 .pl 10
 page \n% reg \na
 .bp
@@ -378,7 +376,7 @@ step: troffv7 t.in
 expect: output contains 'Typesetter busy.'
 
 == device-cat-state
-# src -b: "Busy." or "Available.": not seen, the descriptor of the terminal is not set yet
+# src -b: "Busy." or "Available." on the diagnostic output (issue #875)
 -- cat
 -- case
 machine: user 0 0
@@ -2200,6 +2198,7 @@ step: troffv7 -t -m t.in
 stdin: t.in
 step: troffv7 -t -mxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx t.in
 stdin: t.in
+host: mkdir -p $Z8K_OVERLAY/usr/lib/tmac && cp $CORPUS_OBJECTS/man/an $Z8K_OVERLAY/usr/lib/tmac/tmac.an
 step: troffv7 -t -man t.in
 stdin: t.in
 step: troffv7 -t -c t.in
@@ -2248,3 +2247,38 @@ step: troffv7 -t hw.in
 step: troffv7 -t fc.in
 step: troffv7 -t di.in
 
+== endless-names
+# src: two strings that name each other, a macro that calls itself: the memory ends, the message says so, the text up to it is
+# printed (issue #500)
+-- s
+.ds a A\\*b
+.ds b B\\*a
+before \*a
+-- m
+before
+.de R
+.R
+..
+.R
+-- case
+step: troffv7 -a s
+expect: output contains 'Core limit reached'
+step: troffv7 -a m
+expect: output contains 'Core limit reached'
+expect: exit 64
+
+== pipe-no-program
+# src: .pi of a program that is not there: one message, the text goes to the standard output (issue #521)
+-- t
+.pi /bin/nosuch
+text
+-- case
+step: troffv7 -a t
+expect: output contains 'text'
+
+== o-too-many
+# src: getpn of n1.c: a -o list of more than 20 numbers: the message on the diagnostic output (issue #875; #437: the current directory keeps its mode)
+text
+-- case
+step: troffv7 -o1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25 t.in
+expect: output contains 'Too many page numbers'

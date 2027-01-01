@@ -165,7 +165,6 @@ ino_t	lfdir;			/* lost & found directory */
 ino_t	orphan;			/* orphaned inode */
 
 off_t	filsize;		/* num blks seen in file */
-off_t	nblks;			/* set, never read (guessed name) */
 off_t	bmapsz;			/* num chars in blkmap */
 
 daddr_t	smapblk;		/* starting blk of state map */
@@ -310,7 +309,7 @@ error(s1,s2,s3,s4)
 char *s1;
 {
 	printf(s1,s2,s3,s4);
-	if(fflag)
+	if(fflag && dfp != NULL)	/* NULL: the file for the messages itself does not open */
 		fprintf(dfp,s1,s2,s3,s4);
 }
 
@@ -372,7 +371,6 @@ char *dev;
 			setstate(DIR ? DSTATE : FSTATE);
 			badblk = dupblk = 0;
 			filsize = 0;
-			nblks = 0;
 			ckinode(dp,ADDR);
 			if((n = getstate()) == DSTATE || n == FSTATE)
 				sizechk(dp);
@@ -1095,8 +1093,11 @@ char *dev;
 	fmax = superblk.s_fsize;		/* first invalid blk num */
 	if(fmin >= fmax || 
 		(imax/INOPB) != ((ino_t)superblk.s_isize-(SUPERB+1))) {
-		error("Size check: fsize %ld isize %d\n",
+		printf("Size check: fsize %ld isize %u\n",
 			superblk.s_fsize,superblk.s_isize);
+		if(fflag)
+			fprintf(dfp,"Size check: fsize %ld isize %u\n",
+				superblk.s_fsize,superblk.s_isize);
 		ckfini();
 		return(NO);
 	}

@@ -10,7 +10,7 @@ import threading
 
 NAME = 'sld'
 ORIG = 'bin/sld'
-OWN_LIM = 0x71ca    # the own code of /bin/sld ends here; the members of slibc-v9.a follow
+OWN_LIM = 0x71ca    # the own code of /bin/sld ends here; the members of the slibc follow
 ORIG_LIM = 0x10000  # the original is stripped
 SEG = True
 CC = '/bin/scc'

@@ -1,4 +1,4 @@
-"""Corpus of rm (host/recon/corpusrun.py): the original /bin/rm against the shipped build, on the cases of
+"""Corpus of rm (host/recon/corpusrun.py): /bin/rm, on the cases of
 compare/rm/tests.txt (host/recon/casefile.py): every option of the man page and what the source has besides (rm -i
 alone, the count of errors as exit status, the status of rmdir added to it). rm -r runs /bin/rmdir of the tree (the
 original on both sides). Without a terminal rm sets -f itself; the cases with machine: console and user: ask
@@ -14,7 +14,6 @@ import casefile  # noqa: E402
 NAME = 'rm'
 ORIG = 'bin/rm'
 PROG = 'rm'
-CANDIDATES = {'wega': 'src/common/cmd/rm'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

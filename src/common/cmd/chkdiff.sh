@@ -71,13 +71,22 @@ else
 endif
 
 #
-# set up the diff command
+# compare; a version that is not there ends it
 #
-if ($vers) then
-	set diff=/tmp/chkdiff.$$
+set diff=/tmp/chkdiff.$$
+set diff1=/tmp/chkdif1.$$
+chkout -p $ver1 $dir$file > $diff1
+set stat=$status
+set new=$dir$file
+if ($stat == 0 && $vers) then
 	chkout -p $ver2 $dir$file > $diff
-	chkout -p $ver1 $dir$file | diff $hop - $diff
-	rm -f $diff
-else
-	chkout -p $ver1 $dir$file | diff $hop - $file
+	set stat=$status
+	set new=$diff
 endif
+if ($stat == 0) then
+	diff $hop $diff1 $new
+	set stat=$status
+	if ($stat == 1) set stat=0
+endif
+rm -f $diff $diff1
+exit $stat

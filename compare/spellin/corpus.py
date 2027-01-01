@@ -1,5 +1,5 @@
-"""Corpus of spellin (host/recon/corpusrun.py): the original /usr/bin/spellin against the build (src/common/cmd/spell/spellin), on the cases of
-compare/spellin/tests.txt (host/recon/casefile.py): the man page (spellin.1) and every message, option and path of the source (System III spellin.c, ccv0)."""
+"""Corpus of spellin (host/recon/corpusrun.py): /usr/bin/spellin (src/common/cmd/spell/spellin), on the cases of
+compare/spellin/tests.txt (host/recon/casefile.py): the man page (spellin.1) and every message, option and path of the source (System III spellin.c)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'spellin'
 ORIG = 'usr/bin/spellin'
 PROG = 'spellin'
-CANDIDATES = {'wega': 'src/common/cmd/spell/spellin'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

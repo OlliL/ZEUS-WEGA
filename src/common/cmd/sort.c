@@ -311,8 +311,11 @@ sort()
 					*cp++ = c;
 					c = getc(is);
 					continue;
-				} else if(is)
+				} else if(is) {
+					if(ferror(is))
+						cantread(f);
 					fclose(is);
+				}
 				if(i < eargc) {
 					if((f = setfil(i++)) == 0)
 						is = stdin;
@@ -342,7 +345,7 @@ sort()
 				putc(*cp, os);
 				while(*cp++ != '\n');
 		}
-		fclose(os);
+		closeos();
 	} while(done == 0);
 }
 
@@ -443,7 +446,7 @@ merge(a,b)
 		if(i >= eargc)
 			unlink(setfil(i));
 	}
-	fclose(os);
+	closeos();
 }
 
 rline(mp)
@@ -459,8 +462,11 @@ struct merg *mp;
 	ce = cp+L;
 	do {
 		c = getc(bp);
-		if(c == EOF)
+		if(c == EOF) {
+			if(ferror(bp))
+				cantread((char *)NULL);
 			return(1);
+		}
 		if(cp>=ce)
 			cp--;
 		*cp++ = c;
@@ -533,6 +539,24 @@ safeoutfil()
 		   obuf.st_ino==ibuf.st_ino)
 			unsafeout++;
 	}
+}
+
+/* the end of an output file: all of it must be written */
+closeos()
+{
+	if(fflush(os) == EOF || ferror(os) || fclose(os) == EOF) {
+		diag("write error","");
+		term();
+	}
+}
+
+/* a part of a file only: no result */
+cantread(f)
+char *f;
+{
+
+	diag("read error ",f?f:"");
+	term();
 }
 
 cant(f)

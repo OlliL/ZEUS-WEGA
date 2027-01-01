@@ -103,3 +103,30 @@ can't open file nofile
 step: bcmp a nofile
 -- expect
 can't open file nofile
+
+== man-part-of-file2
+# man: a file that is a real part of the other is reported (issue #313)
+ab
+-- b
+ab
+c
+-- expect
+file 1 EOF
+
+== man-part-of-file1
+# man: the same, the second file is the part
+ab
+c
+-- b
+ab
+-- expect
+file 2 EOF
+
+== src-stdin
+# src: one argument: the standard input against that file (issue #313)
+ab
+-- case
+step: bcmp a
+stdin: a
+expect: exit 0
+expect: output is ''

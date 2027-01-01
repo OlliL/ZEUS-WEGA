@@ -1,0 +1,67 @@
+== as-desired (wega)
+step 0 sh: exit=0
+ 0000000   p   l   a   i   n     033   [   4   m 200   u   n   d   e   r
+ 0000020 033   [   0   m 200       t   e   x   t     033   [   1   m 200
+ 0000040   b   o   l 033   [   0   m 200   d       e   n   d  \n
+ 0000056
+file 644 t.in as given
+== bad-option (wega)
+step 0 sh: exit=0
+ bad option x
+  status 1
+== default (wega)
+step 0 sh: exit=0
+ 0000000   p   l   a   i   n     033   -   1 200   u   n   d   e   r 033
+ 0000020   -   0 200       t   e   x   t     033   G 200   b   o   l 033
+ 0000040   H 200   d       e   n   d  \n
+ 0000050
+file 644 t.in as given
+== k6311 (wega)
+step 0 sh: exit=0
+ 0000000   p   l   a   i   n     033   [   4   m 200   u   n   d   e   r
+ 0000020 033   [   0   m 200       t   e   x   t     033   [   1   m 200
+ 0000040 033   [   3       K 200   b   o   l 033   [   0   m 200 033   [
+ 0000060   0       K 200   d       e   n   d  \n
+ 0000072
+file 644 t.in as given
+== last-bold (wega)
+host 0: exit=0
+step 1 sh: exit=0
+~x \x1bG\x80a\x1bH\x80
+\ no newline
+step 2 sh: exit=0
+~y\xffz \x1b-1\x80u\x1b-0\x80
+\ no newline
+step 3 sh: exit=0
+~\x1bG\x80b\x1bH\x80
+file 644 a
+~x a\x08a\x08a\x08a\x08a
+\ no newline
+file 644 b
+ 000000  79ff 7a20 5f08 75                        y.z _.u
+file 644 c
+~b\x08b\x08b\x08b\x08b
+== option-zero (wega)
+step 0 sh: exit=0
+  status 0
+== plain (wega)
+step 0 sh: exit=0
+ 0000000   f   i   r   s   t       l   i   n   e  \n   s   e   c   o   n
+ 0000020   d       l   i   n   e  \n  \0
+ 0000027
+file 644 t.in as given
+== switch-modes (wega)
+step 0 sh: exit=0
+ 0000000 033   -   1 200   u   n 033   -   0 200 033   G 200   b   o 033
+ 0000020   H 200 033   -   1 200   x 033   -   0 200  \n   t   w   o    
+ 0000040   l   i   n   e   s  \n
+ 0000046
+file 644 t.in as given
+== usage (wega)
+step 0 sh: exit=0
+ Usage: dfilter[ -n]
+        with 'n' = 0, 1 or 2
+        n = 0  : K6313/14 (default)
+        n = 1  : K6311/12
+        n = 2  : as desired
+  status 1

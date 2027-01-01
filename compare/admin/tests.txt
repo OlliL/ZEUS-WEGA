@@ -1893,7 +1893,6 @@ done
 exit 0
 -- case
 # admin -h runs val: with its queue mended (-DSHIPPED, issue #451) it sees that the last \001E of s.d is missing
-fixed: output '== s.d\n== s.e\n' '== s.d\nERROR [s.d]: corrupted file (co6)\nERROR [s.d]: corrupted file (co6)\n== s.e\n'
 machine: pids
 step: sh s
 
@@ -1993,3 +1992,31 @@ echo "= $?"
 exit 0
 -- case
 step: sh s
+
+== year-2026
+# src date_ba, date_ab: the years from 2000 on in two digits (issue #765): the file is read again by get, delta and prs
+-- a
+one
+%E% %G% %D%
+-- case
+machine: time 1798329600
+step: admin -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+step: sh -c 'echo two >>a; /usr/bin/delta -yx s.a'
+host: rm -f a
+step: /usr/bin/get -p s.a
+step: /usr/bin/get -p -c37 s.a
+step: /usr/bin/get -p -c991231 s.a
+step: /usr/bin/prs -d':Dt: :Dy: :D:' s.a
+expect: output contains '26/12/26'
+
+== many-names
+# src: the names of -a do not go into the array of -e (issue #622): five names, three files
+-- a
+one
+-- case
+step: admin -n s.d s.e s.f
+step: admin -ajoe -aeve -aann -abob -atom s.d s.e s.f
+step: admin -ajoe -eeve s.d s.e s.f
+step: cat s.d s.f

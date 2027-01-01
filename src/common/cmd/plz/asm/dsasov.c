@@ -1,7 +1,6 @@
 /*
  * dsasov.c: /bin/as 0x0052..0x01de, the overlay loader of as: reads the data of pass 2 (/lib/as2d, /lib/asz2d)
- * into the data space from base on and execs the code (/lib/as2, /lib/asz2). Written from the binary; ccv0z without
- * -O (the moves of a register to itself at the start of overlay, `ld r7,r7`, `ld r6,r6`: OLD_D2Z).
+ * into the data space from base on and execs the code (/lib/as2, /lib/asz2). Written from the binary.
  */
 char *ovfiles[] = { "/lib/as2", "/lib/asz2", "/lib/as2d", "/lib/asz2d" };
 char *datafile;
@@ -34,12 +33,8 @@ sasov(base, zflag)
 		msg = "I-space overlay error";
 		break;
 	}
-#ifdef SHIPPED
 	/* errors 1 to 5 are those of the data file: the original names the code file for every error */
 	printf("Overlay file: %s\n%s\n", err < 6 ? datafile : codefile, msg);
-#else
-	printf("Overlay file: %s\n%s\n", codefile, msg);
-#endif
 	if (err < 4)
 		return (err);
 	exit(99);

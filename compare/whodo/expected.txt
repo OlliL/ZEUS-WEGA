@@ -1,0 +1,64 @@
+== list
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/whodo: exit=0
+ Thu Jan  5 05:40:00 EST 1989
+ 
+  3    bob       05:40
+    3   131      0:00 [ vi ]
+ 
+  4    amy       05:40
+ 
+ co    me        05:40
+   co   117      0:00 [ ps ]
+   co 24051      0:00 ps -af
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6d65 0000 0000 0000  console.me......
+ 000010  23c3 4600 7474 7933 0000 0000 626f 6200  #.F.tty3....bob.
+ 000020  0000 0000 23c3 4600 7474 7934 0000 0000  ....#.F.tty4....
+ 000030  616d 7900 0000 0000 23c3 4600            amy.....#.F.
+== no-process
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/whodo: exit=0
+ Thu Jan  5 05:40:00 EST 1989
+ 
+  3    bob       05:40
+   co 24051      0:00 ps -af
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7933 0000 0000 626f 6200 0000 0000  tty3....bob.....
+ 000010  23c3 4600                                #.F.
+== no-terminal
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/whodo: exit=0
+ Thu Jan  5 05:40:00 EST 1989
+ 
+  3    bob       05:40
+   co 24051      0:00 ps -af
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7933 0000 0000 626f 6200 0000 0000  tty3....bob.....
+ 000010  23c3 4600                                #.F.
+== no-utmp
+host 0: exit=0
+step 1 /bin/whodo: exit=0
+ Thu Jan  5 05:40:00 EST 1989
+ ?
+   co   117      0:00 [ ps ]
+   co 24051      0:00 ps -af
+== not-logged-in
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/whodo: exit=0
+ Thu Jan  5 05:40:00 EST 1989
+ 
+  3    bob       05:40
+    5   140      0:00 [ sh ]
+   co 24051      0:00 ps -af
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7933 0000 0000 626f 6200 0000 0000  tty3....bob.....
+ 000010  23c3 4600                                #.F.

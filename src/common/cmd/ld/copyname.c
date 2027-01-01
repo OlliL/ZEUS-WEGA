@@ -1,6 +1,7 @@
 
 static char sccsid[] = "@[$]copyname.c\t1.3  05/26/84 22:23:00 - Zilog Inc";
-int spare05d6 = 0;	/* unused word after the stamp in the data of the original (0x05d6); guess: a variable of copyname.c */
+
+#include "ld.h"
 
 /* unpack_run: copy a symbol name in the table form (8 bytes, or a long name with its continuation entries) to dst,
    zero padded; the number of continuation entries (sld unpack_run, Plexus cp8c; 0x22e8..0x2360 of /bin/ld) */
@@ -46,9 +47,12 @@ char *to;
 	cnt = 0;
 	while (*f++)
 		cnt++;
+	if (f - from > NAMEMAX + 1)
+		error(2, "name too long: %.40s...", from);
 	if (cnt <= 8)
 		unpack_run(q, t);
 	else {
+		cnt++;				/* the length counts its own byte */
 		*t++ = cnt | 0x80;
 		f--;
 		while (q < f)

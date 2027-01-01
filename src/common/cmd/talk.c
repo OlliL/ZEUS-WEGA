@@ -37,18 +37,18 @@ char *argv[];
 	int c1, c2;
 	char c;
 
-	printf("Please wait .... ");
 	gtty(0, &ttybuf);
 	if(argc < 2) {
-		printf("usage: write user [ttyname]\n");
+		printf("usage: talk user [ttyname]\n");
 		exit(1);
 	}
+	printf("Please wait .... ");
 	him = argv[1];
 	if(argc > 2)
 		histtya = argv[2];
-	if ((uf = fopen("/etc/utmp", "r")) == NULL) {
-		printf("cannot open /etc/utmp\n");
-		goto cont;
+	if (histtya) {
+		strcpy(histty, "/dev/");
+		strcat(histty, histtya);
 	}
 	mytty = ttyname(2);
 	if (mytty == NULL) {
@@ -56,9 +56,9 @@ char *argv[];
 		exit(1);
 	}
 	mytty = index(mytty+1, '/') + 1;
-	if (histtya) {
-		strcpy(histty, "/dev/");
-		strcat(histty, histtya);
+	if ((uf = fopen("/etc/utmp", "r")) == NULL) {
+		printf("cannot open /etc/utmp\n");
+		goto cont;
 	}
 	while (fread((char *)&ubuf, sizeof(ubuf), 1, uf) == 1) {
 		if (strcmp(ubuf.ut_line, mytty)==0) {
@@ -99,7 +99,7 @@ cont:
 		printf("%s logged more than once\nwriting to %s\n", him, histty+5);
 	}
 	if(histty[0] == 0) {
-		printf(him);
+		printf("%s", him);
 		if(logcnt)
 			printf(" not on that tty\n"); else
 			printf(" not logged in\n");
@@ -161,29 +161,6 @@ eof()
 	fprintf(tf, "EOF\n");
 	stty(0, &ttybuf);
 	exit(0);
-}
-
-ex(bp)
-char *bp;
-{
-	register i;
-
-	sigs(SIG_IGN);
-	i = fork();
-	if(i < 0) {
-		printf("Try again\n");
-		goto out;
-	}
-	if(i == 0) {
-		sigs((int (*)())0);
-		execl("/bin/sh", "sh", "-c", bp+1, 0);
-		exit(0);
-	}
-	while(wait((int *)NULL) != i)
-		;
-	printf("!\n");
-out:
-	sigs(eof);
 }
 
 sigs(sig)

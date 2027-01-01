@@ -1,0 +1,203 @@
+== add
+step 0 expr: exit=0
+ 3
+== and
+step 0 expr: exit=0
+ a
+== and-zero
+step 0 expr: exit=1
+ 0
+== div
+step 0 expr: exit=0
+ 3
+== eq-double
+step 0 expr: exit=0
+ 1
+== eq-numeric
+step 0 expr: exit=0
+ 1
+== ge
+step 0 expr: exit=1
+ 0
+== gt
+step 0 expr: exit=0
+ 1
+== index
+step 0 expr: exit=0
+ 3
+== index-none
+step 0 expr: exit=1
+ 0
+== le
+step 0 expr: exit=1
+ 0
+== le-equal
+step 0 expr: exit=0
+ 1
+== length
+step 0 expr: exit=0
+ 5
+== lt-numeric
+step 0 expr: exit=1
+ 0
+== lt-string
+step 0 expr: exit=0
+ 1
+== match-count
+step 0 expr: exit=0
+ 5
+== match-group
+step 0 expr: exit=0
+ bcde
+== match-group-none
+step 0 expr: exit=1
+ 
+== match-keyword
+step 0 expr: exit=0
+ 2
+== match-none
+step 0 expr: exit=1
+ 0
+== match-range
+step 0 expr: exit=0
+ 2
+== mult
+step 0 expr: exit=0
+ 42
+== ne
+step 0 expr: exit=0
+ 1
+== negative-operand
+step 0 expr: exit=0
+ 1
+step 1 expr: exit=0
+ 1
+step 2 expr: exit=0
+ 1
+step 3 expr: exit=2
+ -- stderr
+ syntax error
+step 4 expr: exit=2
+ -- stderr
+ division by zero
+== non-numeric
+step 0 expr: exit=2
+ -- stderr
+ non-numeric argument
+== open-group
+step 0 expr: exit=2
+ -- stderr
+ RE error
+== or
+step 0 expr: exit=0
+ x
+== or-empty
+step 0 expr: exit=0
+ y
+== or-zero
+step 0 expr: exit=0
+ y
+== parens
+step 0 expr: exit=0
+ 9
+== precedence
+step 0 expr: exit=0
+ 7
+== re-error
+step 0 expr: exit=2
+ -- stderr
+ RE error
+== re-error-range
+step 0 expr: exit=2
+ -- stderr
+ RE error
+== re-forms
+step 0 expr: exit=0
+ ab
+step 1 expr: exit=0
+ a
+step 2 expr: exit=0
+ ab
+step 3 expr: exit=0
+ 3
+step 4 expr: exit=0
+ 3
+step 5 expr: exit=0
+ 2
+step 6 expr: exit=0
+ 2
+step 7 expr: exit=0
+ 4
+step 8 expr: exit=0
+ 3
+step 9 expr: exit=0
+ 4
+step 10 expr: exit=0
+ 3
+step 11 expr: exit=0
+ abab
+step 12 expr: exit=0
+ 3
+step 13 expr: exit=1
+ 0
+step 14 expr: exit=0
+ 3
+step 15 expr: exit=0
+ 3
+step 16 expr: exit=0
+ 3
+step 17 expr: exit=2
+ -- stderr
+ RE error
+step 18 expr: exit=2
+ -- stderr
+ RE error
+step 19 expr: exit=2
+ -- stderr
+ RE error
+step 20 expr: exit=1
+ 0
+step 21 expr: exit=0
+ 1
+step 22 expr: exit=2
+ -- stderr
+ RE error
+step 23 expr: exit=1
+ 
+== rel-negative-left
+step 0 expr: exit=0
+ 1
+== rel-negative-right
+step 0 expr: exit=0
+ 1
+== rem
+step 0 expr: exit=0
+ 1
+== single
+step 0 expr: exit=0
+ abc
+== sub-negative
+step 0 expr: exit=0
+ -3
+== substr
+step 0 expr: exit=0
+ bcd
+== syntax-missing
+step 0 expr: exit=2
+ -- stderr
+ syntax error
+== syntax-none
+step 0 expr: exit=2
+ -- stderr
+ syntax error
+== syntax-two
+step 0 expr: exit=2
+ -- stderr
+ syntax error
+== too-many-groups
+step 0 expr: exit=2
+ -- stderr
+ Too many '\('s
+== zero
+step 0 expr: exit=1
+ 0

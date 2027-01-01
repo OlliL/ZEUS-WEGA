@@ -1,4 +1,4 @@
-"""Corpus of apropos (host/recon/corpusrun.py): the original /usr/bin/apropos against the build (src/common/cmd/apropos.c: 3BSD apropos.c with the WEGA sccsid, ccv0, oldv7, libc-v11), on the cases of
+"""Corpus of apropos (host/recon/corpusrun.py): /usr/bin/apropos (src/common/cmd/apropos.c: 3BSD apropos.c with the WEGA sccsid), on the cases of
 compare/apropos/tests.txt (host/recon/casefile.py): the man page (apropos.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'apropos'
 ORIG = 'usr/bin/apropos'
 PROG = 'apropos'
-CANDIDATES = {'wega': 'src/common/cmd/apropos'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

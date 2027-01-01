@@ -246,7 +246,7 @@ host: rm h*
 -- y
 y
 -- case
-host: i=0; while [ $i -lt 200 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 1 A.DAT=big
+host: i=0; while [ $i -lt 200 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 1:512:20 A.DAT=big
 step: doscp /dev/rfd1:a.dat x
 host: tr -d "\r" < x | cmp - big
 step: doscp big /dev/rfd1:b.dat
@@ -261,7 +261,7 @@ host: cksum y2
 -- y
 y
 -- case
-host: i=0; while [ $i -lt 200 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 4 A.DAT=big
+host: i=0; while [ $i -lt 200 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 4:512:20 A.DAT=big
 step: doscp /dev/rfd1:a.dat x
 host: tr -d "\r" < x | cmp - big
 step: doscp big /dev/rfd1:b.dat
@@ -335,3 +335,118 @@ step: doscp -r big2 /dev/rfd1:big2
 step: /usr/bin/dosls /dev/rfd1:
 step: doscp -r /dev/rfd1:big back
 host: cmp big back; rm -f big big2 back; stat -c %s d1
+
+== keeps-target
+# a source that is not there (or is a directory) leaves the file it was to replace as it is, on both sides
+-- y
+y
+-- old
+old
+-- case
+step: /usr/bin/dosmkdir /dev/rfd1:d
+step: doscp old /dev/rfd1:f
+step: doscp /dev/rfd1:nofile old
+step: doscp /dev/rfd1:d old
+step: doscp /dev/rfd2:f old
+step: doscp nofile /dev/rfd1:f
+step: doscp . /dev/rfd1:f
+step: /usr/bin/doscat /dev/rfd1:f old
+expect: output is 'old\nold\n'
+
+== no-room-keeps-target
+# a file that does not fit leaves the old version on the disk; one that fits into the clusters of the old one replaces it
+-- y
+y
+-- old
+old
+-- new
+new
+-- case
+host: python3 -c "open('big','w').write('x' * 3000)"
+step: doscp old /dev/rfd1:f
+host: python3 $WEGA_HOST/tools/dcpimg.py fillfat d1
+step: doscp big /dev/rfd1:f
+step: /usr/bin/doscat /dev/rfd1:f
+step: doscp new /dev/rfd1:f
+step: /usr/bin/doscat /dev/rfd1:f
+expect: output is 'new\n'
+
+== exact-cluster
+# a file of just one cluster needs one, an empty one none
+-- y
+y
+-- empty
+-- case
+host: python3 -c "open('k','w').write('x' * 1024)"; touch -d '1989-03-05 08:07:06 UTC' k; python3 $WEGA_HOST/tools/dcpimg.py free d1
+step: doscp -r k /dev/rfd1:k
+step: doscp empty /dev/rfd1:e
+host: python3 $WEGA_HOST/tools/dcpimg.py free d1; python3 $WEGA_HOST/tools/dcpimg.py entries d1
+step: doscp /dev/rfd1:k k2
+step: doscp /dev/rfd1:e e2
+host: cmp k k2 && wc -c e2 && echo free $(python3 $WEGA_HOST/tools/dcpimg.py free d1)
+expect: output contains '0 e2'
+
+== upper-directory
+# the name of the WEGA directory keeps its upper case, only the name of the file becomes lower case
+-- y
+y
+-- a
+file a
+-- case
+host: mkdir UP
+step: doscp a /dev/rfd1:
+step: doscp /dev/rfd1:a UP
+host: cat UP/a
+expect: file UP/a contains 'file a'
+
+== slashes
+# more than one / in a DCP path, and one at its end; a file is no directory
+-- y
+y
+-- a
+file a
+-- case
+step: /usr/bin/dosmkdir /dev/rfd1:d
+step: doscp a /dev/rfd1:d/
+step: doscp a /dev/rfd1://d//b
+step: doscp a /dev/rfd1:d/a/c
+step: /usr/bin/dosls /dev/rfd1:d//
+step: /usr/bin/doscat /dev/rfd1:/d//a /dev/rfd1:d/a/c
+expect: output contains 'file a'
+
+== long-path
+# a DCP path or a name that is too long is refused
+-- y
+y
+-- a
+file a
+-- case
+step: sh -c "doscp a /dev/rfd1:`echo 1234567890123456789012345678901234567890 | sed 's/.*/&&&/'`"
+host: cp a 12345678901234
+step: doscp a 12345678901234 /dev/rfd1:/1234567890/1234567890/1234567890/1234567890/1234567890/1234567890/1234567890/12345678
+expect: output contains 'zu lang'
+
+== date-2026
+# the year of a DCP date counts from 1980
+-- y
+y
+-- a
+file a
+-- case
+host: touch -d '2026-12-29 21:34:56 UTC' a
+step: doscp a /dev/rfd1:
+step: /usr/bin/dosdir /dev/rfd1:
+expect: output contains '12-29-26'
+
+== missing-source-keeps
+# a WEGA file that is not there does not remove the file of its name from the disk
+-- y
+y
+-- f
+file f
+-- case
+step: doscp f /dev/rfd1:
+host: mv f g
+step: doscp f /dev/rfd1:
+step: /usr/bin/doscat /dev/rfd1:f
+expect: output is 'file f\n'

@@ -1,0 +1,17 @@
+p_err_more_11.p plzsys @
+p_err_more_11.p plzsys -l @
+p_err_more_11.p plzsys -e -l -v -s @
+p_err_more_11.p plzsys -x @
+p_err_more_11.p plzsys -nd -nc -l @
+p_err_more_11.p plzsys -o /dev/null @
+p_err_more_11.p plzsys -o /nodir/x @
+p_err_more_11.p plzsys -t @
+p_err_more_11.p plzsys -t u9 @
+p_err_more_11.p plzsys -q @
+p_err_more_11.p plzsys @ @
+p_err_more_11.p plzsys 
+p_err_more_11.p plzsys nofile
+p_err_more_11.p plzsys -L -E -V @
+p_err_more_11.p plzsys -o
+p_err_more_11.p plzsys -s -l -x -t u80 @
+p_err_more_11.p plzsys -s -l -x -t u8000s @

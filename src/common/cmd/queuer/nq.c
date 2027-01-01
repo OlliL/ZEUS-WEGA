@@ -90,6 +90,8 @@ char **argv;
 			seqno(nseq);
 		qlog(60, buf, FATAL);
 	}
+	for (p = (char *)&r; p < (char *)(&r + 1); )	/* it goes into the file as it is */
+		*p++ = 0;
 	strcpy(r.rq_cls, acf->h_class.p->c_name);
 	r.rq_dev[0] = 0;
 	r.rq_b0 = 1;
@@ -185,14 +187,14 @@ char **argv;
 				exit(-1);
 			}
 			if (r.rq_x16) {
-				if (st.st_mode & S_IFDIR) {
+				if ((st.st_mode & S_IFMT) == S_IFDIR) {
 					fprintf(stderr, "%s: cannot enqueue %s: directory\n", prog, r.rq_x32);
 					rmnames(&tmplist);
 					if (nseq)
 						seqno(nseq);
 					exit(-1);
 				}
-				if (st.st_mode & S_IFCHR || st.st_mode & S_IFCHR) {
+				if ((st.st_mode & S_IFMT) == S_IFCHR || (st.st_mode & S_IFMT) == S_IFBLK) {
 					fprintf(stderr, "%s: cannot enqueue %s: special file\n", prog, r.rq_x32);
 					rmnames(&tmplist);
 					if (nseq)
@@ -216,12 +218,12 @@ char **argv;
 					exit(-1);
 				}
 				if (r.rq_b4) {
-					for (p = &r.rq_x32[sizeof r.rq_x32 - 1]; *p; p--)
+					for (p = &r.rq_x32[strlen(r.rq_x32) - 1]; p >= r.rq_x32 && *p != '/'; p--)
 						;
-					while (*p != '/' && p >= r.rq_x32)
-						p--;
 					if (p < r.rq_x32)
 						strcpy(buf, ".");
+					else if (p == r.rq_x32)
+						strcpy(buf, "/");
 					else {
 						c = *p;
 						*p = 0;
@@ -278,7 +280,7 @@ char **argv;
 						sprintf(buf, "%s: chown: cannot correct owner of %s", prog, "/tmp/queuer");
 						break;
 					case 5:
-						sprintf(buf, "%s: cannont determine status of %s", prog, "/tmp/queuer");
+						sprintf(buf, "%s: cannot determine status of %s", prog, "/tmp/queuer");
 						break;
 					case 6:
 					case 7:
@@ -375,7 +377,8 @@ char **argv;
 	} else
 		n++;
 	if (!n)
-		fprintf(stderr, "request accepted anyway\n", prog);
+		fprintf(stderr, "request accepted anyway\n");
+	exit(0);
 }
 
 /*
@@ -404,7 +407,7 @@ struct acfhdr *acf;
 					seqno(nseq);
 				exit(-1);
 			}
-		} else if (arg[1]) {
+		} else if (*arg && arg[1]) {
 			fprintf(stderr, "%s: invalid option -%s\n", prog, arg);
 			rmnames(&tmplist);
 			if (nseq)
@@ -451,6 +454,8 @@ struct acfhdr *acf;
 					rp->rq_x150[0] = 0;
 				} else {
 					used = 2;
+					if (next == 0)
+						novalue(*arg);
 					strncpy(rp->rq_x150, next, sizeof rp->rq_x150 - 1);
 					rp->rq_x150[sizeof rp->rq_x150 - 1] = 0;
 				}
@@ -484,6 +489,8 @@ struct acfhdr *acf;
 					rp->rq_prio = 1;
 				} else {
 					used = 2;
+					if (next == 0)
+						novalue(*arg);
 					if (!abbrev(next, "rush", 1))
 						rp->rq_prio = 0;
 					else if (!abbrev(next, "normal", 1))
@@ -491,7 +498,7 @@ struct acfhdr *acf;
 					else if (!abbrev(next, "deferred", 1))
 						rp->rq_prio = 2;
 					else {
-						fprintf(stderr, "%s: invalid priority: %s\n", prog, next ? next : "none given");
+						fprintf(stderr, "%s: invalid priority: %s\n", prog, next);
 						rmnames(&tmplist);
 						if (nseq)
 							seqno(nseq);
@@ -558,8 +565,10 @@ struct acfhdr *acf;
 					rp->rq_x14a = 1;
 				} else {
 					used = 2;
+					if (next == 0)
+						novalue(*arg);
 					if (sscanf(next, "%d", &rp->rq_x14a) != 1) {
-						fprintf(stderr, "%s: invalid number of copies: %s\n", prog, next ? next : "none given");
+						fprintf(stderr, "%s: invalid number of copies: %s\n", prog, next);
 						rmnames(&tmplist);
 						if (nseq)
 							seqno(nseq);
@@ -574,6 +583,8 @@ struct acfhdr *acf;
 					rp->rq_x191[0] = 0;
 				} else {
 					used = 2;
+					if (next == 0)
+						novalue(*arg);
 					strncpy(rp->rq_x191, next, sizeof rp->rq_x191 - 1);
 					rp->rq_x191[sizeof rp->rq_x191 - 1] = 0;
 				}
@@ -603,13 +614,24 @@ struct acfhdr *acf;
 	}
 	strncpy(rp->rq_x32, arg, sizeof rp->rq_x32);
 	if (rp->rq_x32[sizeof rp->rq_x32 - 1]) {
-		fprintf(stderr, "%s: file name to long: %s\n", prog, arg);
+		fprintf(stderr, "%s: file name too long: %s\n", prog, arg);
 		rmnames(&tmplist);
 		if (nseq)
 			seqno(nseq);
 		exit(-1);
 	}
 	return (0);
+}
+
+/* an option that needs a value is the last argument */
+novalue(c)
+char c;
+{
+	fprintf(stderr, "%s: value of option -%c missing\n", prog, c);
+	rmnames(&tmplist);
+	if (nseq)
+		seqno(nseq);
+	exit(-1);
 }
 
 /* the signals: back to the setret of main */
@@ -639,12 +661,14 @@ int *fdp;
 				errno = 1;
 				return (-1);
 			}
-			if (status >>= 4) {
+			if (status) {
 				errno = 1;
 				return (-1);
 			}
-		} else
+		} else {
 			execl("/bin/mkdir", "mkdir", "/tmp/queuer", 0);
+			_exit(1);
+		}
 		if (chmod("/tmp/queuer", 0750)) {
 			errno = 3;
 			return (-1);
@@ -757,7 +781,7 @@ struct request *rp;
 			sprintf(ebuf, "%s: chown: cannot correct owner of %s", prog, "/tmp/queuer");
 			break;
 		case 5:
-			sprintf(ebuf, "%s: cannont determine status of %s", prog, "/tmp/queuer");
+			sprintf(ebuf, "%s: cannot determine status of %s", prog, "/tmp/queuer");
 			break;
 		case 6:
 		case 7:

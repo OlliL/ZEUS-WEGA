@@ -22,9 +22,11 @@ char *argv[];
 
 	setbuf(stdin, NULL);
 	
-	if (gets(buf) == NULL)
+	if (gets(buf) == NULL) {
 		if (argc == 1)
 			exit(1);
+		buf[0] = '\0';
+	}
 	if (argc > 1 && buf[0] == '\0')
 		strcpy(buf, argv[1]);
 	printf("%s\n", buf);

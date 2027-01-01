@@ -1,0 +1,74 @@
+== man-equal (wega)
+step 0 bcmp: exit=0
+file 644 a as given
+file 644 b as given
+== man-offset-hex (wega)
+step 0 bcmp: exit=0
+     14 :  4b 'K'	6b 'k'
+     16 :  4d 'M'	6d 'm'
+ file 1 and 2 EOF
+file 644 a as given
+file 644 b as given
+== man-one-difference (wega)
+step 0 bcmp: exit=0
+      2 :  63 'c'	64 'd'
+ file 1 and 2 EOF
+file 644 a as given
+file 644 b as given
+== man-part-of-file1 (wega)
+step 0 bcmp: exit=0
+ file 2 EOF
+file 644 a as given
+file 644 b as given
+== man-part-of-file2 (wega)
+step 0 bcmp: exit=0
+ file 1 EOF
+file 644 a as given
+file 644 b as given
+== man-subset (wega)
+step 0 bcmp: exit=0
+ file 1 EOF
+file 644 a as given
+file 644 b as given
+== man-two-differences (wega)
+step 0 bcmp: exit=0
+      0 :  61 'a'	78 'x'
+      5 :  66 'f'	59 'Y'
+ file 1 and 2 EOF
+file 644 a as given
+file 644 b as given
+== src-file1-shorter (wega)
+step 0 bcmp: exit=0
+      0 :  78 'x'	61 'a'
+ file 1 EOF
+file 644 a as given
+file 644 b as given
+== src-file2-shorter (wega)
+step 0 bcmp: exit=0
+      0 :  61 'a'	78 'x'
+ file 2 EOF
+file 644 a as given
+file 644 b as given
+== src-high-byte (wega)
+step 0 bcmp: exit=0
+      0 :  80    	41 'A'
+ file 1 and 2 EOF
+file 644 a as given
+file 644 b as given
+== src-no-file1 (wega)
+step 0 bcmp: exit=1
+ can't open file nofile
+file 644 a as given
+== src-no-file2 (wega)
+step 0 bcmp: exit=1
+ can't open file nofile
+file 644 a as given
+== src-stdin (wega)
+step 0 bcmp: exit=0
+file 644 a as given
+== src-unprintable (wega)
+step 0 bcmp: exit=0
+      1 :  01    	02 
+ file 1 and 2 EOF
+file 644 a as given
+file 644 b as given

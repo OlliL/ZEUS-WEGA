@@ -7,24 +7,63 @@
 # include	"curses.ext"
 
 /*
+ *	The arguments are handed on as scanf of the libc does: _doscan takes the first five (segmented: two)
+ * from regs, whether they came in registers or not, the others from the stack.
+ */
+
+/*
  *	This routine implements a scanf on the standard screen.
  */
-scanw(fmt, args)
+#ifndef SEG
+scanw(fmt, a1, a2, a3, a4, a5, args)
+#else
+scanw(fmt, a1, a2, args)
+#endif
 char	*fmt;
-int	args; {
+#ifndef SEG
+int	*a3, *a4, *a5;
+#endif
+int	*a1, *a2, *args; {
 
-	return _sscans(stdscr, fmt, &args);
+	struct { int *r0, *r1, *r2, *r3, *r4; } regs;
+
+	regs.r0 = a1;
+	regs.r1 = a2;
+#ifndef SEG
+	regs.r2 = a3;
+	regs.r3 = a4;
+	regs.r4 = a5;
+#endif
+	return _sscans(stdscr, fmt, &regs, &args);
 }
+
 /*
  *	This routine implements a scanf on the given window.
  */
-wscanw(win, fmt, args)
+#ifndef SEG
+wscanw(win, fmt, a1, a2, a3, a4, a5, args)
+#else
+wscanw(win, fmt, a1, a2, args)
+#endif
 WINDOW	*win;
 char	*fmt;
-int	args; {
+#ifndef SEG
+int	*a3, *a4, *a5;
+#endif
+int	*a1, *a2, *args; {
 
-	return _sscans(win, fmt, &args);
+	struct { int *r0, *r1, *r2, *r3, *r4; } regs;
+
+	regs.r0 = a1;
+	regs.r1 = a2;
+#ifndef SEG
+	regs.r2 = a3;
+	regs.r3 = a4;
+	regs.r4 = a5;
+#endif
+	return _sscans(win, fmt, &regs, &args);
 }
+
 /*
  *	This routine actually executes the scanf from the window.
  *
@@ -34,10 +73,10 @@ int	args; {
  * will have to modify this routine to use the interface that your
  * "sscanf" uses.
  */
-_sscans(win, fmt, args)
+_sscans(win, fmt, regs, args)
 WINDOW	*win;
 char	*fmt;
-int	*args; {
+int	**regs, **args; {
 
 	char	buf[100];
 	FILE	junk;
@@ -47,5 +86,5 @@ int	*args; {
 	if (wgetstr(win, buf) == ERR)
 		return ERR;
 	junk._cnt = strlen(buf);
-	return _doscan(&junk, fmt, args);
+	return _doscan(&junk, fmt, regs, args);
 }

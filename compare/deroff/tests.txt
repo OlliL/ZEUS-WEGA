@@ -1072,9 +1072,22 @@ step: deroff -ms c
 expect: exit 0
 
 == line-length
-# src: line[512] without a bound: 511 characters are the longest line that fits (a longer one overwrites what follows line: not compared)
+# src: a line has any length (issue #477)
 -- case
-host: i=0; while [ $i -lt 51 ]; do printf 'abcdefghi '; i=`expr $i + 1`; done > t; echo x >> t; echo next >> t
+host: i=0; while [ $i -lt 300 ]; do printf 'abcdefghi '; i=`expr $i + 1`; done > t; echo x >> t; echo next >> t
 step: deroff t
 expect: output contains 'next'
 expect: exit 0
+
+== size-first
+# src: \\s at the begin and at the end of a line, two of them: nothing in front of the line is overwritten (issue #478)
+-- t
+\s\s1T first
+\s1\s0\s2\s0
+word\s
+next\s+1\s-1
+-- u
+second file
+-- case
+step: deroff t u
+expect: output contains 'second file'

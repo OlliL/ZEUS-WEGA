@@ -6,6 +6,7 @@ gettbl()
 extern char *chspace();
 extern char *maknew();
 int icol, ch;
+static struct colstr norow[MAXCOL+2];	/* a line that is no row of the table */
 cstore=cspace= chspace();
 textflg=0;
 for (nlin=nslin=0; gets1(cstore); nlin++)
@@ -30,6 +31,7 @@ for (nlin=nslin=0; gets1(cstore); nlin++)
 	if (cstore[0] == '.' && !isdigit(cstore[1]))
 		{
 		instead[nlin] = cstore;
+		table[nlin] = norow;
 		while (*cstore++);
 		continue;
 		}
@@ -38,7 +40,12 @@ for (nlin=nslin=0; gets1(cstore); nlin++)
 		{
 		if (ch = oneh(nlin))
 			fullbot[nlin]= ch;
-		nlin++;
+		table[nlin] = (struct colstr *) alocv((ncol+2)*sizeof(table[0][0]));
+		if (++nlin >= MAXLIN)
+			{
+			leftover=(int)cstore;
+			break;
+			}
 		nslin++;
 		fullbot[nlin] = 0;
 		instead[nlin] = (char *) 0;

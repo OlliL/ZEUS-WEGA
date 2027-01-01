@@ -1,5 +1,5 @@
-"""Corpus of split (host/recon/corpusrun.py): the original /usr/bin/split against the build (src/common/cmd/split), on the cases of
-compare/split/tests.txt (host/recon/casefile.py): the man page (split.1) and every message, option and path of the source (WEGA's split written from the binary on System III split.c, ccv0)."""
+"""Corpus of split (host/recon/corpusrun.py): /usr/bin/split (src/common/cmd/split), on the cases of
+compare/split/tests.txt (host/recon/casefile.py): the man page (split.1) and every message, option and path of the source (WEGA's split written from the binary on System III split.c)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'split'
 ORIG = 'usr/bin/split'
 PROG = 'split'
-CANDIDATES = {'wega': 'src/common/cmd/split'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

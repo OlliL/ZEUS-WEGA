@@ -1,4 +1,4 @@
-"""Corpus of model of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/model against the shipped build of src/zeus/cmd/model.c, on the cases of
+"""Corpus of model of ZEUS 3.21 (host/recon/corpusrun.py): /etc/model (src/zeus/cmd/model.c), on the cases of
 compare/model/tests.txt (host/recon/casefile.py). The switch of the CPU board and the drive come from "machine: board"."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'model'
 ORIG = 'etc/model'
 PROG = 'model'
-CANDIDATES = {'wega': 'src/zeus/cmd/model'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 

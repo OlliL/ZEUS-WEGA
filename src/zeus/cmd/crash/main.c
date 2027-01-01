@@ -27,7 +27,6 @@ main(argc, argv)
 	char	*token();
 	int	sigint();
 	struct  tsw	*tp;
-	char	*cp;
 	char  *c, *arg;
 	int	cnt, units, r, prdef = HEX;
 	long	addr;
@@ -185,36 +184,30 @@ main(argc, argv)
 
 		case TNS:
 			while((arg = token()) != NULL) {
-				sscanf(arg, "%lx", &addr);
+				if(sscanf(arg, "%lx", &addr) != 1) {
+					error("address expected");
+					continue;
+				}
 				sp = search(addr, 042, 042);
 				if(sp == 0)
 					printf("\tno match\n");
 				else {
-/* a name of 8 letters has no end, the byte behind it is printed (issue #673) */
-					cp = sp->sn_name;
-					if(*cp & ~0177)
-						cp++;
-					if(*cp == '_')
-						cp++;
-					printf("\t%.8s\n", cp);
+					printf("\t%s\n", symname(sp));
 				}
 			}
 			continue;
 
 		case DS:
 			while((arg = token()) != NULL) {
-				sscanf(arg, "%lx", &addr);
+				if(sscanf(arg, "%lx", &addr) != 1) {
+					error("address expected");
+					continue;
+				}
 				sp = search(addr, 043, 044);
 				if(sp == 0)
 					printf("\tno match\n");
 				else {
-/* a name of 8 letters has no end, the byte behind it is printed (issue #673) */
-					cp = sp->sn_name;
-					if(*cp & ~0177)
-						cp++;
-					if(*cp == '_')
-						cp++;
-					printf("\t%.8s", cp);
+					printf("\t%s", symname(sp));
 					if(sp)
 						printf(" + %lu.\n", addr - sp->sn_value);
 				}
@@ -293,7 +286,7 @@ main(argc, argv)
 				continue;
 			}
 			if(*arg >= '0' && *arg <= '9')
-				sscanf(arg, "%lx", &addr);
+				sscanf(arg, "%lx", &addr);	/* begins with a digit */
 			else if((sp = nmsrch(arg)) == NULL) {
 				printf("symbol not found\n");
 				while(token() != NULL);
@@ -322,7 +315,11 @@ main(argc, argv)
 				error("physical address expected");
 				continue;
 			}
-			sscanf(arg, "%lx", &addr);
+			if(sscanf(arg, "%lx", &addr) != 1) {
+				error("physical address expected");
+				while(token() != NULL);
+				continue;
+			}
 			if((arg = token()) == NULL) {
 				units = 1;
 				arg = "hex";
@@ -402,9 +399,10 @@ token()
 		default:
 			tok++;
 			cp = p;
-			while(*p!=' ' && *p!='\t' && *p!='\n')
+			while(*p!=' ' && *p!='\t' && *p!='\n' && *p!='\0')
 				p++;
-			*p++ = '\0';
+			if(*p != '\0')
+				*p++ = '\0';
 			return(cp);
 	}
 }

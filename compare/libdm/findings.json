@@ -110,12 +110,12 @@
   "exit.o": {
    "file": "exit.s",
    "status": "exact",
-   "note": "PLZ/ASM; slibdm.a: sexit.s (its module name stands in the symbol table). __outcha: issue #605."
+   "note": "PLZ/ASM; slibdm.a: sexit.s (its module name stands in the symbol table). __outcha: _outchar of the C sources (dm.h, issue #605)."
   },
   "chario.o": {
    "file": "chario.s",
    "status": "exact",
-   "note": "PLZ/ASM; slibdm.a: segio.s (its module name stands in the symbol table). __outcha: issue #605."
+   "note": "PLZ/ASM; slibdm.a: segio.s (its module name stands in the symbol table). __outcha: _outchar of the C sources (dm.h, issue #605)."
   },
   "io.o": {
    "file": "io.s",
@@ -157,7 +157,7 @@
   "_intty": {
    "file": "drivers.c",
    "status": "exact",
-   "note": "slibdm.a increments the segment word of the pointer next (issue #606); each character is stored as a word (issue #607).",
+   "note": "The original of slibdm.a increments the segment word of the pointer next (issue #606), both store each character as a word (issue #607).",
    "symptoms": [
     "S-ODD-FORM",
     "S-QUIRK"
@@ -192,7 +192,7 @@
   "symscan": {
    "file": "symscan.c",
    "status": "exact",
-   "note": "The entry with a name of 136 bytes (guessed from the frame). A long name is compared by its length only (issue #608).",
+   "note": "The entry with a name of 136 bytes (guessed from the frame). The original compares a long name by its length only (issue #608).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-QUIRK"

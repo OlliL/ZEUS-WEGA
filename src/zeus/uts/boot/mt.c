@@ -78,11 +78,11 @@ register cmd;
 {
 	int i;
 	long addr;
-	register unsigned retry;	/* never set (issue #721) */
+	register unsigned retry;
 	register stat;
-	register x3;		/* not used */
 	register err;
 
+	retry = 0;
 again:
 	switch (cmd) {
 	case MTREAD:

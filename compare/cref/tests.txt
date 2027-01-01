@@ -177,3 +177,19 @@ step: cref a.c
 -- case
 host: printf 'int a;\001\nint b;\n' > a.c
 step: cref a.c
+
+== own-ignore
+# src compile: a list of names of one's own, with the value behind a tab or without; more output than a buffer
+-- a.c
+int alpha, beta, gamma;
+main() { alpha = beta + gamma; alpha(beta); gamma = alpha; }
+-- list
+beta
+gamma	1
+-- toolong
+a234567890123456789012345678901234567890123
+-- case
+host: python3 -c "open('b.c','w').write('f()\n{\n'+''.join('\tname%d = other%d + alpha;\n'%(i,i%7) for i in range(60))+'}\n')"
+step: cref -i list a.c b.c
+step: cref -o list a.c b.c
+step: cref -i toolong a.c

@@ -1,41 +1,24 @@
-"""Corpus of gopt (host/recon/corpusrun.py): every C source of src/common/cmd and src/common/lib, made into x.I, x.D, x.S by the original
-cc and by the original scc (`-S -:d`), then `gopt -1 -E x` ... `gopt -5 -E x` (scc: `gopt -Z -N -E x`, as cc and scc call it)
-one after the other on the same files: its output and the files (gopt appends the floating constants to x.D) are compared;
-the original against the shipped build and the host build. The settings of the reconstruction tools stay in progcfg.py."""
-import functools
+"""Corpus of gopt (host/recon/corpusrun.py): the checked in inputs of compare/compiler (passes.py)."""
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
-import corpusc  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+sys.path.insert(0, os.path.join(HERE, '..', 'compiler'))
+import passes  # noqa: E402
 
 NAME = 'gopt'
 ORIG = 'lib/gopt'
 PROG = 'gopt'
-CANDIDATES = {'wega': 'src/common/cmd/cc/gopt/gopt', 'host': 'host/cc/gopt/gopt'}
+CANDIDATES = {'host': 'host/cc/gopt/gopt'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-# the longest corpus (942 inputs, 5 levels each): 6 jobs instead of the 2 that checkall gives (owner 2026-11-22)
-JOBS = 6
-TIMEOUT = 300	# 6 s of processor time in the largest case: 60 were over at a load of 84 on 8 cores
-PASSES = {'cc': ('/bin/cc', ['bin/cc', 'lib/cpp', 'lib/cparse', 'usr/include'], ''),
-          'scc': ('/bin/scc', ['bin/scc', 'lib/cpp', 'lib/scparse', 'usr/include'], '-Z ')}
-
-# gopt follows a null pointer at a block that nothing reaches (KNOWLEDGE.md, the machine gives SIGSEGV): with a segment 0 of zeros it goes on
-SEG0 = 'machine: segment0\n'
+TIMEOUT = 120
+HOST_KNOWN = {x: 'the debug output names the bytes of the tables, whose pointers are longer on the host' for x in ('z1_1_c', 'z1_1_c_seg')}
 
 
 def generate(g):
-    for kind, (cc, files, z) in PASSES.items():
-        prep = functools.partial(corpusc.prepare_ids, cc=cc)
-        text = SEG0 + ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in range(1, 6))
-        for src in g.c_sources():
-            yield g.case(src, prep, text, prep_files=files, name=g.name(src) + '.' + kind)
-        # the cases of compare/cparse/cases
-        seg = 's' if kind == 'scc' else ''
-        prep = functools.partial(corpusc.prepare_passes, seg=seg)
-        for src in corpusc.pass_cases():
-            levels = corpusc.gopt_levels(src)
-            if levels:
-                yield g.case(src, prep, SEG0 + ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in levels),
-                             prep_files=['lib/cpp', 'lib/%scparse' % seg, 'usr/include'], name=g.name(src) + '.' + kind)
+    yield from passes.generate(g, PROG, '')
+    yield from passes.generate(g, 'sgopt', '')
+    # issue #866: a file that cannot be opened: a message with its name, exit status 1
+    yield g.case(None, None, "step: gopt -2 -E nix\nexpect: exit 1\nexpect: output contains 'gopt: cannot open nix.S'\n", name='no-file', sources=[])

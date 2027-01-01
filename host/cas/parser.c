@@ -31,22 +31,20 @@ static void yyerror(const char *s);
 
 
 /*
- * an error in the syntax: the message, then the rest of the line is skipped. The value of the
- * rule is a node of the invalid type (synnode): the original leaves what happens to be on the stack here, and a
- * rule that takes the operand list or an expression goes on with it before the statement
- * is dropped.
+ * an error in the syntax: the message, the rest of the line is skipped, and the value of
+ * the rule is an invalid expression
  */
 #define SYNERR(m) do { \
 		snprintf(errmsg, sizeof errmsg, "%s\n", m); \
 		error(3, errmsg); \
-		while (yychar != 30 && yychar != -1 && yychar != 0) \
+		while (yychar != 30 && yychar > 0) \
 			yychar = yylex(); \
 		yyerrflag = 0; \
 		yyval.np = synnode(); \
 		nfreed = nalloc; \
 	} while (0)
 
-# line 49 "parser.y"
+# line 47 "parser.y"
 typedef union  {
 	int32_t	l;
 	int	i;
@@ -145,7 +143,7 @@ extern short yyerrflag;
 YYSTYPE yylval, yyval;
 # define YYERRCODE 256
 
-# line 1300 "parser.y"
+# line 1280 "parser.y"
 
 
 /* the messages of the parser itself; the others are made by SYNERR() */
@@ -217,7 +215,7 @@ short yyact[]={
  229, 230, 331, 341, 115,  34,  33, 119, 114, 113,
  210, 229, 230, 229, 230,  61,   4, 248, 244, 351,
  118, 264,  93, 273, 302, 280, 268,  94,  95, 159,
- 139, 120, 130, 144, 223, 225, 227,  84, 135, 261,
+ 139, 120, 130, 143, 223, 225, 227,  84, 135, 261,
   35, 172, 173, 174, 175, 176, 177, 178, 179, 180,
  181,  35, 357, 275,  35, 182, 183, 184, 185, 186,
  187, 246, 188, 189, 190, 191, 192, 193, 194, 195,
@@ -243,7 +241,7 @@ short yyact[]={
  278, 118, 281, 128, 262, 237, 236,  86,  87, 101,
   97, 100, 120, 329,  99,  98, 102, 104, 229, 230,
  171,  35, 304,  92, 312, 107, 103, 105, 106, 316,
- 308,  91, 362,  90, 229, 230, 366,  21, 143, 368,
+ 308,  91, 362,  90, 229, 230, 366,  21, 144, 368,
  330, 117,  34,  33, 327, 117,  34,  33, 231, 232,
  233, 234, 235, 376,  39,  75, 276, 256, 229, 230,
  271, 115, 282, 284, 119, 114, 113,  71,  72,  74,
@@ -373,20 +371,20 @@ short yyact[]={
 short yypact[]={
 
   46,  46,-1000, 140,-1000,-1000,-1000,  45,-1000,-1000,
--1000,-1000,-1000,-1000, 140,-1000,-  13,-  19,-1000,-1000,
+-1000,-1000,-1000,-1000, 140,-1000, -13, -19,-1000,-1000,
 -1000,1399, 453, 380,-1000,-1000,-1000,-1000,-1000,-1000,
 -1000,  67,  74,-1000,-1000,-1000,1409,1498,1498,1498,
 1354,1309,1299,1265,1257,1236,   3, 199,1211,-1000,
 -1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,
 -1000,-1000,-1000,-1000, 830,  63,-1000,-1000,-1000,1193,
 -1000,-1000,-1000, 169,-1000,-1000,-1000,-1000,-1000,-1000,
--1000,-1000,-1000,-1000,-1000, 174, 173, 143, 785,-  24,
+-1000,-1000,-1000,-1000,-1000, 174, 173, 143, 785, -24,
 -1000, 168, 144,1163,1146,1138, 333,-1000,-1000,-1000,
 -1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,
- 356, 315,-1000, 456, 279, 227,-1000,-1000,-   8,-1000,
-1120,-1000,-1000,-1000,-1000,-1000,-1000,-  12,-1000,-1000,
+ 356, 315,-1000, 456, 279, 227,-1000,-1000,  -8,-1000,
+1120,-1000,-1000,-1000,-1000,-1000,-1000, -12,-1000,-1000,
 -1000, 132, 415,-1000,-1000,-1000, 129, 409,-1000,-1000,
- 128, 373,-1000, 127,-1000, 349,-1000, 333,-1000, 333,
+ 128, 373,-1000,-1000, 127, 349,-1000, 333,-1000, 333,
 -1000, 333,-1000, 163,-1000, 142,-1000,  68,-1000,-1000,
 -1000,-1000,-1000, 126,-1000,-1000,  50,-1000,-1000,-1000,
 -1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,
@@ -394,29 +392,29 @@ short yypact[]={
 -1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,
 -1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,
  333,-1000, 275,  34, 124,  61,-1000,-1000,-1000,-1000,
--1000,-  58,-  63,  66,-1000, 333,-1000, 333,-1000,1101,
+-1000, -58, -63,  66,-1000, 333,-1000, 333,-1000,1101,
 1091,1045,1028,1003, 989, 982, 937, 893,-1000,-1000,
--1000,-1000,-1000,-1000,-   9,-1000,  55,-1000,-1000, 528,
+-1000,-1000,-1000,-1000,  -9,-1000,  55,-1000,-1000, 528,
  757, 729, 719, 691, 653, 618, 601, 885,-1000, 864,
 -1000, 847,-1000, 108,  77,-1000,-1000,-1000,  33,-1000,
  562,-1000,  29, 545,-1000,  22,-1000,-1000,-1000,-1000,
 -1000,-1000, 356,-1000, 356,-1000, 315,-1000, 315,-1000,
  315,-1000, 315,-1000, 315,-1000,-1000,-1000,-1000,-1000,
--  23,-1000,-1000,-1000,-1000,-1000,  18,-1000,-1000,-1000,
-   1,-1000,-1000,-1000,-   5,-1000,-1000,-1000,-  10,-1000,
+ -23,-1000,-1000,-1000,-1000,-1000,  18,-1000,-1000,-1000,
+   1,-1000,-1000,-1000,  -5,-1000,-1000,-1000, -10,-1000,
   48,-1000,  28,-1000,  26,-1000,-1000,-1000,-1000,-1000,
-  81,-1000,-1000,-  11,-1000,-1000,-1000,-  15,-1000,-1000,
+  81,-1000,-1000, -11,-1000,-1000,-1000, -15,-1000,-1000,
 -1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000,
--1000, 791,-1000,-  64,-1000, 663,-1000,-  22,-1000,-1000,
+-1000, 791,-1000, -64,-1000, 663,-1000, -22,-1000,-1000,
 -1000,-1000,  21,-1000,-1000,-1000,  17,-1000,-1000,-1000,
--  84,-1000, 304,-1000,-1000,-1000,   5,-1000,-  86,-1000,
+ -84,-1000, 304,-1000,-1000,-1000,   5,-1000, -86,-1000,
 -1000,-1000 };
 short yypgo[]={
 
    0, 444,   2, 438,  92, 423,  98, 422,  90, 418,
  416, 387, 413, 412, 409, 407, 406, 400, 395,   0,
  174, 152,   4,   1, 389, 388, 375, 229, 155, 156,
- 374,  93, 358, 357, 353, 154, 351,  97, 343, 340,
+ 374, 358,  93, 357, 353, 154, 351,  97, 343, 340,
  318, 291, 295, 215, 288, 275, 272, 265, 253, 249,
  242, 238, 235, 226, 210 };
 short yyr1[]={
@@ -483,48 +481,48 @@ short yyr2[]={
    2,   3,   1,   1,   2,   2,   1,   1,   1 };
 short yychk[]={
 
--1000,-  40,-  41,-  42,  30, 256,-  41,-  43,  26,  27,
--  44,-  45,-  46,-  47,-   1, 256,-   2,   4,-  48,-  49,
--  50,-  33,  81,  82,  76,  77,  78,  40,  41,  79,
-  80,  85,  83,  88,  87,  37,-  52,-  53,-  54,-  30,
+-1000, -40, -41, -42,  30, 256, -41, -43,  26,  27,
+ -44, -45, -46, -47,  -1, 256,  -2,   4, -48, -49,
+ -50, -33,  81,  82,  76,  77,  78,  40,  41,  79,
+  80,  85,  83,  88,  87,  37, -52, -53, -54, -30,
   45,  46,  47,  49,  51,  50,  48,  39,  38,  57,
   63,  64,  65,  66,  67,  68,  69,  42,  43,  44,
-  84,  30, 256,-  43,  33,  34, 256,  21,  20,  32,
- 256,-  11,-  25,-  10,-  24,-  26,-  15,-  16,-  17,-  12,
--  13,-  14,-  18,-  35,-  37,-  20,  52,  53,  22,  23,
--  34,-  36,-  38,  19,  24,  25,-  19,  55,  60,  59,
+  84,  30, 256, -43,  33,  34, 256,  21,  20,  32,
+ 256, -11, -25, -10, -24, -26, -15, -16, -17, -12,
+ -13, -14, -18, -35, -37, -20,  52,  53,  22,  23,
+ -34, -36, -38,  19,  24,  25, -19,  55,  60,  59,
   56,  54,  61,  71,  62,  72,  73,  70,  74,  75,
--  21,-  27,-  29,   6,   5,   1,-  28,  86,  17,   4,
-  28,-   9,-   2,-  11, 256,-  11, 256,  86, 256,-   2,
--   4,-   3,-  19,-  20,  89,-   6,-   5,-  19,-  20,-   8,
--   7,-  19,-  20,-  32,-  31,-  19,-  20,-  19, 256,-  19,
- 256,-  19, 256,-  19, 256,-  19, 256,-  19, 256,  86,
- 256,-  22, 256,-   2,-  51, 256,-  19,-  20, 256,-  20,
- 256,-  39,  38,  39,  40,  41,  42,  43,  44,  45,
+ -21, -27, -29,   6,   5,   1, -28,  86,  17,   4,
+  28,  -9,  -2, -11, 256, -11, 256,  86, 256,  -2,
+  -4,  -3, -19, -20,  89,  -6,  -5, -19, -20,  -8,
+  -7, -19, -20, -32, -31, -19, -20, -19, 256, -19,
+ 256, -19, 256, -19, 256, -19, 256, -19, 256,  86,
+ 256, -22, 256,  -2, -51, 256, -19, -20, 256, -20,
+ 256, -39,  38,  39,  40,  41,  42,  43,  44,  45,
   46,  47,  52,  53,  54,  55,  56,  57,  59,  60,
   61,  62,  63,  64,  65,  66,  67,  68,  69,  70,
   71,  72,  73,  74,  75,  76,  77,  78,  79,  80,
--  19, 256,  31,  28,  28,  28,-  20, 256,  52,  53,
- 256,  31,  31,-  19, 256,-  19, 256,-  19, 256,   5,
-   6,  12,  13,  14,  15,  16,  11,  10,-  28, 256,
--  28, 256,-  28, 256,  86, 256,-  19, 256,  89,  31,
+ -19, 256,  31,  28,  28,  28, -20, 256,  52,  53,
+ 256,  31,  31, -19, 256, -19, 256, -19, 256,   5,
+   6,  12,  13,  14,  15,  16,  11,  10, -28, 256,
+ -28, 256, -28, 256,  86, 256, -19, 256,  89,  31,
   28,  31,  28,  31,  28,  31,  28,  31, 256,  31,
- 256,  31, 256,  31,  31, 256,-  11, 256,  52, 256,
-  22, 256,  52,  22, 256,  52,-  35, 256,-  37, 256,
-  19, 256,-  21, 256,-  21, 256,-  27, 256,-  27, 256,
--  27, 256,-  27, 256,-  27, 256,-  29, 256,-  29, 256,
-  18, 256,  29, 256,-   4, 256,-  20, 256,-   6, 256,
--  20, 256,-   8, 256,-  20, 256,-  31, 256,-  20, 256,
--  19, 256,-  19, 256,-  19, 256,-  22, 256,-  23, 256,
--   2,  29, 256,-  20, 256,  29, 256,-  20, 256,  29,
+ 256,  31, 256,  31,  31, 256, -11, 256,  52, 256,
+  22, 256,  52,  22, 256,  52, -35, 256, -37, 256,
+  19, 256, -21, 256, -21, 256, -27, 256, -27, 256,
+ -27, 256, -27, 256, -27, 256, -29, 256, -29, 256,
+  18, 256,  29, 256,  -4, 256, -20, 256,  -6, 256,
+ -20, 256,  -8, 256, -20, 256, -32, 256, -20, 256,
+ -19, 256, -19, 256, -19, 256, -22, 256, -23, 256,
+  -2,  29, 256, -20, 256,  29, 256, -20, 256,  29,
  256,  86, 256,  29, 256,  29, 256,  29, 256,  29,
  256,  31, 256,  31, 256,  31, 256,  31,  29, 256,
-  29, 256,-  19, 256,  89, 256,-  19, 256,-  23, 256,
-  31, 256,  31, 256,  89, 256,-  19, 256,  31, 256,
+  29, 256, -19, 256,  89, 256, -19, 256, -23, 256,
+  31, 256,  31, 256,  89, 256, -19, 256,  31, 256,
   89, 256 };
 short yydef[]={
 
-   7,-   2,   2,   0,   5,   6,   1,   0,   8,   9,
+   7,  -2,   2,   0,   5,   6,   1,   0,   8,   9,
   10,  11,  12,  13,  15,  16,   0,   0, 101, 102,
  103,  30,   0,   0,  17,  18,  19,  20,  21,  22,
   23,   0,  27, 286, 287, 288, 121, 122, 123, 124,
@@ -564,7 +562,7 @@ short yydef[]={
    0, 137,   0, 151, 131, 138,   0, 152,   0, 153,
  145, 154 };
 #
-/* @[$]yaccpar	1.1  07/24/82 02:17:32 - 87wega3.2 */
+/* @[$]yaccpar	1.1  07/24/82 02:17:32 - Zilog Inc */
 # define YYFLAG -1000
 # define YYERROR goto yyerrlab
 # define YYACCEPT return(0)
@@ -700,157 +698,157 @@ int yyparse(void) {
 		switch(yym){
 			
 case 3:
-# line 150 "parser.y"
+# line 148 "parser.y"
 {
-		chknodes(); curline++;
+		deflabels(); chknodes(); curline++;
 		} break;
 case 4:
-# line 154 "parser.y"
+# line 152 "parser.y"
 {
 		SYNERR("Expecting carriage return or linefeed"); chknodes(); yychar = -1; curline++;
 		} break;
 case 5:
-# line 158 "parser.y"
+# line 156 "parser.y"
 {
 		curline++;
 		} break;
 case 6:
-# line 162 "parser.y"
+# line 160 "parser.y"
 {
 		SYNERR("Expecting beginning of line");
 		} break;
 case 7:
-# line 167 "parser.y"
+# line 165 "parser.y"
 {
 		iputline();
 		} break;
 case 8:
-# line 172 "parser.y"
+# line 170 "parser.y"
 {
 		deflabels(); blkopen();
 		} break;
 case 9:
-# line 176 "parser.y"
+# line 174 "parser.y"
 {
 		deflabels(); blkclose();
 		} break;
 case 15:
-# line 185 "parser.y"
+# line 183 "parser.y"
 {
 		deflabels();
 		} break;
 case 16:
-# line 189 "parser.y"
+# line 187 "parser.y"
 {
 		SYNERR("Expecting beginning of program");
 		} break;
 case 17:
-# line 194 "parser.y"
+# line 192 "parser.y"
 {
 		deflabels(); setsub(0); iputb(12);
 		} break;
 case 18:
-# line 198 "parser.y"
+# line 196 "parser.y"
 {
 		deflabels(); setsub(1); iputb(13);
 		} break;
 case 19:
-# line 202 "parser.y"
+# line 200 "parser.y"
 {
 		deflabels(); setsub(2); iputb(14);
 		} break;
 case 20:
-# line 206 "parser.y"
+# line 204 "parser.y"
 {
 		even(); deflabels();
 		} break;
 case 21:
-# line 210 "parser.y"
+# line 208 "parser.y"
 {
-		odd();
+		odd(); deflabels();
 		} break;
 case 22:
-# line 214 "parser.y"
+# line 212 "parser.y"
 {
-		segmode++;
+		deflabels(); segmode = 1;
 		} break;
 case 23:
-# line 218 "parser.y"
+# line 216 "parser.y"
 {
-		segmode = 0;
+		deflabels(); segmode = 0;
 		} break;
 case 26:
-# line 224 "parser.y"
+# line 222 "parser.y"
 {
 		SYNERR("Expecting line number in .line statement");
 		} break;
 case 27:
-# line 228 "parser.y"
+# line 226 "parser.y"
 {
-		setsec(0); iputb(0x29); iputb(0);
+		deflabels(); setsec(0); setsub(1); iputb(0x29); iputb(0);
 		} break;
 case 28:
-# line 232 "parser.y"
+# line 230 "parser.y"
 {
-		secname(yypvt[-0].np);
+		deflabels(); secname(yypvt[-0].np);
 		} break;
 case 29:
-# line 237 "parser.y"
+# line 235 "parser.y"
 {
 		even(); deflabels(); putins(yypvt[-1].pp, yypvt[-0].np);
 		} break;
 case 30:
-# line 241 "parser.y"
+# line 239 "parser.y"
 {
 		even(); deflabels(); putins(yypvt[-0].pp, mknode2(0L, 0L, 0));
 		} break;
 case 31:
-# line 245 "parser.y"
+# line 243 "parser.y"
 {
 		even(); deflabels(); putins(yypvt[-1].pp, yypvt[-0].np);
 		} break;
 case 32:
-# line 249 "parser.y"
+# line 247 "parser.y"
 {
 		even(); deflabels(); jpr(yypvt[-1].pp->p_tok, yypvt[-0].np);
 		} break;
 case 33:
-# line 253 "parser.y"
+# line 251 "parser.y"
 {
 		SYNERR("Expecting operand(s) after jpr pseudo-instruction");
 		} break;
 case 34:
-# line 257 "parser.y"
+# line 255 "parser.y"
 {
 		even(); deflabels(); jpr(yypvt[-1].pp->p_tok, yypvt[-0].np);
 		} break;
 case 35:
-# line 261 "parser.y"
+# line 259 "parser.y"
 {
 		SYNERR("Expecting operand(s) after callr pseudo-instruction");
 		} break;
 case 44:
-# line 275 "parser.y"
+# line 273 "parser.y"
 {
 		yypvt[-2].np->n_next = yypvt[-0].np;
 		} break;
 case 45:
-# line 279 "parser.y"
+# line 277 "parser.y"
 {
 		SYNERR("Expecting operand after comma in list of operands");
 		} break;
 case 46:
-# line 283 "parser.y"
+# line 281 "parser.y"
 {
 		yypvt[-0].np->n_next = 0L;
 		} break;
 case 54:
-# line 296 "parser.y"
+# line 294 "parser.y"
 {
 		yyval.np = mknode2(yypvt[-0].pp->p_tok, mknode1(1, yypvt[-0].pp->p_n), 0);
 		} break;
 case 70:
-# line 318 "parser.y"
+# line 316 "parser.y"
 {
 		yyval.np = mknode2(yypvt[-0].pp->p_tok, mknode1(1, fpmode), 0);
 		fpmode = 0;
@@ -858,7 +856,7 @@ case 70:
 		ninf = 0;
 		} break;
 case 71:
-# line 326 "parser.y"
+# line 324 "parser.y"
 {
 		switch (yypvt[-2].pp->p_n) {
 		case 0x60: case 0x62: case 0x64: case 0x66:
@@ -876,12 +874,12 @@ case 71:
 		}
 		} break;
 case 72:
-# line 343 "parser.y"
+# line 341 "parser.y"
 {
 		SYNERR("Expecting floating point mode after comma");
 		} break;
 case 73:
-# line 347 "parser.y"
+# line 345 "parser.y"
 {
 		switch (yypvt[-0].pp->p_n) {
 		case 0x60: case 0x62: case 0x64: case 0x66:
@@ -899,89 +897,89 @@ case 73:
 		}
 		} break;
 case 75:
-# line 367 "parser.y"
+# line 365 "parser.y"
 {
 		yyval.np = mknode2(yypvt[-0].pp->p_tok, mknode1(1, fpflag), 0);
 		fpflag = 0;
 		} break;
 case 76:
-# line 373 "parser.y"
+# line 371 "parser.y"
 {
 		fpflag |= yypvt[-2].pp->p_n;
 		} break;
 case 77:
-# line 377 "parser.y"
+# line 375 "parser.y"
 {
 		SYNERR("Expecting floating point flag after comma");
 		} break;
 case 78:
-# line 381 "parser.y"
+# line 379 "parser.y"
 {
 		fpflag |= yypvt[-0].pp->p_n;
 		} break;
 case 80:
-# line 388 "parser.y"
+# line 386 "parser.y"
 {
 		if (yypvt[-1].pp->p_n == 0)
 			error(2, "Cannot use r0 as an index register\n");
 		yyval.np = mknode2(0x61, yypvt[-3].np, mknode1(1, yypvt[-1].pp->p_n));
 		} break;
 case 81:
-# line 394 "parser.y"
+# line 392 "parser.y"
 {
 		SYNERR("Expecting register number after left parenthesis in indexed operand");
 		} break;
 case 82:
-# line 398 "parser.y"
+# line 396 "parser.y"
 {
 		SYNERR("Expecting right parenthesis in indexed operand");
 		} break;
 case 83:
-# line 403 "parser.y"
+# line 401 "parser.y"
 {
 		if (yypvt[-4].pp->p_n == 0)
 			error(2, "Cannot use r0 as a base register\n");
 		yyval.np = mknode2(0x63, mknode1(1, yypvt[-4].pp->p_n), yypvt[-1].np);
 		} break;
 case 84:
-# line 409 "parser.y"
+# line 407 "parser.y"
 {
 		SYNERR("Expecting # or register after left parenthesis");
 		} break;
 case 85:
-# line 413 "parser.y"
+# line 411 "parser.y"
 {
 		SYNERR("Expecting address expression after # in base addressed operand");
 		} break;
 case 86:
-# line 417 "parser.y"
+# line 415 "parser.y"
 {
 		SYNERR("Expecting right parenthesis in base addressed operand");
 		} break;
 case 87:
-# line 421 "parser.y"
+# line 419 "parser.y"
 {
 		if (yypvt[-4].pp->p_n == 0)
 			error(2, "Cannot use rr0 as a base register\n");
 		yyval.np = mknode2(0x63, mknode1(1, yypvt[-4].pp->p_n), yypvt[-1].np);
 		} break;
 case 88:
-# line 427 "parser.y"
+# line 425 "parser.y"
 {
 		SYNERR("Expecting # or register after left parenthesis");
 		} break;
 case 89:
-# line 431 "parser.y"
+# line 429 "parser.y"
 {
 		SYNERR("Expecting segmented address expression in base addressed operand");
 		} break;
 case 90:
-# line 435 "parser.y"
+# line 433 "parser.y"
 {
 		SYNERR("Expecting right parenthesis in segmented base addressed operand");
 		} break;
 case 91:
-# line 440 "parser.y"
+# line 438 "parser.y"
 {
 		if (yypvt[-3].pp->p_n == 0)
 			error(2, "Cannot use r0 as a base register\n");
@@ -990,12 +988,12 @@ case 91:
 		yyval.np = mknode2(0x64, mknode1(1, yypvt[-3].pp->p_n), mknode1(1, yypvt[-1].pp->p_n));
 		} break;
 case 92:
-# line 448 "parser.y"
+# line 446 "parser.y"
 {
 		SYNERR("Expecting right parenthesis in base indexed operand");
 		} break;
 case 93:
-# line 452 "parser.y"
+# line 450 "parser.y"
 {
 		if (yypvt[-3].pp->p_n == 0)
 			error(2, "Cannot use rr0 as a base register\n");
@@ -1004,157 +1002,157 @@ case 93:
 		yyval.np = mknode2(0x64, mknode1(1, yypvt[-3].pp->p_n), mknode1(1, yypvt[-1].pp->p_n));
 		} break;
 case 94:
-# line 460 "parser.y"
+# line 458 "parser.y"
 {
 		SYNERR("Expecting right parenthesis in segmented base indexed operand");
 		} break;
 case 95:
-# line 465 "parser.y"
+# line 463 "parser.y"
 {
 		yyval.np = mknode2(0x62, yypvt[-0].np, 0);
 		} break;
 case 96:
-# line 469 "parser.y"
+# line 467 "parser.y"
 {
 		SYNERR("Expecting address expression after # (immediate) operator");
 		} break;
 case 97:
-# line 474 "parser.y"
+# line 472 "parser.y"
 {
 		yyval.np = mknode2(0x57, yypvt[-0].np, 0);
 		} break;
 case 98:
-# line 479 "parser.y"
+# line 477 "parser.y"
 {
 		if (yypvt[-0].pp->p_n == 0)
 			error(2, "Cannot perform an indirection on r0\n");
 		yyval.np = mknode2(0x60, mknode1(1, yypvt[-0].pp->p_n), 0);
 		} break;
 case 99:
-# line 485 "parser.y"
+# line 483 "parser.y"
 {
 		if (yypvt[-0].pp->p_n == 0)
 			error(2, "Cannot perform an indirection on rr0\n");
 		yyval.np = mknode2(0x60, mknode1(1, yypvt[-0].pp->p_n), 0);
 		} break;
 case 100:
-# line 491 "parser.y"
+# line 489 "parser.y"
 {
 		SYNERR("Expecting register or register pair after @ (indirect) operator");
 		} break;
 case 104:
-# line 500 "parser.y"
+# line 498 "parser.y"
 {
 		deflabels();
 		} break;
 case 105:
-# line 504 "parser.y"
+# line 502 "parser.y"
 {
 		SYNERR("Expecting identifier after .extern");
 		} break;
 case 106:
-# line 509 "parser.y"
+# line 507 "parser.y"
 {
 		yypvt[-2].np->n_c1 = 0;
 		defsym(yypvt[-2].np, mknode1(3, 0));
 		} break;
 case 107:
-# line 514 "parser.y"
+# line 512 "parser.y"
 {
 		SYNERR("Expecting identifier after comma in .extern statement");
 		} break;
 case 108:
-# line 518 "parser.y"
+# line 516 "parser.y"
 {
 		yypvt[-0].np->n_c1 = 0;
 		defsym(yypvt[-0].np, mknode1(3, 0));
 		} break;
 case 109:
-# line 524 "parser.y"
+# line 522 "parser.y"
 {
 		deflabels();
 		} break;
 case 110:
-# line 528 "parser.y"
+# line 526 "parser.y"
 {
 		SYNERR("Expecting numeric expression after .comm");
 		} break;
 case 111:
-# line 533 "parser.y"
+# line 531 "parser.y"
 {
 		defcomm(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 112:
-# line 537 "parser.y"
+# line 535 "parser.y"
 {
 		SYNERR("Expecting comma after numeric expression in .comm statement");
 		} break;
 case 113:
-# line 541 "parser.y"
+# line 539 "parser.y"
 {
 		SYNERR("Expecting identifier in .comm statement");
 		} break;
 case 114:
-# line 546 "parser.y"
+# line 544 "parser.y"
 {
 		yypvt[-2].np->n_c1 = 0;
 		yypvt[-2].np->n_next = yypvt[-0].np;
 		} break;
 case 115:
-# line 551 "parser.y"
+# line 549 "parser.y"
 {
 		SYNERR("Expecting identifier after comma in .comm statement");
 		} break;
 case 116:
-# line 555 "parser.y"
+# line 553 "parser.y"
 {
 		yypvt[-0].np->n_c1 = 0;
 		yypvt[-0].np->n_next = 0L;
 		} break;
 case 117:
-# line 561 "parser.y"
+# line 559 "parser.y"
 {
 		for (listp = yypvt[-0].np; listp != 0; listp = listp->n_next)
 			iputnode(listp);
 		} break;
 case 118:
-# line 566 "parser.y"
+# line 564 "parser.y"
 {
 		for (listp = yypvt[-0].np; listp != 0; listp = listp->n_next)
 			iputnode(listp);
 		} break;
 case 119:
-# line 571 "parser.y"
+# line 569 "parser.y"
 {
 		for (listp = yypvt[-0].np; listp != 0; listp = listp->n_next)
 			iputnode(listp);
 		} break;
 case 120:
-# line 576 "parser.y"
+# line 574 "parser.y"
 {
 		for (listp = yypvt[-0].np; listp != 0; listp = listp->n_next)
 			iputnode(listp);
 		} break;
 case 121:
-# line 581 "parser.y"
+# line 579 "parser.y"
 {
 		locadv(1);
 		iputloc();
 		} break;
 case 122:
-# line 586 "parser.y"
+# line 584 "parser.y"
 {
 		locadv(2);
 		iputloc();
 		} break;
 case 123:
-# line 591 "parser.y"
+# line 589 "parser.y"
 {
 		locadv(4);
 		iputloc();
 		} break;
 case 124:
-# line 596 "parser.y"
+# line 594 "parser.y"
 {
 		if (segmode != 0)
 			locadv(4);
@@ -1163,197 +1161,191 @@ case 124:
 		iputloc();
 		} break;
 case 125:
-# line 604 "parser.y"
+# line 602 "parser.y"
 {
 		deflabels();
 		if (exprtype(yypvt[-0].np) == 3)
-			locadv((int16_t)yypvt[-0].np->n_val);
+			locadvn(yypvt[-0].np->n_val, 0);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
 		iputloc();
 		} break;
 case 126:
-# line 614 "parser.y"
+# line 612 "parser.y"
 {
 		SYNERR("Expecting numeric expression in .blkb statement");
 		} break;
 case 127:
-# line 618 "parser.y"
+# line 616 "parser.y"
 {
 		even();
 		deflabels();
 		if (exprtype(yypvt[-0].np) == 3)
-			locadv((int16_t)yypvt[-0].np->n_val * 2);
+			locadvn(yypvt[-0].np->n_val, 1);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
 		iputloc();
 		} break;
 case 128:
-# line 629 "parser.y"
+# line 627 "parser.y"
 {
 		SYNERR("Expecting numeric expression in .blkw statement");
 		} break;
 case 129:
-# line 633 "parser.y"
+# line 631 "parser.y"
 {
 		even();
 		deflabels();
 		if (exprtype(yypvt[-0].np) == 3)
-			locadv((int16_t)yypvt[-0].np->n_val * 4);
+			locadvn(yypvt[-0].np->n_val, 2);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
 		iputloc();
 		} break;
 case 130:
-# line 644 "parser.y"
+# line 642 "parser.y"
 {
 		SYNERR("Expecting numeric expression in .blkl statement");
 		} break;
 case 131:
-# line 648 "parser.y"
+# line 646 "parser.y"
 {
 		putstabn(yypvt[-6].np, yypvt[-4].np, yypvt[-2].np, yypvt[-0].p);
 		} break;
 case 132:
-# line 652 "parser.y"
+# line 650 "parser.y"
 {
 		SYNERR("Expecting first argument in .stabn statement");
 		} break;
 case 133:
-# line 656 "parser.y"
+# line 654 "parser.y"
 {
 		SYNERR("Expecting comma after first argument in .stabn statement");
 		} break;
 case 134:
-# line 660 "parser.y"
+# line 658 "parser.y"
 {
 		SYNERR("Expecting second argument in .stabn statement");
 		} break;
 case 135:
-# line 664 "parser.y"
+# line 662 "parser.y"
 {
 		SYNERR("Expecting comma after second argument in .stabn statement");
 		} break;
 case 136:
-# line 668 "parser.y"
+# line 666 "parser.y"
 {
 		SYNERR("Expecting third argument in .stabn statement");
 		} break;
 case 137:
-# line 672 "parser.y"
+# line 670 "parser.y"
 {
 		SYNERR("Expecting comma after third argument in .stabn statement");
 		} break;
 case 138:
-# line 676 "parser.y"
+# line 674 "parser.y"
 {
 		SYNERR("Expecting fourth argument in .stabn statement. Must be a string");
 		} break;
 case 139:
-# line 680 "parser.y"
+# line 678 "parser.y"
 {
 		putstabr(yypvt[-4].np, yypvt[-2].np, yypvt[-0].p);
 		} break;
 case 140:
-# line 684 "parser.y"
+# line 682 "parser.y"
 {
 		SYNERR("Expecting first argument in .stabr statement");
 		} break;
 case 141:
-# line 688 "parser.y"
+# line 686 "parser.y"
 {
 		SYNERR("Expecting comma after first argument in .stabr statement");
 		} break;
 case 142:
-# line 692 "parser.y"
+# line 690 "parser.y"
 {
 		SYNERR("Expecting second argument in .stabr statement");
 		} break;
 case 143:
-# line 696 "parser.y"
+# line 694 "parser.y"
 {
 		SYNERR("Expecting comma after second argument in .stabr statement");
 		} break;
 case 144:
-# line 700 "parser.y"
+# line 698 "parser.y"
 {
 		SYNERR("Expecting third argument in .stabr statement. Must be a string");
 		} break;
 case 145:
-# line 704 "parser.y"
+# line 702 "parser.y"
 {
 		putstabp(yypvt[-8].np, yypvt[-6].np, yypvt[-4].np, yypvt[-2].np, yypvt[-0].p);
 		} break;
 case 146:
-# line 708 "parser.y"
+# line 706 "parser.y"
 {
 		SYNERR("Expecting first argument in .stabp statement");
 		} break;
 case 147:
-# line 712 "parser.y"
+# line 710 "parser.y"
 {
 		SYNERR("Expecting comma after first argument in .stabp statement");
 		} break;
 case 148:
-# line 716 "parser.y"
+# line 714 "parser.y"
 {
 		SYNERR("Expecting second argument in .stabp statement");
 		} break;
 case 149:
-# line 720 "parser.y"
+# line 718 "parser.y"
 {
 		SYNERR("Expecting comma after second argument in .stabp statement");
 		} break;
 case 150:
-# line 724 "parser.y"
+# line 722 "parser.y"
 {
 		SYNERR("Expecting third argument in .stabp statement");
 		} break;
 case 151:
-# line 728 "parser.y"
+# line 726 "parser.y"
 {
 		SYNERR("Expecting comma after third argument in .stabp statement");
 		} break;
 case 152:
-# line 732 "parser.y"
+# line 730 "parser.y"
 {
 		SYNERR("Expecting fourth argument in .stabp statement");
 		} break;
 case 153:
-# line 736 "parser.y"
+# line 734 "parser.y"
 {
 		SYNERR("Expecting comma after fourth argument in .stabp statement");
 		} break;
 case 154:
-# line 740 "parser.y"
+# line 738 "parser.y"
 {
 		SYNERR("Expecting fifth argument in .stabp statement. Must be a string");
 		} break;
-case 155:
-# line 744 "parser.y"
-{
-		iputb(0x2c);
-		iputw((int)yypvt[-0].l);
-		} break;
 case 156:
-# line 749 "parser.y"
+# line 743 "parser.y"
 {
 		SYNERR("Expecting line number in .stabl statement");
 		} break;
 case 157:
-# line 754 "parser.y"
+# line 748 "parser.y"
 {
 		deflabels();
 		} break;
 case 158:
-# line 759 "parser.y"
+# line 753 "parser.y"
 {
 		switch (yypvt[-2].np->n_type) {
 		case 6:
-			locadv(yypvt[-2].np->n_w);
+			locadvn((int32_t)(uint16_t)yypvt[-2].np->n_w, 0);
 			yypvt[-2].np->n_next = yypvt[-0].np;
 			break;
 		case 1: case 9:
@@ -1368,16 +1360,16 @@ case 158:
 		}
 		} break;
 case 159:
-# line 777 "parser.y"
+# line 771 "parser.y"
 {
 		SYNERR("Expecting address expression after comma in .byte statement");
 		} break;
 case 160:
-# line 781 "parser.y"
+# line 775 "parser.y"
 {
 		switch (yypvt[-0].np->n_type) {
 		case 6:
-			locadv(yypvt[-0].np->n_w);
+			locadvn((int32_t)(uint16_t)yypvt[-0].np->n_w, 0);
 			yypvt[-0].np->n_next = 0L;
 			break;
 		case 1: case 9:
@@ -1392,7 +1384,7 @@ case 160:
 		}
 		} break;
 case 161:
-# line 800 "parser.y"
+# line 794 "parser.y"
 {
 		if (yypvt[-1].np->n_type == 3)
 			yypvt[-1].np->n_type = 1;
@@ -1400,21 +1392,21 @@ case 161:
 			yypvt[-1].np->n_type = 9;
 		else if (yypvt[-1].np->n_type == 0x19)
 			yypvt[-1].np->n_type = 23;
-		yyval.np = mknode6((int16_t)yypvt[-3].np->n_val, yypvt[-1].np);
+		yyval.np = mknode6(repcount(yypvt[-3].np), yypvt[-1].np);
 		nfreed++;
 		} break;
 case 162:
-# line 811 "parser.y"
+# line 805 "parser.y"
 {
 		SYNERR("Expecting address expression in repeat count in .byte statement");
 		} break;
 case 163:
-# line 815 "parser.y"
+# line 809 "parser.y"
 {
 		SYNERR("Expecting right parenthesis after repeat count in .byte statement");
 		} break;
 case 164:
-# line 819 "parser.y"
+# line 813 "parser.y"
 {
 		if (yypvt[-0].np->n_type == 3)
 			yypvt[-0].np->n_type = 1;
@@ -1424,40 +1416,40 @@ case 164:
 			yypvt[-0].np->n_type = 23;
 		} break;
 case 165:
-# line 828 "parser.y"
+# line 822 "parser.y"
 {
 		yyval.np = mkstring(yypvt[-0].p);
 		} break;
 case 166:
-# line 833 "parser.y"
+# line 827 "parser.y"
 {
 		even(); deflabels();
 		} break;
 case 167:
-# line 838 "parser.y"
+# line 832 "parser.y"
 {
 		if (yypvt[-2].np->n_type == 6)
-			locadv(yypvt[-2].np->n_w * 2);
+			locadvn((int32_t)(uint16_t)yypvt[-2].np->n_w, 1);
 		else
 			locadv(2);
 		yypvt[-2].np->n_next = yypvt[-0].np;
 		} break;
 case 168:
-# line 846 "parser.y"
+# line 840 "parser.y"
 {
 		SYNERR("Expecting address expression after comma in .word statement");
 		} break;
 case 169:
-# line 850 "parser.y"
+# line 844 "parser.y"
 {
 		if (yypvt[-0].np->n_type == 6)
-			locadv(yypvt[-0].np->n_w * 2);
+			locadvn((int32_t)(uint16_t)yypvt[-0].np->n_w, 1);
 		else
 			locadv(2);
 		yypvt[-0].np->n_next = 0L;
 		} break;
 case 170:
-# line 859 "parser.y"
+# line 853 "parser.y"
 {
 		if (yypvt[-1].np->n_type == 3)
 			yypvt[-1].np->n_type = 2;
@@ -1465,21 +1457,21 @@ case 170:
 			yypvt[-1].np->n_type = 8;
 		else if (yypvt[-1].np->n_type == 0x19)
 			yypvt[-1].np->n_type = 24;
-		yyval.np = mknode6((int16_t)yypvt[-3].np->n_val, yypvt[-1].np);
+		yyval.np = mknode6(repcount(yypvt[-3].np), yypvt[-1].np);
 		nfreed++;
 		} break;
 case 171:
-# line 870 "parser.y"
+# line 864 "parser.y"
 {
 		SYNERR("Expecting address expression in repeat count in .word statement");
 		} break;
 case 172:
-# line 874 "parser.y"
+# line 868 "parser.y"
 {
 		SYNERR("Expecting right parenthesis after repeat count in .word statement");
 		} break;
 case 173:
-# line 878 "parser.y"
+# line 872 "parser.y"
 {
 		if (yypvt[-0].np->n_type == 3)
 			yypvt[-0].np->n_type = 2;
@@ -1489,49 +1481,35 @@ case 173:
 			yypvt[-0].np->n_type = 24;
 		} break;
 case 174:
-# line 888 "parser.y"
+# line 882 "parser.y"
 {
 		even(); deflabels();
 		} break;
 case 175:
-# line 893 "parser.y"
+# line 887 "parser.y"
 {
-		if (yypvt[-2].np->n_type == 6) {
-			if (segmode != 0)
-				locadv(yypvt[-2].np->n_w * 4);
-			else
-				locadv(yypvt[-2].np->n_w * 2);
-		} else {
-			if (segmode != 0)
-				locadv(4);
-			else
-				locadv(2);
-		}
-		yypvt[-2].np->n_next = yypvt[-0].np;	/* sic: a third element replaces the second (issue #600) */
+		if (yypvt[-2].np->n_type == 6)
+			locadvn((int32_t)(uint16_t)yypvt[-2].np->n_w, segmode ? 2 : 1);
+		else
+			locadv(segmode ? 4 : 2);
+		yypvt[-2].np->n_next = yypvt[-0].np;
 		} break;
 case 176:
-# line 908 "parser.y"
+# line 895 "parser.y"
 {
 		SYNERR("Expecting address expression after comma in .addr statement");
 		} break;
 case 177:
-# line 912 "parser.y"
+# line 899 "parser.y"
 {
-		if (yypvt[-0].np->n_type == 6) {
-			if (segmode != 0)
-				locadv(yypvt[-0].np->n_w * 4);
-			else
-				locadv(yypvt[-0].np->n_w * 2);
-		} else {
-			if (segmode != 0)
-				locadv(4);
-			else
-				locadv(2);
-		}
-		yypvt[-0].np->n_next = 0L;
+		if (yypvt[-0].np->n_type == 6)
+			locadvn((int32_t)(uint16_t)yypvt[-0].np->n_w, segmode ? 2 : 1);
+		else
+			locadv(segmode ? 4 : 2);
+		yypvt[-0].np->n_next = 0;
 		} break;
 case 178:
-# line 928 "parser.y"
+# line 908 "parser.y"
 {
 		if (segmode == 0) {
 			if (yypvt[-1].np->n_type == 3)
@@ -1541,21 +1519,21 @@ case 178:
 			else if (yypvt[-1].np->n_type == 0x19)
 				yypvt[-1].np->n_type = 24;
 		}
-		yyval.np = mknode6((int16_t)yypvt[-3].np->n_val, yypvt[-1].np);
+		yyval.np = mknode6(repcount(yypvt[-3].np), yypvt[-1].np);
 		nfreed++;
 		} break;
 case 179:
-# line 941 "parser.y"
+# line 921 "parser.y"
 {
 		SYNERR("Expecting address expression in repeat count in .addr statement");
 		} break;
 case 180:
-# line 945 "parser.y"
+# line 925 "parser.y"
 {
 		SYNERR("Expecting right parenthesis after repeat count in .addr statement");
 		} break;
 case 181:
-# line 949 "parser.y"
+# line 929 "parser.y"
 {
 		if (segmode == 0) {
 			if (yypvt[-0].np->n_type == 3)
@@ -1567,304 +1545,304 @@ case 181:
 		}
 		} break;
 case 182:
-# line 961 "parser.y"
+# line 941 "parser.y"
 {
 		even(); deflabels();
 		} break;
 case 183:
-# line 966 "parser.y"
+# line 946 "parser.y"
 {
 		if (yypvt[-2].np->n_type == 6)
-			locadv(yypvt[-2].np->n_w * 4);
+			locadvn((int32_t)(uint16_t)yypvt[-2].np->n_w, 2);
 		else
 			locadv(4);
 		yypvt[-2].np->n_next = yypvt[-0].np;
 		} break;
 case 184:
-# line 974 "parser.y"
+# line 954 "parser.y"
 {
 		SYNERR("Expecting address expression after comma in .long statement");
 		} break;
 case 185:
-# line 978 "parser.y"
+# line 958 "parser.y"
 {
 		if (yypvt[-0].np->n_type == 6)
-			locadv(yypvt[-0].np->n_w * 4);
+			locadvn((int32_t)(uint16_t)yypvt[-0].np->n_w, 2);
 		else
 			locadv(4);
 		yypvt[-0].np->n_next = 0L;
 		} break;
 case 186:
-# line 987 "parser.y"
+# line 967 "parser.y"
 {
-		yyval.np = mknode6((int16_t)yypvt[-3].np->n_val, yypvt[-1].np);
+		yyval.np = mknode6(repcount(yypvt[-3].np), yypvt[-1].np);
 		nfreed++;
 		} break;
 case 187:
-# line 992 "parser.y"
+# line 972 "parser.y"
 {
 		SYNERR("Expecting address expression in repeat count in .long statement");
 		} break;
 case 188:
-# line 996 "parser.y"
+# line 976 "parser.y"
 {
 		SYNERR("Expecting right parenthesis after repeat count in .long statement");
 		} break;
 case 190:
-# line 1002 "parser.y"
+# line 982 "parser.y"
 {
 		deflabels();
 		yypvt[-2].np->n_c1 = 2;
 		defsym(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 191:
-# line 1008 "parser.y"
+# line 988 "parser.y"
 {
 		SYNERR("Expecting address expression in global assignment statement");
 		} break;
 case 192:
-# line 1012 "parser.y"
+# line 992 "parser.y"
 {
 		deflabels();
 		yypvt[-2].np->n_c1 = 4;
 		defsym(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 193:
-# line 1018 "parser.y"
+# line 998 "parser.y"
 {
 		SYNERR("Expecting address expression or reserved word in local assignment statement");
 		} break;
 case 194:
-# line 1022 "parser.y"
+# line 1002 "parser.y"
 {
 		deflabels();
 		yypvt[-2].np->n_c1 = 4;
 		defalias(yypvt[-2].np, yypvt[-0].pp);
 		} break;
 case 195:
-# line 1028 "parser.y"
+# line 1008 "parser.y"
 {
 		SYNERR("Expecting := , ::= , :: or : after identifier");
 		} break;
 case 196:
-# line 1032 "parser.y"
+# line 1012 "parser.y"
 {
 		deflabels();
 		setdot(yypvt[-0].np);
 		} break;
 case 197:
-# line 1037 "parser.y"
+# line 1017 "parser.y"
 {
 		SYNERR("Expecting = after . for assignment of pc.");
 		} break;
 case 198:
-# line 1041 "parser.y"
+# line 1021 "parser.y"
 {
 		SYNERR("Expecting numeric expression after .=");
 		} break;
 case 237:
-# line 1085 "parser.y"
+# line 1065 "parser.y"
 {
 		yyval.np = opshort(yypvt[-1].np);
 		shortaddr++;
 		} break;
 case 238:
-# line 1090 "parser.y"
+# line 1070 "parser.y"
 {
 		SYNERR("Expecting numeric expression after short segmented address operator");
 		} break;
 case 239:
-# line 1094 "parser.y"
+# line 1074 "parser.y"
 {
 		SYNERR("Expecting | at end of expression");
 		} break;
 case 240:
-# line 1098 "parser.y"
+# line 1078 "parser.y"
 {
 		yyval.np = opseg(yypvt[-0].np);
 		} break;
 case 241:
-# line 1102 "parser.y"
+# line 1082 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^S operator");
 		} break;
 case 242:
-# line 1106 "parser.y"
+# line 1086 "parser.y"
 {
 		yyval.np = opoff(yypvt[-0].np);
 		} break;
 case 243:
-# line 1110 "parser.y"
+# line 1090 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^O operator");
 		} break;
 case 245:
-# line 1116 "parser.y"
+# line 1096 "parser.y"
 {
 		yyval.np = opadd(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 246:
-# line 1120 "parser.y"
+# line 1100 "parser.y"
 {
 		SYNERR("Expecting expression to add");
 		} break;
 case 247:
-# line 1124 "parser.y"
+# line 1104 "parser.y"
 {
 		yyval.np = opsub(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 248:
-# line 1128 "parser.y"
+# line 1108 "parser.y"
 {
 		SYNERR("Expecting expression to subtract");
 		} break;
 case 250:
-# line 1134 "parser.y"
+# line 1114 "parser.y"
 {
 		yyval.np = opshl(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 251:
-# line 1138 "parser.y"
+# line 1118 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^< (shift left)");
 		} break;
 case 252:
-# line 1142 "parser.y"
+# line 1122 "parser.y"
 {
 		yyval.np = opshr(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 253:
-# line 1146 "parser.y"
+# line 1126 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^> (shift right)");
 		} break;
 case 254:
-# line 1150 "parser.y"
+# line 1130 "parser.y"
 {
 		yyval.np = opand(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 255:
-# line 1154 "parser.y"
+# line 1134 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^& (and)");
 		} break;
 case 256:
-# line 1158 "parser.y"
+# line 1138 "parser.y"
 {
 		yyval.np = opor(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 257:
-# line 1162 "parser.y"
+# line 1142 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^| (or)");
 		} break;
 case 258:
-# line 1166 "parser.y"
+# line 1146 "parser.y"
 {
 		yyval.np = opxor(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 259:
-# line 1170 "parser.y"
+# line 1150 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^X (exclusive-or)");
 		} break;
 case 261:
-# line 1176 "parser.y"
+# line 1156 "parser.y"
 {
 		yyval.np = opmul(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 262:
-# line 1180 "parser.y"
+# line 1160 "parser.y"
 {
 		SYNERR("Expecting multiplier expression");
 		} break;
 case 263:
-# line 1184 "parser.y"
+# line 1164 "parser.y"
 {
 		yyval.np = opdiv(yypvt[-2].np, yypvt[-0].np);
 		} break;
 case 264:
-# line 1188 "parser.y"
+# line 1168 "parser.y"
 {
 		SYNERR("Expecting divisor expression");
 		} break;
 case 266:
-# line 1194 "parser.y"
+# line 1174 "parser.y"
 {
 		yyval.np = opneg(yypvt[-0].np);
 		} break;
 case 267:
-# line 1198 "parser.y"
+# line 1178 "parser.y"
 {
 		SYNERR("Expecting numeric expression after unary minus");
 		} break;
 case 268:
-# line 1202 "parser.y"
+# line 1182 "parser.y"
 {
 		yyval.np = opplus(yypvt[-0].np);
 		} break;
 case 269:
-# line 1206 "parser.y"
+# line 1186 "parser.y"
 {
 		SYNERR("Expecting numeric expression after unary plus");
 		} break;
 case 270:
-# line 1210 "parser.y"
+# line 1190 "parser.y"
 {
 		yyval.np = opcom(yypvt[-0].np);
 		} break;
 case 271:
-# line 1214 "parser.y"
+# line 1194 "parser.y"
 {
 		SYNERR("Expecting numeric expression after ^C operator");
 		} break;
 case 273:
-# line 1220 "parser.y"
+# line 1200 "parser.y"
 {
 		yyval.np = mknode1(3, yypvt[-0].l);
 		} break;
 case 274:
-# line 1224 "parser.y"
+# line 1204 "parser.y"
 {
 		yyval.np = mknode1(3, ((uint32_t)yypvt[-2].l << 24) | yypvt[-0].l);
 		} break;
 case 275:
-# line 1228 "parser.y"
+# line 1208 "parser.y"
 {
 		SYNERR("Expecting segment number after <<");
 		} break;
 case 276:
-# line 1232 "parser.y"
+# line 1212 "parser.y"
 {
 		SYNERR("Expecting >> after segment number");
 		} break;
 case 277:
-# line 1236 "parser.y"
+# line 1216 "parser.y"
 {
 		SYNERR("Expecting segment offset number");
 		} break;
 case 278:
-# line 1240 "parser.y"
+# line 1220 "parser.y"
 {
 		yyval.np = dotval();
 		} break;
 case 279:
-# line 1244 "parser.y"
+# line 1224 "parser.y"
 {
 		yyval.np = yypvt[-1].np;
 		} break;
 case 280:
-# line 1248 "parser.y"
+# line 1228 "parser.y"
 {
 		SYNERR("Expecting numeric expression after left parenthesis");
 		} break;
 case 281:
-# line 1252 "parser.y"
+# line 1232 "parser.y"
 {
 		SYNERR("Expecting right parenthesis in expression");
 		} break;
 case 283:
-# line 1258 "parser.y"
+# line 1238 "parser.y"
 {
 		if (nameflag != 0) {
 			sputb(0x15);
@@ -1873,21 +1851,21 @@ case 283:
 		}
 		} break;
 case 284:
-# line 1267 "parser.y"
+# line 1247 "parser.y"
 {
 		yypvt[-1].np->n_c1 = 3;
 		yypvt[-1].np->n_next = plist;
 		plist = yypvt[-1].np;
 		} break;
 case 285:
-# line 1273 "parser.y"
+# line 1253 "parser.y"
 {
 		yypvt[-1].np->n_c1 = 5;
 		yypvt[-1].np->n_next = plist;
 		plist = yypvt[-1].np;
 		} break;
 case 286:
-# line 1280 "parser.y"
+# line 1260 "parser.y"
 {
 		nameflag = 0;
 		symmode = 6;
@@ -1895,7 +1873,7 @@ case 286:
 		nameflag++;
 		} break;
 case 287:
-# line 1287 "parser.y"
+# line 1267 "parser.y"
 {
 		nameflag = 0;
 		symmode = 0;
@@ -1903,7 +1881,7 @@ case 287:
 		nameflag++;
 		} break;
 case 288:
-# line 1294 "parser.y"
+# line 1274 "parser.y"
 {
 		nameflag = 0;
 		yyval.np = mknode7(yypvt[-0].i);

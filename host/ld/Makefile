@@ -17,7 +17,7 @@ LDSRC = nonseg/ld.c nonseg/symbols.c nonseg/copyname.c nonseg/printname.c
 ld: $(LDSRC) nonseg/ld.h nonseg/proto.h
 	$(HOSTCC) $(CFLAGS) -fsigned-char -Inonseg -I. -o $@ $(LDSRC)
 
-SLDSRC = seg/ld.c seg/ldm.c seg/symbols.c seg/copyname.c seg/printname.c seg/swap.c seg/ext.c seg/dump.c
+SLDSRC = seg/ld.c seg/ldm.c seg/symbols.c seg/copyname.c seg/printname.c seg/swap.c seg/ext.c
 
 sld: $(SLDSRC) seg/ld.h seg/proto.h
 	$(HOSTCC) $(CFLAGS) -fsigned-char -Iseg -I. -o $@ $(SLDSRC)

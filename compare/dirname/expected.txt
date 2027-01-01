@@ -1,0 +1,18 @@
+== no-argument
+step 0 /usr/bin/dirname: exit=0
+ .
+== no-slash
+step 0 /usr/bin/dirname: exit=0
+ .
+== plain
+step 0 /usr/bin/dirname: exit=0
+ /a/b
+== relative
+step 0 /usr/bin/dirname: exit=0
+ a/b
+== root
+step 0 /usr/bin/dirname: exit=0
+ /
+== trailing-slash
+step 0 /usr/bin/dirname: exit=0
+ /a/b

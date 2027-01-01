@@ -1,34 +1,20 @@
-# The tapes of ZEUS 3.21 (increments 270, 292)
+# The installation tape of ZEUS (increments 270, 320)
 
-    python3 mkupdate.py --tree INSTALL.zeus --slibc slibc-tape.a --out zeus-3.21-upgrade.tap [--compare ORIGINAL.tap]
-    python3 mktape.py --tree INSTALL.zeus --built DIR --update --out zeus-3.21-update-install.tap
-    python3 mktape.py --tree ZEUS321_ROOT --built DIR --out zeus-3.21-install.tap --compare ORIGINAL.tap
+    python3 mktape.py --tree INSTALL.zeus --built DIR --out zeus-3.3-install.tap
 
-1. The tape "ZEUS 3.21 UPDATE", byte-identical with the original (`tapes/images/zeus-3.21-upgrade.tap`).
-2. The installation tape of 3.21 with the update in it. It never existed and has no original (GEN-14); its checksum in `host/release/images-zeus321.sha256` is that of the release. The tables stay those of the original tape;
-   `--update` lays over them what INSTALL of the update does (`class Update`). Against the original tape only the files of the update, `LIB1`, `slibc.a`, the kernel, the directories with new names, their lists `.contents`
-   and the dates of the dumps differ.
-3. The original installation tape, from the root of ZEUS 3.21: the proof that the tool and its tables are still right (the tree of this branch no longer has the files of 3.21; the tape from the sources: the tag `v3.21`).
+`INSTALL.zeus`: the install tree of the ZEUS build (`install.zeus` of `host/tools/checkall.sh -b`), the manual pages packed (`src/packman.sh`) or plain.
+`DIR`: the programs that are only on the tape (`boot0`, `sawbz`, `samkfs`, `sarestor`), built by `make tape TAPE=DIR` in `src/zeus/cmd`. `host/release/zeus-images.sh` does all of it.
 
-`INSTALL.zeus`: the install tree of the ZEUS build (`make install VARIANT=zeus`, `install.zeus` of `host/tools/checkall.sh -b`). The third is byte-identical with the original
-(`tapes/images/zeus-3.21-install.tap` of github.com/tpaxia/Zilog_S8000, below `MAME_S8000`), which is needed for `--compare` only.
+The tape has 18 files in the order of 3.21, so that its installation manual and `/etc/package` fit; the head of `mktape.py` names them. The whole of `/` and of `/usr` is in the dumps of level 0; those of level 1
+behind them hold nothing and are there because `sarestor` reads two for each. (Zilog had split the system into a common and a special part. The original tape and the tool that makes it byte for byte: the tag `v3.21`.)
 
 | File | Purpose |
 |---|---|
-| `mktape.py` | Makes the tape. |
-| `mkupdate.py` | Makes the update tape. |
-| `update/` | `update.csv`: the members of the update tape in their order, with mode, owner, date, the rest behind the end of the file and the place in the tree; `INSTALL`: its script. |
-| `zeustape.py` | The formats: SIMH `.tap`, the output of `dump` and of `tar`, with what they leave of their buffers in the unused parts. |
-| `install/tape.csv` | The 18 files of the tape in their order, the size of their records, the dates and labels of the dumps. |
-| `install/NAME.csv` | A dump: a line per inode (mode, owner, times, block addresses, path). A package: a line per member of the tar file. |
-| `install/NAME.dir` | A dump: the entries of its directories, deleted ones with inode 0. |
-| `contents.csv` | The lists `.contents` of upkeep(M) that do not follow the rule (below): three of learn. |
-| `missing/` | **What only the tape has** in an old version: the data of the original, 1:1. The column `source` names the file; empty: the file `path` of the install tree. |
-| `extract_tape.py` | One-time reader of the original; wrote `install/` and `missing/`. Never used at build time. |
+| `mktape.py` | Makes the tape, reads it back and compares it. |
+| `manifest.csv` | What is on the tape and the disks: path, mode, owner, links, devices, and the package. **A new program of ZEUS gets its line here**, then `host/release/mkexpected.py --zeus write TREE`. |
+| `zeusfiles.py` | Reads the manifest with the contents of the tree, fills a file system, compares one. Also for `host/release/mkzeusdisk.py`: the disks are made from the tree, not from the tape. |
+| `zeustape.py` | The formats: SIMH `.tap`, the output of `dump` and of `tar`. |
 
-The lists `.contents` (94, binary: mode, uid, gid, name of 16 bytes per entry) are made, not stored: every entry of the directory in its order, as `upkeep -i`; in a package its members in the order of the tar file.
+Every time on the tape and the disks is that of `src/RELEASE_DATE`. The lists `.contents` of upkeep(M) are made: every entry of the directory by name, in a package those of the package.
 
-`missing/` holds 3 files, which stay (owner 2026-12-25): `crontab`, `tmac.m` and `tmac.v` as the level 0 dump has them, older than those of 3.21 (level 1 replaces them; they are on no installed disk).
-
-Everything else comes from the tree (increment 272). A program that is only on the tape (`boot0`, `sawbz`, `samkfs`, `sarestor`) is built by `make tape TAPE=DIR` in `src/zeus/cmd`;
-`mktape.py --built DIR` takes it from there.
+The proof: the installation from the tape in MAME and its disk against the one of `mkzeusdisk.py` (`make -C host zeus-images-test`).

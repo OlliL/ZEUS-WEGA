@@ -5,8 +5,9 @@
 
 == pairs
 # src: each file with itself, then the pairs of use and definition
+-- libc.a < ns/libc.a
 -- case
-step: /bin/ar x /lib/libc.a printf.o doprnt.o flsbuf.o data.o puts.o
+step: /bin/ar x libc.a printf.o doprnt.o flsbuf.o data.o puts.o
 step: /usr/bin/lorder printf.o doprnt.o flsbuf.o data.o puts.o
 expect: exit 0
 expect: output contains 'printf.o printf.o'
@@ -15,15 +16,17 @@ expect: output contains 'puts.o flsbuf.o'
 expect: output contains 'flsbuf.o data.o'
 
 == two-files
+-- libc.a < ns/libc.a
 -- case
-step: /bin/ar x /lib/libc.a puts.o flsbuf.o
+step: /bin/ar x libc.a puts.o flsbuf.o
 step: /usr/bin/lorder puts.o flsbuf.o
 expect: output contains 'puts.o flsbuf.o'
 
 == one-file
 # src: with one file ending in .o it is given twice, so that nm prints its name
+-- libc.a < ns/libc.a
 -- case
-step: /bin/ar x /lib/libc.a printf.o
+step: /bin/ar x libc.a printf.o
 step: /usr/bin/lorder printf.o
 expect: output contains 'printf.o printf.o'
 

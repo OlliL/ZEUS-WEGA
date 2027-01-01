@@ -33,7 +33,7 @@ char **argv;
 	umask(0);
 	if (argc < 2) {
 		mkunit(0);
-		return;
+		exit(0);
 	}
 	for (i = 1; i < argc; i++) {
 		unit = atoi(argv[i]);

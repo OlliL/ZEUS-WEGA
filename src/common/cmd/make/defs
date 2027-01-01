@@ -69,7 +69,6 @@ typedef long int TIMETYPE;
 typedef struct gothead *GOTHEAD;
 typedef struct gotf *GOTF;
 typedef struct chain *CHAIN;
-typedef struct opendir *OPENDIR;
 typedef struct pattern *PATTERN;
 typedef struct varblock *VARBLOCK;
 typedef struct shblock *SHBLOCK;
@@ -195,15 +194,7 @@ struct pattern
 };
 
 extern PATTERN firstpat;
-
-struct	opendir
-{
-	OPENDIR nextopendir;
-	FILE * dirfc;
-	CHARSTAR dirn;
-};
-extern OPENDIR firstod;
-
+extern CHARSTAR substend;
 
 struct chain
 {

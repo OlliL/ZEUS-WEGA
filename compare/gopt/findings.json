@@ -211,7 +211,7 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op); the labels rl1 .. rl4 no goto names: p1, p2, p3 are read again behind them",
+   "note": "genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op); the labels rl1 .. rl4 no goto names: p1, p2, p3 are read again behind them Ours (issue #806): a structure stored through a pointer: the pointer is copied first.",
    "symptoms": [
     "S-ODD-FORM"
    ]
@@ -313,7 +313,7 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "t declared in front of op and q (frame order); `q = t = talloc(); ncopy(q, p);`, then t",
+   "note": "t declared in front of op and q (frame order); `q = t = talloc(); ncopy(q, p);`, then t. Ours (issues #790, #794, #796): the store carries STLOAD when its address is a computed value.",
    "symptoms": [
     "S-FRAME-ORDER"
    ]
@@ -505,7 +505,7 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "map(p, f, t): ?: && || and the comma are made into jumps (f, t: the labels of the context); written as 4 blocks with their own locals; `lab = (long)t == 0 ? newtmpno() : t`, `return map(l) || map(r)`, mknode(.., 0L) (a long 0 as the type), `ncopy(p, p->in.right)` before q is freed, `y = c = talloc(); ncopy(y, t1)`; the second talloc of case 0x17/0x18 goes to x (the original reuses the variable); case 0x15 declares no t1",
+   "note": "map(p, f, t): ?: && || and the comma are made into jumps (f, t: the labels of the context); written as 4 blocks with their own locals; `lab = (long)t == 0 ? newtmpno() : t`, `return map(l) || map(r)`, mknode(.., 0L) (a long 0 as the type), `ncopy(p, p->in.right)` before q is freed, `y = c = talloc(); ncopy(y, t1)`; the second talloc of case 0x17/0x18 goes to x (the original reuses the variable); case 0x15 declares no t1. Ours (issue #894): the temporary of ?: has the type of the expression",
    "symptoms": [
     "S-SWITCH",
     "S-IF-LAYOUT"
@@ -1287,7 +1287,7 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "the record B of the intermediate file; jpr in common.2.4"
+     "reason": "the record B of the intermediate file; jpr in common"
     }
    ]
   },
@@ -1355,7 +1355,7 @@
    "kind": "proven",
    "module": "comm2.c",
    "file": "comm2.c",
-   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)",
+   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10). Ours (issue #867): the room is made by tabroom(), used by tabavail() too.",
    "deviations": [
     {
      "verdict": "wega",
@@ -1385,7 +1385,7 @@
    "kind": "proven",
    "module": "comm2.c|wrtil2.c",
    "file": "comm2.c",
-   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)",
+   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10). Ours (issue #867): the original called taballoc, which ends the pass when there is no room, and compared with 0x7F00FFFF, which nothing returns; tabroom() answers, taballoc() stops.",
    "deviations": [
     {
      "verdict": "wega",
@@ -1520,7 +1520,7 @@
    "kind": "proven",
    "module": "wrtil2.c",
    "file": "wrtil2.c",
-   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it",
+   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it. Ours (issues #795, #796, #798): the structure assignment has its own type, a STORE through a computed address is known by STLOAD, QGE makes FGE. Ours (issue #806): a pointer that lies in memory gets the second star of its structure.. Ours (issue #893): a comparison is unsigned when either side is",
    "symptoms": [
     "S-SWITCH",
     "S-ODD-FORM"
@@ -1667,7 +1667,7 @@
    "kind": "proven",
    "module": "wrtil2.c",
    "file": "wrtil2.c",
-   "note": "the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file",
+   "note": "the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file. Ours (issues #793, #800): a floating constant is written in the form of cas; the place of a temporary in the frame comes from tplace(), also when it is used before its value is computed.",
    "symptoms": [
     "S-SWITCH"
    ]
@@ -1750,7 +1750,7 @@
    "kind": "proven",
    "module": "wrtil2.c",
    "file": "wrtil2.c",
-   "note": "the second loop has `p->in.op == FREE;` (a compare as a statement: a typo of = in the original, no effect; kept); the temporaries are numbered by tmpoff",
+   "note": "the temporaries are numbered by tmpoff. Ours (issue #802): the original ended with `p->in.op == FREE;` (a compare for =) and never gave the nodes of a temporary back; freetemps() does it at the end of a block.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -1761,7 +1761,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "wrtil2.c",
-   "file": "wrtil2.c"
+   "file": "wrtil2.c",
+   "note": "Ours (issue #867): wrtree() counts the temporaries in use (counttemp): codgen has a table of NTMPTAB for them and cannot go back when it is full."
   },
   "wrtree": {
    "orig": "4:687e",
@@ -1853,7 +1854,7 @@
    "kind": "proven",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "setposition(cls, p, X, Y): enters an operand in the list of the addresses X (nadr) and of the pointers Y (nptr), with its structure members (recursive); name from the debug text; an unused local pointer before i (frame); the array-of-pointer case appends to Y without the search (shared with the cases 0x18 0x1e 0x2f)",
+   "note": "setposition(cls, p, X, Y): enters an operand in the list of the addresses X (nadr) and of the pointers Y (nptr), with its structure members (recursive); name from the debug text; an unused local pointer before i (frame); the array-of-pointer case appends to Y without the search (shared with the cases 0x18 0x1e 0x2f). Ours (issue #886): X and Y end at NADR; a name stands once in X and at most twice in Y, so a full list means more than MAXAL aliases, and affsize() refuses them.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-SWITCH"
@@ -2334,7 +2335,7 @@
    "kind": "proven",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "name guessed (the affect matrix: rows affdim <= 225, matw words per row); `matw = affdim / 16 + 1` (affdim, not nal)"
+   "note": "name guessed (the affect matrix: rows affdim <= MAXAL, matw words per row); `matw = affdim / 16 + 1` (affdim, not nal). Ours (issue #886): more than MAXAL aliases return 0, the function is written without the further optimization (the original: cerror)."
   },
   "praldim": {
    "orig": "4:90be",
@@ -2352,7 +2353,7 @@
    "kind": "proven",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "name guessed (the driver of the alias analysis: matrix, closure, product, alias lists); tmp 1800 words; sdebug the statistics flag"
+   "note": "name guessed (the driver of the alias analysis: matrix, closure, product, alias lists); sdebug the statistics flag. Ours (issue #886): tmp has room for MAXAL rows; the original had 1800 words, overrun from 164 aliases on."
   },
   "flow_graph": {
    "orig": "4:927e",
@@ -2494,7 +2495,7 @@
    "kind": "proven",
    "module": "flow2.c",
    "file": "flow2.c",
-   "note": "name guessed: blocks that only jump are removed (the jumps to them are turned to the target); pp is assigned and never read (as the original); the loops share q = q->next"
+   "note": "name guessed: blocks that only jump are removed (the jumps to them are turned to the target); pp is assigned and never read (as the original); the loops share q = q->next. Ours (issues #505, #799): a jump to itself and the first block stay."
   },
   "rm_deadblks": {
    "orig": "4:a4fa",
@@ -2503,7 +2504,7 @@
    "kind": "proven",
    "module": "flow2.c",
    "file": "flow2.c",
-   "note": "name from the string; an unused local pp (the original frame is 4 bytes bigger); the check blks[i] != 0 in the debug test is in the original",
+   "note": "name from the string. Ours (issues #514, #801): everything that cannot be reached from the first block is removed; the original took only blocks without a predecessor. The numbering of the dominators (idfn < 0) then says which entries of blks are empty.",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -2599,7 +2600,7 @@
    "kind": "proven",
    "module": "dom2.c",
    "file": "dom2.c",
-   "note": "the dominators of Lengauer and Tarjan; dom (713a), idfn (7120), arrays guessed; n = maxblk + 1; the debug prints of the arrays (ddebug)"
+   "note": "the dominators of Lengauer and Tarjan; dom (713a), idfn (7120), arrays guessed; n = maxblk + 1; the debug prints of the arrays (ddebug). Ours (issue #801): a predecessor without a number is passed over."
   },
   "linkdom": {
    "orig": "4:b8a4",
@@ -2768,7 +2769,7 @@
    "kind": "proven",
    "module": "dom2.c|init2.c",
    "file": "dom2.c",
-   "note": "name guessed; falls off the end without a return value when olevel <= 3 (as the original)",
+   "note": "name guessed. Returns 1 (the original fell off its end at -O3).",
    "symptoms": [
     "S-EXPR-CALL"
    ]
@@ -2780,7 +2781,7 @@
    "kind": "proven",
    "module": "init2.c",
    "file": "init2.c",
-   "note": "name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variable t is unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T)",
+   "note": "name guessed (the options of the pass). Ours (issue #866): openfile() stops when a file cannot be opened.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-FRAME-TEMP",
@@ -3010,7 +3011,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "the first (a == 0) and the last return 1 are `goto r1` to the return 1 of the op 0x2f test",
+   "note": "the first (a == 0) and the last return 1 are `goto r1` to the return 1 of the op 0x2f test Ours (issue #803): the class of the globals is entered too, bitpos() looks for it.",
    "symptoms": [
     "S-ODD-FORM"
    ]
@@ -3022,7 +3023,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "the body under `if (!(symtab[t].sflags & 1)) { .. } return 1;`; the op of the local tq stored as `((char *)&tq)[4] = 0x2f` (a guess: the original may have had another type for tq); `tq.a.w4 = (t = betatbl[..].x1, t)` (the comma: the copy ld r2,r0); an unused pointer before t (frame); a temporary of beta (OABTEMP) sets only b2 and w4 of tq.a, the rest is what the frame holds: almap (via insrtlive, checkalias) reads tq.a.w0 (ISPTR) uninitialized (MemorySanitizer on the host build, 2026-11-29); the host build (host/cc/gopt) clears tq, the source of the shipped build keeps it",
+   "note": "the body under `if (!(symtab[t].sflags & 1)) { .. } return 1;`; the op of the local tq stored as `((char *)&tq)[4] = 0x2f` (a guess: the original may have had another type for tq); `tq.a.w4 = (t = betatbl[..].x1, t)` (the comma: the copy ld r2,r0); an unused pointer before t (frame); a temporary of beta (OABTEMP) sets only b2 and w4 of tq.a, the rest is what the frame holds: almap (via insrtlive, checkalias) reads tq.a.w0 (ISPTR) uninitialized (MemorySanitizer on the host build, 2026-11-29); the host build (host/cc/gopt) clears tq, the source of the shipped build keeps it. Ours (issue #342): the whole operand is copied.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-QUIRK"
@@ -3058,7 +3059,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "name guessed; falls off the end without a return value (as the original)",
+   "note": "name guessed. Returns 1 (the original fell off its end).",
    "symptoms": [
     "S-EXPR-CALL"
    ]
@@ -3183,7 +3184,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "name from the string; struct lrec (7 pointers, 28 bytes) in the header quad at 6, guessed"
+   "note": "name from the string; struct brec (28 bytes) in the header quad at 6, guessed"
   },
   "alloclivevecs": {
    "orig": "4:dba2",
@@ -3201,7 +3202,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "name from the strings; case 3 uses t before it is set (a bug of the original, kept)",
+   "note": "name from the strings. Ours (issue #803): case 3 sets t before it uses it.",
    "symptoms": [
     "S-SWITCH",
     "S-QUIRK"
@@ -3257,7 +3258,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "name from the string; BBIT(j, 11) the address form of betatbl",
+   "note": "name from the string",
    "symptoms": [
     "S-EXPR-ORDER"
    ]
@@ -3392,7 +3393,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "name guessed; the clear of bit 13 of betatbl[..] through the address form *(int *)((char *)betatbl + (j * 10 + 8)) &= ~(1 << 13); x before flag (frame order)",
+   "note": "name guessed. Ours (issue #803): clears the mark of all symbols; the original only those in lvtab, not one whose alias stands there.",
    "symptoms": [
     "S-FRAME-ORDER",
     "S-EXPR-ORDER"
@@ -3493,7 +3494,7 @@
    "kind": "proven",
    "module": "beta2.c",
    "file": "beta2.c",
-   "note": "BBIT(i, 13) form; if (!bit) FALSE else TRUE"
+   "note": ""
   },
   "isvarty": {
    "orig": "4:fbe8",
@@ -3698,7 +3699,7 @@
    "kind": "proven",
    "module": "ebbo2.c",
    "file": "ebbo2.c",
-   "note": "`r.w0 = q->c.w0; return r;` in both branches; the static return area in the data (vc scparse OLD_D12R)",
+   "note": "name guessed. Ours (issues #792, #340): written new; the value has the type of the expression, nothing is folded that overflows or divides by 0.",
    "symptoms": [
     "S-COMP-SWITCH"
    ]
@@ -4159,7 +4160,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): only a private variable (findpriv) is a definition that may move, no store to a global or through a pointer, no structure"
   },
   "liveonexit": {
    "orig": "5:3248",
@@ -4212,7 +4214,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): an operand in memory the loop may change (memchanges) is not invariant"
   },
   "notlive": {
    "orig": "5:3b0c",
@@ -4228,7 +4231,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): also a use before the definition in its own block"
   },
   "marklpinv": {
    "orig": "5:3d62",
@@ -4252,7 +4256,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #804): gc = gi + 1 is no step of gc: samevar()."
   },
   "samebetalpdef": {
    "orig": "5:4006",
@@ -4276,7 +4281,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #818): the candidates that stay go back to lpdefs, else the loop looks as if it did not set them"
   },
   "insrtdomnode": {
    "orig": "5:4578",
@@ -4304,7 +4310,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c"
+   "file": "lpinv2.c",
+   "note": "Ours (issue #872): the block a loop gets while the registers are given out (flag 1) has an empty vector f18; the original left it 0, and buildgraph() and canshare() read it through the null pointer."
   },
   "inbl": {
    "orig": "5:4f22",
@@ -4453,7 +4460,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpind2.c",
-   "file": "lpind2.c"
+   "file": "lpind2.c",
+   "note": "Ours (issue #805): the operand is replaced in the product, not in the conversion behind it."
   },
   "mkconstopnd": {
    "orig": "5:5a0c",
@@ -4522,7 +4530,7 @@
    "kind": "proven",
    "module": "lpind2.c",
    "file": "lpind2.c",
-   "note": "the kind 2 code with p->f11 set stands at the end of the kind 3 branch as `if (0) { k2: ... }`, the kind 2 branch is `if (p->f11) goto k2; ok = copyopndstmp(...)`",
+   "note": "the kind 2 code with p->f11 set stands at the end of the kind 3 branch as `if (0) { k2: ... }`, the kind 2 branch is `if (p->f11) goto k2; ok = copyopndstmp(...)`. Ours (issue #818): link of a node from the free list is cleared, else freelist() makes a ring",
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
@@ -4588,7 +4596,7 @@
    "kind": "proven",
    "module": "lpind2.c",
    "file": "lpind2.c",
-   "note": "the r != dp->q code at the loop top as `if (0) { lr: ...; continue; }`, reached by `if (r != dp->q) goto lr;`, in it the ternary test as `if (0) { lt: ... }` reached by `if (q->op == 1 || q->op == 48) goto lt; so:`; delindvar(dp->l10, dp->x20)",
+   "note": "the r != dp->q code at the loop top as `if (0) { lr: ...; continue; }`, reached by `if (r != dp->q) goto lr;`, in it the ternary test as `if (0) { lt: ... }` reached by `if (q->op == 1 || q->op == 48) goto lt; so:`; delindvar(dp->l10, dp->x20) Ours (issue #804): samevar(), not sameopnd(), which is also true for two globals; #807: no definition found means no loop variable.",
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
@@ -4621,316 +4629,8 @@
    "status": "exact",
    "kind": "proven",
    "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "marklps": {
-   "orig": "5:6f14",
-   "size_orig": 62,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "chkcalls": {
-   "orig": "5:6f52",
-   "size_orig": 280,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
    "file": "reg2.c",
-   "note": "two for loops, `goto found` out of the inner one to the code behind the return; `p = lp->bls;` in front of that return (a store nobody reads: a guess); x declared in front of q (frame order)",
-   "symptoms": [
-    "S-FRAME-ORDER",
-    "S-LOOP-LAYOUT"
-   ]
-  },
-  "symflags": {
-   "orig": "5:706a",
-   "size_orig": 122,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "assignreg": {
-   "orig": "5:70e4",
-   "size_orig": 748,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "include": {
-   "orig": "5:73d0",
-   "size_orig": 524,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "buildgraph": {
-   "orig": "5:75dc",
-   "size_orig": 636,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "both arms of the loop body end in `continue;` (as aliasm); the second test reads q->c.fl",
-   "symptoms": [
-    "S-IF-LAYOUT"
-   ]
-  },
-  "degrees": {
-   "orig": "5:7858",
-   "size_orig": 102,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "mergevectors": {
-   "orig": "5:78be",
-   "size_orig": 250,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "updatevector": {
-   "orig": "5:79b8",
-   "size_orig": 208,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "`for (p = srchdef(q, 1); *++p != -1; )`"
-  },
-  "setedges": {
-   "orig": "5:7a88",
-   "size_orig": 556,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "the int parameter is copied before the mult (ld r3,r7; mult rr2); j, k, c declared in front of the pointers (frame order)",
-   "symptoms": [
-    "S-FRAME-ORDER",
-    "S-REG-RELOAD"
-   ]
-  },
-  "colorgraph": {
-   "orig": "5:7cb4",
-   "size_orig": 504,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "restoredges": {
-   "orig": "5:7eac",
-   "size_orig": 130,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "pickcolor": {
-   "orig": "5:7f2e",
-   "size_orig": 258,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "findnode": {
-   "orig": "5:8030",
-   "size_orig": 98,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "rmnode": {
-   "orig": "5:8092",
-   "size_orig": 262,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "savecolors": {
-   "orig": "5:8198",
-   "size_orig": 872,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "12 unused bytes behind r (two struct qa: a guess), r2 declared last (frame); prints the flow graph (prgraph) before propagation",
-   "symptoms": [
-    "S-FRAME-ORDER"
-   ]
-  },
-  "addreg": {
-   "orig": "5:8500",
-   "size_orig": 320,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "addrestore": {
-   "orig": "5:8640",
-   "size_orig": 230,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "addsave": {
-   "orig": "5:8726",
-   "size_orig": 190,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "markreg": {
-   "orig": "5:87e4",
-   "size_orig": 84,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "addsavequads": {
-   "orig": "5:8838",
-   "size_orig": 402,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "rmrestorequad": {
-   "orig": "5:89ca",
-   "size_orig": 478,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "propagate": {
-   "orig": "5:8ba8",
-   "size_orig": 588,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "r_used": {
-   "orig": "5:8df4",
-   "size_orig": 360,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "rquad": {
-   "orig": "5:8f5c",
-   "size_orig": 196,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "findend": {
-   "orig": "5:9020",
-   "size_orig": 284,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "ebbtail": {
-   "orig": "5:913c",
-   "size_orig": 192,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "nodeno": {
-   "orig": "5:91fc",
-   "size_orig": 374,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "c = q + 6 does not go into the pair of the parameter (vc OLD_D2XP); i, j declared in front of c, c2 (frame order)",
-   "symptoms": [
-    "S-FRAME-ORDER",
-    "S-REG-SCRATCH",
-    "S-COMP-SWITCH"
-   ]
-  },
-  "insameebbo": {
-   "orig": "5:9372",
-   "size_orig": 256,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "canshare": {
-   "orig": "5:9472",
-   "size_orig": 474,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "the int parameter is copied before the mult (ld r3,r7; mult rr2)",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ]
-  },
-  "decdeg": {
-   "orig": "5:964c",
-   "size_orig": 76,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "getheader": {
-   "orig": "5:9892",
-   "size_orig": 156,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "usefirst": {
-   "orig": "5:992e",
-   "size_orig": 212,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "usedlater": {
-   "orig": "5:9a02",
-   "size_orig": 218,
-   "status": "exact",
-   "kind": "candidate",
-   "module": "reg2.c",
-   "file": "reg2.c"
-  },
-  "inreach": {
-   "orig": "5:9adc",
-   "size_orig": 96,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c"
+   "note": "Ours (issue #818): reg2.c is written new, the register allocation of the original lost loads and saves at the labels (its functions: git show 5a13b249b:src/common/cmd/cc/gopt/reg2.c). A variable has one register or none in a region, the quads from one label to the next; loads and saves stand at the ways between the regions."
   },
   "isebbend": {
    "orig": "5:9b3c",
@@ -5607,19 +5307,6 @@
    "note": "(long)(checkalias(p, pw) == a1) (the comparison tested as a long value: tcc, exts, testl); the switches over pw and qw in the order 2, 3, 1; name from the strings",
    "symptoms": [
     "S-EXPR-BIT"
-   ]
-  },
-  "prcgraph": {
-   "orig": "5:9698",
-   "size_orig": 506,
-   "status": "exact",
-   "kind": "proven",
-   "module": "reg2.c",
-   "file": "reg2.c",
-   "note": "a load through rr6(r3) goes into the pair of the odd index (vc OLD_D2Q)",
-   "symptoms": [
-    "S-REG-SCRATCH",
-    "S-COMP-SWITCH"
    ]
   },
   "prgraph": {

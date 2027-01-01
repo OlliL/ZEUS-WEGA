@@ -1086,3 +1086,21 @@ times
 -- case
 step: sh t.in one 'two words' three
 step: sh t.in
+
+== pipeline-status
+# issue #768: the status of a pipeline is that of its last command, whichever command ends first; if and -e follow it
+-- t.in
+sh -c 'exit 3' | cat; echo a $?
+cat < /dev/null | sh -c 'exit 4'; echo b $?
+sh -c 'exit 3' | sleep 2; echo c $?
+sh -c 'sleep 2; exit 3' | true; echo d $?
+sh -c 'exit 3' | sh -c 'sleep 2; exit 5'; echo e $?
+if sh -c 'exit 3' | sleep 1; then echo f yes; else echo f no; fi
+sh -ec 'sh -c "exit 3" | sleep 1; echo g on'
+sh -ec 'true | sh -c "sleep 1; exit 6"; echo h on'; echo h $?
+i=`sh -c 'exit 3' | sleep 1`; echo i $?
+i=`exit 7`; echo j $?
+sh -c 'exit 8' & wait $!; echo k $?
+-- case
+step: sh t.in
+expect: output is 'a 0\nb 4\nc 0\nd 0\ne 5\nf yes\ng on\nh 6\ni 0\nj 7\nk 8\n'

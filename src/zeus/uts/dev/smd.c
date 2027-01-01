@@ -49,8 +49,9 @@ static struct {
 } smddrive[NSMD] = {0};
 
 static struct buf rsmdbuf = {0};
+extern struct iostat hpstat[];
+extern union iobusy hpbusy;
 static struct iobuf smdtab[NSMD] = {0};
-
 /* the table the controller reads: status and address of every packet */
 static struct {
 	int	i_stat[NSMD];
@@ -92,9 +93,7 @@ dev_t dev;
 {
 	static int first = 0;
 	int i, unit, code;
-	int x1, x2;		/* not used */
 	unsigned long pa;
-	long x3, x4;		/* not used */
 
 	if (minor(dev) >= nsmdvd) {
 		u.u_error = ENXIO;
@@ -206,7 +205,6 @@ register struct buf *bp;
 	register struct buf *ptr;
 	unsigned long pos;
 	daddr_t bn;
-	register x;		/* not used */
 	register unit;
 
 	if ((bp->b_paddr & 1) || (bp->b_bcount & 1)) {
@@ -254,7 +252,7 @@ smdstart(unit)
 register unit;
 {
 	register struct buf *bp;
-	long x1, x2;		/* not used */
+	register struct iostat *hp;
 
 	if ((bp = smdnext[unit]) == (struct buf *)&smdtab[unit])
 		return;
@@ -263,6 +261,11 @@ register unit;
 		return;
 	}
 	smdtab[unit].b_active = 1;
+	hpbusy.io_drive[unit] = 1;
+	hp = &hpstat[unit];
+	hp->io_ops++;
+	if (smdtab[unit].b_errcnt == 0)		/* not for a repetition */
+		hp->io_blks += (((long)bp->b_bcount & 0xffffL)+BSIZE-1)>>BSHIFT;
 	pkt[unit].p_hd = ((int *)&bp->b_pblkno)[0];
 	pkt[unit].p_cy = ((int *)&bp->b_pblkno)[1];
 	pkt[unit].p_sc = bp->b_smdsec;
@@ -295,9 +298,10 @@ register struct state *sp;
 		smdcount--;
 		goto done;
 	}
-	if (smdtab[unit].b_active)
+	if (smdtab[unit].b_active) {
 		smdtab[unit].b_active = 0;
-	else {
+		hpbusy.io_drive[unit] = 0;
+	} else {
 		printf("smd: unexpected intrpt, unit %d - ignored\n", unit);
 		smdcount--;
 		goto done;

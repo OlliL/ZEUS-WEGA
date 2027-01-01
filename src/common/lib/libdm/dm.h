@@ -8,6 +8,9 @@ struct file {
 };
 extern struct file	_openfile[];
 
+/* chario.s, segio.s: as cuts the names of its objects to 8 characters */
+#define _outchar	_outcha
+
 #define NFILE	11
 
 /* the ports are routines of the monitor in the PROM (chario.s) */

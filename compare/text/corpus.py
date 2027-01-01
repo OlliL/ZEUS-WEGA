@@ -1,4 +1,4 @@
-"""Corpus of text (host/recon/corpusrun.py): the original /usr/lib/text against the build (src/common/cmd/backend: backend.c 2.10 10/02/84 of ZEUS 3.21: the title page of 58 columns, -T runs stty),
+"""Corpus of text (host/recon/corpusrun.py): /usr/lib/text (src/common/cmd/backend: backend.c 2.10 10/02/84 of ZEUS 3.21: the title page of 58 columns, -T runs stty),
 at its place in the tree (INSTALLED), on the cases of compare/text/tests.txt (host/recon/casefile.py). The clock is fixed (the
 title page prints the time)."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'text'
 ORIG = 'usr/lib/text'
 PROG = 'text'
-CANDIDATES = {'wega': 'src/common/cmd/backend/text'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True

@@ -14,7 +14,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | (library) |  | cat.c and regex.c by ccvm as the rest: cat.c with sys/types.h and sys/stat.h in front (the symbol entries of OLD_D1S), as in libPW. |
 | main | 0x0042 | WEGA: getgrnam (System III calls the undefined getgrname for -g name). |
-| _zregex | 0x1058 | WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. ZEUS 3.21: two unused words (spare), as in libPW; an odd form: 0 to 96 entries in front, headers and the order of the declarations do not give them (2026-12-24). |
+| _zregex | 0x1058 | WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. ZEUS 3.21: two unused words (spare), as in libPW; an odd form: 0 to 96 entries in front, headers and the order of the declarations do not give them (2026-12-24). Since 3.3 regex.c, regcmp.c and cat.c are those of libPW (issue #405). |
 | __advance | 0x121e | WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home. |
 | __cclass | 0x15d6 | aset not declared (int, as System III): set = (char *)aset reloads it. |
 | __getrnge | 0x16e8 | A bug of the original compiler (v1l, a1.a), made by OLD_D76 (2026-12-09): `*i = (*k++&0377);` increments the frame home of k and `if (*k == -1)` takes k from r5, the old k (tests k[0], not k[1]). |
@@ -29,8 +29,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/acct/lib/devtolin.c` | `sys3 usr/src/cmd/acct/lib/devtolin.c` |  |
 | `src/common/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
 | `src/common/cmd/acct/lib/lintodev.c` | `sys3 usr/src/cmd/acct/lib/lintodev.c` |  |
-| `src/common/cmd/acct/lib/regcmp.c` | `sys3 usr/src/cmd/acct/lib/regcmp.c` |  |
-| `src/common/cmd/acct/lib/regex.c` | `sys3 usr/src/cmd/acct/lib/regex.c` |  |
 | `src/common/cmd/acct/lib/substr.c` | `sys3 usr/src/cmd/acct/lib/substr.c` |  |
 | `src/common/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
 | `src/common/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |

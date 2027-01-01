@@ -1,6 +1,6 @@
 # sld against System III and Plexus
 
-`/bin/sld`, the segmented loader of WEGA, against `cmd/ld/ld.pdp.c` and `ld.vax.c` of System III and `ld.z8000.c` of Plexus. sld is a loader of its own design (`ldm.c`, `ext.c`, `swap.c`, `dump.c`). Measured 2026-11-07.
+`/bin/sld`, the segmented loader of WEGA, against `cmd/ld/ld.pdp.c` and `ld.vax.c` of System III and `ld.z8000.c` of Plexus. sld is a loader of its own design (`ldm.c`, `ext.c`, `swap.c`). Measured 2026-11-07; for 3.3 the layout (`ldm.c`) was written anew and `dump.c` dropped.
 
 ## Lines
 

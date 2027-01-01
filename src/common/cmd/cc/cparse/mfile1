@@ -1,5 +1,6 @@
 
 # include "../z8000/macdefs"
+# define PASS1		/* what mip/common has for cparse only */
 # include "../mip/manifest"
 
 /*	storage classes  */
@@ -61,10 +62,10 @@ struct symtab {	/* WEGA: 26 bytes from malloc, in hash chains linked by the xor 
 
 	char sclass;  /* storage class */
 	char slevel;  /* scope level */
-	int sfld8;	/* (use open) */
+	int sblkno;	/* number of the block or function; for a function that returns a structure the label of its area */
 	char sflags;  /* flags for set, use, hidden, mos, etc. */
-	char sfldb;	/* (use open) */
-	char sfldc;	/* (use open) */
+	char sregno;	/* register of a register variable */
+	char sparpos;	/* a parameter: 1 in a register, 2 on the stack; else 0 */
 	OFFSZ offset;  /* offset or value */
 	short dimoff; /* offset into the dimension table */
 	short sizoff; /* offset into the size table */
@@ -151,14 +152,13 @@ extern char ftitle[];
 
 extern FILE *strfile;	/* the .T file: the string constants until the data are written (vinit1 putstrs) */
 extern char *tmperr;
-char *malloc(), *calloc(), *strcpy(), *strcat();
+char *malloc(), *strcpy(), *strcat();
 long ftell();
 # define HASHSZ 64	/* WEGA: the hash chains of the symbol table */
 # define NTABSZ 20000	/* WEGA: the name table */
 extern FILE *outfile;	/* WEGA: the .I file (for codgen) */
 extern FILE *dfile;	/* WEGA: the .D file (data and strings) */
 extern FILE *sfile;	/* WEGA: the .S file (symbols for the debugger) */
-extern char *memtop, *memcur;	/* WEGA: the hunk of getmem */
 extern int curloc;	/* WEGA: the current location counter (locctr) */
 # define STP(x) ((struct symtab *)(x))	/* WEGA: the rval of a NAME node points to its entry */
 extern char ntab[];	/* the names: locals from the bottom (ntabindx), globals from the top (ntab_globals) */
@@ -183,7 +183,6 @@ extern int Fflag;	/* WEGA: -F */
 extern FILE *Ffile;
 extern long maxoff;	/* WEGA: the most stack words of the arguments of a call in the function (prtree) */
 char getpreg();	/* WEGA: the next register pair for a long register variable */
-extern int brkflag;
 extern char yytext[];
 
 extern int strflg;
@@ -200,7 +199,7 @@ extern int ncharsig;	/* significant characters of a name */
 extern NODE node[];
 extern NODE *lastfree;
 
-extern int cflag, hflag, pflag;
+extern int pflag;
 
 /* various labels */
 extern int brklab;
@@ -275,7 +274,7 @@ TWORD	types();
 
 double atof();
 
-char *exname(), *exdcon();
+char *exname();
 
 # define checkst(x)
 
@@ -288,6 +287,7 @@ char *exname(), *exdcon();
 # define BCSZ 150 /* size of the table to save break and continue labels */
 # define SYMTSZ 500 /* WEGA: only the limit of chkstr */
 # define DIMTABSZ 5000 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
+# define NTAGLIST 500 /* size of the table of the structure members */
 # define PARAMSZ 175 /* size of the parameter stack */
 # define SWITSZ 300 /* size of switch table (WEGA: the bss of /lib/cparse) */
 
@@ -326,10 +326,7 @@ struct instk {	/* WEGA: 22 bytes */
 struct shdr { int h_magic; long h_syms; long h_names; int h_tags; int h_refs; };
 struct ref { long r_id; char r_flag; };
 
-/* the globals in the order of their places in the bss of /lib/cparse: every module includes this list, the first
- * one linked (cgram1) gives the commons their order. No historical layout gives it (cparse is not of the PLZ order,
- * old/OLDCC.md D17; with the definitions in their modules as PCC has them 34 of 73 in order; measured 2026-11-29,
- * increment 166); bssgap1, bssgap2 hold the places of globals of the original that are not known */
+/* the globals: commons, every module includes this list */
 YYSTYPE yylval;
 YYSTYPE yyval;
 int curdim;
@@ -351,7 +348,6 @@ int instruct;
 int stwart;
 OFFSZ strucoff;
 char ntab[NTABSZ];
-int bssgap1;
 int regvar;
 int lregvar;
 struct symtab *curftn;
@@ -379,7 +375,7 @@ int strflg;
 long maxoff;
 long ftnpos;
 OFFSZ inoff;
-char yytext[125];
+char yytext[127];
 char *lxgcp;
 short lxmask[129];
 struct lxdope *lxcp[129];
@@ -402,8 +398,7 @@ int iclass;
 struct ref reftab[551];
 struct symtab *refsym[551];
 struct symtab *hashtab[64];
-long bssgap2;
 int commflag;
-int taglist[500];
+int taglist[NTAGLIST];
 struct shdr shdr;
 long shdrpos;

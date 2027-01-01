@@ -1,0 +1,33 @@
+g_decl.c cparse -l
+g_decl.c cparse -p
+g_decl.c cparse -L
+g_decl.c cparse -O
+g_decl.c cparse -F names
+g_decl.c cparse -x
+g_decl.c cparse word
+g_decl.c cparse -E /nodir/t
+g_decl.c cparse -F /nodir/t
+g_decl.c cparse -p -l -L -O -F names
+g_decl.c cparse -f
+g_float.c cparse -l
+g_float.c cparse -p
+g_float.c cparse -L
+g_float.c cparse -O
+g_float.c cparse -F names
+g_float.c cparse -x
+g_float.c cparse word
+g_float.c cparse -E /nodir/t
+g_float.c cparse -F /nodir/t
+g_float.c cparse -p -l -L -O -F names
+g_float.c cparse -f
+g_init.c cparse -l
+g_init.c cparse -p
+g_init.c cparse -L
+g_init.c cparse -O
+g_init.c cparse -F names
+g_init.c cparse -x
+g_init.c cparse word
+g_init.c cparse -E /nodir/t
+g_init.c cparse -F /nodir/t
+g_init.c cparse -p -l -L -O -F names
+g_init.c cparse -f

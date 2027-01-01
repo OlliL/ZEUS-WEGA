@@ -340,15 +340,13 @@ buildtree( o, l, r ) register NODE *l, *r; {
 			else if( (sp->sflags&SMEMB) && (l->in.type == PTR+STRTY || l->in.type == PTR+UNIONTY) ){
 				/* WEGA: a member name of several structures: the member of this one */
 				char *cp2, *cp1;
-				int m;
 				int j;
 				struct symtab *k;
 
-				l->fn.csiz+1;	/* odd: computed and not used (update 1.3) */
 				for( j = dimtab[l->fn.csiz+1]; k = (struct symtab *) dimtab[j]; ++j ){
 					cp1 = &ntab[k->sname];
 					cp2 = &ntab[i->sname];
-					if( (k->sflags&SMEMB) && !strcmp( cp2, cp1 ) ){
+					if( !strcmp( cp2, cp1 ) ){
 						i = k;
 						r->sn.rsym = (long) i;
 						r->in.type = k->stype;
@@ -406,7 +404,6 @@ buildtree( o, l, r ) register NODE *l, *r; {
 				break;
 
 			case QUEST: {
-				int a1, a2, a3;
 
 				lr = buildtree( UNARY AND, l->in.right->in.right, NIL );
 				ll = buildtree( UNARY AND, l->in.right->in.left, NIL );
@@ -532,7 +529,7 @@ buildtree( o, l, r ) register NODE *l, *r; {
 #endif
 
 		default:
-			cerror( "other code %d [%%%0.2x]", o, o );
+			cerror( "other code %d [%%%02x]", o, o );
 			}
 
 		}
@@ -570,11 +567,12 @@ chkstr( i, j, type ) struct symtab *i; TWORD type; {
 
 	if( (k = j) < 0 ) uerror( "undefined structure or union" );
 	else {
-		for( ; kk = (struct symtab *) dimtab[k]; ++k ){
+		for( ;; ++k ){
 			if( k >= DIMTABSZ ){
 				cerror( "gummy structure" );
 				return(1);
 				}
+			if( (kk = (struct symtab *) dimtab[k]) == 0 ) break;
 			if( kk == i ) return( 1 );
 			switch( kk->stype ){
 
@@ -681,7 +679,7 @@ stref( p ) register NODE *p; {
 
 	p = clocal( makety( p, t, d, s ) );
 
-	if( !ISPTR(p->in.type) ) p->in.type = p->in.type + PTR;
+	if( !ISPTR(p->in.type) ) p->in.type += PTR;
 	if( !ISPTR(p->in.left->in.type) ){
 		ptr = 0;
 		p->in.left->in.type = DECREF( p->in.left->in.type );
@@ -783,7 +781,7 @@ convert( p, f )  register NODE *p; {
 		return( p );
 		}
 	r = optim( clocal( block( PMCONV, r, bpsize(q), INT, 0, INT ) ) );
-	p->in.left = q;	/* WEGA: for CVTL the operands change places */
+	p->in.left = q;	/* WEGA: the pointer always to the left: only + and [] come here, the order does not matter for them */
 	p->in.right = r;
 	return(p);
 
@@ -934,7 +932,6 @@ tymatch(p)  register NODE *p; {
 
 	register o, u;
 	register TWORD t1, t2, t, tu;
-	int cv;
 	int cvl;	/* the left operand may be converted */
 
 	o = p->in.op;
@@ -1187,8 +1184,11 @@ opact( p )  NODE *p; {
 
 	case ASG MUL:
 	case ASG DIV:
-	case ASG MOD:
 		if( mt12 & MDBI ) return( LVAL+OTHER );
+		break;
+
+	case ASG MOD:
+		if( mt12 & MINT ) return( LVAL+OTHER );
 		break;
 
 	case ASG AND:
@@ -1280,6 +1280,8 @@ doszof( p )  register NODE *p; {
 	}
 
 
+extern long fltpos;
+
 prtdcon( p ) register NODE *p; {
 	int lab;
 	long size;
@@ -1287,14 +1289,14 @@ prtdcon( p ) register NODE *p; {
 	int l;
 
 	if( p->in.op == FCON ){ /* a new constant goes to the .D file, an old one is found by its label */
-		pos = 0;
-		if( (lab = fltlab( p->fpn.dval )) == crslab ){
+		if( (lab = fltlab( p->fpn.dval )) != crslab ) pos = fltpos;
+		else {
 			defalign( ALDOUBLE );
 			if( sectfull( DATA, size = SZDOUBLE/SZCHAR ) ) newsect( DATA );
 			sectadd( DATA, size );
 			l = lab = getlab();
 			fprintf( dfile, "L%d: \n", l );
-			pos = ftell( dfile );
+			fltset( pos = ftell( dfile ) );
 			fincode( p->fpn.dval, SZDOUBLE );
 			}
 		p->tn.lval = pos;
@@ -1338,7 +1340,7 @@ prtree(p) register NODE *p; {
 		}
 	if( p->in.op == TEMP ) fprintf( outfile, "%d\t", p->fn.csiz );
 
-	fprintf( outfile, "%0.2o\t", p->in.type );
+	fprintf( outfile, "%o\t", p->in.type );
 
 	/* handle special cases */
 

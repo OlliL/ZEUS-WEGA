@@ -12,24 +12,24 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| backup |  | issue #709 |
-| cioinit |  | issue #713 |
+| backup |  | mended in 3.3, issue #709 |
+| cioinit |  | mended in 3.3, issue #713 |
 | ctstart |  | long x1: not used |
 | exit |  | struct rq *rqp: unused |
-| fppeint |  | issue #710 |
-| getchar |  | issue #712; int x1: not used: only the frame shows it |
+| fppeint |  | mended in 3.3, issue #710 |
+| getchar |  | mended in 3.3, issue #712; int x1: not used: only the frame shows it |
 | getxfile |  | update: u_stakseg set before the segments, the MMU loaded also when the text is already in memory (x_count > 1) |
-| icp_isdead |  | issue #716 |
-| icpcmd |  | issue #717 |
+| icp_isdead |  | mended in 3.3, issue #716 |
+| icpcmd |  | mended in 3.3, issue #717 |
 | icpopen |  | register int x1: not used |
 | lp_sgtty |  | int		dev: not used by this proc; int		flag: not used by this proc |
-| mdint |  | int x1, x2, x3, x4: not used; the counts go down before the test for an unexpected interrupt (issue #766) |
-| mdstart |  | int x1: not used; the drives are gone through by number, not by mdunit[] (issue #766) |
+| mdint |  | int x1, x2, x3, x4: not used; the counts go down before the test for an unexpected interrupt (mended in 3.3, issue #766) |
+| mdstart |  | int x1: not used; the drives are gone through by number, not by mdunit[] (mended in 3.3, issue #766) |
 | mdstrategy |  | 3.21 without the update: b_flags != B_ERROR stood where \|= is meant (issue #714) |
 | mtclose |  | register x: not used |
 | physxfer |  | int x1: not used: only the frame shows it |
-| proc_disp |  | issue #711 |
-| putchar |  | issue #712 |
+| proc_disp |  | mended in 3.3, issue #711 |
+| putchar |  | mended in 3.3, issue #712 |
 | smdopen |  | int x1, x2: not used; long x3, x4: not used |
 | smdstart |  | long x1, x2: not used |
 | smdstrategy |  | register x: not used |

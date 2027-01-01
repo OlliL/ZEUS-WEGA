@@ -388,6 +388,7 @@ SHBLOCK q;
 			Makecall = YES;
 		else
 			Makecall = NO;
+		substend = string + OUTMAX;
 		subst(q->shbp,string);
 
 		ign = IS_ON(IGNERR) ? YES : NO;
@@ -444,7 +445,7 @@ int nohalt, noprint;
 	if( status = dosys(comstring, nohalt) )
 	{
 		if( status>>8 )
-			printf("*** Error code %d", status>>8 );
+			printf("*** Error code %d", (status>>8) & 0377 );
 		else	printf("*** Termination code %d", status );
 
 		if(nohalt) printf(" (ignored)\n");

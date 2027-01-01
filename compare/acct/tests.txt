@@ -86,12 +86,12 @@ host: ls $Z8K_OVERLAY/usr/adm
 expect: output contains 'pacct1'
 
 == ckpacct-locked
-# src ckpacct: cklock1 is there, but ln removes an existing name: the lock does not hold, ckpacct goes on (issue #724)
+# src ckpacct: cklock1 is there: another run is active, nothing is done (issue #724)
 -- case
 host: touch $Z8K_OVERLAY/usr/adm/cklock1
 step: /usr/lib/acct/ckpacct 0
 host: ls $Z8K_OVERLAY/usr/adm
-expect: output contains 'wtmp'
+expect: output contains 'cklock1'
 
 == ckpacct-night
 # src ckpacct: not between 3:45 and 4:15, when runacct runs (the clock at 4:00 of EST)
@@ -134,19 +134,20 @@ host: cat $Z8K_OVERLAY/usr/adm/acct/sum/loginlog
 expect: output contains '89-01-05  root'
 
 == monacct
-# src monacct: tacct and cms of the period go to fiscal with its number, the daily files are removed; without a number the usage. The comment before the
-# mv of cms has no closing quote, so nothing behind it is done: no cms, no report fiscrpt (issue #723)
+# src monacct: tacct and cms of the period go to fiscal with its number, the daily files are removed, the report
+# fiscrpt is made (issue #723); without a number the usage
 -- t
 0	root	1	2	3	4	5	6	7	8	9	1	2
 2	bin	10	20	30	40	50	60	70	80	90	1	0
 -- case
 step: sh -c 'cd /usr/adm/acct/sum; /usr/lib/acct/acctmerg -i >tacct; cp tacct tacct0104; echo r >rprt0104; echo 89-01-05  root >loginlog; /usr/lib/acct/turnacct on; echo; /usr/lib/acct/turnacct off; /usr/lib/acct/acctcms /usr/adm/pacct >cms'
 stdin: t
+host: touch -d '1989-01-04 12:00 UTC' $Z8K_OVERLAY/usr/adm/acct/sum/loginlog
 step: /usr/lib/acct/monacct
 step: /usr/lib/acct/monacct 01
 host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
-host: test -f $Z8K_OVERLAY/usr/adm/acct/fiscal/fiscrpt01 || echo no report
-expect: output contains 'no report'
+host: cat $Z8K_OVERLAY/usr/adm/acct/fiscal/fiscrpt01
+expect: output contains 'TOTAL COMMAND SUMMARY FOR FISCAL 01'
 
 == dodisk
 # src dodisk: find / through acctdusg and acctdisk: the disk records of the users in nite/disktacct (what find says of the entries it cannot read, and
@@ -208,13 +209,13 @@ host: cd $Z8K_OVERLAY/usr/adm/acct; cat sum/rprt0105 nite/active nite/statefile 
 expect: output contains 'restarting acctg for 0105 at MERGETACCT'
 
 == locked
-# src runacct: a lock is there, but ln removes it: the run begins all the same (issue #724); a day without pacct
+# src runacct: a lock is there: another run is active, or one was broken off (issue #724)
 -- case
 host: touch $Z8K_OVERLAY/usr/adm/acct/nite/lock
 step: runacct
 host: cd $Z8K_OVERLAY/usr/adm; for i in $(find . -type f | LC_ALL=C sort); do echo "$(stat -c '%a %s' $i) $i"; done
 host: cat $Z8K_OVERLAY/usr/adm/acct/nite/active | sed "s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9] 20[0-9][0-9]/DATE/;/^-/s/[A-Z][a-z][a-z] [ 0-3][0-9] [0-9][0-9]:[0-9][0-9]/DATE/"
-expect: output contains 'system accounting completed'
+expect: output contains 'locks found, run aborted'
 
 == arguments
 # src runacct: three arguments: an error

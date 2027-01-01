@@ -27,7 +27,7 @@ rm -f ${e}/tacct????
 :	"restart summary tacct file"
 nulladm ${e}/tacct
 
-:	"move summary cms file to fiscal directory
+:	"move summary cms file to fiscal directory"
 mv ${e}/cms ${f}/cms${fiscal}
 
 :	"restart summary cms file"

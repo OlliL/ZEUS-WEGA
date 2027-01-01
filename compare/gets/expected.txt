@@ -1,0 +1,30 @@
+== empty-line
+step 0 gets: exit=0
+ 
+file 644 in as given
+== eof
+step 0 gets: exit=1
+file 644 in as given
+== eof-arg
+step 0 gets: exit=0
+ default
+file 644 in as given
+== long
+step 0 gets: exit=0
+~\{x*300}
+file 644 in as given
+== no-newline
+host 0: exit=0
+step 1 gets: exit=0
+ abc
+file 644 in
+ abc
+\ no newline
+== one-line
+step 0 gets: exit=0
+ first
+file 644 in as given
+== twice
+step 0 gets: exit=0
+ one
+file 644 in as given

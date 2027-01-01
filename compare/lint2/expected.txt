@@ -1,0 +1,559 @@
+== args
+step 0 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ warning: argument unused in function:
+     (1)  b in f
+ 
+ b.c
+ ==============
+ (1)  warning: l may be used before set
+ 
+ 
+ ==============
+ function argument ( number ) used inconsistently
+     f( arg 1 )   	a.c(1) :: b.c(1)
+ function called with variable number of arguments
+     f   	a.c(1) :: b.c(1)
+ function returns value which is always ignored
+     f	
+file 644 a.c as given
+file 644 b.c as given
+== clean
+step 0 /usr/bin/lint: exit=0
+file 644 a.c as given
+== constants
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ function argument ( number ) used inconsistently
+     fi( arg 1 )   	a.c(5) :: b.c(7)
+     fu( arg 1 )   	a.c(2) :: b.c(7)
+     ful( arg 1 )   	a.c(3) :: b.c(7)
+ function returns value which is always ignored
+     fe	    fi	    fu
+     ful	
+step 1 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ function argument ( number ) used inconsistently
+     fi( arg 1 )   	a.c(5) :: b.c(7)
+     fu( arg 1 )   	a.c(2) :: b.c(7)
+     ful( arg 1 )   	a.c(3) :: b.c(7)
+ function returns value which is always ignored
+     fe	    fi	    fu
+     ful	
+file 644 a.c as given
+file 644 b.c as given
+== debug
+step 0 /usr/bin/lint: exit=0
+ lint: illegal option: X
+ 
+ a.c
+ ==============
+ warning: argument unused in function:
+     (2)  b in f
+ f (LDI), use= USED|VUSED|EUSED|RVAL, line 2, nargs=2
+ glob (LDC), use= USED, line 1, nargs=0
+ main (LDI), use= RVAL, line 3, nargs=0
+ far (LUV|LUE), use= USED, line 3, nargs=0
+ 
+ 
+ ==============
+ function returns value which is sometimes ignored
+     f	
+file 644 a.c as given
+== declared
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ name used but not defined
+     gone   	b.c(3)
+ name declared but never used or defined
+     never   	a.c?(2)
+ value type declared inconsistently
+     one   	a.c(1) :: b.c(3)
+     two   	a.c(1) :: b.c(3)
+ function called with variable number of arguments
+     va2   	b.c(3) :: b.c(3)
+ function returns value which is always ignored
+     va	
+step 1 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ name used but not defined
+     gone   	b.c(3)
+ value type declared inconsistently
+     one   	a.c(1) :: b.c(3)
+     two   	a.c(1) :: b.c(3)
+ function called with variable number of arguments
+     va2   	b.c(3) :: b.c(3)
+ function returns value which is always ignored
+     va	
+step 2 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ name used but not defined
+     gone   	b.c(3)
+ name declared but never used or defined
+     never   	a.c?(2)
+ value type declared inconsistently
+     one   	a.c(1) :: b.c(3)
+     two   	a.c(1) :: b.c(3)
+ function called with variable number of arguments
+     va2   	b.c(3) :: b.c(3)
+ function returns value which is always ignored
+     va	
+file 644 a.c as given
+file 644 b.c as given
+== header
+step 0 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (1)  static variable unusedst unused
+ 
+ defs.h  (as included in a.c)
+ ==============
+ (6)  warning: unset may be used before set
+ (7)  warning: null effect
+ (10)  warning: conversion from long may lose accuracy
+ (12)  warning: statement not reached
+ (3)  warning: argument arg unused in function hfun
+ (14)  warning: function hval has return(e); and return;
+ 
+ 
+ ==============
+ name defined but never used
+     unusedst   	defs.h(1)
+step 1 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (1)  static variable unusedst unused
+ 
+ b.c
+ ==============
+ (1)  static variable unusedst unused
+ 
+ defs.h  (as included in a.c)
+ ==============
+ (6)  warning: unset may be used before set
+ (12)  warning: statement not reached
+ (3)  warning: argument arg unused in function hfun
+ (14)  warning: function hval has return(e); and return;
+ 
+ 
+ ==============
+ name defined but never used
+     other   	b.c(2)
+     unusedst   	defs.h(1)
+ name multiply declared
+     unusedst   	defs.h(1) :: defs.h(1)
+     hfun   	defs.h(3) :: defs.h(3)
+     hval   	defs.h(14) :: defs.h(14)
+file 644 a.c as given
+file 644 b.c as given
+file 644 defs.h as given
+== interrupt
+step 0 sh: exit=0
+ a.c
+ head
+ inter
+ pipe
+step 1 sh: exit=2
+ start
+ -- stderr
+ 
+step 2 sh: exit=0
+ head not found
+ /tmp/clint* not found
+file 644 a.c as given
+file 644 inter
+ 000000  0100 612e 6300 0000 0000 0000 0000 0000  ..a.c...........
+ 000010  0000 0001 6d61 696e 0000 0000 0000 0001  ....main........
+ 000020  0024 0000 0010 6d61 696e 0000 0000 0000  .$....main......
+ 000030  0001 0004 0000                           ......
+== library
+step 0 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (2)  warning: p set but not used in function main
+ warning: illegal combination of pointer and integer:
+     (2)  operator CAST
+ 
+ 
+ ==============
+ value type used inconsistently
+     malloc   	llib-lc(179) :: a.c(2)
+ value type declared inconsistently
+     malloc   	llib-lc(179) :: a.c(2)
+ function argument ( number ) used inconsistently
+     strlen( arg 1 )   	llib-lc(153) :: a.c(2)
+ function returns value which is always ignored
+     strlen	    fopen	
+file 644 a.c as given
+== many
+step 0 sh: exit=0
+step 1 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ name defined but never used
+     un100   	a.c(101)
+     un101   	a.c(102)
+     un102   	a.c(103)
+     un103   	a.c(104)
+     un104   	a.c(105)
+     un105   	a.c(106)
+     un106   	a.c(107)
+     un107   	a.c(108)
+     un108   	a.c(109)
+     un109   	a.c(110)
+     un10   	a.c(11)
+     un11   	a.c(12)
+     un12   	a.c(13)
+     un13   	a.c(14)
+     un14   	a.c(15)
+     un15   	a.c(16)
+     un16   	a.c(17)
+     un17   	a.c(18)
+     un18   	a.c(19)
+     un19   	a.c(20)
+     un20   	a.c(21)
+     un21   	a.c(22)
+     un22   	a.c(23)
+     un23   	a.c(24)
+     un24   	a.c(25)
+     un25   	a.c(26)
+     un26   	a.c(27)
+     un27   	a.c(28)
+     un28   	a.c(29)
+     un29   	a.c(30)
+     un30   	a.c(31)
+     un31   	a.c(32)
+     un32   	a.c(33)
+     un33   	a.c(34)
+     un34   	a.c(35)
+     un35   	a.c(36)
+     un36   	a.c(37)
+     un37   	a.c(38)
+     un38   	a.c(39)
+     un39   	a.c(40)
+     un40   	a.c(41)
+     un41   	a.c(42)
+     un42   	a.c(43)
+     un43   	a.c(44)
+     un44   	a.c(45)
+     un45   	a.c(46)
+     un46   	a.c(47)
+     un47   	a.c(48)
+     un48   	a.c(49)
+     un49   	a.c(50)
+     un50   	a.c(51)
+     un51   	a.c(52)
+     un52   	a.c(53)
+     un53   	a.c(54)
+     un54   	a.c(55)
+     un55   	a.c(56)
+     un56   	a.c(57)
+     un57   	a.c(58)
+     un58   	a.c(59)
+     un59   	a.c(60)
+     un60   	a.c(61)
+     un61   	a.c(62)
+     un62   	a.c(63)
+     un63   	a.c(64)
+     un64   	a.c(65)
+     un65   	a.c(66)
+     un66   	a.c(67)
+     un67   	a.c(68)
+     un68   	a.c(69)
+     un69   	a.c(70)
+     un70   	a.c(71)
+     un71   	a.c(72)
+     un72   	a.c(73)
+     un73   	a.c(74)
+     un74   	a.c(75)
+     un75   	a.c(76)
+     un76   	a.c(77)
+     un77   	a.c(78)
+     un78   	a.c(79)
+     un79   	a.c(80)
+     un80   	a.c(81)
+     un81   	a.c(82)
+     un82   	a.c(83)
+     un83   	a.c(84)
+     un84   	a.c(85)
+     un85   	a.c(86)
+     un86   	a.c(87)
+     un87   	a.c(88)
+     un88   	a.c(89)
+     un89   	a.c(90)
+     un90   	a.c(91)
+     un91   	a.c(92)
+     un92   	a.c(93)
+     un93   	a.c(94)
+     un94   	a.c(95)
+     un95   	a.c(96)
+     un96   	a.c(97)
+     un97   	a.c(98)
+     un98   	a.c(99)
+     un99   	a.c(100)
+     10 messages suppressed for lack of space
+file 644 a.c
+ un0() { return 0; }
+ un1() { return 1; }
+ un2() { return 2; }
+ un3() { return 3; }
+ un4() { return 4; }
+ un5() { return 5; }
+ un6() { return 6; }
+ un7() { return 7; }
+ un8() { return 8; }
+ un9() { return 9; }
+ un10() { return 10; }
+ un11() { return 11; }
+ un12() { return 12; }
+ un13() { return 13; }
+ un14() { return 14; }
+ un15() { return 15; }
+ un16() { return 16; }
+ un17() { return 17; }
+ un18() { return 18; }
+ un19() { return 19; }
+ un20() { return 20; }
+ un21() { return 21; }
+ un22() { return 22; }
+ un23() { return 23; }
+ un24() { return 24; }
+ un25() { return 25; }
+ un26() { return 26; }
+ un27() { return 27; }
+ un28() { return 28; }
+ un29() { return 29; }
+ un30() { return 30; }
+ un31() { return 31; }
+ un32() { return 32; }
+ un33() { return 33; }
+ un34() { return 34; }
+ un35() { return 35; }
+ un36() { return 36; }
+ un37() { return 37; }
+ un38() { return 38; }
+ un39() { return 39; }
+ un40() { return 40; }
+ un41() { return 41; }
+ un42() { return 42; }
+ un43() { return 43; }
+ un44() { return 44; }
+ un45() { return 45; }
+ un46() { return 46; }
+ un47() { return 47; }
+ un48() { return 48; }
+ un49() { return 49; }
+ un50() { return 50; }
+ un51() { return 51; }
+ un52() { return 52; }
+ un53() { return 53; }
+ un54() { return 54; }
+ un55() { return 55; }
+ un56() { return 56; }
+ un57() { return 57; }
+ un58() { return 58; }
+ un59() { return 59; }
+ un60() { return 60; }
+ un61() { return 61; }
+ un62() { return 62; }
+ un63() { return 63; }
+ un64() { return 64; }
+ un65() { return 65; }
+ un66() { return 66; }
+ un67() { return 67; }
+ un68() { return 68; }
+ un69() { return 69; }
+ un70() { return 70; }
+ un71() { return 71; }
+ un72() { return 72; }
+ un73() { return 73; }
+ un74() { return 74; }
+ un75() { return 75; }
+ un76() { return 76; }
+ un77() { return 77; }
+ un78() { return 78; }
+ un79() { return 79; }
+ un80() { return 80; }
+ un81() { return 81; }
+ un82() { return 82; }
+ un83() { return 83; }
+ un84() { return 84; }
+ un85() { return 85; }
+ un86() { return 86; }
+ un87() { return 87; }
+ un88() { return 88; }
+ un89() { return 89; }
+ un90() { return 90; }
+ un91() { return 91; }
+ un92() { return 92; }
+ un93() { return 93; }
+ un94() { return 94; }
+ un95() { return 95; }
+ un96() { return 96; }
+ un97() { return 97; }
+ un98() { return 98; }
+ un99() { return 99; }
+ un100() { return 100; }
+ un101() { return 101; }
+ un102() { return 102; }
+ un103() { return 103; }
+ un104() { return 104; }
+ un105() { return 105; }
+ un106() { return 106; }
+ un107() { return 107; }
+ un108() { return 108; }
+ un109() { return 109; }
+ main() { return 0; }
+file 644 mk as given
+== multiple
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ name multiply declared
+     f   	a.c(1) :: b.c(1)
+file 644 a.c as given
+file 644 b.c as given
+== no-files
+step 0 /usr/lib/lint2: exit=2
+ -- stderr
+ lint pass2 error: cannot read header message buffer file
+step 1 /usr/lib/lint2: exit=2
+ -- stderr
+ lint pass2 error: cannot read header message buffer file
+step 2 /usr/lib/lint2: exit=2
+ -- stderr
+ lint pass2 error: cannot open header message buffer file
+step 3 /usr/lib/lint2: exit=2
+ -- stderr
+ lint pass2 error: cannot read header message buffer file
+step 4 sh: exit=0
+ short not found
+ /tmp/clint* not found
+== no-intermediate
+step 0 sh: exit=0
+ head
+ inter
+step 1 /usr/lib/lint2: exit=2
+ -- stderr
+ lint pass2 error: cannot open intermediate file
+step 2 sh: exit=0
+ head not found
+ /tmp/clint* not found
+file 644 a.c as given
+file 644 inter
+ 000000  0100 612e 6300 0000 0000 0000 0000 0000  ..a.c...........
+ 000010  0000 0001 6d61 696e 0000 0000 0000 0001  ....main........
+ 000020  0024 0000 0010 6d61 696e 0000 0000 0000  .$....main......
+ 000030  0001 0004 0000                           ......
+== options
+step 0 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (3)  warning: l may be used before set
+ warning: conversion from long may lose accuracy
+     (3)  	
+step 1 /usr/bin/lint: exit=0
+ 
+ a.c
+ ==============
+ (3)  warning: l may be used before set
+ warning: conversion from long may lose accuracy
+     (3)  	
+ 
+ 
+ ==============
+ name defined but never used
+     unused   	a.c(1)
+ name declared but never used or defined
+     x   	a.c?(2)
+file 644 a.c as given
+== struct-return
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ value type used inconsistently
+     sf   	a.c(1) :: b.c(1)
+ value type declared inconsistently
+     sf   	a.c(1) :: b.c(1)
+file 644 a.c as given
+file 644 b.c as given
+== structs
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ value type declared inconsistently
+     sf   	a.c(5) :: b.c(7)
+     uf   	a.c(4) :: b.c(7)
+ function argument ( number ) used inconsistently
+     fs( arg 1 )   	a.c(2) :: b.c(5)
+     fv( arg 1 )   	a.c(3) :: b.c(5)
+     fv( arg 1 )   	a.c(3) :: b.c(6)
+ function value type must be declared before use
+     uf   	a.c(4) :: b.c(7)
+     sf   	a.c(5) :: b.c(7)
+ function returns value which is always ignored
+     fs	    fv	    sf
+     uf	
+step 1 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ value type declared inconsistently
+     sf   	a.c(5) :: b.c(7)
+     uf   	a.c(4) :: b.c(7)
+ function argument ( number ) used inconsistently
+     fs( arg 1 )   	a.c(2) :: b.c(5)
+     fv( arg 1 )   	a.c(3) :: b.c(5)
+     fv( arg 1 )   	a.c(3) :: b.c(6)
+ function value type must be declared before use
+     uf   	a.c(4) :: b.c(7)
+     sf   	a.c(5) :: b.c(7)
+ function returns value which is always ignored
+     fs	    fv	    sf
+     uf	
+file 644 a.c as given
+file 644 b.c as given
+== unused
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ name defined but never used
+     unusedfn   	a.c(2)
+     nowhere   	a.c?(1)
+file 644 a.c as given
+== values
+step 0 /usr/bin/lint: exit=0
+ 
+ 
+ ==============
+ value type used inconsistently
+     g   	a.c(1) :: b.c(1)
+ value type declared inconsistently
+     g   	a.c(1) :: b.c(1)
+ function value is used, but none returned
+     h	
+ function returns value which is always ignored
+     k	
+file 644 a.c as given
+file 644 b.c as given

@@ -1,0 +1,88 @@
+== ci-sep
+step 0 fwtmp: exit=0
+ console  adm      41
+\ no newline
+file 644 t as given
+== empty
+step 0 fwtmp: exit=0
+== itext (wega)
+step 0 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 20:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 21:00:00 1982
+file 644 t as given
+== itext (zeus)
+step 0 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 17:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 18:00:00 1982
+file 644 t as given
+== short (wega)
+host 0: exit=0
+step 1 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 20:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 21:00:00 1982
+ ~                 410236200 Fri Dec 31 21:30:00 1982
+file 644 w
+ 000000  7474 7931 0000 0000 726f 6f74 0000 0000  tty1....root....
+ 000010  1873 a010 7474 7932 0000 0000 6f6c 6976  .s..tty2....oliv
+ 000020  6572 0000 1873 ae20 7e00 0000 0000 0000  er...s. ~.......
+ 000030  0000 0000 0000 0000 1873 b528 7474 7933  .........s.(tty3
+== short (zeus)
+host 0: exit=0
+step 1 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 17:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 18:00:00 1982
+ ~                 410236200 Fri Dec 31 18:30:00 1982
+file 644 w
+ 000000  7474 7931 0000 0000 726f 6f74 0000 0000  tty1....root....
+ 000010  1873 a010 7474 7932 0000 0000 6f6c 6976  .s..tty2....oliv
+ 000020  6572 0000 1873 ae20 7e00 0000 0000 0000  er...s. ~.......
+ 000030  0000 0000 0000 0000 1873 b528 7474 7933  .........s.(tty3
+== tobin
+step 0 fwtmp: exit=0
+~tty1\x00\x00\x00\x00root\x00\x00\x00\x00\x18s\xa0\x10tty2\x00\x00\x00\x00oliver\x00\x00\x18s\xae 
+\ no newline
+file 644 t as given
+== totext (wega)
+host 0: exit=0
+step 1 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 20:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 21:00:00 1982
+ ~                 410236200 Fri Dec 31 21:30:00 1982
+file 644 w
+ 000000  7474 7931 0000 0000 726f 6f74 0000 0000  tty1....root....
+ 000010  1873 a010 7474 7932 0000 0000 6f6c 6976  .s..tty2....oliv
+ 000020  6572 0000 1873 ae20 7e00 0000 0000 0000  er...s. ~.......
+ 000030  0000 0000 0000 0000 1873 b528            .........s.(
+== totext (zeus)
+host 0: exit=0
+step 1 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 17:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 18:00:00 1982
+ ~                 410236200 Fri Dec 31 18:30:00 1982
+file 644 w
+ 000000  7474 7931 0000 0000 726f 6f74 0000 0000  tty1....root....
+ 000010  1873 a010 7474 7932 0000 0000 6f6c 6976  .s..tty2....oliv
+ 000020  6572 0000 1873 ae20 7e00 0000 0000 0000  er...s. ~.......
+ 000030  0000 0000 0000 0000 1873 b528            .........s.(
+== totext-tz[TZ=MET-1MEST]
+host 0: exit=0
+step 1 fwtmp: exit=0
+ tty1     root     410230800 Sat Jan  1 02:00:00 1983
+ tty2     oliver   410234400 Sat Jan  1 03:00:00 1983
+ ~                 410236200 Sat Jan  1 03:30:00 1983
+file 644 w
+ 000000  7474 7931 0000 0000 726f 6f74 0000 0000  tty1....root....
+ 000010  1873 a010 7474 7932 0000 0000 6f6c 6976  .s..tty2....oliv
+ 000020  6572 0000 1873 ae20 7e00 0000 0000 0000  er...s. ~.......
+ 000030  0000 0000 0000 0000 1873 b528            .........s.(
+== totext-tz[TZ=PST8PDT]
+host 0: exit=0
+step 1 fwtmp: exit=0
+ tty1     root     410230800 Fri Dec 31 17:00:00 1982
+ tty2     oliver   410234400 Fri Dec 31 18:00:00 1982
+ ~                 410236200 Fri Dec 31 18:30:00 1982
+file 644 w
+ 000000  7474 7931 0000 0000 726f 6f74 0000 0000  tty1....root....
+ 000010  1873 a010 7474 7932 0000 0000 6f6c 6976  .s..tty2....oliv
+ 000020  6572 0000 1873 ae20 7e00 0000 0000 0000  er...s. ~.......
+ 000030  0000 0000 0000 0000 1873 b528            .........s.(

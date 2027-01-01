@@ -44,12 +44,12 @@ main(argc,argv)
 int argc;
 char **argv;
 {
-	FILE *getfile();
+	FILE *getfile(), *seekable();
 	int ch, mode, sig();
 	char *getline();
 	long findline();
 
-	while(**++argv == '-') {	/* Option handling */
+	while(*++argv && **argv == '-' && argv[0][1]) {	/* Option handling */
 		--argc;
 		targ = *argv;
 		while((ch = *(++targ)) != NULL)
@@ -72,7 +72,9 @@ char **argv;
 	}
 	if(argc <= 2)
 		fatal("Usage: csplit [-s] [-k] [-f prefix] file args ...\n",NULL);
-	if((infile = fopen(*argv,"r")) == NULL)
+	if(strcmp(*argv,"-") == 0)
+		infile = seekable();
+	else if((infile = fopen(*argv,"r")) == NULL)
 		fatal("Cannot open %s\n",*argv);
 	--argc; ++argv;
 	curline = 1L;
@@ -110,6 +112,7 @@ char **argv;
 	}
 	create = TRUE;
 	to_line(LAST);
+	exit(0);
 }
 
 /*
@@ -145,8 +148,28 @@ long *plc;
 			return(ERR);
 	if(f)
 		*plc = -(*plc);
+	return(0);
 }
 
+/*
+*	Seekable gives the standard input as a file that can be read twice.
+*/
+
+FILE *seekable()
+{
+	register FILE *fp;
+	register int c;
+	FILE *tmpfile();
+
+	if((fp = tmpfile()) == NULL)
+		fatal("Cannot create a temporary file\n",NULL);
+	while((c = getchar()) != EOF)
+		putc(c,fp);
+	if(fflush(fp) == EOF)
+		fatal("Write error on the temporary file\n",NULL);
+	fseek(fp,0L,0);
+	return(fp);
+}
 /*
 *	Closefile prints the byte count of the file created, (via fseek
 *	and ftell), if the create flag is on and the silent flag is not on.

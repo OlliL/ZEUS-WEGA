@@ -6,37 +6,29 @@ int	initf =	1;
 main(argc, argv)
 	char	*argv[];
 {
-	auto	f,fct,file;
+	auto	f,file,err;
 
 	if(argc < 2) {
-		printf("Usage: cpost [-d] file1 file2 ...\n");
-		exit();
+		printf("Usage: upost file1 file2 ...\n");
+		exit(1);
 	}
 
-	if(*argv[1] == '-') {
-		fct = argv[1][1] - '0';
-		if((fct < 1) || (fct > 9)) {
-			printf("-d: 0 < d < 10\n");
-			exit();
-		}
-		argv++;
-		argc--;
-	} else {
-		fct = 1;
-	}
-
+	err = 0;
 	f = 0;
 	while(++f < argc) {
-		file = open(argv[f], 0);
-
-		edl(file, fct);
+		if((file = open(argv[f], 0)) < 0) {
+			printf("upost: cannot open %s\n", argv[f]);
+			err = 1;
+			continue;
+		}
+		edl(file);
 
 		close(file);
 		psw = 0;
 	}
 	flsh(0);
 
-	exit();
+	exit(err);
 }
 
 int	lno =	1;
@@ -44,12 +36,20 @@ int	lno =	1;
 edl(file)
 {
 	auto t,l;
-	char	static	buf[20],fld[20],line[200];
+	char	static	buf[200],fld[200],line[200];
 	char	c;
 field:
 	t = -1;
 	while(((buf[++t] = get(file)) != '\t') && (buf[t] != -1))
-		if(buf[t] == '\0')	goto done;
+		if(buf[t] == '\0') {
+			if(t > 0) {	/* a last line without a tab */
+				if(lno == 0)
+					put(0,line,++l);
+				put(0,buf,t);
+				lno = 1;
+			}
+			goto done;
+		}
 
 	if((c = buf[t]) == -1)	c = ' ';
 	buf[t] = '\0';
@@ -84,29 +84,9 @@ junk:
 done:
 	if(lno == 0)
 		put(0,line,++l);
-		lno = 1;
+	lno = 1;
 	return(0);
 
-}
-
-
-
-gfld(file, buf)
-	char	*buf;
-{
-	char	c;
-
-	buf--;
-	while(*++buf  = get(file)) {
-		if((*buf == '\t') || (*buf == '\n')) {
-			c = *buf;
-			*buf = '\0';
-			return(c);
-		} else {
-			continue;
-		}
-	}
-	return('\0');
 }
 
 copy(a, b)

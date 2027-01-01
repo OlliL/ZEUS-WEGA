@@ -346,8 +346,7 @@ step: /usr/bin/plzcg m.z
 step: uimage t.out
 
 == sys-seg
-# segmented: plzsys -t u8000s, plzcg -s; the segment byte of _stkseg is what the stack holds (the low byte of a return
-# address; compare/uimage/findings.json setsects), fixed: 0
+# segmented: plzsys -t u8000s, plzcg -s; the segment byte of _stkseg is 0 (issue #455)
 -- m.p
 m MODULE
 
@@ -375,10 +374,9 @@ system: wega
 step: /usr/bin/plzsys -t u8000s m.p
 step: /usr/bin/plzcg -s m.z
 step: uimage -v t.out
-fixed: file a.out zero 289 290
 
 == sys-seg-data
-# segmented data and symbols; the segment byte of _stkseg is what the stack holds (fixed: 0)
+# segmented data and symbols
 -- m.p
 m MODULE
 CONSTANT
@@ -416,7 +414,6 @@ system: wega
 step: /usr/bin/plzsys -t u8000s m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
-fixed: file a.out zero 369 370
 
 == asm-sort
 # PLZ/ASM (as -z): the example of the PLZ/ASM part of Dienstprogramme Band A with data, -v and -o
@@ -483,9 +480,10 @@ step: uimage -v t.out -o x.o
 step: uimage
 
 == noinput
-# options only: "no input file specified" (the source passes no name for its %s)
+# options only: "no input file specified", with the name of the program (issue #388)
 -- case
 step: uimage -v
+expect: output contains 'uimage: no input file specified'
 
 == badoption
 -- case
@@ -545,8 +543,6 @@ host: ls /tmp/nosuch 2>/dev/null; for i in *.out; do od -An -tx1 $i | head -40; 
 machine: pids
 step: uimage -v -o a.out a
 step: uimage -v -o b.out b
-fixed: file a.out zero 237 238
-fixed: file b.out zero 237 238
 
 == errors
 # src error, fatal, warning: every message a file can bring about
@@ -679,3 +675,19 @@ step: uimage a
 machine: space /tmp 0 0
 machine: pids
 step: uimage a
+
+== repeated-long
+# a zobj file made by hand (no tool writes one): longs with a repetition (records 64 and 65), an address behind them: its relocation stands at its place (issue #830)
+-- t.out
+\002\003\000\030m\014\004\000hnd\004\006\000\000\002m_p\004\006\000\000\026m_d\017\000\041\236\010\017\001\100\003\042\000\001\000\002A\002\042\000\003\000\004\000\005\000\006\045\000\000\000\003
+-- case
+step: uimage -v t.out
+expect: exit 0
+
+== sys-seg-link
+# made by hand: a segmented module with a linkage section, whose address is the first of the module: behind the code in segment 0 (issue #568)
+-- t.out
+\001\005\000\016\000\000m\014\004\000hnd\004\006\000\000\006m_p\004\026\000\000\004_linkage_info_table\004\006\000\000\004m_d\017\000\045\001\000\002\041\236\010\017\001\041\0224\041Vx\017\002\045\000\000\004\003
+-- case
+step: uimage -v t.out
+expect: exit 0

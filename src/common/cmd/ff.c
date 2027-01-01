@@ -61,8 +61,8 @@ static char Zid[] = "@[$]ff.c	1.2  05/28/84 21:11:29 - Zilog Inc";
 
 */
 #define	LIMITS	{	\
-maxIreq = (g_ilb*g_inopb)*1.00;	/* % of all inodes which are used */\
-maxL = 1+(g_ilb*g_inopb)*0.05;	/* % of all files which are links */\
+maxIreq = ((long)g_ilb*g_inopb)*1.00;	/* % of all inodes which are used */\
+maxL = 1+((long)g_ilb*g_inopb)*0.05;	/* % of all files which are links */\
 maxDb = (lstblk-fstblk)*0.10;	/* number of blocks owned by dirs */\
 maxIb = 20;			/* number of indirect dir blocks  */\
 		}
@@ -77,6 +77,10 @@ maxIb = 20;			/* number of indirect dir blocks  */\
 #define	DBSEG	6400		/* struct Db in a piece */
 
 #define	MAXNLIST 64	/* max specific inumbers after -i option */
+/* a message, and the end; x: the arguments of fprintf in parentheses */
+#define	error(x)	(who(), fprintf x)
+#define	errorx(x)	(error(x), exit(1))
+
 #define	A_DAY	86400l	/* seconds in a 24 hour period */
 #define	DIRENT	(sizeof(struct direct))
 #define	EQ(x,y)	(strcmp(x,y)==0)
@@ -148,7 +152,6 @@ struct	Iblk	*pIb, *Iblklist;
 long	nIb;
 long	maxIb;
 
-int	lpiece = 0;	/* not used */
 int	ipiece = 0;	/* the next piece of Ireqlist */
 int	dpiece = 0;	/* the next piece of Dblist */
 
@@ -167,7 +170,6 @@ struct	stat	statb;
 
 int	g_bufn,		/* internal buffer allocation counter */
 	g_ilb,		/* ilist size in blocks */
-	g_inodes,	/* ilist size in inodes */
 	g_inopb,	/* number of inodes in a block */
 	g_bsize,	/* actual filesystem block size */
 	g_fpi;		/* input filesystem file pointer */
@@ -178,7 +180,7 @@ char	*g_cmd,		/* our name, as invoked by the user */
 	*g_buf;		/* our general purpose buffer */
 
 off_t	g_size;
-
+long	g_inodes;	/* ilist size in inodes */
 int	criteria;	/* count of user selection criteria */
 
 int	badnames;	/* incremented for unresolved path names */
@@ -229,24 +231,24 @@ char **argv;
 		case 'a':
 			as = *optarg;
 			if ((atime = atoi(optarg)) == 0) 
-				errorx("bad value %s for option a\n",optarg);
+				errorx((stderr, "bad value %s for option a\n",optarg));
 			++criteria;
 			break;
 		case 'm':
 			ms = *optarg;
 			if ((mtime = atoi(optarg)) == 0) 
-				errorx("bad value %s for option m\n",optarg);
+				errorx((stderr, "bad value %s for option m\n",optarg));
 			++criteria;
 			break;
 		case 'c':
 			cs = *optarg;
 			if ((crtime = atoi(optarg)) == 0) 
-				errorx("bad value %s for option c\n",optarg);
+				errorx((stderr, "bad value %s for option c\n",optarg));
 			++criteria;
 			break;
 		case 'n':
 			if (stat(optarg,&statb) < 0) 
-				errorx("n option, %s stat failed\n",optarg);
+				errorx((stderr, "n option, %s stat failed\n",optarg));
 			++criteria;
 			ntime = statb.st_mtime;
 			break;
@@ -269,21 +271,23 @@ char **argv;
 
 		case '?':
 		default:
-			errorx("Usage: %s %s\n",g_cmd,usage);
+			errorx((stderr, "Usage: %s %s\n",g_cmd,usage));
 
 		}
 
 
+	if (optind >= argc)
+		errorx((stderr, "Usage: %s %s\n",g_cmd,usage));
 	process(argv[optind]);
 
 	if (badnames)
-		error("NOTE! %d pathnames only partially resolved\n", badnames);
+		error((stderr, "NOTE! %d pathnames only partially resolved\n", badnames));
 
 	if (runopt&F_DEBUG) {
-		error("nLink=%d	nIreq=%d	nDb=%d	nIb=%d\n",
-		maxL, maxIreq, maxDb, maxIb);
-		error("nLink=%d	nIreq=%d	nDb=%d		nIb=%d\n",
-		nLink, nIreq, nDb, nIb);
+		error((stderr, "nLink=%ld	nIreq=%ld	nDb=%ld	nIb=%ld\n",
+		maxL, maxIreq, maxDb, maxIb));
+		error((stderr, "nLink=%ld	nIreq=%ld	nDb=%ld		nIb=%ld\n",
+		nLink, nIreq, nDb, nIb));
 	}
 
 	exit(0);
@@ -294,38 +298,41 @@ process(dev)
 char *dev;
 {
 	int	bcomp();
-
+	long	i;
 	sync();
 	g_dev = dev;
 
 	if (stat(dev,&statb) < 0)
-		errorx("Input %s is non-existent\n",g_dev);
+		errorx((stderr, "Input %s is non-existent\n",g_dev));
 
 	if ((((statb.st_mode&IFMT)==IFBLK)|((statb.st_mode&IFMT)==IFCHR))==0)
-		errorx("Input device %s is not a special file\n",g_dev);
+		errorx((stderr, "Input device %s is not a special file\n",g_dev));
 
 	if ((g_fpi=open(dev,O_RDONLY)) < 0)
-		errorx("Open failed for input on %s\n",g_dev);
+		errorx((stderr, "Open failed for input on %s\n",g_dev));
 
 	if (super() <= 0)
 		return(0);
 
 	ilist();
 	if (nIreq == 0) {
-		error("No files were selected.\n");
+		error((stderr, "No files were selected.\n"));
 		return(0);
 	}
 
 	if (nIb > 0)
 		indir();
 
-	qsort((char *)Dblist[0], (int) nDb, sizeof(struct Db), bcomp);
+	/* each piece by itself: the order is only there to make the reads short */
+	for (i=0; i<nDb; i+=DBSEG)
+		qsort((char *)Dblist[i/DBSEG], (unsigned)(nDb-i < DBSEG ? nDb-i : DBSEG),
+			sizeof(struct Db), bcomp);
 	readdirs();
 
-	error("%d files selected\n", nIreq);
+	error((stderr, "%ld files selected\n", nIreq));
 
 	if (runopt&F_LINKSTOO)
-		error("%d link names detected\n", nLink);
+		error((stderr, "%ld link names detected\n", nLink));
 
 	monikers();
 
@@ -351,20 +358,20 @@ int super()
 	g_ilb = fstblk - 2;
 	g_bsize = BSIZE;
 	g_inopb = g_bsize/sizeof(struct dinode);
-	g_inodes = g_ilb*g_inopb;
+	g_inodes = (long)g_ilb*g_inopb;
 
 	if (runopt&F_DEBUG)
-		error("fstblk:%d  lstblk:%ld  bsize:%d inopb:%d\n",
-		fs->s_isize, fs->s_fsize, g_bsize, g_inopb);
+		error((stderr, "fstblk:%u  lstblk:%ld  bsize:%d inopb:%d\n",
+		fs->s_isize, fs->s_fsize, g_bsize, g_inopb));
 	if (fstblk<=0 ||lstblk<=0 ||g_ilb<=0 ||fstblk>lstblk ||g_ilb>lstblk) 
-		errorx("Invalid super block\n");
+		errorx((stderr, "Invalid super block\n"));
 	
 	getbuf(FREE,g_buf);
 
 	LIMITS;
 
 	if ((pIb=Iblklist=(struct Iblk *)malloc((unsigned)(maxIb*sizeof(struct Iblk)))) == 0) 
-		errorx("insufficient memory for Iblk area\n");
+		errorx((stderr, "insufficient memory for Iblk area\n"));
 	tables();
 
 	nIreq = nDb = nIb = nLink = 0;
@@ -377,9 +384,9 @@ int super()
 tables()
 {
 	char	*mkseg();
-	int	i, n, left;
-
-	left = g_ilb*g_inopb+1;
+	int	i, n;
+	long	left;
+	left = g_inodes+1;
 	i = 0;
 	while (left > 0) {
 		if (left < DDSEG)
@@ -387,7 +394,7 @@ tables()
 		else
 			n = DDSEG;
 		if ((Ddlist[i++]=(struct Dd *)mkseg(0, n*sizeof(struct Dd))) == 0)
-			errorx("insufficient memory for Dd area\n");
+			errorx((stderr, "insufficient memory for Dd area\n"));
 		left -= DDSEG;
 	}
 	left = maxL;
@@ -398,7 +405,7 @@ tables()
 		else
 			n = DDSEG;
 		if ((Linklist[i++]=(struct Dd *)mkseg(0, n*sizeof(struct Dd))) == 0)
-			errorx("insufficient memory for Link area\n");
+			errorx((stderr, "insufficient memory for Link area\n"));
 		left -= DDSEG;
 	}
 	left = maxIreq;
@@ -409,7 +416,7 @@ tables()
 		else
 			n = IREQSEG;
 		if ((Ireqlist[i++]=(struct Ireq *)mkseg(0, n*sizeof(struct Ireq))) == 0)
-			errorx("insufficient memory for Ireq area\n");
+			errorx((stderr, "insufficient memory for Ireq area\n"));
 		left -= IREQSEG;
 		pIreq = Ireqlist[0];
 	}
@@ -421,7 +428,7 @@ tables()
 		else
 			n = DBSEG;
 		if ((Dblist[i++]=(struct Db *)mkseg(0, n*sizeof(struct Db))) == 0)
-			errorx("insufficient memory for Db area\n");
+			errorx((stderr, "insufficient memory for Db area\n"));
 		left -= DBSEG;
 		pDb = Dblist[0];
 	}
@@ -476,15 +483,14 @@ struct	dinode	*dip;
 		pIreq = Ireqlist[ipiece];
 		ipiece++;
 	}
+	if (nIreq++ >= maxIreq)
+		exceed(maxIreq, "Ireq - selected file list");
 	(*pIreq).inum = inum;
 	if (dip != 0) {
 		(*pIreq).size = dip->di_size;
 		(*pIreq).uid = dip->di_uid;
 	}
 	pIreq++;
-	if (nIreq++ > maxIreq)
-		exceed(maxIreq, "Ireq - selected file list");
-
 	return;
 
 }
@@ -495,9 +501,8 @@ struct	dinode	*dip;
 {
 
 	daddr_t	l[NADDR];
-	int	i, size;
-	struct	direct	*dirp;
-
+	int	i;
+	long	size;
 	if (dip->di_mode == 0 || !((dip->di_mode&IFMT)==IFDIR))  
 		return;
 
@@ -529,13 +534,12 @@ off_t	sz;
 		pDb = Dblist[dpiece];
 		dpiece++;
 	}
+	if (nDb++ >= maxDb)
+		exceed(maxDb, "Db - directory data block list");
 	pDb->inum = ino;
 	pDb->blkno = blk;
 	pDb->size = sz;
 	pDb++;
-	if (nDb++ > maxDb)
-		exceed(maxDb, "Db - directory data block list");
-
 	return;
 
 }
@@ -547,14 +551,14 @@ off_t	sz;
 daddr_t	s, d, t;
 {
 
+	if (nIb++ >= maxIb)
+		exceed(maxIb, "Iblk - indirect directory block list");
 	pIb->inum = ino;
 	pIb->single = s;
 	pIb->dubble = d;
 	pIb->triple = t;
 	pIb->size = sz;
 	pIb++;
-	if (nIb++ > maxIb)
-		exceed(maxIb, "Iblk - indirect directory block list");
 	return;
 
 }
@@ -563,12 +567,12 @@ register ino_t i,p;
 register char *d;
 {
 
+	if (nLink >= maxL)
+		exceed(maxL, "Link - linked file list");
 	Linklist[nLink/DDSEG][nLink%DDSEG].inum = i;
 	Linklist[nLink/DDSEG][nLink%DDSEG].pinum = p;
 	strncpy(Linklist[nLink/DDSEG][nLink%DDSEG].dname,d,DIRSIZ);
-	if (nLink++ > maxL)
-		exceed(maxL, "Link - linked file list");
-
+	nLink++;
 }
 
 select(curi,dip)
@@ -616,21 +620,16 @@ register char s;
 readdirs()
 {
 
-	int	i, j;
+	long	i;
+	int	j;
 	struct	direct	*dirp;
-	int	k;
 
-	k = 0;
-	pDb = Dblist[k];
-	for (i=0; i<nDb; i++, pDb++) {
+	for (i=0; i<nDb; i++) {
+		pDb = &Dblist[i/DBSEG][i%DBSEG];
 		seer(pDb->blkno, g_buf);
 		dirp = (struct direct *)g_buf;
 		for (j=0; j<pDb->size/DIRENT; j++, dirp++)
 			xdname(dirp,pDb->inum);
-		if (i % DBSEG == 0) {
-			pDb = Dblist[k];
-			k++;
-		}
 	}
 
 	return;
@@ -648,7 +647,7 @@ register ino_t	dotinum;
 		return;
 
 	if (dino > g_inodes) 
-		errorx("Improbable inumber %d. Check filesystem.\n",dino);
+		errorx((stderr, "Improbable inumber %u. Check filesystem.\n",dino));
 
 	if (Ddlist[dino/DDSEG][dino%DDSEG].inum == 0) {
 		Ddlist[dino/DDSEG][dino%DDSEG].inum = dino;
@@ -665,28 +664,33 @@ register ino_t	dotinum;
 monikers()
 {
 
-	register int	i;
+	register long	i;
 	char	Pathname[1024];
-	int	k;
+	char	*buf, *getbuf();
+	struct	Dd	*dp;
+	struct	dinode	*dip;
+	struct	Ireq	one;
 
-	k = 0;
-	pIreq = Ireqlist[0];
-
-	for (i=0; i<nIreq; i++, pIreq++) {
+	for (i=0; i<nIreq; i++) {
+		pIreq = &Ireqlist[i/IREQSEG][i%IREQSEG];
 		name(pIreq->inum, Pathname, 0);
 		format(Pathname, pIreq->inum, pIreq);
-		if (i % IREQSEG == 0) {
-			pIreq = Ireqlist[k];
-			k++;
-		}
 	}
-
-	if (runopt&F_LINKSTOO)
+	if (runopt&F_LINKSTOO) {
+		buf = getbuf(ALLOC);
 		for (i=0; i<nLink; i++) {
-			name(Linklist[i/DDSEG][i%DDSEG].pinum, Pathname, Linklist[i/DDSEG][i%DDSEG].dname);
-			format(Pathname,Linklist[i/DDSEG][i%DDSEG].inum,0);
+			dp = &Linklist[i/DDSEG][i%DDSEG];
+			name(dp->pinum, Pathname, dp->dname);
+			if (prtopt&(F_SIZE|F_UID)) {	/* the file need not be a selected one */
+				seer((dp->inum-1)/g_inopb+2L, buf);
+				dip = (struct dinode *)buf + (dp->inum-1)%g_inopb;
+				one.size = dip->di_size;
+				one.uid = dip->di_uid;
+			}
+			format(Pathname, dp->inum, &one);
 		}
-
+		getbuf(FREE, buf);
+	}
 	return;
 
 }
@@ -699,19 +703,19 @@ register	struct Ireq *pi;
 {
 	char	*uidtonam(), *nam;
 
-	printf(Path);
+	printf("%s",Path);
 	if (!prtopt)
 		printf("\n");
 	else {
 		if (prtopt&F_INODE)
-			printf("\t%d",inum);
+			printf("\t%u",inum);
 		if (prtopt&F_SIZE)
-			printf("\t%d",pi->size);
+			printf("\t%ld",pi->size);
 		if (prtopt&F_UID) {
 			if (*(nam=uidtonam(pi->uid)) == '?')
-				printf("\t%d",pi->uid);
+				printf("\t%u",pi->uid);
 			else
-				printf("\t%8s",nam);
+				printf("\t%8.8s",nam);
 			}
 		printf("\n");
 		}
@@ -737,8 +741,8 @@ char	*link;
 		strncpy(P[n++].p, link, DIRSIZ);
 
 	for (; curi > 2; curi=Ddlist[curi/DDSEG][curi%DDSEG].pinum) { 
-		if (n > 50)
-			exceed(50,"path components");
+		if (n >= 50)
+			exceed(50L,"path components");
 		if (Ddlist[curi/DDSEG][curi%DDSEG].inum == 0) {
 			strcpy(P[n++].p, "??unresolved??");
 			badnames++;
@@ -883,7 +887,7 @@ char 	*buf;
 
 	case ALLOC :
 		if((p=malloc(g_bsize)) == 0)
-			errorx("out of memory\n");
+			errorx((stderr, "out of memory\n"));
 		return(p);
 
 	case FREE :
@@ -906,10 +910,10 @@ char	*buf;
 	r = read(g_fpi, buf, g_bsize);
 
 	if (l<0 || r< 0)
-		errorx("I/O failed for block %lx. seek()=%lx read()=%d,err=%d\n",
-			blk,l,r,errno);
+		errorx((stderr, "I/O failed for block %lx. seek()=%lx read()=%d,err=%d\n",
+			blk,l,r,errno));
 	if (runopt&F_DEBUG)
-		error("seek to %ld (%lxblks), read %d\n",s,blk,r);
+		error((stderr, "seek to %ld (%lxblks), read %d\n",s,blk,r));
 
 	return(r);
 
@@ -923,8 +927,8 @@ char *buf;
 	int i;
 
 	if ((i=read(g_fpi, buf, g_bsize)) < 0 || i!=g_bsize)
-		errorx("read failed in getblk(), %s\n",
-			(errno<sys_nerr?sys_errlist[errno]:"?? errno"));
+		errorx((stderr, "read failed in getblk(), %s\n",
+			(errno<sys_nerr?sys_errlist[errno]:"?? errno")));
 
 }
 
@@ -933,23 +937,24 @@ char *args;
 {
 
 	char	*calloc(), *strtok(), *p;
-	int	nN, n, atoi();
+	int	nN;
+	long	n, atol();
 	int	first = 0;
 
 	nN = 0;
 
 	if ((pN=Nlist=(ino_t *) calloc(MAXNLIST,sizeof(ino_t))) == 0) {
-		error("calloc failed in inodes()\n");
+		error((stderr, "calloc failed in inodes()\n"));
 		return(0);
 	}
 
 	while ((p=strtok((first++==0?args:0),", ")) != NULL) {
-		if ((n=atoi(p)) <= 0)
-			error("-i value, %d, ignored\n",n);
+		if ((n=atol(p)) <= 0 || n > 65535)
+			error((stderr, "-i value, %ld, ignored\n",n));
 		else {
+			if (nN++ >= MAXNLIST)
+				exceed((long)MAXNLIST,"-i inumber list");
 			*pN++ = n;
-			if (nN++ > MAXNLIST)
-				exceed(MAXNLIST,"-i inumber list");
 		}
 	}
 
@@ -974,38 +979,22 @@ long	max;
 char	*s;
 {
 
-	errorx("program limit of %d exceeded for %s\n",max,s);
+	errorx((stderr, "program limit of %ld exceeded for %s\n",max,s));
 
 }
 
 
-/*
-	The third argument behind the format is always a long or a pointer: handed on as two int, its halves come out
-	exchanged in the original.
-*/
-error(s,v1,v2,v3,v4,v5,v6,v7,v8,v9)
+/* the head of a message */
+who()
 {
-
 	fprintf(stderr,"%s: %s: ", g_cmd, g_dev);
-
-	fprintf(stderr, s,v1,v2,v3,v4,v5,v6,v7,v8,v9);
-	
 }
-
-errorx(s,v1,v2,v3,v4,v5,v6,v7,v8,v9)
-{
-
-	error(s,v1,v2,v3,v4,v5,v6,v7,v8,v9);
-	exit(1);
-
-}
-
 
 int bcomp(a,b)
 struct	Db	*a, *b;
 
 {
 
-	return( (*a).blkno - (*b).blkno);
+	return( (*a).blkno < (*b).blkno ? -1 : (*a).blkno > (*b).blkno);
 
 }

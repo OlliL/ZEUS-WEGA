@@ -5,6 +5,13 @@
 
 static int orderadd(NODE *p);
 static int lmuldiv(NODE *p);
+static void adrwant(NODE *q);
+/* the register for the address of an object that is changed: free while rr4, rr6 hold the values */
+#ifdef SEG
+#define ADRREG	(MUSTDO|R2)
+#else
+#define ADRREG	(MUSTDO|R1)
+#endif
 static NODE *argscan(NODE *p);
 static void argsort(void);
 static void fixstarg(NODE *p);
@@ -33,10 +40,9 @@ int fltused = 0;
 
 #define min(a, b)	((a) < (b) ? (a) : (b))
 
-#define istnode(q)	((q)->in.op == REG && istreg((q)->tn.rval))
+#define istnode(q)	((q)->in.op == REG && istreg((q)->tn.rval) && !regshared((q)->tn.rval, (q)->in.type, 1))
 
 static int orderadd(NODE *p);
-static int lmuldiv(NODE *p);
 static NODE *argscan(NODE *p);
 static void argsort();
 static void fixstarg(NODE *p);
@@ -149,8 +155,9 @@ sucomp(NODE *p)
 					p->in.su = nr;
 				else
 					p->in.su = max(sul, nr);
-			} else if (sul <= sur && sul + nr > fregs)
-				p->in.su = fregs + nr;
+			} else if ((sul <= sur && sul + nr > fregs) ||
+			    (sul >= fregs && sur >= fregs - 1))	/* a call on the left, a long / or % on the right (issue #812) */
+				p->in.su = fregs + max(nr, 1);
 			else if (sul == 0)
 				p->in.su = max(sur, nr + nr);
 			else
@@ -167,6 +174,8 @@ sucomp(NODE *p)
 				p->in.fsu = max(fr, nf + nf);
 			else
 				p->in.fsu = max(fr, max(fl, 1 + nf + nf));
+			if (lmuldiv(p))		/* all registers but one, as the long * / % below */
+				p->in.su = max(p->in.su, fregs - 1);
 		}
 		else if ((dope[p->in.op] & MULFLG) && (p->in.left->in.type == LONG || p->in.left->in.type == ULONG)) {	/* long * / % */
 			p->in.su = max(fregs - 1, min(max(sul, nr + sur), max(nr + sul, sur)));
@@ -184,6 +193,10 @@ sucomp(NODE *p)
 		}
 		else {
 		p->in.su = max(nr + nr, min(max(sul, nr + sur), max(sur, nr + sul)));
+		/* a comparison: the side that waits is a long, the result is not (issue #812) */
+		t = p->in.left->in.type;
+		if (nr == 1 && (t == LONG || t == ULONG) && (t = min(max(sul, 2 + sur), max(sur, 2 + sul))) > fregs)
+			p->in.su = t;
 		if (sur == sul)
 			p->in.fsu = max(nf + nf, min(max(fl, nf + fr), max(fr, nf + fl)));
 		else
@@ -232,7 +245,7 @@ rallo(NODE *p, int down)
 		if (p->in.left->in.type == LONG || p->in.left->in.type == ULONG) {
 			down1 = MUSTDO | R6;
 			if (p->in.right->in.op != REG)
-				down2 = MUSTDO | R4;	/* (OLD_D2U: v0 wants no register for the right operand) */
+				down2 = MUSTDO | R4;
 		}
 		break;
 	case ASG MUL:
@@ -285,7 +298,7 @@ mkoreg(NODE *p)
 		rv = R2BASE(l->tn.rval);
 		sym = r->in.sname;
 		if (q->in.op == MINUS) {
-			if (sym && sym->nameoff)	/* an ICON without symbol: the original reads address 0 (zero) */
+			if (sym && sym->nameoff)
 				return 0;
 			off = -off;
 		}
@@ -363,7 +376,6 @@ orderadd(NODE *p)
 void
 offstar(NODE *p)
 {
-	register int spare;
 	register NODE *l;
 
 	if (p->in.op == UNARY MUL) {
@@ -505,7 +517,8 @@ setbin(NODE *p)
 
 	/* ordinary operator */
 	if (!istnode(r) && (r->in.su > l->in.su || (r->in.su == l->in.su && r->in.fsu > l->in.fsu))) {
-		if (niceuty(r)) {
+		/* the address of a long factor or divisor must not take a register of the left side: the value goes to its place */
+		if (niceuty(r) && !((dope[p->in.op] & (MULFLG|DIVFLG)) && (l->in.type == LONG || l->in.type == ULONG))) {
 			OFFSTARA(r);
 			return 1;
 		}
@@ -595,6 +608,27 @@ lmuldiv(NODE *p)
 	}
 }
 
+/* the address q of the left side of a long *=, /= or %= is wanted in a register that the operation leaves alone */
+static void
+adrwant(NODE *q)
+{
+	int r;
+
+	r = ADRREG;
+	q->in.rall = r;
+	if (optype(q->in.op) == LTYPE)
+		return;
+	/* a constant address with an index: it is the index that needs the register */
+	if (optype(q->in.op) == BITYPE && q->in.left->in.op == ICON)
+		q->in.right->in.rall = r;
+	else
+		q->in.left->in.rall = r;
+#ifdef SEG
+	if (q->in.op == PLUS && q->in.left->in.op != ICON && optype(q->in.right->in.op) != LTYPE)
+		q->in.right->in.rall = MUSTDO|R1;	/* not in the pair of the base */
+#endif
+}
+
 /* setup for the assignment operators (=ops) */
 int
 setasop(NODE *p)
@@ -614,34 +648,31 @@ leftadr:
 		if (sul == 0 && fl == 0)
 			goto rew;	/* rewrite */
 
+		/* the right side of a long one must not hold a register the operation takes: it goes to its place first */
+		if (lmuldiv(p) && p->in.right->in.op == OREG && p->in.right->tn.rval != FP && p->in.right->tn.rval != TMPREG) {
+#ifdef SEG
+			if (p->in.op != ASG MUL) {
+				if (asgop(p->in.right->in.op))		/* it leaves its place, not a value */
+					order(p->in.right, INTAREG);
+				p->in.right->in.rall = NOPREF;
+				order(p->in.right, INTEMP);
+				return 1;
+			}
+#endif
+			order(p->in.right, INTAREG);
+			return 1;
+		}
+
 		/* harder; make a left address, val, op, and store */
 		if (p->in.left->in.op == UNARY MUL) {
-			if (lmuldiv(p)) {
-#ifdef SEG
-				p->in.left->in.left->in.rall = MUSTDO|R2;
-				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
-					p->in.left->in.left->in.left->in.rall = MUSTDO|R2;
-#else
-				p->in.left->in.left->in.rall = MUSTDO|R1;
-				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
-					p->in.left->in.left->in.left->in.rall = MUSTDO|R1;
-#endif
-			}
+			if (lmuldiv(p))
+				adrwant(p->in.left->in.left);
 			OFFSTARA(p->in.left);
 			return 1;
 		}
 		if (p->in.left->in.op == FLD && p->in.left->in.left->in.op == UNARY MUL) {
-			if (lmuldiv(p)) {
-#ifdef SEG
-				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
-					p->in.left->in.left->in.left->in.rall = MUSTDO|R2;
-				p->in.left->in.left->in.left->in.left->in.rall = MUSTDO|R2;
-#else
-				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
-					p->in.left->in.left->in.left->in.rall = MUSTDO|R1;
-				p->in.left->in.left->in.left->in.left->in.rall = MUSTDO|R1;
-#endif
-			}
+			if (lmuldiv(p))
+				adrwant(p->in.left->in.left->in.left);
 			OFFSTARA(p->in.left->in.left);
 			return 1;
 		}
@@ -670,6 +701,7 @@ rew:	/* rewrite, accounting for autoincrement and autodecrement */
 		q->in.left->in.right->in.op = FREE;
 		q->in.left->in.op = FREE;
 		q->in.left = q->in.left->in.left;
+		lowword(p);
 		p = canon(p);
 		rallo(p, p->in.rall);
 		order(p2->in.left, INTAREG|INTBREG);
@@ -679,19 +711,24 @@ rew:	/* rewrite, accounting for autoincrement and autodecrement */
 	if (p->in.op == ASG MOD || p->in.op == ASG DIV) {
 		if (p->in.type == LONG || p->in.type == ULONG) {
 #ifdef SEG
-			if (sul) {
+			if (sul)
+#else
+			if (sul >= fregs)	/* a call on the left side takes all registers */
+#endif
+			{
+				if (asgop(p->in.right->in.op))		/* it leaves its place, not a value */
+					order(p->in.right, INTAREG);
 				p->in.right->in.rall = NOPREF;
 				order(p->in.right, INTEMP);
 				return 1;
 			}
-#endif
 			order(p->in.right, INTAREG);
 			return 1;
 		}
 	}
 	if (sul > sur && p->in.left->in.op == UNARY MUL) {
 		if (lmuldiv(p))
-			p->in.left->in.left->in.rall = MUSTDO|R2;
+			adrwant(p->in.left->in.left);
 		OFFSTARA(p->in.left);
 		return 1;
 	}
@@ -831,7 +868,7 @@ argsort(void)
 	for (ai = argl; ai->node; ai++)
 		for (aj = ai + 1; aj->node; aj++)
 			if (ARGSU(ai->node) < ARGSU(aj->node) ||
-			    ARGSU(ai->node) == ARGSU(aj->node) && ai->node->in.fsu < aj->node->in.fsu) {
+			    (ARGSU(ai->node) == ARGSU(aj->node) && ai->node->in.fsu < aj->node->in.fsu)) {
 				r = aj->reg;
 				n = aj->node;
 				aj->reg = ai->reg;
@@ -848,7 +885,7 @@ fixstarg(NODE *p)
 	struct optab q;
 
 	q.needs = NPTEMP;
-	q.nx = 0x20;
+	q.nx = 0;
 	q.cstring = "/* dummy from fixstarg */\n";
 	if (!allo(p, &q))
 		cerror("bad STARG allocation");

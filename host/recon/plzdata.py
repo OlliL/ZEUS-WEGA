@@ -98,7 +98,7 @@ def main(argv):
             sys.exit(__doc__)
     if len(argv) != 3:
         sys.exit(__doc__)
-    f = argv[0] if os.path.exists(argv[0]) else os.path.join(paths.WEGA_ROOT, argv[0])
+    f = argv[0] if os.path.exists(argv[0]) else os.path.join(paths.ORIG_ROOT, argv[0])
     s = SOut(open(f, 'rb').read())
     data = s.image[s.segs[0]['code']:]
     lo, hi = int(argv[1], 16), int(argv[2], 16)

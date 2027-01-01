@@ -108,6 +108,7 @@ usage:
 		} else
 			lookup(*argv++);
 	while (--argc > 0);
+	exit(0);
 }
 
 getlist(argcp, argvp, flagp, cntp)
@@ -270,7 +271,7 @@ itsit(cp, dp)
 		--i;
 		while (i > 0 && *dp)
 			if (--i, *dp++ == '.')
-				return (*dp++ == 'C' && *dp++ == 0);
+				return ((*dp == 'C' || *dp == 'z') && dp[1] == 0);	/* .z: packed */
 		return (1);
 	}
 	return (0);

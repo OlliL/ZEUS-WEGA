@@ -1,0 +1,136 @@
+== add
+step 0 diffh: exit=1
+ 4,$c4,$
+ < d
+ < e
+ < f
+ < g
+ ---
+ > new1
+ > new2
+ > d
+ > e
+ > f
+ > g
+file 644 f1 as given
+file 644 f2 as given
+== arg-count
+step 0 diffh: exit=1
+ -- stderr
+ diffh: must have 2 file arguments
+file 644 f1 as given
+== blank
+step 0 diffh: exit=1
+ 1c1
+ < a b
+ ---
+ > a   b
+file 644 f1 as given
+file 644 f2 as given
+== blank-b
+step 0 diffh: exit=0
+file 644 f1 as given
+file 644 f2 as given
+== change
+step 0 diffh: exit=1
+ 3c3
+ < c
+ ---
+ > X
+file 644 f1 as given
+file 644 f2 as given
+== delete
+step 0 diffh: exit=1
+ 3,$c3,$
+ < c
+ < d
+ < e
+ < f
+ < g
+ ---
+ > e
+ > f
+ > g
+file 644 f1 as given
+file 644 f2 as given
+== dir
+step 0 diffh: exit=1
+ 2c2
+ < b
+ ---
+ > Z
+d 755 d
+file 644 f1 as given
+file 644 d/f1 as given
+== empty
+step 0 diffh: exit=0
+ 0a1,$
+ > a
+ > b
+ > c
+ > d
+ > e
+ > f
+ > g
+file 644 f1 as given
+file 644 f2 as given
+== hardsynch
+step 0 diffh: exit=1
+ 6,$c6,$
+ ---change record omitted
+ -- stderr
+ diffh: can't resynchronize
+file 644 f1 as given
+file 644 f2 as given
+== head
+step 0 diffh: exit=0
+ 2a3,$
+ > c
+ > d
+ > e
+ > f
+ > g
+file 644 f1 as given
+file 644 f2 as given
+== minus-first
+step 0 diffh: exit=1
+ 2,$c2,$
+ < b
+ ---
+ > c
+file 644 f1 as given
+file 644 f2 as given
+== minus-minus
+step 0 diffh: exit=1
+ -- stderr
+ diffh: can't do - -
+== no-file
+step 0 diffh: exit=1
+ -- stderr
+ diffh: can't access nofile
+file 644 f1 as given
+== same
+step 0 diffh: exit=0
+file 644 f1 as given
+file 644 f2 as given
+== stdin
+step 0 diffh: exit=1
+ 5,$c5,$
+ < E
+ < f
+ < g
+ ---
+ > e
+ > f
+ > g
+file 644 f1 as given
+file 644 f2 as given
+== tail
+step 0 diffh: exit=0
+ 4,$d3
+ < d
+ < e
+ < f
+ < g
+file 644 f1 as given
+file 644 f2 as given

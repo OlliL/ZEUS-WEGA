@@ -55,10 +55,13 @@ static char sccsid[] = "@[$]ls.c\t1.7  02/23/83 23:37:28 - Zilog Inc";
 #include <pwd.h>
 #include <grp.h>
 
-#define	printf	lsprintf	/* the own printf at the end (name guessed): the printf member of libc comes for fprintf */
+#define	printf	lsprintf	/* the own printf at the end, for the standard output only */
+#define	_doprnt	lsdoprnt
+#define	_align	lsalign
+#define	_atoip	lsatoip
 #define MAXFILEWIDTH 14
 #define NFILES	1024
-FILE	*pwdf, *dirf;
+FILE	*dirf;
 
 struct lbuf {
 	union {
@@ -307,12 +310,8 @@ char *argv[];
 	}
 	if(lflg) {
 		Cflg = 0;
-		t = "/etc/passwd";
-		if (gflg)
-			t = "/etc/group";
 		nopad = 0;
 		fixedwidth = 70;
-		pwdf = fopen(t, "r");
 	}
 	if (argc==0) {
 		argc++;
@@ -355,6 +354,7 @@ char *argv[];
 	if (outcol)
 		putc('\n', stdout);
 	fflush(stdout);
+	exit(0);
 }
 
 /*

@@ -44,11 +44,11 @@ static char sccsid[] = "@(#)scan1.c\t1.4  9/5/84 - Zilog Inc";
 # define AR_S 3		/* struct */
 # define AR_U 4		/* union */
 # define AR_E 5		/* enum */
-# define AR_A 6		/* asm */
+# define AR_A 6		/* fortran */
 
 	/* text buffer */
 # define LXTSZ 125
-char yytext[LXTSZ];
+char yytext[LXTSZ+2];	/* lxmore writes one byte behind LXTSZ and the end mark */
 char * lxgcp;
 
 
@@ -118,7 +118,8 @@ struct lxdope *lxcp[CSSZ+1];
 
 extern char *rderr;
 
-static char strbuf[800];	/* the bytes of a string constant (savestr) */
+# define STRSZ 800
+static char strbuf[STRSZ];	/* the bytes of a string constant (savestr) */
 static int strsize;	/* the number of bytes in strbuf */
 
 
@@ -259,6 +260,7 @@ lxtitle(){
 		lxget( ' ', LEXWS );
 		if( (c=getchar()) != '\n' ){
 			for( cp=ftitle; c!='\n'; c=getchar(),++cp ){
+				if( cp >= &ftitle[99] ) --cp;	/* the rest of a long name is cut */
 				*cp = c;
 				}
 			*cp = '\0';
@@ -294,8 +296,9 @@ lxstr(ct){
 	register c;
 	register val;
 	register i;
+	int toolong;
 
-	i=0;
+	i = toolong = 0;
 	while( (c=getchar()) != lxmatch ){
 		switch( c ) {
 
@@ -370,7 +373,12 @@ lxstr(ct){
 					if( ct==0 || i<ct ) putbyte( val );
 					else if( i == ct ) werror( "non-null byte ignored in string initializer" );
 					}
-				else strbuf[i] = val;
+				else if( i < STRSZ-1 ) strbuf[i] = val;
+				else {
+					if( !toolong ) uerror( "string constant too long" );
+					toolong = 1;
+					--i;
+					}
 				}
 			++i;
 			continue;
@@ -870,6 +878,10 @@ lxres() {
 				/* enums */
 				stwart = SEENAME;
 				return( yylval.intval = ENUM );
+
+			case AR_A:
+				/* fortran: no word of this compiler, a name */
+				return( -1 );
 
 			default:
 				cerror( "bad AR_?? action" );

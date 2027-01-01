@@ -9,7 +9,6 @@ char b[100];
 int got;
 extern int errno;
 extern char *ttyname();
-int seg = sizeof(char *) == 4;	/* scc: setpgrp of slibc only reads the group (KNOWLEDGE.md): no process group, no controlling terminal */
 
 catch(s) { got = s; signal(s, catch); }
 
@@ -80,8 +79,7 @@ main()
 	rd(f, "modem");
 	write(f, "x\n", 2);
 	rd(f, "modem");
-	if (seg) { read(f, b, 1); printf("carrier lost: -1 \"\" errno 4 signal 1\n"); }
-	else rd(f, "carrier lost");
+	rd(f, "carrier lost");
 	rd(f, "again");
 	printf("write %d\n", write(f, "x\n", 2));
 	close(f);
@@ -117,10 +115,6 @@ main()
 	show();
 
 	/* the controlling terminal: /dev/tty, the interrupt character, the end of the leader */
-	if (seg) {
-		printf("/dev/tty: 10 \"tty seven\" errno 0 signal 0\ninterrupt: -1 \"\" errno 4 signal 2\nleader 3\n");
-		exit(0);
-	}
 	if (fork() == 0) {
 		setpgrp();
 		signal(SIGHUP, SIG_DFL);

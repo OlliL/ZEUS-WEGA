@@ -1,5 +1,5 @@
-"""Corpus of du (host/recon/corpusrun.py): the original /bin/du against the build (src/common/cmd/du, du.c of System III with the
-WEGA sccsid, ccvm and libc.a), on the cases of compare/du/tests.txt (host/recon/casefile.py): -a, -r, -s,
+"""Corpus of du (host/recon/corpusrun.py): /bin/du (src/common/cmd/du, du.c of System III with the
+WEGA sccsid), on the cases of compare/du/tests.txt (host/recon/casefile.py): -a, -r, -s,
 files and trees, links (counted once), the messages of the source (the sizes of directories are those the emulator
 gives)."""
 import os
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'du'
 ORIG = 'bin/du'
 PROG = 'du'
-CANDIDATES = {'wega': 'src/common/cmd/du'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

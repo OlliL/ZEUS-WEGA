@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uuclearzeus'
 ORIG = 'usr/lib/uucp/uuclear'
 PROG = 'uuclear'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uuclear.sh'}
 SYSTEMS = ('zeus',)	# WEGA 3.21 has it beside its own
 VERSION = '3.21'
 INSTALLED = True

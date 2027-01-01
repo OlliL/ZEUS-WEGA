@@ -6,7 +6,6 @@ static char Zid[] = "@[$]tar.c	2.9  05/28/84 20:37:34 - Zilog Inc";
 #include <sys/stat.h>
 #include <sys/dir.h>
 #include <signal.h>
-#include <sys/times.h>
 #include <ct.h>
 
 char	*sprintf();
@@ -15,6 +14,7 @@ daddr_t	bsrch();
 #define TBLOCK	512
 #define NBLOCK	20
 #define NAMSIZ	100
+#define WDSIZ	512		/* longest name of the working directory */
 union hblock {
 	char dummy[TBLOCK];
 	struct header {
@@ -52,6 +52,9 @@ int	blkdev, qflag;
 int	term, chksum, wflag, recno, first, linkerrok;
 int	freemem = 1;
 int	nblock = 8;
+int	nrec;			/* blocks in tbuf, when it is read */
+int	tape;			/* the archive is a character device */
+int	errs;			/* a file was not put into the archive */
 
 daddr_t	low;
 daddr_t	high;
@@ -170,10 +173,8 @@ char	*argv[];
 			signal(SIGHUP, onhup);
 		if (signal(SIGQUIT, SIG_IGN) != SIG_IGN)
 			signal(SIGQUIT, onquit);
-/*
 		if (signal(SIGTERM, SIG_IGN) != SIG_IGN)
 			signal(SIGTERM, onterm);
-*/
 		if (strcmp(usefile, "-") == 0) {
 			if (cflag == 0) {
 				fprintf(stderr, "Can only create standard output archives\n");
@@ -231,7 +232,7 @@ char	*argv[];
 	if (term)
 		done(1);
 	else
-		done(0);
+		done(errs);
 }
 
 blkcheck()
@@ -251,7 +252,7 @@ dorep(argv)
 char	*argv[];
 {
 	register char *cp, *cp2;
-	char wdir[60];
+	char wdir[WDSIZ];
 
 	if (!cflag) {
 		getdir();
@@ -265,10 +266,6 @@ char	*argv[];
 		if (tfile != NULL) {
 			char buf[200];
 
-			strcat(buf, "sort +0 -1 +1nr ");
-			strcat(buf, tname);
-			strcat(buf, " -o ");
-			strcat(buf, tname);
 			sprintf(buf, "sort +0 -1 +1nr %s -o %s; awk '$1 != prev {print; prev=$1}' %s >%sX;mv %sX %s",
 				tname, tname, tname, tname, tname, tname);
 			fflush(tfile);
@@ -290,13 +287,15 @@ char	*argv[];
 			if (chdir(*argv) == -1) {
 				fprintf(stderr, "tar: cannot change into %s. ", *argv);
 				perror(nul);
+				errs = 8;
 				argv++;
 				continue;
 			}
 			*cp2 = '/';
 			cp2++;
 		}
-		putfile(*argv++, cp2);
+		if (putfile(*argv++, cp2) != 0)
+			errs = 8;
 		chdir(wdir);
 	}
 	putempty();
@@ -368,7 +367,6 @@ char *shortname;
 	char buf[TBLOCK];
 	register char *cp, *cp2;
 	struct direct dbuf;
-	struct stat sbuf;
 	int i, j;
 
 	if (stat(shortname, &stbuf) == -1) {
@@ -392,11 +390,11 @@ char *shortname;
 
 	if (tfile != NULL && checkupdate(longname) == 0) {
 		close(infile);
-		return;
+		return(0);
 	}
 	if (checkw('r', longname) == 0) {
 		close(infile);
-		return;
+		return(0);
 	}
 
 	if ((stbuf.st_mode & S_IFMT) == S_IFDIR) {
@@ -407,9 +405,9 @@ char *shortname;
 		if (chdir(shortname) == -1) {
 			fprintf(stderr, "tar: cannot change into %s. ", longname);
 			perror(nul);
+			close(infile);
 			return(8);
 		}
-		*cp2 = '/';
 		while (read(infile, (char *)&dbuf, sizeof(dbuf)) > 0 && !term) {
 			if (dbuf.d_ino == 0) {
 				i++;
@@ -424,18 +422,20 @@ char *shortname;
 				*cp2++ = dbuf.d_name[j];
 			*cp2 = '\0';
 			close(infile);
-			putfile(buf, cp);
+			if (putfile(buf, cp) != 0)
+				errs = 8;
 			infile = open(".", 0);
 			i++;
 			lseek(infile, (long) (sizeof(dbuf) * i), 0);
 		}
 		close(infile);
 		chdir("..");
-		return;
+		return(0);
 	}
 	if ((stbuf.st_mode & S_IFMT) != S_IFREG) {
 		fprintf(stderr, "tar: %s is not a file. Not dumped\n", longname);
-		return;
+		close(infile);
+		return(8);
 	}
 
 	tomodes(&stbuf);
@@ -445,7 +445,7 @@ char *shortname;
 	if (i >= NAMSIZ) {
 		fprintf(stderr, "%s: file name too long\n", longname);
 		close(infile);
-		return;
+		return(8);
 	}
 
 	if (stbuf.st_nlink > 1) {
@@ -469,7 +469,7 @@ char *shortname;
 			}
 			lp->count--;
 			close(infile);
-			return;
+			return(0);
 		}
 		else {
 			lp = (struct linkbuf *) malloc(sizeof(*lp));
@@ -499,11 +499,9 @@ char *shortname;
 	writetape( (char *) &dblock);
 
 	while ((i = read(infile, buf, TBLOCK)) > 0 && blocks > 0) {
-#ifdef SHIPPED
 		/* the rest of the last block: the original writes what the buffer held before (issue #553) */
 		for (cp = &buf[i]; cp < &buf[TBLOCK]; cp++)
 			*cp = 0;
-#endif
 		writetape(buf);
 		blocks--;
 	}
@@ -512,6 +510,7 @@ char *shortname;
 		fprintf(stderr, "%s: file changed size\n", longname);
 	while (blocks-- >  0)
 		putempty();
+	return(0);
 }
 
 
@@ -528,8 +527,13 @@ char	*argv[];
 	int rc;
 	int uid;
 
-	for (i = 0; i < NFILES; i++)
-		fnames[i].found = 0;
+	for (i = 0; argv[i]; i++) {
+		if (i >= NFILES-1) {
+			fprintf(stderr, "tar: too many names\n");
+			done(1);
+		}
+		fnames[i].name = argv[i];
+	}
 	for (;;) {
 		getdir();
 		if (endtape())
@@ -541,10 +545,9 @@ char	*argv[];
 		i = -1;
 		for (cp = argv; *cp; cp++) {
 			i++;
-			fnames[i].name = *cp;
 			if (prefix(*cp, dblock.dbuf.name)) {
 				if (qflag && fnames[i].found)
-					goto quick;
+					break;		/* only the first one */
 				fnames[i].found++;
 				goto gotit;
 			}
@@ -562,17 +565,17 @@ gotit:
 			name = newname;
 		else
 			name = dblock.dbuf.name;
-		checkdir(dblock.dbuf.name);
+		checkdir(name);
 
 		if (dblock.dbuf.linkflag == '1') {
-			unlink(dblock.dbuf.name);
-			if (link(dblock.dbuf.linkname, dblock.dbuf.name) < 0) {
-				fprintf(stderr, "%s: cannot link\n", dblock.dbuf.name);
-				continue;
+			unlink(name);
+			if (link(dblock.dbuf.linkname, name) < 0) {
+				fprintf(stderr, "%s: cannot link\n", name);
+				goto quick;
 			}
 			if (vflag)
-				fprintf(stderr, "%s linked to %s\n", dblock.dbuf.name, dblock.dbuf.linkname);
-			continue;
+				fprintf(stderr, "%s linked to %s\n", name, dblock.dbuf.linkname);
+			goto quick;
 		}
 		if ((ofile = creat(name, stbuf.st_mode & 07777)) < 0) {
 			fprintf(stderr, "tar: %s - cannot create\n", name);
@@ -826,47 +829,45 @@ checksum()
 	return(i);
 }
 
+/* the rest of a line of the answers; the end of the input ends it too */
+skipline(ch)
+register int ch;
+{
+	while (ch != '\n' && ch != EOF)
+		ch = getchar();
+}
+
 checkw(c, name)
 char *name;
 {
-	char ch;
-	int i;
+	register int ch, i;
 
-	for (i = 0; i < NFILES; i++)
-		newname[i] = '\0';
-again:
-	if (wflag) {
+	newname[0] = '\0';
+	if (!wflag)
+		return(1);
+	for (;;) {
 		printf("%c ", c);
 		if (vflag)
 			longt(&stbuf);
 		printf("%s: ", name);
 		ch = getchar();
-		if (ch == 'y' || ch == 'Y') {
-			ch = getchar();
-			while (isalnum(ch))
-				ch = getchar();
-			if (ch != '\n') {
-				if (!isspace(ch)) {
-					printf("usage: 'n' or 'y' [filename]\n");
-					while ((ch = getchar()) != '\n')
-						;
-					goto again;
-				}
-				while ((ch = getchar()) == ' ')
-					;
-				newname[0] = ch;
-				for (i = 1; i < NFILES; i++) {
-					if ((ch = getchar()) == '\n')
-						break;
-					newname[i] = ch;
-				}
-			}
-		} else {
-			while (getchar() != '\n')
-				;
+		if (ch != 'y' && ch != 'Y') {
+			skipline(ch);
 			return(0);
 		}
+		while (isalnum(ch))
+			ch = getchar();
+		if (ch == '\n' || ch == EOF || isspace(ch))
+			break;
+		printf("usage: 'n' or 'y' [filename]\n");
+		skipline(ch);
 	}
+	while (ch == ' ' || ch == '\t')
+		ch = getchar();
+	for (i = 0; ch != '\n' && ch != EOF; ch = getchar())
+		if (i < NFILES-1)
+			newname[i++] = ch;
+	newname[i] = '\0';
 	return(1);
 }
 
@@ -911,7 +912,7 @@ register char *s1, *s2;
 getwdir(s)
 char *s;
 {
-	int i;
+	register int i, n;
 	int	pipdes[2];
 
 	pipe(pipdes);
@@ -921,17 +922,20 @@ char *s;
 		execl("/bin/pwd", "pwd", 0);
 		execl("/usr/bin/pwd", "pwd", 0);
 		fprintf(stderr, "pwd failed!\n");
-		printf("/\n");
 		exit(1);
 	}
+	close(pipdes[1]);
+	n = 0;
+	while (n < WDSIZ-1 && (i = read(pipdes[0], &s[n], WDSIZ-1-n)) > 0)
+		n += i;
+	close(pipdes[0]);
 	while (wait((int *)NULL) != -1)
 			;
-	read(pipdes[0], s, 50);
-	while(*s != '\n')
-		s++;
-	*s = '\0';
-	close(pipdes[0]);
-	close(pipdes[1]);
+	if (n == 0 || s[n-1] != '\n') {
+		fprintf(stderr, "tar: cannot find the working directory\n");
+		done(1);
+	}
+	s[n-1] = '\0';
 }
 
 #define	N	200
@@ -1015,33 +1019,45 @@ char *b, *s;
 readtape(buffer)
 char *buffer;
 {
-	int i, j;
+	register int i, j, n;
 
-	if (recno >= nblock || first == 0) {
-		if (first == 0 && bflag == 0)
+	if (recno >= nrec || first == 0) {
+		if (first == 0 && bflag == 0 && !blkdev)
 			j = NBLOCK;
 		else
 			j = nblock;
-		if (blkdev)
-			j = 1;
-		if ((i = read(mt, tbuf, TBLOCK*j)) < 0) {
-			fprintf(stderr, "Tar: tape read error");
-			if (bflag)
-				fprintf(stderr, ", blocksize of %d too small.\n", j);
-			else
-				fprintf(stderr, "\n");
-			done(3);
-		} else if (first == 0 && bflag == 0)
-			nblock = i / TBLOCK;
 		if (first == 0) {
-			if ((i % TBLOCK) != 0) {
-				fprintf(stderr, "Tar: tape blocksize error\n");
+			fstat(mt, &devbuf);
+			tape = (devbuf.st_mode & S_IFMT) == S_IFCHR;
+		}
+		/* a tape gives a record; a pipe may give less than is there */
+		i = 0;
+		do {
+			if ((n = read(mt, (char *)tbuf + i, TBLOCK*j - i)) < 0) {
+				fprintf(stderr, "Tar: tape read error");
+				if (bflag)
+					fprintf(stderr, ", blocksize of %d too small.\n", j);
+				else
+					fprintf(stderr, "\n");
 				done(3);
 			}
-			i /= TBLOCK;
-			if (i != nblock && i != 1) {
-				fprintf(stderr, "Tar warning: actual tape blocksize = %d, you entered %d\n", i, nblock);
-				nblock = i;
+			i += n;
+		} while (!tape && n > 0 && i < TBLOCK*j);
+		if (i == 0) {
+			fprintf(stderr, "Tar: the archive has no end\n");
+			done(3);
+		}
+		if ((i % TBLOCK) != 0) {
+			fprintf(stderr, "Tar: tape blocksize error\n");
+			done(3);
+		}
+		nrec = i / TBLOCK;
+		if (first == 0) {
+			if (bflag == 0)
+				nblock = nrec;
+			else if (tape && nrec != nblock) {
+				fprintf(stderr, "Tar warning: actual tape blocksize = %d, you entered %d\n", nrec, nblock);
+				nblock = nrec;
 			}
 		}
 		recno = 0;
@@ -1077,30 +1093,21 @@ char *buffer;
 	return(TBLOCK);
 }
 
+/* back in front of the block read last: the record it is in stays in tbuf */
 backtape()
 {
-	if (blkdev)
-		lseek(mt, (long) -TBLOCK, 1);
-	else
+	if (tape)
 		ioctl(mt, CTIOBR, 1);
-	if (recno >= nblock) {
-		recno = nblock - 1;
-		if (read(mt, tbuf, TBLOCK*nblock) < 0) {
-			fprintf(stderr, "Tar: tape read error after seek. ");
-			perror(nul);
-			done(4);
-		}
-		if (blkdev)
-			lseek(mt, (long) -TBLOCK, 1);
-		else
-			ioctl(mt, CTIOBR, 1);
-	} else
-		recno = recno - 1;
+	else
+		lseek(mt, -(long)TBLOCK*nrec, 1);
+	recno--;
 }
 
+/* the last record is filled with empty blocks */
 flushtape()
 {
-	write(mt, tbuf, TBLOCK*nblock);
+	while (recno != 0)
+		putempty();
 }
 
 copy(to, from)

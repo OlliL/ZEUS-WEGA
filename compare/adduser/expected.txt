@@ -1,0 +1,1587 @@
+== add (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `newguy' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: adm::4:
+ Group: END
+ 
+ User:            newguy
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/newguy
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? newguy: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ /etc/passwd:newguy:D/nZWkBZvDbgk:20:1::/usr/home/newguy:/bin/csh
+ /etc/whois:newguy:::::
+ adm::4:newguy
+ 775 /usr/home/newguy
+ 600 /usr/spool/mail/newguy
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:newguy
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ newguy:x:20:1::/usr/home/newguy:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ newguy:D/nZWkBZvDbgk:20:1::/usr/home/newguy:/bin/csh
+file 644 /etc/whois
+ newguy:::::
+file 600 /usr/spool/mail/newguy empty
+== add (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `newguy' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: adm::4:
+ Group: END
+ 
+ User:            newguy
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/newguy
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? newguy: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ /etc/passwd:newguy:D/nZWkBZvDbgk:20:1::/usr/home/newguy:/bin/csh
+ /etc/whois:newguy:::::
+ adm::4:newguy
+ 775 /usr/home/newguy
+ 600 /usr/spool/mail/newguy
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:newguy
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ newguy:x:20:1::/usr/home/newguy:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ newguy:D/nZWkBZvDbgk:20:1::/usr/home/newguy:/bin/csh
+file 644 /etc/whois
+ newguy:::::
+file 600 /usr/spool/mail/newguy empty
+== defaults (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `plain' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            plain
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/plain
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? plain: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ plain:HwlY.a0agZxWk:20:1::/usr/home/plain:/bin/csh
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ plain:x:20:1::/usr/home/plain:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ plain:HwlY.a0agZxWk:20:1::/usr/home/plain:/bin/csh
+file 644 /etc/whois
+ plain:::::
+file 600 /usr/spool/mail/plain empty
+== defaults (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `plain' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            plain
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/plain
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? plain: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ plain:HwlY.a0agZxWk:20:1::/usr/home/plain:/bin/csh
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ plain:x:20:1::/usr/home/plain:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ plain:HwlY.a0agZxWk:20:1::/usr/home/plain:/bin/csh
+file 644 /etc/whois
+ plain:::::
+file 600 /usr/spool/mail/plain empty
+== empty-name (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `another' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            another
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/another
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? another: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ another:x:20:1::/usr/home/another:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ another:ly1fo9Xajr9wk:20:1::/usr/home/another:/bin/csh
+file 644 /etc/whois
+ another:::::
+file 600 /usr/spool/mail/another empty
+== empty-name (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `another' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            another
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/another
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? another: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ another:x:20:1::/usr/home/another:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ another:ly1fo9Xajr9wk:20:1::/usr/home/another:/bin/csh
+file 644 /etc/whois
+ another:::::
+file 600 /usr/spool/mail/another empty
+== end-of-input
+host 0: exit=0
+step 1 /etc/adduser: exit=1
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: 
+step 2 /etc/adduser: exit=1
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `eofuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            eofuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/eofuser
+ Login shell:     /bin/sh
+ 
+ Okay to add (yes or no)? 
+host 3: exit=0
+ 0
+ removed
+file 644 in1 as given
+file 644 in2 as given
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois empty
+== group-members (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `grpuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: adm::4:
+ Group: nosuchgrp was not found in /etc/group. Please try again.
+ Group: system::0:
+ Group: END
+ 
+ User:            grpuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/grpuser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? grpuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ system::0:grpuser
+ adm::4:grpuser
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:grpuser
+ other::1:
+ adm::4:grpuser
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ grpuser:x:20:1::/usr/home/grpuser:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ grpuser:69IHA7alMOQ7k:20:1::/usr/home/grpuser:/bin/csh
+file 644 /etc/whois
+ grpuser:::::
+file 600 /usr/spool/mail/grpuser empty
+== group-members (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `grpuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: adm::4:
+ Group: nosuchgrp was not found in /etc/group. Please try again.
+ Group: system::0:
+ Group: END
+ 
+ User:            grpuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/grpuser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? grpuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ system::0:grpuser
+ adm::4:grpuser
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:grpuser
+ other::1:
+ adm::4:grpuser
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ grpuser:x:20:1::/usr/home/grpuser:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ grpuser:69IHA7alMOQ7k:20:1::/usr/home/grpuser:/bin/csh
+file 644 /etc/whois
+ grpuser:::::
+file 600 /usr/spool/mail/grpuser empty
+== group-unknown (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 'nogroup' not found in group file. Please try again.
+ Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `gruser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            gruser
+ Uid:             20
+ Gid:             4
+ Dir:             /usr/home/gruser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? Okay to add (yes or no)? gruser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ gruser:x:20:4::/usr/home/gruser:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ gruser:h1eOUj6LeEgD2:20:4::/usr/home/gruser:/bin/csh
+file 644 /etc/whois
+ gruser:::::
+file 600 /usr/spool/mail/gruser empty
+== group-unknown (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 'nogroup' not found in group file. Please try again.
+ Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `gruser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            gruser
+ Uid:             20
+ Gid:             4
+ Dir:             /usr/home/gruser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? Okay to add (yes or no)? gruser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ gruser:x:20:4::/usr/home/gruser:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ gruser:h1eOUj6LeEgD2:20:4::/usr/home/gruser:/bin/csh
+file 644 /etc/whois
+ gruser:::::
+file 600 /usr/spool/mail/gruser empty
+== home-empty (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: You must specify a home directory
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `nohome' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            nohome
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/nohome
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? nohome: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nohome:x:20:1::/usr/home/nohome:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nohome:ly1fo9Xajr9wk:20:1::/usr/home/nohome:/bin/csh
+file 644 /etc/whois
+ nohome:::::
+file 600 /usr/spool/mail/nohome empty
+== home-empty (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: You must specify a home directory
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `nohome' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            nohome
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/nohome
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? nohome: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nohome:x:20:1::/usr/home/nohome:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nohome:ly1fo9Xajr9wk:20:1::/usr/home/nohome:/bin/csh
+file 644 /etc/whois
+ nohome:::::
+file 600 /usr/spool/mail/nohome empty
+== home-exists-no (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+~Home directory: Warning:\x07\x07\x07 /usr/home/exuser exists.\x07\x07\x07
+ Okay to use it? (y/n) Please use another directory
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `exuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            exuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/exuser2
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? exuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:x:20:1::/usr/home/exuser2:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:h1eOUj6LeEgD2:20:1::/usr/home/exuser2:/bin/csh
+file 644 /etc/whois
+ exuser:::::
+file 600 /usr/spool/mail/exuser empty
+== home-exists-no (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+~Home directory: Warning:\x07\x07\x07 /usr/home/exuser exists.\x07\x07\x07
+ Okay to use it? (y/n) Please use another directory
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `exuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            exuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/exuser2
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? exuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:x:20:1::/usr/home/exuser2:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:h1eOUj6LeEgD2:20:1::/usr/home/exuser2:/bin/csh
+file 644 /etc/whois
+ exuser:::::
+file 600 /usr/spool/mail/exuser empty
+== home-exists-yes (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+~Home directory: Warning:\x07\x07\x07 /usr/home/exuser exists.\x07\x07\x07
+ Okay to use it? (y/n) Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `exuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            exuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/exuser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? exuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:x:20:1::/usr/home/exuser:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:HwlY.a0agZxWk:20:1::/usr/home/exuser:/bin/csh
+file 644 /etc/whois
+ exuser:::::
+file 600 /usr/spool/mail/exuser empty
+== home-exists-yes (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+~Home directory: Warning:\x07\x07\x07 /usr/home/exuser exists.\x07\x07\x07
+ Okay to use it? (y/n) Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `exuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            exuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/exuser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? exuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:x:20:1::/usr/home/exuser:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ exuser:HwlY.a0agZxWk:20:1::/usr/home/exuser:/bin/csh
+file 644 /etc/whois
+ exuser:::::
+file 600 /usr/spool/mail/exuser empty
+== home-relative (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: A full explict pathname must be used for the home directory
+ e.g. /z/reluser
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `reluser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            reluser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/reluser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? reluser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ reluser:x:20:1::/usr/home/reluser:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ reluser:D/nZWkBZvDbgk:20:1::/usr/home/reluser:/bin/csh
+file 644 /etc/whois
+ reluser:::::
+file 600 /usr/spool/mail/reluser empty
+== home-relative (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: A full explict pathname must be used for the home directory
+ e.g. /z/reluser
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `reluser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            reluser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/reluser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? reluser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ reluser:x:20:1::/usr/home/reluser:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ reluser:D/nZWkBZvDbgk:20:1::/usr/home/reluser:/bin/csh
+file 644 /etc/whois
+ reluser:::::
+file 600 /usr/spool/mail/reluser empty
+== long-name (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: 'toolongname': User names limited to 8 characters maximum; Try again
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `okname' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            okname
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/okname
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? okname: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ okname:x:20:1::/usr/home/okname:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ okname:D/nZWkBZvDbgk:20:1::/usr/home/okname:/bin/csh
+file 644 /etc/whois
+ okname:::::
+file 600 /usr/spool/mail/okname empty
+== long-name (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: 'toolongname': User names limited to 8 characters maximum; Try again
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `okname' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            okname
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/okname
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? okname: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ okname:x:20:1::/usr/home/okname:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ okname:D/nZWkBZvDbgk:20:1::/usr/home/okname:/bin/csh
+file 644 /etc/whois
+ okname:::::
+file 600 /usr/spool/mail/okname empty
+== name-in-use (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: bin: already in use. Please use another name.
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `other1' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            other1
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/other1
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? other1: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ other1:x:20:1::/usr/home/other1:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ other1:h1eOUj6LeEgD2:20:1::/usr/home/other1:/bin/csh
+file 644 /etc/whois
+ other1:::::
+file 600 /usr/spool/mail/other1 empty
+== name-in-use (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: bin: already in use. Please use another name.
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `other1' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            other1
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/other1
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? other1: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ other1:x:20:1::/usr/home/other1:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ other1:h1eOUj6LeEgD2:20:1::/usr/home/other1:/bin/csh
+file 644 /etc/whois
+ other1:::::
+file 600 /usr/spool/mail/other1 empty
+== no-shell (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): '/bin/nonexistent' does not exist. Substituting /bin/csh.
+ Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `nosh' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            nosh
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/nosh
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? nosh: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nosh:x:20:1::/usr/home/nosh:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nosh:HwlY.a0agZxWk:20:1::/usr/home/nosh:/bin/csh
+file 644 /etc/whois
+ nosh:::::
+file 600 /usr/spool/mail/nosh empty
+== no-shell (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): '/bin/nonexistent' does not exist. Substituting /bin/csh.
+ Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `nosh' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            nosh
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/nosh
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? nosh: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nosh:x:20:1::/usr/home/nosh:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ nosh:HwlY.a0agZxWk:20:1::/usr/home/nosh:/bin/csh
+file 644 /etc/whois
+ nosh:::::
+file 600 /usr/spool/mail/nosh empty
+== refuse
+host 0: exit=0
+step 1 /etc/adduser: exit=1
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `refuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            refuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/refuser
+ Login shell:     /bin/csh
+ 
+ Okay to add (yes or no)? No action taken
+ 
+host 2: exit=0
+ 0
+file 644 in as given
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois empty
+== shell (wega)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `shuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            shuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/shuser
+ Login shell:     /bin/sh
+ 
+ Okay to add (yes or no)? shuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ shuser:HwlY.a0agZxWk:20:1::/usr/home/shuser:/bin/sh
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ shuser:x:20:1::/usr/home/shuser:/bin/sh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ shuser:HwlY.a0agZxWk:20:1::/usr/home/shuser:/bin/sh
+file 644 /etc/whois
+ shuser:::::
+file 600 /usr/spool/mail/shuser empty
+== shell (zeus)
+host 0: exit=0
+step 1 /etc/adduser: exit=0
+ New user's name: Scanning for a uid number. One moment, please.
+ Home directory: Login shell (/bin/csh is the default): Default group at login ('other' is the default): 
+ Enter groups OTHER THAN the default group that `shuser' should
+ belong to. Enter one group name per line, with a control-d to end.
+ If the user should belong only to her/his default group, just
+ type control-d to the question.
+ Group: END
+ 
+ User:            shuser
+ Uid:             20
+ Gid:             1
+ Dir:             /usr/home/shuser
+ Login shell:     /bin/sh
+ 
+ Okay to add (yes or no)? shuser: Added
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ shuser:HwlY.a0agZxWk:20:1::/usr/home/shuser:/bin/sh
+file 644 in as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ shuser:x:20:1::/usr/home/shuser:/bin/sh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ shuser:HwlY.a0agZxWk:20:1::/usr/home/shuser:/bin/sh
+file 644 /etc/whois
+ shuser:::::
+file 600 /usr/spool/mail/shuser empty
+== user
+host 0: exit=0
+step 1 sh: exit=1
+ sh: /etc/adduser: cannot execute
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:
+ other::1:
+ adm::4:
+file 644 /etc/passwd as /etc/passwd
+file 644 /etc/whois empty

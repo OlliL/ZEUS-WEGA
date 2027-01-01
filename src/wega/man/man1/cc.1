@@ -262,6 +262,10 @@ Die vom Compiler, Assembler oder Linker erzeugten
 Fehlermeldungen sind selbsterklaerend.
 Bricht ein Lauf ab, wird er in der Meldung genannt.
 .SH EINSCHRAENKUNGEN
+Eine sehr grosse Funktion kann fuer einen Optimierungslauf zu gross sein.
+Er meldet das, und das Programm wird ohne diese Optimierung uebersetzt
+("no optimization performed").
+.sp
 Mit
 .B -O
 kann eine Bedingung, die wegen einer Konstanten immer 0 ist

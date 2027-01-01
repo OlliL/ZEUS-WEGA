@@ -1,0 +1,4 @@
+constaddr.c	codgen	-eee -E x
+constaddr.c	scodgen	-eee -E x
+g_expr.c	codgen	-eee -E x
+g_expr.c	scodgen	-eee -E x

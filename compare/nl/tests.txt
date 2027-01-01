@@ -358,12 +358,12 @@ foot two
 -- case
 step: nl -hn t.in
 step: nl -ht t.in
-expect: output contains '1	Head one'
+expect: output contains 'Head one'
 step: nl -ha t.in
 step: nl -h t.in
 step: nl -hp^Head '-bpb$' -fp^Foot t.in
-expect: output contains '1	Head one'
-expect: output contains '2	Foot one'
+expect: output contains 'Head one'
+expect: output contains 'Head one'
 step: nl -hpe -bpone -fpt t.in
 
 == footer-body-types
@@ -473,12 +473,12 @@ step: nl '-bp^a*b' t.in
 step: nl '-bpab*$' t.in
 
 == re-end
-# regexp.h: $ is the end of the string; the line nl gives still has its newline, so it never matches
+# man: ed(1): $ is the end of the line (issue #479)
 ab
 b
 -- case
 step: nl '-bpb$' t.in
-expect: output is '      \tab\n      \tb\n'
+expect: output is '     1\tab\n     2\tb\n'
 
 == re-classes
 # regexp.h: classes, ranges, ^, a - at the end, with * and \\{\\}

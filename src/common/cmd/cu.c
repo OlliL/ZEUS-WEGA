@@ -101,7 +101,8 @@ int
 	duplex=YES,		/* half(NO), or full(YES) duplex */
 	sstop=YES,		/* NO means remote can't XON/XOFF */
 	rtn_code=1,
-	takeflag=NO;		/* indicates a ~%take is in progress */
+	takeflag=NO,		/* indicates a ~%take is in progress */
+	noinput=NO;		/* the last read of r_char found the end */
 	onintrpt(),		/* interrupt routine */
 	sigalarm(),		/* interrupt routine */
 	hangup(),		/* interrupt routine */
@@ -130,7 +131,7 @@ char	*msg[]= {
 /* 17*/	"character missed\r\n",
 /* 18*/	"after %ld bytes\r\n",
 /* 19*/	"%d lines/%ld characters\r\n",
-/* 20*/	"Only digits, '&', '%', ' '(space) or '-'s in telno\n",
+/* 20*/	"Only digits, '&', '%%', ' '(space) or '-'s in telno\n",
 /* 21*/	"file transmission interrupted\r\n"
 };
 
@@ -351,6 +352,8 @@ transmit()
 			}
 			*p++ = cx.c;
 		}
+		if(noinput == YES)	/* the end of the input ends cu */
+			return(0);
 	}
 }
 
@@ -543,7 +546,7 @@ R:
 			intrupt = NO;
 			display(msg[21]);
 			w_str("\n");
-			display(msg[18], ++chars);
+			(void) fprintf(stderr, msg[18], ++chars);
 		} else
 			(void) fprintf(stderr, msg[19], lines, chars);
 		w_str("\04");
@@ -618,7 +621,9 @@ receive()
 
 				*(p-1) = NULL; /* terminate file name */
 				append = (b[2] == '>')? 1:0;
-				p = b + 3 + append;
+				p = b + 2 + append;
+				if(*p == ':')
+					++p;
 				if(append && (file=open(p,O_WRONLY))>0)
 					(void) lseek(file, 0L, 2);
 				else
@@ -635,12 +640,12 @@ receive()
 				 *******************************/
 				if(b[2] != '\n')
 					goto D;		/* queer data */
-				if(silent = close(file)) {
+				if(file >= 0 && close(file) < 0)
 					display(msg[15], b);
-					silent = NO;
-				}
+				silent = NO;
 				display("~>\r\n");
-				(void) fprintf(stderr, msg[19], tic, count);
+				if(file >= 0)
+					(void) fprintf(stderr, msg[19], tic, count);
 				file = -1;
 			}
 		} else {
@@ -743,7 +748,12 @@ r_char(fd)
 	char	str[30];
 
 	errno = 0;
+	noinput = NO;
 	if((rtn = read(fd, &cx.c, 1)) != 1) {
+	    if(rtn == 0 || errno != EINTR)
+		noinput = YES;
+	    if(rtn == 0 && fd == TTYIN)
+		return(NO);
 	    (void) sprintf(str,"read from fd=%d returned %d", fd, rtn);
 	    perror(str);
 #ifdef ddt
@@ -909,11 +919,13 @@ char	*dev, *xacu, *xtelno, *wspd;
 		goto X;
 	}
 	if(EQUALS(devtype, "ACU")) {
-		if((fdac = open(xacu, O_WRONLY)) < 0) {
+		/* do not wait for a carrier here: the dialer may be the line itself */
+		if((fdac = open(xacu, O_WRONLY | O_NDELAY)) < 0) {
 			perror(xacu);
 			er = 5;
 			goto X;
 		}
+		(void) fcntl(fdac, F_SETFL, fcntl(fdac, F_GETFL, 0) & ~O_NDELAY);
 		t = strlen(strcat(COPY(b,xtelno),ACULAST));
 #ifdef	ddt
 		if(debug == YES) display("dialing %s\n", b);
@@ -1009,8 +1021,8 @@ char *xacu, *ln, *spd;
 #endif
 		if(DIFFER(devtype, strtok(buf, " \t")))
 			continue;
-		(void) strcat(COPY(cul,"/dev/"),b = strtok((char*)NULL," \t"));
-		if(*strtok((char *) NULL, " \t") == '0')
+		(void) strcat(COPY(cul,"/dev/"),strtok((char*)NULL," \t"));
+		if(*(b = strtok((char *) NULL, " \t")) == '0')
 			cua[0] = '\0';
 		else
 			(void) strcat(COPY(cua,"/dev/"),b);

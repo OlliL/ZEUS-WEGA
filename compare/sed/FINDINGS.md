@@ -12,9 +12,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| fcomp | 0x0214 | `int rline(), cmp();` in front of main (two forward declarations of functions fcomp calls first): the two entries give the frame words of ccvm (OLDCC.md, vm); a guess among equivalent forms with two entries |
-| execute | 0x1878 | struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented |
-| dosub | 0x1b2c | struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented |
+| fcomp | 0x0214 | `int rline(), cmp();` in front of main (two forward declarations of functions fcomp calls first): the two entries give the frame words of ccvm (OLDCC.md, vm); a guess among equivalent forms with two entries 3.3 (306): the two declarations are gone. |
+| execute | 0x1878 | struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented 3.3 (306): the two structures are gone. |
+| dosub | 0x1b2c | struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented 3.3 (306): the two structures are gone. |
 
 ## Differences from the base
 

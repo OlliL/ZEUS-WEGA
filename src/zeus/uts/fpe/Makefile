@@ -9,7 +9,7 @@
 SHELL = /bin/sh
 
 AS = as
-SLD = sldvx
+SLD = sld
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/fpe
 

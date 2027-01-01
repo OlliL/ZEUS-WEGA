@@ -1,12 +1,12 @@
 /* wtime.c (host only): the clock of WEGA and the ctime of its libc, for chkout on the host.
  *
- * The original links ctime 0_1 of old/lib/libc-v1.a (old/lib/oldlibc/ctime/0_1.c, the ctime of System III): the zone from
+ * The original links the ctime of System III: the zone from
  * TZ ("ESTn" or "ESTnEDT", n hours west of Greenwich, -n east), without TZ EST and EDT; summer time from the last Sunday
  * of April 2:00 to the last Sunday of October 1:00 (1974 and 1975 from a table). localtime and gmtime here are those
  * functions with the fields by name instead of the walk of an int pointer through struct tm.
  *
  * The clock: CHKOUT_TIME (seconds), if set, else the clock of the host. Under the emulator the clock of the machine
- * gives the time of the build (host/tools/wbin.sh: 605545021, CHKOUT_TIME another one); host/release/hbin.sh sets the same. */
+ * gives the time of the build (host/release/hbin.sh: the date of the release, CHKOUT_TIME another one). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

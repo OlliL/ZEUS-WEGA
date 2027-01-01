@@ -3,6 +3,8 @@
  */
 #include "mfile3"
 
+#define SCONV	110
+
 extern void allocinit();
 extern NODE *argprep();
 extern int callflag;
@@ -48,9 +50,7 @@ int lmulflag = 0;
 int pflag = 0;
 int rflag = 0;
 int eflag = 0;
-int unused4[3] = { 0 };
 int oflag = 0;
-int unused5 = 0;
 
 long baseoff = 0;
 long maxtemp = 0;
@@ -68,6 +68,27 @@ static void delay2();
 static int delay1();
 static void parmwalk();
 
+extern char *strcpy(), *strcat();
+
+/* the file base with the suffix; the pass cannot do without it */
+static FILE *
+openfile(base, suffix)
+	char *base, *suffix;
+{
+	char buf[256];
+	FILE *f;
+
+	if (strlen(base) > sizeof buf - 3)
+		cerror("file name too long");
+	strcat(strcpy(buf, base), suffix);
+	f = fopen(buf, "r");
+	if (f == 0) {
+		fprintf(stderr, "codgen: cannot open %s\n", buf);
+		exit(1);
+	}
+	return f;
+}
+
 /* the p2init: the number of the first argument that is no option, or 0 */
 int
 p2init(argc, argv)
@@ -76,9 +97,6 @@ p2init(argc, argv)
 {
 	register int i;
 	register char *cp;
-	char buf[50];
-	char *x;
-	extern char *strcpy(), *strcat();
 
 	for (i = 1; i < argc; i++) {
 		cp = argv[i];
@@ -102,21 +120,13 @@ p2init(argc, argv)
 					break;
 				case 'E':
 					setbuf(stdin, ibuf);
-					x = strcpy(buf, argv[++i]);
-					x = strcat(x, ".S");
-					stfile = fopen(x, "r");
-					if (!stfile)
-						printf("// error in opening symbol table file %s\n", argv[i - 1]);
+					i++;
+					stfile = openfile(argv[i], ".S");
 					setbuf(stfile, sbuf);
 					fread(&stg, 4, 1, stfile);
 					stpos = ftell(stfile);
-					x = strcpy(buf, argv[i]);
-					x = strcat(x, ".D");
-					dfile = fopen(x, "r");
-					if (!dfile)
-						printf("// error in opening data file %s\n", argv[i - 1]);
-					else
-						setbuf(dfile, dbuf);
+					dfile = openfile(argv[i], ".D");
+					setbuf(dfile, dbuf);
 					break;
 				case 'p':
 					pflag++;
@@ -339,10 +349,13 @@ mainp2(argc, argv)
 rdline()
 {
 	register char *cp;
+	register int c;
 
 	lineno = rdin(10);
-	for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
-		;
+	cp = ftitle;
+	while ((c = getchar()) != '\n' && c != EOF)
+		if (cp < &ftitle[sizeof ftitle - 1])
+			*cp++ = c;
 	*cp = '\0';
 }
 
@@ -361,7 +374,7 @@ p2compile(p)
 	if (p->in.op == PROC) {
 		mapnm(p->in.left);
 		fbegin(p->in.left->in.sname);
-		fwalk(p->in.right, parminit);	/* no third argument: the original passes only two, down is what r5 holds */
+		fwalk(p->in.right, parminit, 0);
 		tfree(p);
 		return;
 	}
@@ -375,12 +388,12 @@ p2compile(p)
 		if (p->in.left->in.op == TEMP) {
 			tag = p->in.left->tn.rval;
 			fixtemp(p->in.left);
-			if (p->in.left->in.op == REG)
+			if (p->in.left->in.op == REG && findtemp(tag) < 0)
 				tabclear(tag);
 		} else {
 			tag = p->in.left->in.left->tn.rval;
 			fixtemp(p->in.left->in.left);
-			if (p->in.left->in.left->in.op == REG)
+			if (p->in.left->in.left->in.op == REG && findtemp(tag) < 0)
 				tabclear(tag);
 		}
 		gswitch(p);
@@ -625,6 +638,25 @@ prcook(cookie)
 
 
 
+/* x = (x *= y) of an x that is no long: the product is long, its low word is stored */
+void
+lowword(p)
+	register NODE *p;
+{
+	register NODE *q, *r;
+
+	r = p->in.right;
+	if (r->in.op != ASG MUL || (r->in.type != LONG && r->in.type != ULONG) || szty(p->in.left->in.type) == 2)
+		return;
+	q = talloc();
+	ncopy(q, r);
+	q->in.op = SCONV;
+	q->in.left = r;
+	q->in.type = p->in.left->in.type;
+	p->in.right = q;
+	p->in.type = q->in.type;
+}
+
 /* generate code for p; cook says in which form the result is wanted */
 void
 order(p, cook)
@@ -725,11 +757,12 @@ again:
 		else
 			codgen(p2->in.right, INTAREG);
 		deflab(m1);
+		rnforget();	/* what only one of the two ways has loaded is not known (issue #557) */
+		rfreeall(0);
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = p2->in.right->tn.rval;
-		p->in.type = p2->in.right->in.type;
-		tfree(p2->in.right);
+		tfree(p2->in.right);	/* the type stays that of the expression: u in x ? u : i, i int, is unsigned */
 		p2->in.op = FREE;
 		goto cleanup;
 	case ANDAND:
@@ -746,6 +779,13 @@ again:
 			goto again;
 		}
 	case UNARY MINUS:
+		if (o == SCONV && p1->in.op == REG && p1->in.type != FLOAT && szty(p->in.type) == szty(p1->in.type) &&
+		    tbytes(p->in.type) == tbytes(p1->in.type)) {	/* nothing to convert, no template */
+			p1->in.type = p->in.type;
+			ncopy(p, p1);
+			p1->in.op = FREE;
+			goto cleanup;
+		}
 		if (p1->in.type == FLOAT || p1->in.type == DOUBLE) {
 			order(p1, INTBREG);
 			goto again;
@@ -817,6 +857,7 @@ again:
 		p->in.op = ASSIGN;
 		reclaim(p->in.right, RNULL, 0);
 		p->in.right = p2;
+		lowword(p);
 		p = canon(p);
 		rallo(p, p->in.rall);
 		if (p->in.type == DOUBLE || p->in.type == FLOAT)
@@ -1004,8 +1045,6 @@ stoarg(p, calltype)
 		stoarg(p->in.left, calltype);
 		p = p->in.right;
 	}
-	if (calltype == CALL || calltype == STCALL)
-		;		/* the original tests this and does nothing */
 	callflag = 0;
 	store(p);
 	if (callflag) {	/* prevent two calls from being active at once */
@@ -1118,11 +1157,13 @@ cbranch(p, true, false)
 		cbranch(p->in.left, -1, lab = getlab());
 		cbranch(p->in.right->in.left, tlab, flab);
 		deflab(lab);
+		rfreeall(1);
 		cbranch(p->in.right->in.right, true, false);
 		if (true < 0)
 			deflab(tlab);
 		if (false < 0)
 			deflab(flab);
+		rfreeall(1);
 		p->in.right->in.op = FREE;
 		p->in.op = FREE;
 		return;
@@ -1278,7 +1319,7 @@ oreg2(p)
 #endif
 			if (ql->tn.rval < 0) {
 #ifdef SEG
-				if (ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))
+				if (ql->in.sname && ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))
 #else
 				if (ql->in.sname && ql->in.sname->sclass == STATIC && !(SFISGLOBAL(ql->in.sname->sflags)))
 #endif
@@ -1333,7 +1374,7 @@ argprep(p, cookie)
 		p->in.left->in.op = STASG;
 		p->in.left->in.type = INCREF(p->in.left->in.type);
 		p->in.left->in.right = copy;
-		fake.nx = 0x20;
+		fake.nx = 0;
 		fake.needs = 0x100;
 		if (!allo(p, &fake))
 			cerror("bad STASG allocation");
@@ -1343,9 +1384,3 @@ argprep(p, cookie)
 	}
 	return p;
 }
-
-
-
-/* ---- v0 and v0p (OLD_D3K, OLD_D3J): the parameters known in their registers at labels and behind jumps ---- */
-
-/* ---- v0p (OLD_D12K): the double constants at their statements (from rdr.2.5; rddata is d12kdata there) ---- */

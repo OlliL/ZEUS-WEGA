@@ -1,5 +1,5 @@
-"""Corpus of uniq (host/recon/corpusrun.py): the original /usr/bin/uniq against the build (src/common/cmd/uniq), on the cases of
-compare/uniq/tests.txt (host/recon/casefile.py): the man page (uniq.1) and every message, option and path of the source (System III uniq.c, ccvm, the shipped libc)."""
+"""Corpus of uniq (host/recon/corpusrun.py): /usr/bin/uniq (src/common/cmd/uniq), on the cases of
+compare/uniq/tests.txt (host/recon/casefile.py): the man page (uniq.1) and every message, option and path of the source (System III uniq.c, the shipped libc)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uniq'
 ORIG = 'usr/bin/uniq'
 PROG = 'uniq'
-CANDIDATES = {'wega': 'src/common/cmd/uniq'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

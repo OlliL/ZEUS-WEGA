@@ -1,0 +1,122 @@
+== abort
+step 0 sh: exit=0
+~/80001009202122232425262728292A2B2C2D2E2F98\x0d0\x0d9\x0d//ABORT -9-\x0d status 1
+file 644 acks as given
+file 755 m
+ 000000  e707 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  8000 0010 0000 0000 0080 0000 0010 0000  ................
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== ack-cr
+step 0 sh: exit=0
+~/80001009202122232425262728292A2B2C2D2E2F98\x0d/80000008\x0d0\x0d status 0
+file 644 a as given
+file 755 m
+ 000000  e707 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  8000 0010 0000 0000 0080 0000 0010 0000  ................
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== bad-ack-sequence
+step 0 sh: exit=0
+~/80001009202122232425262728292A2B2C2D2E2F98\x0d0\x0d9\x0d//bad ack sequence\x0d status 1
+file 644 acks as given
+file 755 m
+ 000000  e707 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  8000 0010 0000 0000 0080 0000 0010 0000  ................
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== entry-too-low
+step 0 sh: exit=0
+~9\x0d//entry point too low\x0d status 1
+file 644 acks as given
+file 755 m
+ 000000  e707 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  7000 0010 0000 0000 0080 0000 0010 0000  p...............
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== illegal-type
+step 0 sh: exit=0
+~9\x0d//illegal file type\x0d status 1
+file 644 acks as given
+file 755 t.in as given
+== missing
+step 0 sh: exit=0
+~9\x0d//can't open file nofile\x0d status 1
+file 644 acks as given
+== n-magic1
+step 0 sh: exit=0
+~/00001607BD0176010016210200267F04E702BD007F01BD017F01CB\x0d/00161E1674686520736D616C6C20746573742070726F6772616D206F6620746865203D\x0d/0034080F636F72706F72610D60\x0d/00000000\x0d0\x0d status 0
+file 644 acks as given
+file 755 s as tiny given
+file 755 tiny as given
+== nak
+step 0 sh: exit=0
+~/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80000008\x0d0\x0d status 0
+file 644 acks as given
+file 755 m
+ 000000  e507 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  8000 0010 0000 0000 0080 0000 0010 0000  ................
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== nak-eleven
+step 0 sh: exit=0
+~/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d/80001009202122232425262728292A2B2C2D2E2F98\x0d0\x0d9\x0d//ABORT -7-\x0d status 1
+file 644 acks as given
+file 755 m
+ 000000  e707 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  8000 0010 0000 0000 0080 0000 0010 0000  ................
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== no-file
+step 0 sh: exit=0
+~9\x0d//usage: LOAD file\x0d status 1
+file 644 acks as given
+== not-executable
+step 0 sh: exit=0
+~9\x0d//s not executable\x0d status 1
+file 644 acks as given
+file 644 s as tiny given
+file 755 tiny as given
+== not-pure (wega)
+step 0 sh: exit=0
+ 0000000   9  \r   /   /   n   o   t       U   8   0   0   0       p   u
+ 0000020   r   e       o   b   j   e   c   t       f   i   l   e  \r  \0
+ 0000037
+file 755 a as calcs given
+file 644 acks as given
+file 755 calcs as given
+== not-pure (zeus)
+step 0 sh: exit=0
+ 0000000   9  \r   /   /   n   o   t       Z   8   0   0   0       p   u
+ 0000020   r   e       o   b   j   e   c   t       f   i   l   e  \r  \0
+ 0000037
+file 755 a as calcs given
+file 644 acks as given
+file 755 calcs as given
+== other-ack
+step 0 sh: exit=0
+~/80001009202122232425262728292A2B2C2D2E2F98\x0d0\x0d9\x0d//ABORT -x-\x0d status 1
+file 644 acks as given
+file 755 m
+ 000000  e707 0000 0010 0000 0000 0010 0000 0000  ................
+ 000010  8000 0010 0000 0000 0080 0000 0010 0000  ................
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f                      ()*+,-./
+file 644 t.in as given
+== send-load
+step 0 sh: exit=0
+~/80001E17202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D1D\x0d/801E02193E3F23\x0d/8004000C\x0d0\x0d status 0
+file 644 acks as given
+file 755 m
+ 000000  e707 0000 0020 0000 0000 0010 0000 0000  ..... ..........
+ 000010  8004 0010 0000 0000 0080 0000 0020 0000  ............. ..
+ 000020  0000 0011 0000 0000 2021 2223 2425 2627  ........ !"#$%&'
+ 000030  2829 2a2b 2c2d 2e2f 3031 3233 3435 3637  ()*+,-./01234567
+ 000040  3839 3a3b 3c3d 3e3f                      89:;<=>?
+file 644 t.in as given

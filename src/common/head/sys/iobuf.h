@@ -34,6 +34,34 @@ struct iobuf
 	int		io_s2;		/* space for drivers to leave things  */
 };
 
+/*
+ * What the disks have done, an entry for each drive: hpstat[] of the kernel
+ * (sys/trap.c), read by timex(1). The index is the number of the drive on its
+ * controller; the drives with the same number on two kinds of controllers
+ * (ZEUS: md, smd, zd) share an entry.
+ */
+
+struct iostat
+{
+	long		io_ops;		/* commands to the drive 	      */
+	long		io_misc;	/* number of "other" operations       */
+	unsigned short	io_unlog;	/* number of unlogged errors 	      */
+	long		io_blks;	/* blocks of 512 bytes transferred    */
+	long		io_ticks;	/* clock ticks with a command at work */
+};
+
+# define NHPSTAT	8		/* entries of hpstat 		      */
+
+/*
+ * The drives with a command at work: the driver of a drive sets and clears its
+ * byte, nobody else writes it. clokint looks at the longs: all 0 nearly always.
+ */
+union iobusy
+{
+	char		io_drive[NHPSTAT];
+	long		io_any[NHPSTAT/4];
+};
+
 # define tabinit(dv,stat)	{0,0,0,0,0,makedev(dv,0),0,0,0,0,0,stat,0,0}
 
 # define B_ONCE		01	/* flag for once only driver operations */

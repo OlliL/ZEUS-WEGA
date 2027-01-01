@@ -1,6 +1,6 @@
 """Corpus of nm (host/recon/corpusrun.py): the command lines of compare/binutils/tree.py on the corpus tree made there
 (objects, executables and libraries of the WEGA tree, byte swapped, damaged and odd files, archives); the original against the
-build (src/common/cmd/nm.c, ccvm)."""
+build (src/common/cmd/nm.c)."""
 import os
 import sys
 
@@ -11,10 +11,8 @@ import tree  # noqa: E402
 NAME = 'nm'
 ORIG = 'bin/nm'
 PROG = 'nm'
-CANDIDATES = {'wega': 'src/common/cmd/nm'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_FILES = ['bin/ar', 'bin/sh']
 
 
 def generate(g):

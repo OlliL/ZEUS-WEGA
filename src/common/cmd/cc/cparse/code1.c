@@ -17,7 +17,7 @@ FILE *dfile;	/* the .D file */
 char ifname[50], dfname[50], sfname[50];	/* the names of the output files */
 char *ipath, *dpath, *spath;
 char ibuf[BUFSIZ], dbuf[BUFSIZ], sbuf[BUFSIZ];
-extern int crslab, curloc, ftnno, retlab, regflag;
+extern int crslab, curloc, ftnno, retlab, regflag, noregs;
 extern struct symtab *curftn;
 
 char *flerr = "can't access flow file\n";
@@ -51,6 +51,10 @@ main( argc, argv ) char *argv[]; {
 			++regflag;
 			break;
 
+		case 'R':	/* register is no more than auto: gopt gives out the registers */
+			++noregs;
+			break;
+
 		case 'F':
 			fnfile( argv[++i] );
 			break;
@@ -62,8 +66,6 @@ main( argc, argv ) char *argv[]; {
 	fclose( outfile );
 	fclose( sfile );
 	fclose( dfile );
-	--lineno;
-	lineid();
 	return( i );
 	}
 
@@ -115,11 +117,13 @@ struct fcon {	/* a floating constant of the .D file, with its label */
 	struct fcon *fnext;
 	double fval;
 	int flab;
+	long fpos;	/* the place of its value in the .D file */
 	};
 static struct fcon *fhash[61];	/* the hash chains */
 static struct fcon *fcp;	/* the newest entry */
 int fccnt = 0;	/* entries made (50 of them in each malloc) */
 int fcfail = 0;	/* malloc failed */
+long fltpos;	/* the place of the constant fltlab() found */
 
 fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is new */
 	register struct fcon *p;
@@ -127,7 +131,10 @@ fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is
 
 	h = fhashv( &d, 61 );
 	for( p = fhash[h]; p; p = p->fnext ){
-		if( d == p->fval ) return( p->flab );
+		if( d == p->fval ){
+			fltpos = p->fpos;
+			return( p->flab );
+			}
 		}
 	if( fcfail ) fcp = 0;
 	else if( fccnt++ % 50 ) ++fcp;
@@ -145,6 +152,10 @@ fltlab( d ) double d; { /* the label of the floating constant d; crslab if it is
 		fhash[h] = fcp;
 		}
 	return( crslab );
+	}
+
+fltset( pos ) long pos; { /* the new constant stands at pos */
+	if( fcp ) fcp->fpos = pos;
 	}
 
 fhashv( p, n ) double *p; register n; { /* hash of the double at p */
@@ -257,11 +268,7 @@ bsscode( p ) struct symtab *p; { /* an external without a value: its place in th
 	int al;
 	long size;
 
-	al = talign( p->stype, p->sizoff ) / SZCHAR;
-	if( al > 1 ){
-		if( sectsize[ADATA] & 1 ) al = 1;
-		else al = 0;
-		}
+	al = talign( p->stype, p->sizoff ) > SZCHAR && sectsize[ADATA] & 1;	/* a byte to skip */
 	size = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
 	if( size > 0xfffeL ) uerror2( "size of %s too large", &ntab[p->sname] );
 	if( ISARY(p->stype) && size == 0 ) uerror2( "warning: empty array declaration - no space reserved" );
@@ -276,7 +283,6 @@ bsscode( p ) struct symtab *p; { /* an external without a value: its place in th
 	sectadd( ADATA, size + al );
 	defnam( p );
 	fprintf( dfile, "\t.=.+%ld\n", size );
-	if( al ) fprintf( dfile, "    .even\n" );
 	fprintf( dfile, "\t.data\n" );
 	lineid();
 	}
@@ -292,16 +298,18 @@ efcode(){
 	if( strftn ){  /* a static area for the returned structure */
 		p = curftn;
 		i = getlab();
-		curftn->sfld8 = i;
+		curftn->sblkno = i;
 		size = tsize( DECREF(p->stype), p->dimoff, p->sizoff ) / SZCHAR;
-		if( sectfull( ADATA, size ) ) newsect( ADATA );
+		n = sectsize[ADATA] & 1;	/* a byte to skip */
+		if( sectfull( ADATA, size + n ) ) newsect( ADATA );
 		else {
 #ifdef SEG
 			fprintf( dfile, "\t.psec %s\n", sectname[ADATA] );
 #endif
 			fprintf( dfile, "\t.bss\n" );
 			}
-		sectadd( ADATA, size );
+		if( n ) fprintf( dfile, "    .even\n" );
+		sectadd( ADATA, size + n );
 		fprintf( dfile, "L%d:\t.=.+%ld\n", i, size );
 		fprintf( dfile, "\t.data\n" );
 		}
@@ -315,10 +323,9 @@ bfcode( a, n ) struct symtab *a[]; {
 		the entries of the arguments; n is the number */
 	register i;
 	register temp;
-	register r;
 	register struct symtab *p;
 	OFFSZ off;
-	int words, flags, lab;
+	int words, lab;
 
 	lineid();
 	locctr( PROG );
@@ -343,11 +350,9 @@ bfcode( a, n ) struct symtab *a[]; {
 	for( i=0; i<n; ++i ){
 		p = a[i];
 		words = (tsize( p->stype, p->dimoff, p->sizoff ) + 15) / 16;
-		flags = p->sfldb;
 		if( p->sclass == REGISTER ){
 			temp = p->offset;  /* save register number */
-			r = p->stype == DOUBLE ? temp - 16 : temp;
-			if( p->sfldc == 2 ){
+			if( p->sparpos == 2 ){
 				p->sclass = PARAM;  /* forget that it is a register */
 				p->offset = NOOFFSET;
 				oalloc( p, &off );
@@ -355,8 +360,8 @@ bfcode( a, n ) struct symtab *a[]; {
 				p->sclass = REGISTER;   /* remember that it is a register */
 				}
 			}
-		else if( p->sfldc != 1 && oalloc( p, &off ) ) cerror( "bad argument" );
-		else if( p->sfldc == 1 ) p->sclass = PARAM;
+		else if( p->sparpos != 1 && oalloc( p, &off ) ) cerror( "bad argument" );
+		else if( p->sparpos == 1 ) p->sclass = PARAM;
 		}
 	}
 
@@ -420,7 +425,7 @@ genswitch(p,n) register struct sw *p; {
 	q = *(NODE **)p;
 
 	if( range>0 && range <= 3*n && n>=5 ){ /* implement a direct switch */
-		NODE *s, *t, *r;
+		NODE *t, *r;
 
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		q->tn.lval = -1;

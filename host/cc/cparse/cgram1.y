@@ -240,7 +240,7 @@ moe:		   NAME
 struct_dcl:	   str_head LC type_dcl_list optsemi RC
 			{ $$ = dclstruct($1);  }
 		|  STRUCT NAME
-			{  if( STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )
+			{  if( STP($2)->stype != UNDEF && STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )
 				$2 = (intptr_t) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
 			    $$ = rstruct(STP($2),$1); }
 		;
@@ -248,7 +248,9 @@ struct_dcl:	   str_head LC type_dcl_list optsemi RC
 str_head:	   STRUCT
 			{  $$ = bstruct((struct symtab *)0,$1);  stwart=0; }
 		|  STRUCT NAME
-			{  $$ = bstruct((struct symtab *)$2,$1);  stwart=0;  }
+			{  if( STP($2)->stype != UNDEF && STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )	/* a member of this name */
+				$2 = (intptr_t) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
+			    $$ = bstruct((struct symtab *)$2,$1);  stwart=0;  }
 		;
 
 type_dcl_list:	   type_declaration
@@ -652,9 +654,9 @@ lcon_e:		   { $<intval>$=instruct; stwart=instruct=0; } e
 		;
 elist:		   e
 			%prec CM
-			{  $$ = argdebug( $1 ); }
+			{  $$ = $1; }
 		|  elist  CM  e
-			{  $$ = buildtree( $2, $1, argdebug( $3 ) ); }
+			{  $$ = buildtree( $2, $1, $3 ); }
 		;
 
 e:		   e RELOP e
@@ -771,6 +773,10 @@ term:		   term INCOP
 				$1 = buildtree( UNARY AND, $1, NIL );
 				}
 			    idname = (struct symtab *) $3;
+			    if( idname->sclass == STNAME || idname->sclass == UNAME || idname->sclass == ENAME ){	/* a later tag of the name of the member */
+				idname = lookup( &ntab[idname->sname], SMOS, 0, 2 );
+				if( !idname ) idname = (struct symtab *) $3;
+				}
 			    $$ = buildtree( STREF, $1, buildtree( NAME, NIL, NIL ) );
 			    }
 		|  NAME %prec CM
@@ -916,7 +922,8 @@ void addcase(NODE *p)
 	if( swp >= &swtab[SWITSZ] ){
 		cerror( "switch table overflow");
 		}
-	swp->sval = p->tn.lval;
+	if( p->tn.lval < -32768L || p->tn.lval > 65535L ) werror( "case constant too big for an int" );
+	swp->sval = (int16_t) p->tn.lval;
 	deflab( swp->slab = getlab() );
 	++swp;
 	tfree(p);

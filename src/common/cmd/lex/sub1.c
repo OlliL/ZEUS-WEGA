@@ -371,20 +371,20 @@ gch(){
 	register int c;
 	prev = pres;
 	c = pres = peek;
+	if(c == EOF) {		/* the end of the last file: fin is closed */
+		if(!eof)
+			fclose(fin);
+		eof = TRUE;
+		return(0);
+		}
 	peek = pushptr > pushc ? *--pushptr : getc(fin);
 	if(peek == EOF && sargc > 1){
 		fclose(fin);
-		fin = fopen(sargv[++fptr],"r");
+		fin = fopen(*++sargv,"r");
 		if(fin == NULL)
-			error("Cannot open file %s",sargv[fptr]);
+			error("Cannot open file %s",*sargv);
 		peek = getc(fin);
 		sargc--;
-		sargv++;
-		}
-	if(c == EOF) {
-		eof = TRUE;
-		fclose(fin);
-		return(0);
 		}
 	if(c == '\n')yyline++;
 	return(c);

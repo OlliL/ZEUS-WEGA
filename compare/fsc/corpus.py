@@ -1,4 +1,4 @@
-"""Corpus of fsc (host/recon/corpusrun.py): the original /bin/fsc against the build. The cases are the blocks of
+"""Corpus of fsc (host/recon/corpusrun.py): /bin/fsc. The cases are the blocks of
 compare/fsc/tests.txt (host/recon/casefile.py: the format): rudimentary, the paths of src/wega/cmd/fse/fsc.c that do not start
 fse: the usage, a compilation without errors (/bin/scc) and one whose errors name no file (a file that cannot be read), which are
 printed. Every case has an expectation on the original, written from the source."""
@@ -12,10 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'fsc'
 ORIG = 'bin/fsc'
 PROG = 'fsc'
-CANDIDATES = {'wega': 'src/wega/cmd/fse/fsc'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
-INPUT_FILES = ['bin/' + f for f in ('cc', 'scc', 'cas', 'ld', 'sld')] + ['lib/' + f for f in (	# what makes the programs of the cases: the original's on both sides
-    'cpp', 'cparse', 'codgen', 'popt', 'crt0.o', 'libc.a', 'scparse', 'scodgen', 'spopt', 'scrt0.o', 'slibc.a')]
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

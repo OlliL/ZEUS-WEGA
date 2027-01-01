@@ -1154,7 +1154,9 @@ Piscataway, New Jersey 08854
 .if \n(dw-4 .ds DW Thursday
 .if \n(dw-5 .ds DW Friday
 .if \n(dw-6 .ds DW Saturday
-.ds DY \*(MO \n(dy, 19\n(yr
+.nr yR \n(yr+1900
+.ds DY \*(MO \n(dy, \n(yR
+.rr yR
 .IZ
 .rm IZ
 .rm MO

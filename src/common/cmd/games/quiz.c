@@ -31,12 +31,18 @@ readline()
 	char *t;
 	register c;
 loop:
-	for (t=line; c=getc(input), *t=c, c!=EOF; t++) {
+	for (t=line;; t++) {
+		if((c=getc(input))==EOF) {
+			if(t==line)
+				return(0);
+			c = '\n';		/* a last line without a newline */
+		}
+		*t = c;
 		nc++;
 		if(*t==' '&&(t==line||t[-1]==' '))
 			t--;
 		if(*t=='\n') {
-			if(t[-1]=='\\')		/*inexact test*/
+			if(t>line&&t[-1]=='\\'&&!feof(input))		/*inexact test*/
 				continue;
 			while(t>line&&t[-1]==' ')
 				*--t = '\n';
@@ -46,10 +52,10 @@ loop:
 		if(t-line>=NC) {
 			printf("Too hard for me\n");
 			do {
-				*line = getc(input);
-				if(*line==0377)
+				if((c=getc(input))==EOF)
 					return(0);
-			} while(*line!='\n');
+				nc++;
+			} while(c!='\n');
 			goto loop;
 		}
 	}
@@ -355,6 +361,7 @@ loop:
 		z = xx[i+1]-xx[i];
 		for(j=0;j<z;j++)
 			line[j] = getc(input);
+		line[z-1] = '\n';		/* the last line may have none */
 		segment(line,tmp);
 		if(*tmp[select[0]] == '\0' || *tmp[select[1]] == '\0') {
 			score[i] = 1;

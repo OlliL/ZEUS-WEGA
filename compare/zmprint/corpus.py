@@ -1,5 +1,5 @@
-"""Corpus of zmprint (host/recon/corpusrun.py): the original /usr/bin/zmprint against the build (src/common/cmd/zmenu/zmprint.c,
-written from the binary; ccv0, libc-v1), on the cases of compare/zmprint/tests.txt (host/recon/casefile.py): the man page
+"""Corpus of zmprint (host/recon/corpusrun.py): /usr/bin/zmprint (src/common/cmd/zmenu/zmprint.c,
+written from the binary), on the cases of compare/zmprint/tests.txt (host/recon/casefile.py): the man page
 (mkmenu.1, dotmenu.5, menupath.5) and the messages of the source. zmprint reads no input. The date and time of the head
 are masked."""
 import os
@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'zmprint'
 ORIG = 'usr/bin/zmprint'
 PROG = 'zmprint'
-CANDIDATES = {'wega': 'src/common/cmd/zmenu/zmprint'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

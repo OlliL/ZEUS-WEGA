@@ -1,0 +1,26 @@
+lab:	nop
+	.byte 1, 
+	.byte 1,+
+	.byte 2(
+	.byte 2(+)
+	.byte 2(1
+	.byte 2(1,
+	.word 1, 
+	.word 1,+
+	.word 2(
+	.word 2(+)
+	.word 2(1
+	.word 2(1,
+	.long 1, 
+	.long 1,+
+	.long 2(
+	.long 2(+)
+	.long 2(1
+	.long 2(1,
+	.addr 1, 
+	.addr 1,+
+	.addr 2(
+	.addr 2(+)
+	.addr 2(1
+	.addr 2(1,
+	nop

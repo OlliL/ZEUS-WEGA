@@ -1,0 +1,56 @@
+== backspace
+step 0 expand: exit=0
+~ab\x08c      d
+file 644 t.in as given
+== bad-char
+step 0 expand: exit=1
+ -- stderr
+ Bad tab stop spec
+file 644 t.in as given
+== bad-large
+step 0 expand: exit=1
+ -- stderr
+ Bad tab stop spec
+file 644 t.in as given
+== bad-zero
+step 0 expand: exit=1
+ -- stderr
+ Bad tab stop spec
+file 644 t.in as given
+== default
+step 0 expand: exit=0
+ a       b
+         c
+file 644 t.in as given
+== empty
+host 0: exit=0
+step 1 expand: exit=0
+file 644 t.in as given
+== list
+step 0 expand: exit=0
+ a  b  c d
+file 644 t.in as given
+== no-file
+step 0 expand: exit=1
+ -- stderr
+ nosuch: No such file or directory
+file 644 t.in as given
+== not-ascending
+step 0 expand: exit=1
+ -- stderr
+ Bad tab stop spec
+file 644 t.in as given
+== one-stop
+step 0 expand: exit=0
+ a   b   c
+file 644 t.in as given
+== stdin
+step 0 expand: exit=0
+ x       y
+file 644 t.in as given
+== two-files
+step 0 expand: exit=0
+ a       b
+ c       d
+file 644 b.in as given
+file 644 t.in as given

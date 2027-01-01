@@ -8,8 +8,6 @@ int	(*acts[])() =	{0,
 			coll,
 			save,
 			out,
-			asym,
-			asw,
 			csym,
 			csw,
 			incl,
@@ -27,6 +25,8 @@ char	*tmp[5]	= {"/tmp/crt0a",
 		"/tmp/crt4a"
 		};
 
+int	xstat	= 1;		/* the exit status of dexit: 0 only at the end of main */
+
 char	*ignonl	= "/usr/lib/cref/cign";
 char	*gtab	= "/usr/lib/cref/ctab";
 
@@ -37,8 +37,8 @@ main(argc,argv)
 	char	*fn,*av[8];
 
 	if(argc < 2) {
-		printf("Usage: cref [-acilonstux123] file1 ...\n");
-		exit();
+		printf("Usage: cref [-ilnostux123] file1 ...\n");
+		exit(1);
 	}
 
 	lbuf[4] = '\t';
@@ -85,7 +85,7 @@ main(argc,argv)
 
 
 
-	if(utmp)	exit();
+	if(utmp)	exit(0);
 	fn = "/bin/sort";
 	av[0] = "sort";
 	av[1] = "-i";
@@ -119,6 +119,7 @@ main(argc,argv)
 	callsys(fn,av);
 
 
+	xstat = 0;
 	dexit();
 }
 
@@ -155,7 +156,7 @@ init()
 {
 	short	b[3];
 	auto	fi,i;
-	extern	coll(),save(),out(),asym(),asw(),csym(),csw();
+	extern	coll(),save(),out(),csym(),csw();
 	extern	incl(),decl(),sk(),sk2();
 	extern	dexit();
 
@@ -232,7 +233,7 @@ on:
 	} else {
 		if((tp[0] = creat(utmp,CREATC)) < 0) {
 		printf("Can't create user's temp file.\n");
-			exit();
+			exit(1);
 		}
 	}
 
@@ -256,7 +257,7 @@ dexit()
 		unlink(tmp[3]);
 		unlink(tmp[4]);
 	}
-	exit();
+	exit(xstat);
 }
 
 callsys(f,v)
@@ -293,6 +294,7 @@ flags(argv)
 	char	*ap;
 
 	j = 1;
+	xx = 0;
 	ap = argv[1];
 	while(*++ap != '\0') {
 		switch(*ap) {
@@ -366,7 +368,7 @@ flags(argv)
 
 compile()
 {
-	char	buf[40],*b;
+	char	buf[41],*b;
 	int	i,v;
 
 	ibuf1 = fopen(ignonl,"r");
@@ -394,6 +396,6 @@ compile()
 			}
 		}
 	}
-	close(ibuf1);
+	fclose(ibuf1);
 	return;
 }

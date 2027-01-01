@@ -23,7 +23,7 @@ from sout import SOut  # noqa: E402
 
 
 def main():
-    s = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    s = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     img = bytes(s.image)
     codesz = sum(n for _, n in CFG.CODESEGS.values())
     data = img[codesz:]

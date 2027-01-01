@@ -4,6 +4,7 @@ char trapwstr[] = "@[$]trap.c\t\tRev : 4.20 \t09/04/84 15:01:56";
 #include <sys/signal.h>
 #include <sys/state.h>
 #include <sys/sysinfo.h>
+#include <sys/iobuf.h>
 #include <sys/systm.h>
 #include <sys/callo.h>
 #include <sys/mmu.h>
@@ -118,11 +119,12 @@ register struct state *state;
 fppeint(state)
 register struct state *state;
 {
+	long ffppsyscon();
+
 	outb(0x2008, 0xaa);
 	if (fpp == 0)
 		panic("Floating point execption\n");
-	/* the mask is 0, so it is always SIGFPE: issue #710 */
-	switch ((int)(((long)ffppsyscon() & 0L) >> 16)) {
+	switch ((int)((ffppsyscon() & 0x30000000L) >> 16)) {
 	case 0x0000:
 		psignal (u.u_procp, SIGFPE);
 		break;
@@ -524,11 +526,14 @@ register struct state *state;
 }
 
 /*---------------------------------------------------------------------------*/
+struct iostat hpstat[NHPSTAT];	/* what the disks have done (sys/iobuf.h)	*/
+union iobusy hpbusy;		/* the drives with a command at work		*/
+
+/*---------------------------------------------------------------------------*/
 /*
  *resctc
  * CTC der Step Funktion zuruecksetzen, reti
  */
-/*---------------------------------------------------------------------------*/
 resctc()
 {
 	if (hpcpu == 0)
@@ -579,6 +584,30 @@ register struct state *state;
 	reti1();
 	lifetime++;
 	lbolt++;
+	/*
+	 * a tick for each disk at work; nearly always there is none. No loop:
+	 * the addresses are fixed, and there is no register left (NHPSTAT is 8)
+	 */
+	if (hpbusy.io_any[0]) {
+		if (hpbusy.io_drive[0])
+			hpstat[0].io_ticks++;
+		if (hpbusy.io_drive[1])
+			hpstat[1].io_ticks++;
+		if (hpbusy.io_drive[2])
+			hpstat[2].io_ticks++;
+		if (hpbusy.io_drive[3])
+			hpstat[3].io_ticks++;
+	}
+	if (hpbusy.io_any[1]) {
+		if (hpbusy.io_drive[4])
+			hpstat[4].io_ticks++;
+		if (hpbusy.io_drive[5])
+			hpstat[5].io_ticks++;
+		if (hpbusy.io_drive[6])
+			hpstat[6].io_ticks++;
+		if (hpbusy.io_drive[7])
+			hpstat[7].io_ticks++;
+	}
 	if (inclock)
 		return;
 	inclock++;

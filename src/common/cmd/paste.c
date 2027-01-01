@@ -12,11 +12,11 @@ main(argc, argv)
 int argc;
 char ** argv;
 {
-	int i, j, k, eofcount, nfiles, maxline, glue;
+	int i, j, k, empty, eofcount, nfiles, maxline, glue;
 	int delcount = { 1 } ;
 	int onefile  = { 0 } ;
 	register int c ;
-	char outbuf[MAXLINE], l, t;
+	char outbuf[MAXLINE + MAXOPNF + 2], l, t;
 	register char *p;
 	FILE *inptr[MAXOPNF];
   
@@ -32,17 +32,18 @@ char ** argv;
 				if((delcount = move(argv[1], &del[0])) == 0) diag("no delimiters\n",1);;
 				break;
 			default :
-				diag("Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...", 1);
+				diag("Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...\n", 1);
 				break;
 		}
 		--argc;
 		++argv;
 	} /* end options */
 	--argc;
+	if (argc < 1) diag("Usage: paste [-s] [-d<delimiterstring>] file1 file2 ...\n", 1);
  
 	if ( ! onefile) {	/* not -s option: parallel line merging */
 		for (i = 0; argc >0 && i < MAXOPNF; i++) {
-			if (argv[i + 1][0] == '-') {
+			if (argv[i + 1][0] == '-' && !argv[i + 1][1]) {
 				inptr[i] = stdin;
 			} else inptr[i] = fopen(argv[i + 1], "r");
 			if (inptr[i] == NULL) {
@@ -59,7 +60,9 @@ char ** argv;
 			eofcount = 0;
 			j = k = 0;
 			for (i = 0; i < nfiles; i++) {
+				empty = 1;
 				while((c = getc(inptr[i])) != '\n' && c != EOF)   {
+					empty = 0;
 					if (++j <= maxline) *p++ = c ;
 					else {
 					diag("line too long\n",1);
@@ -67,7 +70,7 @@ char ** argv;
 				}
 				if ( (l = del[k]) != RUB) *p++ = l;
 				k = (k + 1) % delcount;
-				if( c == EOF) eofcount++;
+				if( c == EOF && empty) eofcount++;
 			}
 			if (l != RUB) *--p = '\n'; else  *p = '\n';
 			*++p = 0;
@@ -75,13 +78,13 @@ char ** argv;
 		}while (eofcount < nfiles);
   
 	} else {	/* -s option: serial file pasting (old 127 paste command) */
-		p = &outbuf[0];
-		glue = 0;
-		j = 0;
-		k = 0;
-		t = 0;
 		for (i = 1; i <= argc; i++) {
-			if (argv[i][0] == '-') {
+			p = &outbuf[0];
+			glue = 0;
+			j = 0;
+			k = 0;
+			t = 0;
+			if (argv[i][0] == '-' && !argv[i][1]) {
 				inptr[0] = stdin;
 			} else inptr[0] = fopen(argv[i], "r");
 			if (inptr[0] == NULL) {
@@ -121,8 +124,10 @@ char ** argv;
 				*p = 0;
 				fputs(outbuf, stdout);
 			}
+			if (inptr[0] != stdin) fclose(inptr[0]);
 		}
 	}
+	exit(0);
 }
 diag(s,r)
 char *s;

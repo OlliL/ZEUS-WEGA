@@ -1,5 +1,5 @@
-"""Corpus of acctmerg (host/recon/corpusrun.py): the original /usr/lib/acct/acctmerg against the build (src/common/cmd/acct/acctmerg.c:
-System III's with the WEGA sccsid, ccv1r, libc-v10, lib/a.a; not byte-identical yet), on the cases of compare/acctmerg/tests.txt (host/recon/casefile.py):
+"""Corpus of acctmerg (host/recon/corpusrun.py): /usr/lib/acct/acctmerg (src/common/cmd/acct/acctmerg.c:
+System III's with the WEGA sccsid, lib/a.a; not byte-identical yet), on the cases of compare/acctmerg/tests.txt (host/recon/casefile.py):
 acctmerg [-aiptuv] [file ...]: merges tacct records (binary, -i ASCII) by uid; -a ASCII output."""
 import os
 import sys
@@ -11,10 +11,8 @@ import casefile  # noqa: E402
 NAME = 'acctmerg'
 ORIG = 'usr/lib/acct/acctmerg'
 PROG = 'acctmerg'
-CANDIDATES = {'wega': 'src/common/cmd/acct/acctmerg'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

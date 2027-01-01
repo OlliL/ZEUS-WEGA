@@ -1,0 +1,517 @@
+== files (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/chown: exit=0
+step 3 /etc/rmuser: exit=0
+ deleting zed from groups in /etc/group
+ listing all files owned by zed on files.zed (this will take a while)
+ -- stderr
+ New password:
+ Re-enter new password:
+host 4: exit=0
+ -rw-r--r-- 1 zed      system        2  /usr/spool/mail/owned
+file 644 files.zed
+ -rw-r--r-- 1 zed      system        2 Jan  4 07:00 /usr/spool/mail/owned
+file 644 pw as given
+file 644 thing as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+w /etc/whois
+file 644 /etc/group
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:FGXoEXrH6d0f2:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+file 644 /usr/spool/mail/owned as thing given
+== files (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/chown: exit=0
+step 3 /etc/rmuser: exit=0
+ deleting zed from groups in /etc/group
+ listing all files owned by zed on files.zed (this will take a while)
+ -- stderr
+ New password:
+ Re-enter new password:
+host 4: exit=0
+ -rw-r--r-- 1 zed      system        2  /usr/spool/mail/owned
+file 644 files.zed
+ -rw-r--r-- 1 zed      system        2 Jan  4 04:00 /usr/spool/mail/owned
+file 644 pw as given
+file 644 thing as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:FGXoEXrH6d0f2:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+file 644 /usr/spool/mail/owned as thing given
+== no-argument (wega)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ is not in the passwd file.
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== no-argument (zeus)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ is not in the passwd file.
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== passwd-mismatch (wega)
+host 0: exit=0
+step 1 /etc/rmuser: exit=0
+ deleting zed from groups in /etc/group
+ listing all files owned by zed on files.zed (this will take a while)
+ -- stderr
+ New password:
+ Re-enter new password:
+ They don't match; try again.
+ New password:
+ Please use a longer password.
+\ 5 lines more, as the 2 above over and over
+ Re-enter new password:
+host 2: exit=1
+ 0
+file 644 files.zed empty
+file 644 pw as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+w /etc/whois
+file 644 /etc/group
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:FGhwfJvTzh/rE:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+== passwd-mismatch (zeus)
+host 0: exit=0
+step 1 /etc/rmuser: exit=0
+ deleting zed from groups in /etc/group
+ listing all files owned by zed on files.zed (this will take a while)
+ -- stderr
+ New password:
+ Re-enter new password:
+ They don't match; try again.
+ New password:
+ Please use a longer password.
+\ 5 lines more, as the 2 above over and over
+ Re-enter new password:
+host 2: exit=1
+ 0
+file 644 files.zed empty
+file 644 pw as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:FGhwfJvTzh/rE:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+== prefix-name (wega)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ z is not in the passwd file.
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== prefix-name (zeus)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ z is not in the passwd file.
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== remove (wega)
+host 0: exit=0
+step 1 /etc/rmuser: exit=0
+ deleting zed from groups in /etc/group
+ listing all files owned by zed on files.zed (this will take a while)
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+ root:::::
+ 0
+ 0
+ 1
+ 644 /etc/group
+ 666 /etc/whois
+file 644 files.zed empty
+file 644 pw as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+w /etc/whois
+file 644 /etc/group
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+file 644 /etc/opasswd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:FGXoEXrH6d0f2:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+== remove (zeus)
+host 0: exit=0
+step 1 /etc/rmuser: exit=0
+ deleting zed from groups in /etc/group
+ listing all files owned by zed on files.zed (this will take a while)
+ -- stderr
+ New password:
+ Re-enter new password:
+host 2: exit=0
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+ root:::::
+ 0
+ 0
+ 1
+ 644 /etc/group
+ 666 /etc/whois
+file 644 files.zed empty
+file 644 pw as given
+--- the tree (layer) ---
+w /etc/group
+w /etc/passwd
+file 644 /etc/group
+ system::0:
+ other::1:bin,adm
+ adm::4:bin
+file 644 /etc/opasswd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:FGXoEXrH6d0f2:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+== unknown (wega)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ nobody1 is not in the passwd file.
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== unknown (zeus)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ nobody1 is not in the passwd file.
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== user (wega)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ /etc/rmuser: /etc/rmuser: cannot execute
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ wega:K5LCdPJ/oCesU:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed
+== user (zeus)
+host 0: exit=0
+step 1 /etc/rmuser: exit=1
+ /etc/rmuser: /etc/rmuser: cannot execute
+--- the tree (layer) ---
+file 644 /etc/group
+ system::0:zed
+ other::1:bin,zed,adm
+ adm::4:zed,bin
+file 644 /etc/passwd
+ zeus:vJ/dl1t1gG9oc:0:0::/:/bin/csh
+ daemon:x:1:0::/:/bin/csh
+ uucp:EL2/0nRK8H6T2:2:0::/usr/lib/uucp:/usr/lib/uucp/uucico
+ bin:x:3:0::/bin:/bin/csh
+ games:x:4:1::/bin:/bin/csh
+ doc:x:5:0::/usr/man:/bin/csh
+ adm:x:6:4::/usr/adm:/bin/csh
+ local::10:1::/tmp:/bin/local
+ guest::11:1::/z/guest:/bin/csh
+ reserved:x:24:0::/tmp:/bin/csh
+ zed:x:50:1::/usr/zed:/bin/csh
+file 666 /etc/whois
+ root:::::
+ zed:::::
+file 644 /usr/spool/mail/zed
+ mail for zed

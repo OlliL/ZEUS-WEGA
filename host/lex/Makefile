@@ -6,7 +6,7 @@
 # without the warnings of that skeleton (K&R: yyparse without a type, the label yyerrlab, a case that falls through; &yys[-1], clang).
 #
 #   make                 build ./lex
-#   test                 ../tools/corpus.sh --host lex
+#   test                 ../tools/corpus.sh lex
 
 HOSTCC = cc
 # the skeleton sets its stack pointers to &yys[-1] (the first push increments them): no bounds check of the sanitizers

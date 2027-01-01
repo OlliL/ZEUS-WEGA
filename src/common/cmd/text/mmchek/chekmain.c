@@ -55,7 +55,7 @@ int argc ;
 extern int yylineno ;
 extern FILE *yyin ;
 FILE *fin ;
-
+int status = 0 ;
 struct stat stbuf ;
 	if (argc == 1)
 		{ yyin = stdin;
@@ -64,14 +64,13 @@ struct stat stbuf ;
 		}
 	else
 	while (--argc > 0) {
-		stat(*++argv, &stbuf) ;
-
-		if ( stbuf.st_mode &  S_IFDIR ) {
+		if (stat(*++argv, &stbuf) == 0 && (stbuf.st_mode & S_IFMT) == S_IFDIR) {
 			continue ;
 		}
 
 		if ((fin = fopen(*argv, "r")) == NULL) {
 			printf("Can't open %s\n", *argv) ;
+			status = 1 ;
 			continue ; 
 		}
 		printf("%s:\n", *argv) ;
@@ -80,4 +79,5 @@ struct stat stbuf ;
 		yylex() ;
 		fclose(fin) ;
 	}
+	exit(status) ;
 }

@@ -1,128 +1,41 @@
-# host/recon: shared tools for reconstructing a binary
+# host/recon: the corpora, and the notes on the sources
 
-Used by the programs of `src/common/cmd` with a `tools/` directory. The layout of such a directory is the same for all of them:
-
-- `progcfg.py`: the configuration (NAME, ORIG, OWN_LIM, ... see `progcfg.py` here); the corpus is `corpus.py` beside it;
-- `findings.json`: per function file, orig, size_orig, status, and a note only for an odd source form, a guessed name,
-  dead code; `FINDINGS.md` is generated from it (`findings.py NAME`; `findings.py -w`: of all programs, nothing measured);
-- `SYSIII.md` (where it exists): what the source has that System III has not, what is WEGA's.
-
-Nothing in `tools/` runs: the scripts are here and take the program by name (`RECON_PROG=NAME`, a name or a
-directory); `host/tools/corpus.sh NAME` runs the corpus of a program, `oldcc.sh` the switch matrix of the old compilers. No
-Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA system without them.
+- `compare/NAME/corpus.py`: the corpus of a program, run by `host/tools/corpus.sh NAME`;
+- `compare/NAME/findings.json`: per function file, status and a note for an odd source form, a guessed name, dead code; `FINDINGS.md` is generated from it
+  (`findings.py NAME`; `findings.py -w`: of all programs);
+- `compare/NAME/progcfg.py`: the settings of the reconstruction (NAME, ORIG, MODULES ...);
+- `compare/NAME/SYSIII.md` (where it exists): what the source has that System III has not.
 
 | Script | Purpose |
 |---|---|
-| `progcfg.py` | loads the program configuration |
-| `findings.py PROG` | `findings.json`: `compiler`, `measured_at`, per function `file`, `orig`, `size_orig`, `status` from strictcmp, `note` by hand (the status written by the work on the program); writes `FINDINGS.md` |
-| `odis.py NAME` / `odis.py LO HI` | disassemble the original code of a function (NAME: orig and size_orig in findings.json) |
-| `basecmp.py rank/diff/merge` | the base of our sources (increment 171): every function against the function of the same name in System III, V7, BSD, Plexus, System V; what differs; comments and layout of the base taken over |
-| `basetry.py FILE.c ...`, `baserec.py VERDICTS FILE.c ...`, `baserec.py groups -w` (the suspects by group and driver, into `ODD_FORMS.md`) | increment 171, 1.2: the forms of the base put back automatically where the object stays the same; bases and verdicts written to `bases.json` and the `findings.json` |
-| `oddscan.py [-v] [-b] [PREFIX ...]` | increment 171, step 2: the functions with a form that looks bent for the bytes |
-| `callcmp.py OLD NEW NM` | call-trace comparison of two emulator traces (the functions of findings.json) |
-| `plzdec.py SYM ...` | decompiler of the code of plzcg (increment 170): the PLZ/SYS modules of a program from its machine code and a symbol file (`plzdec.d/plzsys.sym`: module bounds, types, names, comments); `-c` compiles each module with the original tools and compares it, relocations resolved, with the original; `-w DIR` writes the sources |
-| `../tools/plz2c.py CONFIG DIR` | PLZ/SYS modules to C99 (increment 170, step 4.6): the first version of the port of plzsys and plzcg in host/PLZ; the configurations are in `plz2c.d/`. The port is worked on by hand since, so the output is not to be copied over it |
-| `plzcmp.py`, `plzinv.py`, `plzdata.py`, `plzcat.py` | PLZ programs: compared procedure by procedure, the inventory of the root, data as PLZ/ASM declarations, the code pattern catalogue (host/PLZ.md 7) |
-| `zcode.py` | instruction lists and the two normal forms (masked, strict) of the comparison |
-| `strictcmp.py [-m] [-v NAME]` | (`STRICT_CTX=n`: lines of context for -v) every function of our linked program against the original; strict: only code addresses masked (the authority; `-m` is the old masked form) |
-| `paramreload.py BINARY [-v]` | in each function of a nonsegmented binary (no source needed) the reads of a parameter's frame home while its register still holds it (R; `-v` also the reads of the register, K), with the predecessors of the place; the scan that found `OLD_D3K2` |
-| `reloaddiff.py BINARY OBJ...` | per function of our objects (located in the original by its first instructions) the R events of paramreload against the original's: where our compiler and the original disagree about a parameter reload |
-| `fncheck.py DRAFT LO HI` | a draft compiled alone against a range of the original (masked, a first look) |
-| `rename.py OLD NEW ...` | rename everywhere: sources, tables, findings.json, the .md files of the tools and of the project |
-| `inventory.py`, `own_table.py` | function starts and call graph of an original (nonsegmented or segmented), the first `findings.json` |
-| `libc.py COMMAND ...` | the work with the libc of the old programs: which library, which members, cut, fit, the table and the groups (chapter "Work with the libc" below) |
-| `datemap.py [-m] [WEGA]` | the build dates of all original programs (crt0 stamp, own SCCS ids, libc marks, D12 read from the data), the input of `old/OLDCC_DATES.md` |
-| `corpusrun.py` | corpus test of a program (through `host/tools/corpus.sh NAME`): the original and every candidate on the cases of `compare/NAME/corpus.py` and `compare/NAME/cases/`; the store `.corpus` (head comment: the case format) |
-| `corpusc.py` | the inputs of the corpus of the compiler passes: the C sources and what the original earlier passes make of them |
-| `oldcc.sh` | the switch matrix of the old compilers: `matrix log`, `matrix [VERSION]`, `matrix check` (the models and the test bench went away in increment 210) |
-| `framemap.py` | a linked segmented program against the original when the layout is the same: per function the frame offsets new -> orig (declaration and chain order), and with -o the other differing pairs (constants, globals, members, jumps); gopt |
-| `matrixfind.py [--log DIR] [VERSION ...]` | the switch matrix, step 1: the versions (drivers of src/common/cmd/cc), their pass builds, the switches of each build and where each acts; with the build log the programs and modules of each version |
-| `matrixstage.py check --log DIR` | the store (`WEGA/.matrix`) and the stage runner of the matrix: every module of the build log stage by stage, every other call again; the baseline must be the build |
-| `matrixrun.py run --log DIR [VERSION ...]`, `check` | the switch matrix: each switch of each version taken out alone, every module of the version compared function by function: `old/OLDCC_SWITCHES_<VERSION>.md`, data in `host/recon/matrix/` (through `oldcc.sh matrix`) |
+| `corpusref.py` | the corpora (through `host/tools/corpus.sh`): recorded results `compare/NAME/expected.txt`, record and check; the host program against the native one |
+| `corpusrun.py` | one run of a case (head comment: the case format, the fields of `corpus.py`) |
+| `casefile.py` | the cases of a `tests.txt` |
+| `dospre.py`, `dumppre.py` | inputs of the corpora: the dos programs, dump and its relatives |
+| `corpusc.py` | runs a program of the root for the generators of `compare/objects` |
+| `findings.py PROG` | `FINDINGS.md` from `findings.json` |
+| `progcfg.py` | loads the settings of a program |
+| `basecmp.py rank/diff/merge` | every function against the function of the same name in System III, V7, BSD, Plexus, System V (increment 171) |
+| `basetry.py`, `baserec.py`, `bases.json` | the base of every function and the places that differ from it (`baserec.py groups -w`: into `host/ODD_FORMS.md`) |
+| `oddscan.py [-v] [-b] [PREFIX ...]` | the functions with a form that looks bent for the bytes; with the three above the start of increment 306 |
 
-Popt trace: build popt v0p (`src/common/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in addition to its switches, run it under the emulator as `popt + in.s out.s` on the codgen output of one function (`ccv0p -S` without -O, cut to the function): out.s holds the node list after every iterate and comjump round and every block move (`/*CM ...*/`).
+## Reconstructing a program
 
-## Work with the libc
+The way: `host/HOWTO_reconstruct.md`, chapters 3 and 5. The original lies below `ORIG_ROOT` (`host/tools/paths.sh`, or the field of `progcfg.py`); the compiler is that of `WEGA_ROOT`, the system built here. `RECON_PROG=NAME` names the program.
 
-Every old program was linked from a libc of its time. The rebuild links it from a library of the same members in the
-same versions and order: the libraries `old/lib/libc-vN.a` (`old/lib/oldlibc`, segmented `old/lib/oldslibc`), whose
-modules `NAME/0_n` are built from C with the compiler of their rule or, where no source and compiler give them, cut
-from an original as assembler. One tool does the work: `host/recon/libc.py COMMAND ...` (until 2026-12-05 eleven
-tools: whichlibc, libcver, libcplace, libcmatrix, libcgroups, unlink, unlink_seg, libc_data_seg, libcfit, libctable,
-seglibfit). Without arguments (or with `-h`) a command prints its help. The decoding it shares with odis and the
-others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) and `host/tools/sout.py` (`load_program`).
+| Script | Purpose |
+|---|---|
+| `setup.py NAME [ORIG]` | the start: SCCS lines, the source of System III, `progcfg.py`, the inventory, the first `findings.json` |
+| `inventory.py`, `own_table.py`, `own_table_seg2.py` | function starts and call graph of an original, the first `findings.json` (seg2: several code segments) |
+| `odis.py NAME` or `LO HI`, `odisc.py` | the original code of a function; `odisc.py`: of a program with several code segments (gopt), compact (calls, strings, size) |
+| `fnc.py FILE.c FUNC ...`, `fncheck.py DRAFT LO HI` | our function against the original, masked: a line per function, the diff in a file; a draft against a range |
+| `formtry.py`, `srctry.py`, `vt.py` (`vtspec_*.py`) | many source forms of one function tried at once |
+| `strictcmp.py [-m] [-c] [-v NAME]`, `segcmp.py`, `seglstcmp.py`, `modcheck.py` | every function of the linked program (segmented: with several code segments, with one; one module alone) against the original |
+| `framemap.py`, `blockmap.py`, `callcmp.py`, `regdiff.py`, `idiff.py`, `paramreload.py`, `reloaddiff.py` | frame offsets, blocks, call traces, registers, reloads of parameters: what kind of difference it is |
+| `modmap.py`, `dataname.py`, `datastr.py`, `srcorder.py` | the module of every function, the data address of every global, the strings, the order of the functions |
+| `rename.py OLD NEW` | a name everywhere: sources, tables, notes |
+| `zcode.py` | instruction lists and the two normal forms (masked, strict) |
+| `plzdec.py SYM ...`, `plzcmp.py`, `plzdata.py`, `plzcat.py`, `plzinv.py` | PLZ/SYS programs: decompiler, comparison, data, the patterns of plzcg, the inventory |
+| `../tools/bincmp.py`, `cmpmod.py`, `swcmp.py`, `casmap.py`, `casyacc.py`, `cmpyacc.py` | a whole program; a segmented module; switch statements; the modules of a segmented program; the grammar out of the tables of yacc |
 
-### The way of a program
-
-1. **Which library.** `setup.py` runs the walk (`walk`): from the end of the own code each libc-vN and the shipped
-   /lib/libc.a are laid over the program, member by member (addresses masked); a library that covers all is LIBC.
-2. **Gaps.** A member that no library has in that version, or two libraries that each cover only a part: `place`
-   names the members the program needs with every version that fits, per library the collisions (a member in another
-   version) and the missing members, the order its users force, and the SCCS stamps. `host/LIBC_MEMBERS.md` and
-   `host/LIBC_MEMBERS_ZEUS.md` (`table`) give the position of every member in every user: the order a library needs is read off there, not tried.
-3. **Can it share.** Before a new library: `groups -u PROG,PROG` says whether programs can share one library and gives
-   its member order; `groups` alone the lowest number of libraries and the groupings.
-4. **A member no library has.** `fit SOURCE.c MODULE` (or `fit -a` for all sources) finds the C source and the compiler
-   that make it; when none does, `cut` cuts it from the original as `NAME/0_n.s` (`cut -s` for a segmented program,
-   `cut -d` adds the data of the segmented libc part).
-5. The link and `cmp` decide; then `table` again (at the end of the session: HOWTO_reconstruct.md, END-2). The rules (who decides, what is written where): HOWTO_reconstruct.md, chapter 4.
-
-### Pitfalls
-
-- **Members equal with their constants masked** carry one name in the walk: index and strchr, getpwuid and getgrgid
-  0_1, a module that holds two functions (toupper 0_1: toupper and tolower). An order conflict or a collision of such a
-  member is checked first with `nm` of a trial build: grpck needed strchr, not index (2026-12-05).
-- **The table** lists only programs whose COVERAGE row names a libc; the library column can name several libraries
-  (`libtermlib-v1.a, libc-v11.a`); ex stands there as bin/edit (a hard link is one row). A row with `src/?` in COVERAGE (coverage.py found no source, e.g. a program built in a subdirectory under another rule name: SOURCE and LINKOF in coverage.py) is missing too, and its constraints with it (ex2.13preserve, 2026-12-05). A program newer than the table:
-  the comment at the head of `old/lib/oldlibc/Makefile` (the line of its library) and `place`.
-- **What the walk cannot see**: members without code (data, ctype_, errlst) and very small ones (`__callex`, the
-  `_cleanup` of exit) are not in the table and not in an order; a library the analysis proposes is confirmed only by
-  linking and `cmp`.
-- **A module directory that holds only what is built** is not in git and not in the copy of checkall: its rule makes it
-  (`mkdir -p`).
-- **Where the libc starts**: at the first member of at least 32 bytes (with the members right before it); a termlib linked before the libc counts to the library part. OWN_LIM of the report of setup.py can lie behind
-  small members (`__callex`, `exit`, `_cleanup` of etc/update): `nm -n` of the build shows the first member, progcfg.py gets it. `ld` takes from an archive what is referenced, in its order.
-- **The order `place` tests**: a pair the users force is a collision, transitively; a pair only the Makefile list has the other way round is free.
-- **An old version of a libPW member** goes to `old/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in front of `$(LIBPW)` lands in front of all libPW members.
-- **Cutting a member** (`cut`): on a scratch copy of the module directories of `old/lib/oldlibc` (OUTDIR), with `WEGA=` the root of the program; OWNOBJ.o may be a dummy crt0.o with `noown`; addresses in hex, `tsym _getenv=2664` for a text
-  name the module calls. Pointer words in the data stay raw bytes: make them `.addr` (`host/tools/datafix.py MODULE.s DSTART WORD=data|SYM ...`, or by hand with a `D<offset>` label, ctime/0_3: `_tzname`).
-  Check: `cas -u` the module and compare its bytes with the original at the same address (`host/tools/sout.py`, `SOut`): only relocation words may differ. Then its rule `0_<n>.o: 0_<n>.s ; $(CAS) -u -o 0_<n>.o 0_<n>.s`
-  in its Makefile and its place in the `LIBvN` list.
-
-### The commands
-
-| Command | What it does | Typical use |
-|---|---|---|
-| `walk PROG OWNEND [LIBDIR]` | lays every `libc-vN.a` of LIBDIR (default `src/common/lib`) and the shipped /lib/libc.a over the text of PROG from OWNEND (hex), at each place the member whose code fits (addresses masked, the most equal bytes win); prints per library the bytes it covers and for the best one the members and the gaps | the LIBC of a new program (setup.py calls it) |
-| `members [-a LIB] [-o OWNEND] PROG ...` | the members a linked program contains and their revision against a library (`-g`: variant groups over several programs, `--catalog`: a markdown catalogue) | which revision of a member a program has |
-| `place [-u vN=PROG,..] PROG [START]` | the members PROG needs (every module version of oldlibc and the shipped objects that fit), per libc-vN the collisions and the missing members, for the libraries without collision the order its users force (their original binaries walked; `-u` sets the users), the SCCS stamps | the library of a program the walk leaves with gaps |
-| `table [-l LOGDIR] [-o DIR]` | per system `host/LIBC_MEMBERS.md` (the WEGA build) and `host/LIBC_MEMBERS_ZEUS.md` (the ZEUS build), from the build log and the install trees of `oldcc.sh matrix log`: per program that links a libc or slibc the dates of its sources and crt0, the compilers and the library of the link itself, per member its position and version; behind it the member order of every library | after a change of a library, at the end of a session (with `oldcc.sh matrix log`, coverage.py) |
-| `groups [-z] [-n TRIES] [-s] [-u PROG,..]` | how few libc-vN the programs need: the lower bound (pairwise incompatible programs), groupings by date and at random, the fit of every program against the libraries of the build; `-s` the slibc; `-z` the programs of the ZEUS build; `-u`: one library for these programs, and its member order | before a new or regrouped library |
-| `cut SPEC PROG OUTDIR OWNOBJ.o ...` | cuts the libc part of a nonsegmented program into assembler modules `OUTDIR/NAME/0_n.s` (cas syntax) as SPEC describes (one line per module: `NAME old START END DATASIZE [dstart=HEX] [text:SYM=HEX ...] [SYM=HEX ...] [comm:SYM=HEX:SIZE ...]`, `noown`, `tsym SYM=HEX`; the help has the format); `host/tools/datafix.py` makes pointer words of the data symbolic | a member no source and compiler give |
-| `cut -s PROG START END NAME OUTDIR [EXTNAMES.json]` | the same for one module of a segmented program (E611): calls outside the range become symbols, branches inside local labels; assembles it again and compares (verify) | slibc members of sld, cas, gopt |
-| `cut -d SEGDIR` | the data words of the segmented libc part of /bin/sld into the module sources of SEGDIR (`_dXXXX` spans, a `.data` section) | after `cut -s` of sld |
-| `fit [-v] [-c COMPILER] SOURCE.c MODULE ...` | compiles SOURCE with every compiler (shipped cc, ccv1, ccv1l, ccv1j, ccv0, ccv0p; -O and not; the headers of the guest and oldv7) and compares with the modules (`NAME/0_n` of oldlibc, `oldcc:NAME/0_n`, `shipped:NAME`): instructions and bytes that differ, EXACT at 0 | whether a cut `.s` can become C (fgets 0_3: ccv1j, 0_4: ccv1l) |
-| `fit -a [-o OUT] [SOURCE ...]` | the same for every source of src/common/lib/libc and of System III against every member: which source and compiler give which object | a survey; `fit` reads its objects (LIBC_TMP, default /tmp/wega_libc) |
-| `fit -s [-v] PROGRAM SEG:ADDR SOURCE.c [-D ...]` | every segmented compiler (scc, sccvc, sccv1, sccv1c, sccvk, sccvl) against the code of PROGRAM at SEG:ADDR | the compiler of a segmented member |
-
-What `table` needs, all from one run, `CHECK_KEEP=1 sh host/recon/oldcc.sh matrix log` (`checkall.sh -b` with the build log):
-
-1. `/tmp/wega_matrix_log` (MATRIX_LOG): `build.log`, `store/`, the link `install`.
-2. Its install trees `install` (WEGA) and `install.zeus`, and `tree/` with the old libraries and their module versions `NAME/0_n.o`.
-
-`groups` reads the table only. `make -C host libmembers` does the run and the table. All paths (root, old root, scratch, the work volume)
-come from `host/tools/paths.sh` / `paths.py`; the environment overrides them.
-
-Then:
-
-    CHECK_KEEP=1 sh host/recon/oldcc.sh matrix log         # the build log and the install trees of both systems
-    python3 host/recon/libc.py table                       # host/LIBC_MEMBERS.md, LIBC_MEMBERS_ZEUS.md (about 50 s)
-    python3 host/recon/libc.py groups                      # the analysis of the libc table (markdown on stdout)
-    python3 host/recon/libc.py groups -s                   # the same for slibc
-    python3 host/recon/libc.py groups -u labelit,more,init # one library for these? its member order
-
-How the table is made: the libc part of each original binary (from OWN_LIM of `compare/NAME/progcfg.py`, else the
-start the walk finds) walked with every module version; the version of a member is the one of the library the build
-links (COVERAGE), `s` for a member of the shipped library; equal code under two names (index, strchr) takes the name
-the linked library has at that place. A hard link is one row. What the walk cannot see (members without code, very
-small ones) is not in the table: a library that the analysis proposes is confirmed only by linking and `cmp`.
+Gone in increment 302, with the old compilers and the old versions of libc: the dating, the switch matrix, libc.py, coverage.py (`git show 99343be5c:host/recon/README.md`).

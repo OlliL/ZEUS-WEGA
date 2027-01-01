@@ -81,3 +81,22 @@ x
 step: /usr/bin/sccsdiff -r1.1 -r1.2 a
 expect: exit 0
 expect: output is '-- stderr\n/usr/bin/sccsdiff: a not an SCCS file\n'
+
+== version-missing
+# issue #870: the second file has no version 1.2: the message of get, exit 1, not the differences of the first file again
+-- a
+one
+two
+-- b
+three
+-- case
+step: /usr/bin/admin -n -ia s.a
+step: /usr/bin/admin -n -ib s.b
+host: rm a b
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/sccsdiff -r1.1 -r1.2 s.a s.b
+expect: exit 1
+expect: output contains '> TWO'
+expect: output contains 'nonexistent sid'

@@ -17,6 +17,7 @@ ENTRY
 _BPUTSEQ:
 	ld r3,#_write
 	call bstream
+	ret
 END _bputseq
 
 END Bputseq

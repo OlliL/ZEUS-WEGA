@@ -1,0 +1,212 @@
+== list (wega)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 05:40 1989  d1 only and d2 only Page 1
+ 
+ 
+ ./only1                                     ./only2
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ directory	.
+ different	./diff
+ same     	./same
+ directory	./sub
+ same     	./sub/f
+ 
+\ 55 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+d 755 d1/sub
+file 644 d1/diff as given
+file 644 d1/only1 as given
+file 644 d1/same as given
+file 644 d1/sub/f as given
+d 755 d2/sub
+file 644 d2/diff as given
+file 644 d2/only2 as given
+file 644 d2/same as given
+file 644 d2/sub/f as given
+== list (zeus)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 02:40 1989  d1 only and d2 only Page 1
+ 
+ 
+ ./only1                                     ./only2
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  5 02:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ directory	.
+ different	./diff
+ same     	./same
+ directory	./sub
+ same     	./sub/f
+ 
+\ 55 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+d 755 d1/sub
+file 644 d1/diff as given
+file 644 d1/only1 as given
+file 644 d1/same as given
+file 644 d1/sub/f as given
+d 755 d2/sub
+file 644 d2/diff as given
+file 644 d2/only2 as given
+file 644 d2/same as given
+file 644 d2/sub/f as given
+== not-a-directory
+step 0 /usr/bin/dircmp: exit=2
+ nodir not a directory !
+d 755 d2
+file 644 d2/f as given
+== one-argument
+step 0 /usr/bin/dircmp: exit=1
+ /usr/bin/dircmp: usage: /usr/bin/dircmp -s -d directory directory
+d 755 d1
+file 644 d1/f as given
+== only-lists (wega)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 05:40 1989  d1 only and d2 only Page 1
+ 
+ 
+ ./a                                         ./c
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ directory	.
+ same     	./b
+ 
+\ 58 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+file 644 d1/a as given
+file 644 d1/b as given
+file 644 d2/b as given
+file 644 d2/c as given
+== only-lists (zeus)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 02:40 1989  d1 only and d2 only Page 1
+ 
+ 
+ ./a                                         ./c
+ 
+\ 61 lines more, as the 1 above over and over
+ Jan  5 02:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ directory	.
+ same     	./b
+ 
+\ 58 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+file 644 d1/a as given
+file 644 d1/b as given
+file 644 d2/b as given
+file 644 d2/c as given
+== second-not-a-directory
+step 0 /usr/bin/dircmp: exit=2
+ nodir not a directory !
+d 755 d1
+file 644 d1/f as given
+== short (wega)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 05:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ different	./diff
+ 
+\ 59 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+file 644 d1/diff as given
+file 644 d1/same as given
+file 644 d2/diff as given
+file 644 d2/same as given
+== short (zeus)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 02:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ different	./diff
+ 
+\ 59 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+file 644 d1/diff as given
+file 644 d1/same as given
+file 644 d2/diff as given
+file 644 d2/same as given
+== unknown-option
+step 0 /usr/bin/dircmp: exit=3
+ unknown option
+d 755 d1
+d 755 d2
+file 644 d1/f as given
+file 644 d2/f as given
+== with-diff (wega)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 05:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ directory	.
+ different	./f
+ 
+\ 60 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  diff of ./f in d1 and d2 Page 1
+ 
+ 
+ 1c1
+ < one
+ ---
+ > two
+ 
+\ 56 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+file 644 d1/f as given
+file 644 d2/f as given
+== with-diff (zeus)
+step 0 /usr/bin/dircmp: exit=0
+ 
+ 
+ Jan  5 02:40 1989  Comparison of d1 d2 Page 1
+ 
+ 
+ directory	.
+ different	./f
+ 
+\ 60 lines more, as the 1 above over and over
+ Jan  5 02:40 1989  diff of ./f in d1 and d2 Page 1
+ 
+ 
+ 1c1
+ < one
+ ---
+ > two
+ 
+\ 56 lines more, as the 1 above over and over
+d 755 d1
+d 755 d2
+file 644 d1/f as given
+file 644 d2/f as given

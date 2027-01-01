@@ -1,4 +1,4 @@
-"""Corpus of reset (host/recon/corpusrun.py): the original /usr/bin/reset against the build (src/common/cmd/reset), on the cases of
+"""Corpus of reset (host/recon/corpusrun.py): /usr/bin/reset (src/common/cmd/reset), on the cases of
 compare/reset/tests.txt (host/recon/casefile.py): the man page (reset.1): on the console of the emulator (machine: console keep) the modes are
 spoiled by stty, reset sets the login defaults, stty prints them."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'reset'
 ORIG = 'usr/bin/reset'
 PROG = 'reset'
-CANDIDATES = {'wega': 'src/common/cmd/reset'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

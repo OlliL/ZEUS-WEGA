@@ -27,15 +27,12 @@ struct page {
 	int16_t nibuf;
 	uint8_t buff[512];	/* the words as they are in the file: big endian */
 };
-/* vnodes entry: the state of the load before an object, saved by record and restored by -v (Plexus struct overlay) */
-struct overlay {
-	int16_t argsav;
-	int16_t symsav;
-	int32_t *libsav;
-	char *vname;
-	int16_t ctsav, cdsav, cbsav;
-	int16_t offt, offd, offb, offs;
-};
+#define NAMEMAX	126
+#define NSYMB	0x923		/* entries of the symbol table */
+#define NHASH	2341		/* slots of the hash table */
+#define NLIB	256		/* entries of the library list */
+#define LIBNAME	64		/* the longest NAME of -lNAME */
+
 /* output or input buffer with the byte count left (sld: struct buf) */
 struct buf {
 	int16_t fildes;
@@ -68,8 +65,6 @@ static inline void wr32(uint8_t *p, uint32_t v) { wr16(p, v >> 16); wr16(p + 2, 
 extern struct page page[2];
 extern struct pghdr fpage;
 extern int16_t infil;
-extern int16_t vindex;
-extern struct overlay vnodes[16];
 extern int16_t symindex;
 extern int32_t *libp;
 extern int16_t tsize, dsize, bsize, ssize;

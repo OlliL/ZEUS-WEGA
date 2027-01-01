@@ -1,5 +1,4 @@
-"""Corpus of dog (host/recon/corpusrun.py): the original /bin/dog against the build (src/common/cmd/dog.c, written from /bin/dog,
-ccv1, libc-v6.a), on the cases of compare/dog/tests.txt (host/recon/casefile.py): short and long files, several files, stdin,
+"""Corpus of dog (host/recon/corpusrun.py): /bin/dog (src/common/cmd/dog.c, written from /bin/dog), on the cases of compare/dog/tests.txt (host/recon/casefile.py): short and long files, several files, stdin,
 a missing file (the answers come from the standard error, which is no terminal here: 11 lines each)."""
 import os
 import sys
@@ -11,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'dog'
 ORIG = 'bin/dog'
 PROG = 'dog'
-CANDIDATES = {'wega': 'src/common/cmd/dog'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True	# called by its path from a shell

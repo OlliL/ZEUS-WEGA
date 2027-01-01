@@ -7,6 +7,8 @@ static char sccsid[] = "@[$]script.c\t1.2  07/24/82 02:58:25 - Zilog Inc";
   *
   */
 
+#include <stdio.h>
+
 #define DFNAME "typescript"
 
 #ifdef HOUXP
@@ -95,16 +97,14 @@ int	forkval, ttn;	/* temps for error checking */
 int	qflg;		/* true if -q (quiet) flag */
 int	aflg;		/* true if -q (append) flag */
 struct STAT sbuf;
-struct	sgttyb ttyb;	/* not used */
 int	flsh();
-int	retval;		/* what getpw gives (not looked at) */
 char	pwbuf[256];	/* the line of the user in /etc/passwd */
 char	*env[128];	/* the environment of the shell */
 extern	char **environ;
 char	*rindex();
 char	*malloc();
 
-/* the name of the shell of the user: the last component of the 7th field */
+/* the shell of the user: the 7th field, or /bin/sh */
 char *
 getshell(p)
 register char *p;
@@ -113,19 +113,16 @@ register char *p;
 
 	for (i = 0; i <= 5; i++)
 		while (*p++ != ':')
-			;
-	return (rindex(p, '/') + 1);
+			if (*p == '\0')
+				return (STDSHELL);
+	return (*p ? p : STDSHELL);
 }
 
 main(argc,argv) int argc; char **argv; {
 
-	if ((tty = ttyname(2)) < 0) {
-		printf("Nested script not allowed.\n");
-		fail();
-	}
+	tty = ttyname(2);	/* NULL: no terminal whose mode is to be changed */
 
-	retval = getpw(getuid(), pwbuf);
-	shell = getshell(pwbuf);
+	shell = getpw(getuid(), pwbuf) == 0 ? getshell(pwbuf) : STDSHELL;
 
 	while ( argc > 1 && argv[1][0] == '-') {
 		switch(argv[1][1]) {
@@ -179,6 +176,7 @@ main(argc,argv) int argc; char **argv; {
 	pipe(inpipe);
 	pipe(outpipe);
 
+	fflush(stdout);		/* else each process writes the buffer at its end */
 	forkval = fork();
 	if (forkval < 0) {
 		printf("Fork failed - try again.\n");
@@ -245,7 +243,7 @@ dooutput() {
 		check(write(fd,ctime(&tvec),25));
 	}
 	close(fd);
-	exit();
+	exit(0);
 }
 
 doshell() {
@@ -275,7 +273,8 @@ fixtty()
 
 	fstat(2, &sbuf);
 	mode = sbuf.MODE&0777;
-	chmod(tty, 0600);
+	if (tty != 0)
+		chmod(tty, 0600);
 }
 
 flsh() {
@@ -291,7 +290,8 @@ fail() {
 }
 
 done() {
-	chmod(tty,mode);
+	if (tty != 0)
+		chmod(tty,mode);
 	chmod(fname,0644);
 	exit(0);
 }

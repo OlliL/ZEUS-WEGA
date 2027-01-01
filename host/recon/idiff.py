@@ -11,7 +11,7 @@ def ins(s,lo,hi):
         out.append(re.sub(r'%[0-9A-F]{3,4}','A',z8k.text(i))); pc=i.end
     return out
 import paths
-p=SOut(open(paths.WEGA_ROOT+'/usr/bin/'+sys.argv[1],'rb').read())
+p=SOut(open(paths.ORIG_ROOT+'/usr/bin/'+sys.argv[1],'rb').read())
 o=SOut(open(sys.argv[4],'rb').read())
 tsz=o.segs[0]['code']
 fs=sorted((y['value'],y['name']) for y in o.symbols if (y['type']&0x1f)==2)

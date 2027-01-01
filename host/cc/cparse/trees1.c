@@ -346,7 +346,7 @@ NODE *buildtree(int o, NODE *l, NODE *r)
 				for( j = dimtab[l->fn.csiz+1]; (k = (struct symtab *) dimtab[j]); ++j ){
 					cp1 = &ntab[k->sname];
 					cp2 = &ntab[i->sname];
-					if( (k->sflags&SMEMB) && !strcmp( cp2, cp1 ) ){
+					if( !strcmp( cp2, cp1 ) ){
 						i = k;
 						r->sn.rsym = (intptr_t) i;
 						r->in.type = k->stype;
@@ -572,11 +572,12 @@ int chkstr(struct symtab *i, int j, TWORD type)
 
 	if( (k = j) < 0 ) uerror( "undefined structure or union" );
 	else {
-		for( ; (kk = (struct symtab *) dimtab[k]); ++k ){
+		for( ;; ++k ){
 			if( k >= DIMTABSZ ){
 				cerror( "gummy structure" );
 				return(1);
 				}
+			if( (kk = (struct symtab *) dimtab[k]) == 0 ) break;
 			if( kk == i ) return( 1 );
 			switch( kk->stype ){
 
@@ -683,7 +684,7 @@ NODE *stref(NODE *p)
 
 	p = clocal( makety( p, t, d, s ) );
 
-	if( !ISPTR(p->in.type) ) p->in.type = p->in.type + PTR;
+	if( !ISPTR(p->in.type) ) p->in.type += PTR;
 	if( !ISPTR(p->in.left->in.type) ){
 		ptr = 0;
 		p->in.left->in.type = DECREF( p->in.left->in.type );
@@ -786,7 +787,7 @@ NODE *convert(NODE *p, int f)
 		return( p );
 		}
 	r = optim( clocal( block( PMCONV, r, bpsize(q), INT, 0, INT ) ) );
-	p->in.left = q;	/* WEGA: for CVTL the operands change places */
+	p->in.left = q;	/* WEGA: the pointer always to the left: only + and [] come here, the order does not matter for them */
 	p->in.right = r;
 	return(p);
 
@@ -1195,8 +1196,11 @@ int opact(NODE *p)
 
 	case ASG MUL:
 	case ASG DIV:
-	case ASG MOD:
 		if( mt12 & MDBI ) return( LVAL+OTHER );
+		break;
+
+	case ASG MOD:
+		if( mt12 & MINT ) return( LVAL+OTHER );
 		break;
 
 	case ASG AND:
@@ -1296,14 +1300,14 @@ void prtdcon(NODE *p)
 	int l;
 
 	if( p->in.op == FCON ){ /* a new constant goes to the .D file, an old one is found by its label */
-		pos = 0;
-		if( (lab = fltlab( p->fpn.dval )) == crslab ){
+		if( (lab = fltlab( p->fpn.dval )) != crslab ) pos = fltpos;
+		else {
 			defalign( ALDOUBLE );
 			if( sectfull( DATA, size = SZDOUBLE/SZCHAR ) ) newsect( DATA );
 			sectadd( DATA, size );
 			l = lab = getlab();
 			fprintf( dfile, "L%d: \n", l );
-			pos = ftell( dfile );
+			fltset( pos = ftell( dfile ) );
 			fincode( p->fpn.dval, SZDOUBLE );
 			}
 		p->tn.lval = pos;
@@ -1343,8 +1347,7 @@ void prtree(NODE *p)
 		}
 	if( ty != BITYPE ) {
 		if( p->in.op == ICON ) fprintf( outfile, "0\t" );
-		else if( p->in.op == NAME ) fprintf( outfile, "%d\t",	/* no symbol (*(int *)0x4002): the original reads the word 2 near address 0, codgen reports the tag (issue #705) */
-			p->sn.rsym ? STP(p->sn.rsym)->symno : 2 );
+		else if( p->in.op == NAME ) fprintf( outfile, "%d\t", STP(p->sn.rsym)->symno );
 		else fprintf( outfile, "%d\t", p->tn.rval );
 		}
 	if( p->in.op == TEMP ) fprintf( outfile, "%d\t", p->fn.csiz );

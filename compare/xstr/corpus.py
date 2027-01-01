@@ -1,5 +1,5 @@
-"""Corpus of xstr (host/recon/corpusrun.py): the original /usr/bin/xstr against the build (src/common/cmd/xstr, xstr.c of Plexus
-(UCB) with the WEGA sccsid; ccv0p with the bss in PLZ order, libc-v11.a), on the cases of compare/xstr/tests.txt
+"""Corpus of xstr (host/recon/corpusrun.py): /usr/bin/xstr (src/common/cmd/xstr, xstr.c of Plexus
+(UCB) with the WEGA sccsid with the bss in PLZ order), on the cases of compare/xstr/tests.txt
 (host/recon/casefile.py): -c into the file strings (new, hashed, appended, suffixes), a single file (x.c and xs.c through
 the temporary /tmp/xstr*), "-" for stdin, xstr alone (xs.c), -v, the escapes of strings and characters, comments, the
 messages."""
@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'xstr'
 ORIG = 'usr/bin/xstr'
 PROG = 'xstr'
-CANDIDATES = {'wega': 'src/common/cmd/xstr'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

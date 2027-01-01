@@ -1,0 +1,409 @@
+== boot (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+host 6: exit=0
+host 7: exit=0
+step 8 /bin/sync: exit=0
+host 9: exit=0
+~# echo $HOME $PATH $TERM $SHELL $LOGNAME\x0d
+~/ :/bin:/usr/bin:/etc P8 /bin/csh wega\x0d
+~# exit\x0d
+~# echo ag""ain\x0d
+~again\x0d
+ # 
+ log:
+ rc 1 0 0
+file 644 boot as given
+file 644 console
+~# echo $HOME $PATH $TERM $SHELL $LOGNAME\x0d
+~/ :/bin:/usr/bin:/etc P8 /bin/csh wega\x0d
+~# exit\x0d
+~# echo ag""ain\x0d
+~again\x0d
+ # 
+\ no newline
+file 644 k1 as given
+file 644 k2 as given
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== boot (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=1
+ no wega in console
+host 5: exit=0
+host 6: exit=0
+host 7: exit=0
+step 8 /bin/sync: exit=0
+host 9: exit=0
+~# echo $HOME $PATH $TERM $SHELL $LOGNAME\x0d
+~/ :/bin:/usr/bin:/etc vz /bin/csh zeus\x0d
+~# exit\x0d
+~# echo ag""ain\x0d
+~again\x0d
+ # 
+ log:
+ rc 1 0 0
+file 644 boot as given
+file 644 console
+~# echo $HOME $PATH $TERM $SHELL $LOGNAME\x0d
+~/ :/bin:/usr/bin:/etc vz /bin/csh zeus\x0d
+~# exit\x0d
+~# echo ag""ain\x0d
+~again\x0d
+ # 
+\ no newline
+file 644 k1 as given
+file 644 k2 as given
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== flags-kill
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+ 2 processes
+step 4 init: exit=0
+host 5: exit=0
+host 6: exit=0
+ 3 processes
+step 7 init: exit=0
+host 8: exit=0
+host 9: exit=0
+ 9 processes
+step 10 init: exit=0
+host 11: exit=0
+host 12: exit=0
+ 3 processes
+host 13: exit=0
+ # 
+ log:
+ four
+ k
+ l
+ rc 1 0 0
+ rc 2 0 1
+ rc 3 0 2
+ rc 4 0 3
+ t
+ two
+file 644 boot as given
+file 644 console
+ # 
+\ no newline
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== inittab-lines
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 init: exit=0
+host 4: exit=0
+host 5: exit=0
+step 6 init: exit=0
+host 7: exit=0
+host 8: exit=0
+host 9: exit=0
+step 10 init: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+step 14 init: exit=0
+host 15: exit=0
+host 16: exit=0
+host 17: exit=0
+step 18 init: exit=0
+host 19: exit=0
+host 20: exit=0
+host 21: exit=0
+step 22 init: exit=0
+host 23: exit=0
+host 24: exit=0
+host 25: exit=0
+step 26 init: exit=0
+host 27: exit=0
+host 28: exit=0
+host 29: exit=0
+step 30 init: exit=0
+host 31: exit=0
+host 32: exit=0
+host 33: exit=0
+step 34 init: exit=0
+host 35: exit=0
+host 36: exit=0
+host 37: exit=0
+ # 
+ log:
+ good line
+ no newline
+ rc 1 0 0
+ rc 3 0 1
+ rc 4 0 3
+ rc 4 1 9
+ rc 5 0 4
+ rc 5 1 4
+ rc 6 0 5
+ rc 7 0 6
+ rc 8 0 7
+ rc 9 0 8
+file 644 boot as given
+file 644 console
+ # 
+\ no newline
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab
+ 5:zz:c:sleep 1000
+ 5:abrest
+\ no newline
+file 755 /etc/rc as L/etc/rc given
+== inittab-long
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 init: exit=0
+host 4: exit=0
+host 5: exit=0
+host 6: exit=0
+host 7: exit=0
+host 8: exit=0
+host 9: exit=0
+host 10: exit=0
+ # 
+ log:
+ 0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ 1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ 2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ 3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ 4xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ rc 1 0 0
+ rc 3 0 1
+file 644 boot as given
+file 644 console
+ # 
+\ no newline
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== multi
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /bin/sync: exit=0
+host 4: exit=0
+ 
+ log:
+ rc 2 0 0
+ two
+file 644 boot as given
+file 644 console empty
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== no-inittab
+host 0: exit=0
+step 1 rm: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /bin/sync: exit=0
+host 8: exit=0
+~init: inittab open failed\x0d
+~trying default shell\x0d
+~/bin/sh < /dev/console > /dev/console 2>&1\x0d
+~# cp /etc/tab /etc/inittab; exit\x0d
+~# echo made\x0d
+~made\x0d
+ # 
+ log:
+ rc 1 0 0
+file 644 boot as given
+file 644 console
+~init: inittab open failed\x0d
+~trying default shell\x0d
+~/bin/sh < /dev/console > /dev/console 2>&1\x0d
+~# cp /etc/tab /etc/inittab; exit\x0d
+~# echo made\x0d
+~made\x0d
+ # 
+\ no newline
+file 644 k1 as given
+file 644 wait as given
+--- the tree (layer) ---
+w /etc/inittab
+file 644 /etc/inittab as L/etc/tab given
+file 755 /etc/rc as L/etc/rc given
+file 644 /etc/tab as L/etc/tab given
+== no-process
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 init: exit=0
+host 4: exit=0
+host 5: exit=0
+host 6: exit=0
+host 7: exit=0
+host 8: exit=0
+step 9 init: exit=0
+host 10: exit=0
+host 11: exit=0
+host 12: exit=0
+host 13: exit=0
+~# exit\x0d
+~init: no processes running\x0d
+~trying default shell\x0d
+~/bin/sh < /dev/console > /dev/console 2>&1\x0d
+~# WARNING: default shell not terminated\x0d
+~exit\x0d
+ 
+ log:
+ rc 1 0 0
+ rc 3 0 1
+ rc 4 0 3
+file 644 boot as given
+file 644 console
+~# exit\x0d
+~init: no processes running\x0d
+~trying default shell\x0d
+~/bin/sh < /dev/console > /dev/console 2>&1\x0d
+~# WARNING: default shell not terminated\x0d
+~exit\x0d
+file 644 k1 as given
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== no-shell
+host 0: exit=0
+step 1 rm: exit=0
+host 2: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 /bin/sync: exit=0
+host 6: exit=0
+~init: exec failed for: RC\x0d
+~init: exec failed for:/bin/sh < /dev/console > /dev/console 2>&1\x0d
+ 
+ log:
+file 644 boot as given
+file 644 console empty
+file 644 wait as given
+--- the tree (layer) ---
+w /bin/sh
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== signals
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 init: exit=0
+host 4: exit=0
+host 5: exit=0
+step 6 /bin/kill: exit=0
+host 7: exit=0
+step 8 /bin/kill: exit=0
+host 9: exit=0
+host 10: exit=0
+ # 
+ log:
+ new line
+ rc 1 0 0
+ rc 1 1 3
+ rc 3 0 1
+ rc 3 1 3
+ three
+file 644 boot as given
+file 644 console
+ # 
+\ no newline
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab
+ 1:co:c:/bin/sh < /dev/console > /dev/console 2>&1
+ 3:aa::/bin/sh -c "echo three > /log.three; sleep 1000"
+ 3:zz:c:sleep 1000
+ 3:bb::echo new line > /log.line
+file 755 /etc/rc as L/etc/rc given
+== state
+step 0 init: exit=0
+== state-high
+step 0 init: exit=2
+ -- stderr
+ init: invalid state
+== state-low
+step 0 init: exit=2
+ -- stderr
+ init: invalid state
+== states
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 init: exit=0
+host 4: exit=0
+host 5: exit=0
+step 6 init: exit=0
+host 7: exit=0
+step 8 init: exit=0
+host 9: exit=0
+step 10 init: exit=0
+host 11: exit=0
+step 12 init: exit=0
+host 13: exit=0
+step 14 init: exit=0
+host 15: exit=0
+step 16 init: exit=0
+host 17: exit=0
+step 18 init: exit=0
+host 19: exit=0
+step 20 init: exit=0
+host 21: exit=0
+host 22: exit=0
+ # 
+ log:
+ aaend
+ bb
+ ee
+ five
+ four
+ rc 1 0 0
+ rc 1 1 9
+ rc 3 0 1
+ rc 3 1 4
+ rc 4 0 3
+ rc 5 0 3
+ rc 6 0 5
+ rc 7 0 6
+ rc 8 0 7
+ rc 9 0 8
+ state 6
+ state 7
+ state 8
+ state 9
+file 644 boot as given
+file 644 console
+ # 
+\ no newline
+file 644 wait as given
+--- the tree (layer) ---
+file 644 /etc/inittab as L/etc/inittab given
+file 755 /etc/rc as L/etc/rc given
+== usage
+step 0 init: exit=2
+ -- stderr
+ usage: init state

@@ -8,6 +8,7 @@
 #define TBLSZ 256
 #define ARRAYST 0241
 #define MAXIND 2048
+#define ARRAY 2
 #define NL 1
 #define NG 2
 #define NE 3
@@ -48,12 +49,14 @@ struct blk {
 	char	*wt;
 	char	*beg;
 	char	*last;
+	int	str;	/* 0 a number, 1 a string, ARRAY an array (load) */
 };
 struct	blk *hfree;
 struct	blk *getwd();
 struct	blk *lookwd();
 struct	blk *getdec();
 struct	blk *morehd();
+struct	blk *array();
 
 struct	blk *arg1, *arg2;
 int	svargc;
@@ -64,17 +67,13 @@ int	ifile;
 FILE	*curfile;
 struct	blk *scalptr, *basptr, *tenptr, *inbas;
 struct	blk *sqtemp, *chptr, *strptr, *divxyz;
-#ifdef SHIPPED
-/* pushp tests stkptr == stkend before it increments: the 101st push writes stack[STKSZ] (a bug of the original) */
+/* stack[0] is never used */
 struct	blk *stack[STKSZ+1];
-#else
-struct	blk *stack[STKSZ];
-#endif
 struct	blk **stkptr,**stkbeg;
 struct	blk **stkend;
 int	stkerr;
 int	lastchar;
-struct	blk *readstk[RDSKSZ];
+struct	blk *readstk[RDSKSZ+1];	/* readstk[0] is never used */
 struct	blk **readptr;
 struct	blk *rem;
 int	k;

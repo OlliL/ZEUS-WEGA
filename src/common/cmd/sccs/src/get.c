@@ -1,5 +1,4 @@
 # include	"../hdr/defines.h"
-# include	<pwd.h>
 # include	"../hdr/had.h"
 
 static char sccsid[] = "@[$]get.c	2.3  05/24/84 14:05:42 - Zilog Inc";

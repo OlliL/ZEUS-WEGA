@@ -135,7 +135,7 @@ iput(ip)
 register struct inode *ip;
 {
 	register struct inode *ip1;
-	register h_index, i_unbenutzt;
+	register h_index;
 
 	if(ip->i_count == 1) {
 		ip->i_flag |= ILOCK;

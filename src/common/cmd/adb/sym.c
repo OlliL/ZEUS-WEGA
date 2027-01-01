@@ -18,25 +18,6 @@ L_INT a;
 	return(lseek(f,a,0) != -1);
 }
 
-valpr(ap,type)
-ADDR	*ap;
-{
-	ADDR		*dp;
-
-	dp = findsym(ap,type);
-	IF leng(maxoff) > dp->a_offset
-	THEN	printf("%s", symname);
-		IF dp->a_offset
-		THEN	printf("+%%%x", (INT)dp->a_offset);
-		FI
-	FI
-}
-
-localsym()
-{
-	return(0);
-}
-
 psymoff(ap,type,s)
 ADDR	*ap; int type; char *s;
 {
@@ -92,18 +73,17 @@ ADDR	*ap;
 	return(&fnd);
 }
 
-nextsym()
-{
-}
+/* sequential search through file; sympos: where the next part of the table begins (the data map may read the same file
+   between two parts) */
+static L_INT	sympos;
 
-/* sequential search through file */
 symset()
 {
 	symnxt = symbuf;
 	IF symrqd
-	THEN	longseek(fsym, symoff);
+	THEN	sympos = symoff;
 		symread(); symrqd=FALSE;
-	ELSE	longseek(fsym, symoff+(symend-symbuf)*SYMTABSIZ);
+	ELSE	sympos = symoff+(symend-symbuf)*SYMTABSIZ;
 	FI
 }
 
@@ -129,9 +109,9 @@ symread()
 {
 	INT		symlen;
 	INT		i, n;
-	L_INT		off;
 	SYMPTR		last, p;
 
+	longseek(fsym, sympos);
 	IF (symlen=read(fsym,symbuf,sizeof symbuf))>=SYMTABSIZ
 	THEN	symnxt = symbuf;
 		FOR p = symbuf; p < &symbuf[symlen/SYMTABSIZ];
@@ -144,11 +124,9 @@ symread()
 			FI
 		OD
 		IF p > &symbuf[SYMSIZ]
-		THEN	off = ((long)((&symbuf[SYMSIZ]-last)*SYMTABSIZ))&0xffff;
-			off = -off;
-			lseek(fsym, off, 1);
-			p = last;
+		THEN	p = last;
 		FI
+		sympos += (long)(p-symbuf)*SYMTABSIZ;
 		symend = p;
 		return(TRUE);
 	ELSE	return(FALSE);
@@ -158,7 +136,7 @@ symread()
 symcopy(sp, flag)
 SYMPTR	sp;
 {
-	INT		i, j, len, k, l;
+	INT		len;
 
 	IF sp->symc[0]&0200
 	THEN	len = sp->symc[0]&0177;

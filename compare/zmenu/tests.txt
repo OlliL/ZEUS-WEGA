@@ -333,3 +333,14 @@ stdin: in
 step: zmenu
 env: MENUPATH=m/
 stdin: in
+
+== input-ends
+# the end of the input ends zmenu (issue #425); no variable is set
+-- .menu
+Left:Centre:
+Row:Two:
+:0:Exit
+-- case
+env: HOME=.
+step: sh -c 'zmenu < /dev/null; echo " status $?"'
+expect: output contains 'status 0'

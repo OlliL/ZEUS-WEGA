@@ -1,5 +1,5 @@
-"""Corpus of sort (host/recon/corpusrun.py): the original /bin/sort against the build (src/common/cmd/sort, sort.c of System III
-with the WEGA order of the temporary directories (/tmp first) and the sccsid, ccv1, libc-v6.a), on the cases of
+"""Corpus of sort (host/recon/corpusrun.py): /bin/sort (src/common/cmd/sort, sort.c of System III
+with the WEGA order of the temporary directories (/tmp first) and the sccsid), on the cases of
 compare/sort/tests.txt (host/recon/casefile.py): the options and keys of the source, -c, -m, -o, -u and the messages."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'sort'
 ORIG = 'bin/sort'
 PROG = 'sort'
-CANDIDATES = {'wega': 'src/common/cmd/sort'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

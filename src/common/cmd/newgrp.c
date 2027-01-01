@@ -76,6 +76,8 @@ char *s;
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
 	setuid(getuid());
+	if (*s == '\0')
+		s = "/bin/csh";		/* as login */
 	for (i=3; i<15; i++)
 		close(i);
 	for (p = s; *p; p++)

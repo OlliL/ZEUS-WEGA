@@ -34,7 +34,8 @@ commnds(){
 		case EOF:
 			continue;
 		case 'Y':
-			sdump("stk",*stkptr);
+			if(stkptr == &stack[0])printf("empty stack\n");
+			else sdump("stk",*stkptr);
 			printf("all %ld rel %ld headmor %ld\n",all,rel,headmor);
 			printf("nbytes %ld\n",nbytes);
 			continue;
@@ -181,6 +182,10 @@ casediv:
 		case 'Z':
 			p = pop();
 			EMPTY;
+			if(p->str == 1){
+				n = length(p);
+				goto zlen;
+			}
 			n = (length(p)-1)<<1;
 			fsfile(p);
 			sbackc(p);
@@ -195,9 +200,10 @@ casediv:
 				}
 				else if(c < 10) n -= 1;
 			}
+zlen:
 			release(p);
 			q = salloc(1);
-			if(n >= 100){
+			while(n >= 100){
 				sputc(q,n%100);
 				n /= 100;
 			}
@@ -223,6 +229,17 @@ casediv:
 			p = scalint(p);
 			sign = 0;
 			n = length(p);
+			if(n == 0){
+				release(basptr);
+				basptr = p;
+				obase = 0;
+				logo = 0;
+				outdit = bigot;
+				fw = 1;
+				fw1 = 0;
+				ll = 70;
+				continue;
+			}
 			q = copy(p,n);
 			fsfile(q);
 			l = c = sbackc(q);
@@ -287,6 +304,7 @@ casediv:
 				sputc(p,c);
 				if(c == '[')n++;
 			}
+			p->str = 1;
 			pushp(p);
 			continue;
 		case 'k':
@@ -330,7 +348,8 @@ casediv:
 			release(p);
 			while(c-- > 0){
 				if(readptr == &readstk[0]){
-					error("readstk?\n");
+					printf("readstk?\n");
+					break;
 				}
 				if(*readptr != 0)release(*readptr);
 				readptr--;
@@ -381,32 +400,27 @@ casediv:
 			}
 			continue;
 		case 'S':
+			c = readc() & 0377;
 			if(stkptr == &stack[0]){
 				error("save: args\n");
 			}
-			c = readc() & 0377;
+			if(sfree == 0)goto sempty;
 			sptr = stable[c];
 			sp = stable[c] = sfree;
 			sfree = sfree->next;
-			if(sfree == 0)goto sempty;
 			sp->next = sptr;
 			p = pop();
 			EMPTY;
-			if(c >= ARRAYST){
-				q = copy(p,PTRSZ);
-				for(n = 0;n < PTRSZ-1;n++)sputc(q,0);
-				release(p);
-				p = q;
-			}
+			if(c >= ARRAYST)p = array(p);
 			sp->val = p;
 			continue;
 sempty:
 			error("symbol table overflow\n");
 		case 's':
+			c = readc() & 0377;
 			if(stkptr == &stack[0]){
 				error("save:args\n");
 			}
-			c = readc() & 0377;
 			sptr = stable[c];
 			if(sptr != 0){
 				p = sptr->val;
@@ -417,12 +431,13 @@ sempty:
 				release(p);
 			}
 			else{
+				if(sfree == 0)goto sempty;
 				sptr = stable[c] = sfree;
 				sfree = sfree->next;
-				if(sfree == 0)goto sempty;
 				sptr->next = 0;
 			}
 			p = pop();
+			if(c >= ARRAYST)p = array(p);
 			sptr->val = p;
 			continue;
 		case 'l':
@@ -444,10 +459,12 @@ sempty:
 					q = getwd(p);
 					if(q != 0)release(q);
 				}
+				create(p);
 			}
 			pushp(p);
 			continue;
 		case ':':
+			n = readc() & 0377;
 			p = pop();
 			EMPTY;
 			q = scalint(p);
@@ -464,12 +481,11 @@ sempty:
 				error("index too big\n");
 			}
 			release(q);
-			n = readc() & 0377;
 			sptr = stable[n];
 			if(sptr == 0){
+				if(sfree == 0)goto sempty;
 				sptr = stable[n] = sfree;
 				sfree = sfree->next;
-				if(sfree == 0)goto sempty;
 				sptr->next = 0;
 				p = salloc((c+PTRSZ)*PTRSZ);
 				zero(p);
@@ -491,6 +507,7 @@ sempty:
 			sptr->val = p;
 			continue;
 		case ';':
+			n = readc() & 0377;
 			p = pop();
 			EMPTY;
 			q = scalint(p);
@@ -507,7 +524,6 @@ sempty:
 				error("index too big\n");
 			}
 			release(q);
-			n = readc() & 0377;
 			sptr = stable[n];
 			if(sptr != 0){
 				p = sptr->val;
@@ -529,26 +545,27 @@ sempty:
 execute:
 			p = pop();
 			EMPTY;
-			if((readptr != &readstk[0]) && (*readptr != 0)){
-				if((*readptr)->rd == (*readptr)->wt)
-					release(*readptr);
-				else{
-					if(readptr++ == &readstk[RDSKSZ]){
-						error("nesting depth\n");
-					}
-				}
+			if(p->str != 1){	/* a number stands for itself */
+				pushp(p);
+				continue;
 			}
-			else readptr++;
-			*readptr = p;
-			if(p != 0)rewind(p);
+			if((readptr != &readstk[0]) && (*readptr != 0) && sfeof(*readptr))
+				release(*readptr);
 			else{
-				if((c = readc()) != '\n')unreadc(c);
+				if(readptr == &readstk[RDSKSZ]){
+					release(p);
+					error("nesting depth\n");
+				}
+				readptr++;
 			}
+			*readptr = p;
+			rewind(p);
 			continue;
 		case '?':
-			if(++readptr == &readstk[RDSKSZ]){
+			if(readptr == &readstk[RDSKSZ]){
 				error("nesting depth\n");
 			}
+			readptr++;
 			*readptr = 0;
 			fsave = curfile;
 			curfile = stdin;
@@ -911,7 +928,7 @@ char *argv[];
 	readptr = &readstk[0];
 	k=0;
 	sp = sptr = &symlst[0];
-	while(sptr < &symlst[TBLSZ]){
+	while(sptr < &symlst[TBLSZ-1]){
 		sptr->next = ++sp;
 		sptr++;
 	}
@@ -961,8 +978,7 @@ readin(){
 		switch(c){
 		case '.':
 			if(dp != 0){
-				unreadc(c);
-				break;
+				goto gotnum;
 			}
 			dp++;
 			continue;

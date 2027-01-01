@@ -1,7 +1,7 @@
 /*
  * disasm.c: disasm, disinit (disasm(3)), the Z8000 disassembler of /usr/lib/libz8000.a and slibz8000.a of ZEUS 3.21.
- * No source is known: written from the members (disasm.c 1.5, 05/20/84; the 1.2 of WEGA's libu8000, ../../../../old/lib/oldlibu8000,
- * has the same code and 64 names of system calls); built by ccvw and sccvw without -O. The names of the static variables and
+ * No source is known: written from the members (disasm.c 1.5, 05/20/84; the 1.2 of WEGA's libu8000
+ * has the same code and 64 names of system calls); built without -O. The names of the static variables and
  * functions are not in the object.
  */
 #include	<disasm.h>

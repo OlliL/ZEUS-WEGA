@@ -550,7 +550,10 @@ check for overflow.
 .ds )F \(bs FOIL
 .if \n(.A .ds )F FOIL
 .ds )N BTL
-.ds )Y \n(mo/\n(dy/\n(yr
+.nr yR \n(yr%100
+.af yR 01
+.ds )Y \n(mo/\n(dy/\n(yR
+.rr yR
 .ds )B \(bu~\|
 .ds )C \(em~\|
 .ds )D \(bu~\|

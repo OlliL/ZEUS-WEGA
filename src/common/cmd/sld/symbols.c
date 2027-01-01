@@ -2,135 +2,83 @@
  * symbols.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
  */
 
+#include <stdio.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]symbols.c\t3.5  08/30/84 09:18:13 - Zilog Inc";
-static struct fsym fsym;
 
 /* read_entry_hdr: read the header of an entry of the symbol table (0x6684..0x6800 of /bin/sld) */
 read_entry_hdr()
 {
 	register int i;
 	register int result;
-	register char *cur;
-	char cnt;
-	char *end;
+	register char *q;
+	int cnt;
 	struct ssym r;
-	char *q;
 
+	mget(&r, 14);
+	cursym.svalue = r.ssval;
+	cursym.stype = r.sstyp;
+	cursym.sseg = r.ssseg & 0xff;
+	for (i = 0; i < 8; i++)
+		cursym.sname[i] = r.ssnam[i];
+	if (swapflg)
+		swap_pair(&cursym);
 	result = 0;
-	if (segobj) {
-		mget(&r, 14);
-		cursym.svalue = r.ssval;
-		cursym.stype = r.sstyp;
-		cursym.sseg = r.ssseg;
-		for (i = 0; i < 8; i++)
-			cursym.sname[i] = r.ssnam[i];
-		if (swapflg)
-			swap_pair(&cursym);
-		if (cursym.sname[0] & 0x80) {
-			cnt = cursym.sname[0] & 0x7f;
-			cur = (char *) &r;
-			end = r.ssnam + cnt;
-			q = lnbuf;
-			while ((cur += 14) < end) {
-				mget(q, 14);
-				q += 14;
-			}
-			result = (cnt - 9) / 14 + 1;
+	if (cursym.sname[0] & 0x80) {
+		cnt = cursym.sname[0] & 0x7f;
+		q = lnbuf;
+		for (i = 8; i < cnt; i += 14) {
+			mget(q, 14);
+			q += 14;
+			result++;
 		}
-	} else {
-		mget(&fsym, 12);
-		if (swapflg) {
-			fsym.ftype = swap_bytes(fsym.ftype);
-			fsym.fvalue = swap_bytes(fsym.fvalue);
-		}
-		cvt_fsym(&fsym, &cursym, fsegflg);
 	}
 	cursym.svalue &= 0xff00ffffL;
 	cursym.stype &= ~0x40;
 	return result;
 }
 
-/* cvt_fsym: convert a file symbol (fsym) to a symbol; the segment flag is set for data and bss symbols when a is set (0x6800..0x6866 of /bin/sld) */
-int cvt_fsym(p, q, a)
-struct fsym *p;
-struct symbol *q;
-int a;
-{
-	char b;
-
-	q->svalue = p->fvalue;
-	q->stype = p->ftype;
-	q->sseg = 0;
-	if (a != 0) {
-		b = q->stype & 0x1f;
-		if (b == 3 || b == 4)
-			q->sseg = 1;
-	}
-}
-
-/* pack_entry: pack an entry of the symbol table (never called) (0x6866..0x68a2 of /bin/sld) */
-pack_entry(p, q)
-struct symbol *p;
-struct fsym *q;
-{
-	q->fvalue = (int)p->svalue;
-	q->ftype = p->stype;
-	trunc_name(p->sname, (char *)q);
-}
-
-/* ldrsym: load a symbol of a relocation entry, error for multiply defined (0x68a2..0x6a08 of /bin/sld) */
+/* ldrsym: define a symbol of the linker: _etext (type 0x22), _edata (0x23), _end (0x24): the end of the last text, data and bss, _stkseg (0x21):
+   the segment of the stack. Without data _edata is the end of the text, without bss _end is the end of the data. */
 int ldrsym(a, c)
 struct symbol *a;
 char c;
 {
 	register struct symbol *p;
+	register struct p2seg *q;
+	unsigned off;
 
 	p = a;
 	if (!p)
 		return;
 	if (p->stype != 0x20 || p->svalue != 0) {
 		if (put_name(p->sname) < 8)
-			putchar(9);
-		putchar(0x20);
+			putc('\t', stderr);
+		putc(' ', stderr);
 		error(1, "-- Multiply defined");
 		return;
 	}
 	p->stype = c;
-	p->svalue = 0;
-	p->sseg = 0;
-	if (c == 0x22) {
-		if (!lastt)
-			return;
-		p->svalue = (unsigned)lastt->s_code + ((long)(lastt->segno) << 24);
-		p->sseg = lastt->segidx;
-		return;
-	}
-	if (c == 0x23) {
-		if (!lastd)
-			return;
-		p->svalue = (unsigned)(lastd->s_code + lastd->s_data);
-		p->svalue = ((long)(lastd->segno) << 24) + p->svalue;
-		p->sseg = lastd->segidx;
-		return;
-	}
-	if (c == 0x24) {
-		if (!lastb)
-			return;
-		p->svalue = (unsigned)(lastb->s_code + lastb->s_data + lastb->s_bss);
-		p->svalue = ((long)(lastb->segno) << 24) + p->svalue;
-		p->sseg = lastb->segidx;
-		return;
-	}
-	if (c != 0x21)
-		return;
-	p->svalue = 0;
-	if (stksegn == -1 || stksegn == -3)
-		p->sseg = maxseg;
-	else
+	if (c == 0x21) {
 		p->sseg = stksegn;
-	p->svalue = ((long)p->sseg << 24) + p->svalue;
+		p->svalue = (long)stksegn << 24;
+		return;
+	}
+	q = 0;
+	if (c == 0x24 && (q = lastb) != 0)
+		off = q->borig + q->s_bss;
+	else if (c != 0x22 && (q = lastd) != 0)
+		off = q->dorig + q->s_data;
+	else if ((q = lastt) != 0)
+		off = q->torig + q->s_code;
+	else {
+		p->svalue = 0;
+		p->sseg = 0;
+		return;
+	}
+	p->svalue = SEGADDR(q, off);
+	p->sseg = q->segidx;
 }
 
 /* mkfsym: make the file symbol of a symbol (0x6a08..0x6a58 of /bin/sld) */
@@ -195,7 +143,7 @@ l2:
 		if (!flag)
 			break;
 		slot++;
-		if (slot >= (struct symbol **)local)
+		if (slot >= &hshtab[NHASH])
 			slot = hshtab;
 	}
 	return slot;
@@ -229,8 +177,11 @@ struct symbol **hp;
 	register int n;
 
 	if (*hp == 0) {
-		if (symindex >= 0x0ffa)
+		n = cursym.sname[0] & 0x80 ? ((cursym.sname[0] & 0x7f) + 5) / 14 : 0;	/* entries for a long name */
+		if (symindex + n >= NSYMB)
 			error(2, "Symbol table overflow");
+		if (symindex + n >= nsym)
+			error(2, "Symbol table overflow --try -As option");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
 		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
@@ -249,51 +200,59 @@ struct symbol **hp;
 /* map_sym: map a symbol of the object to its entry in the symbol table (0x6c6a..0x6da8 of /bin/sld) */
 map_sym()
 {
-	register char *w;
 	register struct p1seg *p;
+	register struct p2seg *q;
+	unsigned off;
 	int i;
 
-	p = get_block(i = fblk + cursym.sseg);
-	w = (char *)&cursym.svalue;
+	off = cursym.svalue;
+	i = fblk + cursym.sseg;
 	switch (cursym.stype) {
+	case 0x1f:
+		for (; i < nblk; i++)
+			if (get_block(i)->s_code)
+				break;
+		if (i >= nblk) {
+			cursym.sseg = 0;
+			cursym.svalue = 0;
+			return;
+		}
 	case 2:
 	case 0x22:
-	text:
-		*(int *)w = p->ncode->segno << 8;
-		w += 2;
-		*(int *)w = p->ctrel + p->ncoff + p->ncode->torig + *(int *)w;
-		cursym.sseg = p->ncode->segidx;
-		return;
+		p = obj_block(i);
+		q = p->ncode;
+		off += p->ctrel + p->ncoff + q->torig;
+		break;
 	case 3:
 	case 0x23:
-		*(int *)w = p->ndata->segno << 8;
-		w += 2;
-		*(int *)w = p->cdrel + p->ndoff + p->ndata->dorig + *(int *)w;
-		cursym.sseg = p->ndata->segidx;
-		return;
+		p = obj_block(i);
+		q = p->ndata;
+		off += p->cdrel + p->ndoff + q->dorig;
+		break;
 	case 4:
 	case 0x24:
-		*(int *)w = p->nbss->segno << 8;
-		w += 2;
-		*(int *)w = p->cbrel + p->nboff + p->nbss->borig + *(int *)w;
-		cursym.sseg = p->nbss->segidx;
-		return;
-	case 0x1f:
-		for (; i < nblk; i++) {
-			p = get_block(i);
-			if (p->s_code)
-				goto text;
-		}
-		cursym.sseg = 0;
-		cursym.svalue = 0;
-		return;
-	case 0x20:
+		p = obj_block(i);
+		q = p->nbss;
+		off += p->cbrel + p->nboff + q->borig;
+		break;
+	default:
+		if (cursym.stype != 0x20 && cursym.stype & 0x20)
+			cursym.stype = 0x21;
+		cursym.sseg = 0;		/* no segment */
 		return;
 	}
-	if (cursym.stype & 0x20)
-		cursym.stype = 0x21;
+	cursym.svalue = SEGADDR(q, off);
+	cursym.sseg = q->segidx;
 }
 
+/* obj_block: the block i, one of the object that is read */
+struct p1seg *obj_block(i)
+int i;
+{
+	if (i < fblk || i >= nblk)
+		error(2, "bad segment number in object");
+	return get_block(i);
+}
 
 /* symreloc: relocate the value of cursym by the text, data or bss relocation of the object (0x6da8..0x6e1a of /bin/sld) */
 symreloc()
@@ -388,7 +347,7 @@ int n;
 			if (q2 == 0)
 				continue;
 			if (q2->stype != 0x20)
-				warn_sym_redef(0, q2);
+				warn_sym_redef((struct symbol *)0, q2);
 		}
 	}
 }
@@ -397,9 +356,7 @@ int n;
 struct symbol *table16_entry(x)
 unsigned x;
 {
-	int spare[4];	/* unused: the frame of the original has 8 more bytes */
-
-	if (x < nsym)
+	if (x <= nsym)			/* nsym: the end of the table */
 		return symtab + x;
 	error(2, "Symbol table overflow --try -As option");
 }
@@ -413,13 +370,25 @@ int a;
 		error(2, "malloc unable to allocate enough memory for symbol table");
 }
 
-/* resize_symtab: change the size of the symbol table (0x702a..0x705e of /bin/sld) */
+/* resize_symtab: change the size of the symbol table; the entries made by -u and -e move along */
 resize_symtab(a)
 int a;
 {
+	register int i;
+	int k;
+
+	if (symindex >= a)
+		error(2, "Symbol table size specification is too small");
+	k = entrypt ? entrypt - symtab : -1;
 	symtab = (struct symbol *) realloc(symtab, a << 4);
 	if (!symtab)
 		error(2, "realloc unable to allocate enough memory for symbol table");
+	for (i = 0; i < symindex; i++)
+		if (symhash[i])
+			*symhash[i] = symtab + i;
+	if (k >= 0)
+		entrypt = symtab + k;
+	nsym = a;
 }
 
 /* next_entry: next entry of the symbol table (a long name occupies several entries) (0x705e..0x70ce of /bin/sld) */
@@ -432,7 +401,7 @@ register struct symbol *p;
 	if (b & 0x80)
 		p += ((b & 0x7f) - 9) / 14 + 1;
 	p++;
-	if (p >= symtab && p < symtab + nsym)
+	if (p >= symtab && p <= symtab + nsym)
 		return p;
 	error(2, "Error in stepsym");
 }
@@ -441,8 +410,6 @@ register struct symbol *p;
 int index16(x)
 struct symbol *x;
 {
-	int spare;	/* unused: the frame of the original has 2 more bytes */
-
 	if (symtab <= x && symtab + nsym > x)
 		return ((int)x - (int)symtab) >> 4;
 	error(2, "Error in getindex");
@@ -465,20 +432,4 @@ unsigned long n;
 	return rlbuf;
 }
 
-/* limit_msg: print the size usage "n symbols / m available" (0x7186..0x719e of /bin/sld) */
-limit_msg()
-{
-	printf("%d symbols / %d available\n", symindex, 0x0ffa);
-}
-
-/* table32_entry: address of an entry of the pass-two segment table (0x719e..0x71ca of /bin/sld) */
-struct p2seg *table32_entry(x)
-unsigned x;
-{
-	if (x < 0x0100)
-		return p2tab + x;
-	error(2, "Pass 2 segment table overflow");
-}
-
-int unused15d8 = 0;
 unsigned rlsize = 0;

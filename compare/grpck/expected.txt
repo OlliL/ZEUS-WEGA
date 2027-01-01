@@ -1,0 +1,95 @@
+== bad-gid
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+ g1::5x:
+ 	Invalid GID
+ 
+ 
+ g2::70000:
+ 	Invalid GID
+file 644 t.in as given
+== bad-name (wega)
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+~gr\x01p::5:wega
+ 	1 Bad character(s) in group name
+file 644 t.in as given
+== bad-name (zeus)
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+~gr\x01p::5:wega
+ 	1 Bad character(s) in group name
+ 	wega - Logname not found in password file
+file 644 t.in as given
+== default-file
+step 0 grpck: exit=0
+== empty-list
+step 0 grpck: exit=0
+file 644 t.in as given
+== fields
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+ system::0
+ 	Too many/few fields
+ 
+ 
+ other::1:root:x
+ 	Too many/few fields
+file 644 t.in as given
+== good
+step 0 grpck: exit=0
+file 644 t.in as given
+== no-file
+step 0 grpck: exit=1
+ -- stderr
+ 
+ cannot open file nosuch
+ 
+== no-name
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+ ::5:root
+ 	No group name
+ 	root - Logname not found in password file
+file 644 t.in as given
+== null-login (wega)
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+ g::5:wega,,bin
+ 	Null login name
+file 644 t.in as given
+== null-login (zeus)
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+ g::5:wega,,bin
+ 	wega - Logname not found in password file
+ 	Null login name
+file 644 t.in as given
+== unknown-login
+step 0 grpck: exit=1
+ -- stderr
+ 
+ 
+ g::5:nosuchuser
+ 	nosuchuser - Logname not found in password file
+file 644 t.in as given
+== usage
+step 0 grpck: exit=1
+ -- stderr
+ 
+ usage: grpck filename
+ 

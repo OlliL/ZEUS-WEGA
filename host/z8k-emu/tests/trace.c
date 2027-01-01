@@ -96,10 +96,10 @@ main(argc, argv) char **argv;
 	i = pt(17, p, &word, 0);
 	printf("no request %d errno %d\n", i, errno);
 	errno = 0;
-	i = ptrace(3, p, 364, 0);		/* u_state, its low word */
-	pc = ptrace(3, p, (i - 0xF600) + 38, 0);
-	printf("registers at %x, errno %d\n", i - 0xF600, errno);
-	ptrace(6, p, (i - 0xF600) + 38, pc);
+	i = ptrace(3, p, 468, 0);		/* u_state, its low word (UL_STATE of ulayout.h + 2; the user block lies at F400) */
+	pc = ptrace(3, p, (i - 0xF400) + 38, 0);
+	printf("registers at %x, errno %d\n", i - 0xF400, errno);
+	ptrace(6, p, (i - 0xF400) + 38, pc);
 	printf("write pc errno %d\n", errno);
 	ptrace(6, p, 24, 0);
 	printf("write uid errno %d\n", errno);

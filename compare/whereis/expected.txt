@@ -1,0 +1,35 @@
+== B
+step 0 whereis: exit=0
+ init: /etc/init /usr/man/manM/init.M
+== b
+step 0 whereis: exit=0
+ cat: /bin/cat
+ ed: /bin/ed
+== ls
+step 0 whereis: exit=0
+ ls: /bin/ls /usr/man/man1/ls.1
+== m
+step 0 whereis: exit=0
+ cc: /usr/man/man1/cc.1
+== missing
+step 0 whereis: exit=0
+ nosuchthing:
+== packed
+host 0: exit=0
+step 1 whereis: exit=0
+ zz: d/zz.1.z
+ yy: d/yy.1C.z
+d 755 d
+file 644 d/yy.1C.z empty
+file 644 d/zz.1.o empty
+file 644 d/zz.1.z empty
+file 644 d/zz.1.zz empty
+== s
+step 0 whereis: exit=0
+ sh:
+== u
+step 0 whereis: exit=0
+== usage
+step 0 whereis: exit=1
+ -- stderr
+ whereis [ -sbmu ] [ -SBM dir ... -f ] name...

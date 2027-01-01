@@ -36,10 +36,7 @@ char **argv;
 				flg[mp->mt_ro_flg], ctime(&mp->mt_time));
 			}
 		}
-#ifdef SHIPPED
-		exit(0);	/* the original returns without a value: its status is what r2 holds (KNOWLEDGE.md) */
-#endif
-		return;
+		exit(0);
 	}
 /* check for proper arguments */
 
@@ -54,7 +51,7 @@ char **argv;
 		fprintf(stderr, "usage: precede argument with / such as : /%s\n",argv[2]);
 		exit(2);
 	}
-	if((dev = open(argv[1],0)) <1) {
+	if((dev = open(argv[1],0)) < 0) {
 		fprintf(stderr, "mount: cannot open %s\n", argv[1]);
 		exit(2);
 	}
@@ -91,7 +88,7 @@ char **argv;
 			for(np = mp->mt_filsys; np < &mp->mt_filsys[NAMSIZ];)
 				if((*np++ = *argv[2]++) == 0) argv[2]--;
 			time(&mp->mt_time);
-			mp->mt_ro_flg = argc - 3;
+			mp->mt_ro_flg = argc > 3;
 			mp = &mtab[NMOUNT];
 			while((--mp)->mt_dev[0] == 0);
 			rec = creat("/etc/mnttab",0644);
@@ -99,4 +96,6 @@ char **argv;
 			exit(0);
 		}
 	}
+	fprintf(stderr, "mount: %s is mounted, but /etc/mnttab is full\n", argv[1]);
+	exit(2);
 }

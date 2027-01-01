@@ -1,4 +1,4 @@
-"""Corpus of wbz of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/wbz against the shipped build of src/zeus/cmd/wbz.c, on the cases of
+"""Corpus of wbz of ZEUS 3.21 (host/recon/corpusrun.py): /etc/wbz (src/zeus/cmd/wbz.c), on the cases of
 compare/wbz/tests.txt (host/recon/casefile.py). """
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'wbz'
 ORIG = 'etc/wbz'
 PROG = 'wbz'
-CANDIDATES = {'wega': 'src/zeus/cmd/wbz'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 TIMEOUT = 15

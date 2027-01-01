@@ -289,3 +289,24 @@ step: putud p
 signal: QUIT after 2
 expect: exit -999
 
+== long-name
+# src: a name longer than the 32 characters UDOS allows is refused, one of 32 is sent (issue #236)
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud x/ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFG
+expect: output contains 'file name too long'
+
+== procedure-newlines
+# src: -f alone changes no byte of the file either (issue #237)
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 37 % 256 for i in range(700)))" > p && python3 $WEGA_HOST/tools/udosfs.py put disk.img PROG P 100 p
+step: getud -f -b PROG
+host: mv PROG COPY
+step: putud -f COPY
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py cat disk.img COPY | cmp - p && echo same data
+expect: output contains 'same data'

@@ -12,7 +12,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | strcmp of two numbers (curdrive, newdrive): issue #698. |
 | getminor | 0x05b0 | The first two calls give no argument, only the one for the pipes does ('pipe'); the parameter is not used. |
 
 ## Not reached by the corpus

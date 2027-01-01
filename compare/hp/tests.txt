@@ -1,0 +1,60 @@
+# The cases of the corpus of hp; the format: host/recon/casefile.py. $P is the program (corpus.py). The output goes through od: control characters.
+# man = src/zeus/man/man1/hp.1, src = src/common/cmd/hp.c
+
+== plain
+# text, empty lines; -m makes one of several empty lines; -e changes nothing here
+-- t.in
+one line
+
+
+
+two	tabs	here
+the end
+-- case
+step: sh -c '$P < t.in | od -c'
+step: sh -c '$P -m < t.in | od -c'
+step: sh -c '$P -e < t.in | od -c'
+
+== underline
+# nroff's _ BS char, char BS _, overstruck characters, several back spaces
+-- case
+host: printf '_\ba_\bb c\b_ d\bd\nabc\b\b\b___ x\n_ y\n' > t.in
+step: sh -c '$P < t.in | od -c'
+step: sh -c '$P -e < t.in | od -c'
+
+== motion
+# half lines up and down, whole lines back, an escape that is not known
+-- case
+host: printf 'x\0338up\0339 y\0339down\0338\na\0339\0339b\0338\0338\n\0337\0337back\n\033)A\033&dBz\033q\n' > t.in
+step: sh -c '$P < t.in | od -c'
+step: sh -c '$P -e < t.in | od -c'
+
+== greek
+# SO ... SI: the greek letters of the mathematical set, over the end of a line too
+-- case
+host: printf 'a \016ABDWS\017 b \016G\nx\017 c\n' > t.in
+step: sh -c '$P < t.in | od -c'
+
+== long
+# man: a line of more than 1024 characters: "line too long", exit status 2
+-- case
+host: python3 -c "print(1100 * 'x')" > t.in
+step: hp
+stdin: t.in
+expect: exit 2
+expect: output contains 'hp: line too long'
+
+== empty
+-- case
+step: hp
+stdin: /dev/null
+expect: exit 0
+
+== terminal
+# src fixtty, restore: the modes of the terminal are changed and given back
+-- case
+host: printf 'x\0338up\n\0339y\n' > t.in
+machine: console tty
+step: hp
+stdin: t.in
+expect: output contains 'up'

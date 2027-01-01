@@ -183,7 +183,7 @@ summary(){ /* output the summary on the tty */
 		  fprintf( stdout, "\n" );
 		  }
 
-	fclose( ftemp );
+	if( ftemp != NULL ) fclose( ftemp );
 	if( fdefine != NULL ) fclose( fdefine );
 	}
 

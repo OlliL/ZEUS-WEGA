@@ -24,6 +24,26 @@ locadv(unsigned n)
 		lctab[cursec][cursub] += n;
 }
 
+/* advance it by n elements of 1 << sh bytes */
+void
+locadvn(uint32_t n, int sh)
+{
+	if (n > 0xFFFF || (n <<= sh) > 0xFFFF)
+		error(2, "Segment overflow\n");
+	else
+		locadv(n);
+}
+
+/* the repeat count of a .byte, .word, .long or .addr */
+int
+repcount(NODE *np)
+{
+	if (exprtype(np) == 3 && (uint32_t)np->n_val <= 0xFFFF)
+		return (np->n_val);
+	error(2, "Repeat count must be constant\n");
+	return (0);
+}
+
 /* the subsection */
 void
 setsub(int n)
@@ -143,23 +163,37 @@ dotval(void)
 	idx = stenter("", 0);
 	setsym(idx, 1, 5);
 	sp = stabp(idx);
+	sp->s_0 = lcaux[cursec][cursub].la_0;
 	ip = itabp(sp->s_8);
+	ip->s_0 = AREA;
 	ip->s_2 = lctab[cursec][cursub];
 	return (mknode7(idx));
 }
 
-/* .= expression */
+/* .= expression: a constant is the offset in the subsection */
 void
 setdot(NODE *np)
 {
-	int16_t n;
+	int32_t n;
 
 	switch (exprtype(np)) {
 	case 1:
-		n = (int16_t)(evalint(np) - lctab[cursec][cursub]);
-		locadv(n);
-		iputloc();
-		nfreed += 3;
+		n = (uint16_t)evalint(np);
+		nfreed += np->n_type == 7 ? 1 : 3;
 		break;
+	case 3:
+		n = np->n_val;
+		nfreed++;
+		break;
+	default:
+		error(2, "Invalid value of the location counter\n");
+		return;
+	}
+	n -= lctab[cursec][cursub];
+	if (n < 0)
+		error(2, "The location counter cannot go back\n");
+	else {
+		locadvn(n, 0);
+		iputloc();
 	}
 }

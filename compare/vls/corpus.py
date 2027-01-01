@@ -1,5 +1,5 @@
-"""Corpus of vls (host/recon/corpusrun.py): the original /usr/bin/vls against the build (src/common/cmd/screen/vls.c, written from
-the binary; ccv0, libscreen-v1, libcurses-v1, libtermlib-v1, libc-v1), on the cases of compare/vls/tests.txt
+"""Corpus of vls (host/recon/corpusrun.py): /usr/bin/vls (src/common/cmd/screen/vls.c, written from
+the binary), on the cases of compare/vls/tests.txt
 (host/recon/casefile.py): the man page (vls.1), the help text (/usr/lib/screen/vlshelp) and the messages of the source.
 vls wants a terminal on its standard output (gtty): every case runs on the console of the machine (machine: console), the
 keys are its standard input; the guest is the user doc (5) and the clock is fixed, so the owner and the dates of the long
@@ -15,7 +15,6 @@ import casefile  # noqa: E402
 NAME = 'vls'
 ORIG = 'usr/bin/vls'
 PROG = 'vls'
-CANDIDATES = {'wega': 'src/common/cmd/screen/vls'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

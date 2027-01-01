@@ -49,7 +49,14 @@ extern char	chrtab[][16];
 #endif
 char	*ctime();
 long	ftell();
-static	setopt(), sitefile(), dostty(), quit(), backsp(), restart();
+#ifdef TEXT
+#define	SITE
+#endif
+#ifdef BANNER
+#define	SITE
+#endif
+
+static	setopt(), dostty(), quit(), backsp(), restart();
 
 main(argc, argv)
 char **argv;
@@ -119,6 +126,8 @@ char *arg, *next;
 		arg++;
 		if (arg[1] != 0)	/* not if (arg[1] == 0) { ... }: the value of the switch then takes r2 as in the original */
 			return(0);
+		if (next == 0 && *arg != 'b' && *arg != 'B')
+			return(0);	/* a value is missing */
 		{
 			n = 1;
 			switch (*arg) {
@@ -161,7 +170,7 @@ char *arg, *next;
 				for (q = title; *q; q++)
 					;
 				*q++ = ' ';
-				*p = 0;
+				*q = 0;
 #endif
 #ifdef BANNER
 				strncpy(title, next, 32);
@@ -172,7 +181,7 @@ char *arg, *next;
 			case 'T':
 				n = 2;
 				strncpy(sttyargs, next, 63);
-				sttyargs[31] = 0;
+				sttyargs[63] = 0;
 				break;
 #endif
 			default:
@@ -192,18 +201,20 @@ char *arg, *next;
 static char	ff = '\f';
 static int	first = 1;
 
+#ifndef NF
 #define BSIZE 256
 
 char b1[BSIZE], b2[BSIZE];
 int size1, size2;
+#endif
 
 bsopt()
 {
-	int cp, c;
-	struct Dstat dummy;
-#ifdef NF
-	int unused;	/* 2.8 has a word more in the frame; name and use guessed */
+#ifndef NF
+	int cp;
 #endif
+	int c;
+	struct Dstat dummy;
 
 	if (first)
 		first = 0;
@@ -219,11 +230,11 @@ bsopt()
 	setret(jb);
 	signal(SIGRES, restart);
 	signal(SIGBACK, backsp);
-	size1 = size2 = cp = 0;
 #ifdef NF
 	while ((c = getc(in)) != EOF)
 		putc(c, out);
 #else
+	size1 = size2 = cp = 0;
 	while ((c = getc(in)) != EOF) {
 		chars++;
 		if (isprint (c)) {
@@ -282,7 +293,6 @@ bsopt()
 					savechars = chars;
 					changed++;
 					line = 1;
-					page++;
 				}
 				if (changed) {
 					if (total == -1L)
@@ -307,6 +317,7 @@ bsopt()
 #endif
 }
 
+#ifndef NF
 pr1()
 {
 	char *p, *lim;
@@ -332,6 +343,7 @@ pr2()
 	}
 	size2 = 0;
 }
+#endif
 
 #ifdef TEXT
 banner()
@@ -365,43 +377,43 @@ banner()
 		putc('*', out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	sprintf(&line[2], SPOOLER);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	sprintf(&line[2], "      FROM: %s", *from ? from : LPS);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
 	sprintf(&line[2], "      TO:   %s", *dest ? dest : from);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	sprintf(&line[2], "      FILE: %s %s", file, Bflag ? "(file not found)" : "");
+	sprintf(&line[2], Bflag ? "      FILE: %.25s (file not found)" : "      FILE: %s ", file);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
 	sprintf(&line[2], "      TIME SPOOLED: %s", *stime ? stime : "unknown");
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
 	time(&timeb);
@@ -410,10 +422,10 @@ banner()
 		;
 	*--p = ' ';
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	i = 0;
 	while (i++ <= 57)
@@ -448,16 +460,17 @@ dostty()
 	i = 0;
 	for (p = sttyargs; *p == ' ' || *p == '\t' || *p == '\n' || *p == '\r'; p++)
 		;
-	while (i++ <= 50) {
+	while (i++ < 48) {
 		if (*p == 0)
 			break;
 		args[i] = p;
 		for (; *p; p++)
 			if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
 				break;
-		*p = 0;
-		while (*++p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
-			;
+		if (*p)
+			*p++ = 0;
+		while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+			p++;
 	}
 	args[i++] = 0;
 	if ((pid = fork()) == 0) {
@@ -516,43 +529,43 @@ banner()
 		putc('*', out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	sprintf(&line[2], SPOOLER);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	sprintf(&line[2], "      FROM: %s", *from ? from : LPS);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
 	sprintf(&line[2], "      TO:   %s", *dest ? dest : from);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	sprintf(&line[2], "      FILE: %s %s", file, Bflag ? "(file not found)" : "");
+	sprintf(&line[2], Bflag ? "      FILE: %.25s (file not found)" : "      FILE: %s ", file);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
 	sprintf(&line[2], "      TIME SPOOLED: %s", *stime ? stime : "unknown");
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
 	time(&timeb);
@@ -561,10 +574,10 @@ banner()
 		;
 	*--p = ' ';
 	*--p = ' ';
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	strcpy(line, tmpl);
-	fprintf(out, line);
+	fputs(line, out);
 	putc('\n', out);
 	i = 0;
 	while (i++ <= 119)
@@ -639,6 +652,7 @@ banner()
 #endif
 
 #endif
+#ifdef SITE
 static
 sitefile(s, n)
 char *s;
@@ -667,20 +681,27 @@ char *s;
 		str = buf;
 	}
 	len = strlen(str);
+	if (len == 0) {			/* no /etc/sitefile: empty lines */
+		while (n-- > 0)
+			putc('\n', out);
+		return;
+	}
 #ifdef TEXT
 	cnt = 58 / len - 1;
 #else
 	cnt = 120 / len - 1;
 #endif
 	for (i = 0; i <= n - 1; i++) {
-		fprintf(out, str + i % len);
+		fputs(str + i % len, out);
 		for (j = 1; j <= cnt; j++)
-			fprintf(out, str);
+			fputs(str, out);
 		for (j = 0; j < i % len; j++)
 			putc(str[j], out);
 		putc('\n', out);
 	}
 }
+
+#endif
 
 static
 quit()

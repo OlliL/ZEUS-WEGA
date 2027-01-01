@@ -1,5 +1,5 @@
-"""Corpus of paste (host/recon/corpusrun.py): the original /usr/bin/paste against the build (src/common/cmd/paste), on the cases of
-compare/paste/tests.txt (host/recon/casefile.py): the man page (paste.1) and every message, option and path of the source (System III paste.c, ccv0)."""
+"""Corpus of paste (host/recon/corpusrun.py): /usr/bin/paste (src/common/cmd/paste), on the cases of
+compare/paste/tests.txt (host/recon/casefile.py): the man page (paste.1) and every message, option and path of the source (System III paste.c)."""
 import os
 import sys
 
@@ -11,11 +11,9 @@ NAME = 'paste'
 ORIG = 'usr/bin/paste'
 PROG = 'paste'
 INSTALLED = True	# the steps through sh -c must find the candidate
-CANDIDATES = {'wega': 'src/common/cmd/paste'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
-RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2
 
 
 def generate(g):

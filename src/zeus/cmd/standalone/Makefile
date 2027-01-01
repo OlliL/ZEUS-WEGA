@@ -16,9 +16,9 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 
 SHELL = /bin/sh
 
-CCVQ = ccvq
-CAS = casvx
-LD = ldvx
+CC = cc
+CAS = cas
+LD = ld
 CFLAGS = -O
 TAPE = .
 
@@ -39,34 +39,34 @@ sarestor: srt0.o sarestor.o SYS.o cvt.o conf.o misc.o str.o $(IO)
 srt0.o: srt0.s
 	$(CAS) -u -o srt0.o srt0.s
 sawbz.o: sawbz.c
-	$(CCVQ) $(CFLAGS) -c $(INC) sawbz.c
+	$(CC) $(CFLAGS) -c $(INC) sawbz.c
 sarestor.o: sarestor.c
-	$(CCVQ) $(CFLAGS) -c $(INC) sarestor.c
+	$(CC) $(CFLAGS) -c $(INC) sarestor.c
 samkfs.o: samkfs.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) samkfs.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) samkfs.c
 
 SYS.o: $(BOOT)/SYS.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/SYS.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/SYS.c
 cvt.o: $(BOOT)/cvt.c
-	$(CCVQ) $(CFLAGS) -c $(INC) $(BOOT)/cvt.c
+	$(CC) $(CFLAGS) -c $(INC) $(BOOT)/cvt.c
 str.o: $(BOOT)/str.c
-	$(CCVQ) $(CFLAGS) -c $(INC) $(BOOT)/str.c
+	$(CC) $(CFLAGS) -c $(INC) $(BOOT)/str.c
 conf.o: $(BOOT)/conf.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/conf.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/conf.c
 misc.o: $(BOOT)/misc.c
-	$(CCVQ) $(CFLAGS) -c $(INC) $(BOOT)/misc.c
+	$(CC) $(CFLAGS) -c $(INC) $(BOOT)/misc.c
 sio.o: $(BOOT)/sio.c
-	$(CCVQ) $(CFLAGS) -c $(INC) $(BOOT)/sio.c
+	$(CC) $(CFLAGS) -c $(INC) $(BOOT)/sio.c
 zd.o: $(BOOT)/zd.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/zd.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/zd.c
 ct.o: $(BOOT)/ct.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/ct.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/ct.c
 smd.o: $(BOOT)/smd.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/smd.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/smd.c
 mt.o: $(BOOT)/mt.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/mt.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/mt.c
 md.o: $(BOOT)/md.c $(BOOT)/saio.h
-	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/md.c
+	$(CC) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/md.c
 
 tape: $(PROGS)
 	for p in $(PROGS) ; do cp $$p $(TAPE)/$$p || exit 1 ; done

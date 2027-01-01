@@ -9,7 +9,7 @@ root=/
 tmp2=/tmp/rmugrp$$
 tmp3=/tmp/rmuwhois
 group=/etc/group
-trap "rm -f $tmp $tmp2;exit" 0 1 2 13 15
+trap "rm -f $tmp $tmp2;exit 1" 1 2 13 15
 : do we know about this user at all, if so do it, if not exit
 if egrep "^$1:" $pwfile > /dev/null; then
 	passwd $1
@@ -20,6 +20,7 @@ if egrep "^$1:" $pwfile > /dev/null; then
 		echo s/:$1/:/>>$tmp
 		sed -f $tmp $group>$tmp2
 		mv $tmp2 $group
+		rm -f $tmp
 		chmod 644 $group
 		sed -e "/^${1}:.*/d" < $whoisfile > $tmp3
 		mv $tmp3 $whoisfile

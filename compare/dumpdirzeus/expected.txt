@@ -1,0 +1,7 @@
+== message (zeus)
+step 0 /etc/dumpdir: exit=0
+ -- stderr
+ Dumpdir is obsolete, use /etc/restor -l[f filename]
+step 1 /etc/dumpdir: exit=0
+ -- stderr
+ Dumpdir is obsolete, use /etc/restor -l[f filename]

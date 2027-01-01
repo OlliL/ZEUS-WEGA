@@ -1,5 +1,5 @@
-"""Corpus of cb (host/recon/corpusrun.py): the original /usr/bin/cb against the build (src/common/cmd/cb), on the cases of
-compare/cb/tests.txt (host/recon/casefile.py): the man page (cb.1) and every message, option and path of the source (System III cb.c, ccv0, libc-v1)."""
+"""Corpus of cb (host/recon/corpusrun.py): /usr/bin/cb (src/common/cmd/cb), on the cases of
+compare/cb/tests.txt (host/recon/casefile.py): the man page (cb.1) and every message, option and path of the source (System III cb.c)."""
 import os
 import sys
 
@@ -10,11 +10,9 @@ import casefile  # noqa: E402
 NAME = 'cb'
 ORIG = 'usr/bin/cb'
 PROG = 'cb'
-CANDIDATES = {'wega': 'src/common/cmd/cb'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
-RC_UNDEFINED = True   # main of the original ends without exit
 
 
 def generate(g):

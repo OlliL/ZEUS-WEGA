@@ -1,0 +1,337 @@
+== clean (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+step 2 sh: exit=0
+ other 599999000 2
+ third 599000000 0
+ WEGA_A 590000000 11
+ LOGFILE
+ dummy
+ remotelines
+step 3 uustat: exit=0
+step 4 sh: exit=0
+ other 599999000 2
+ third 599000000 0
+ WEGA_A 590000000 11
+ LOGFILE
+ dummy
+ remotelines
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat empty
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 0 /usr/spool/uucp/dummy empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== clean-user (zeus)
+host 0: exit=0
+step 1 uustat: exit=1
+ -- stderr
+ Only uucp or root is allowed to use '-c' option
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat as L/usr/lib/uucp/R_stat given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== debug (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+ -- stderr
+ enter clean mode, ca: 1
+  Enter us_open, file: /usr/lib/uucp/R_stat
+  normal return from us_open.c 
+ temp file: /usr/spool/uucp/rstat.100
+  Enter us_open, file: /usr/spool/uucp/rstat.100
+  normal return from us_open.c 
+ full /usr/lib/uucp/R_stat
+step 2 uustat: exit=0
+ -- stderr
+ enter kill loop, ka: 0002
+ temp file: /usr/spool/uucp/rstat.100
+ full /usr/lib/uucp/R_stat
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat empty
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 0 /usr/spool/uucp/dummy empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== job (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+ 0001	root	other	01/05-08:53	01/05-08:55	2050
+step 2 uustat: exit=0
+ 0002	hans	other	01/04-07:53	01/04-10:40
+ REMOTE ACCESS TO FILE DENIED
+ REMOTE CAN'T CREATE TEMP FILE
+ COPY (PARTIALLY) SUCCEEDED
+step 3 uustat: exit=0
+ 0001	root	other	01/05-08:53	01/05-08:55	2050
+ 0002	hans	other	01/04-07:53	01/04-10:40	1024
+ 0003	hans	third	12/24-21:53	12/24-22:01	1537
+ 0004	root	third	09/11-18:53	09/11-18:53	511
+step 4 uustat: exit=0
+ 0001	root	other	01/05-08:53	01/05-08:55
+ A BAD UUCP COMMAND GENERATED
+ CAN'T COPY TO REMOTE DIRECTORY
+ COPY FINISHED, JOB DELETED
+ 0002	hans	other	01/04-07:53	01/04-10:40
+ REMOTE ACCESS TO FILE DENIED
+ REMOTE CAN'T CREATE TEMP FILE
+ COPY (PARTIALLY) SUCCEEDED
+ 0003	hans	third	12/24-21:53	12/24-22:01
+ COPY FAIL
+ LOCAL ACCESS TO FILE DENIED
+ REMOTE ACCESS TO FILE DENIED
+ A BAD UUCP COMMAND GENERATED
+ REMOTE CAN'T CREATE TEMP FILE
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+ COPY (PARTIALLY) SUCCEEDED
+ 0004	root	third	09/11-18:53	09/11-18:53
+ COPY FAIL
+ A BAD UUCP COMMAND GENERATED
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+step 5 uustat: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat as L/usr/lib/uucp/R_stat given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== kill (zeus)
+host 0: exit=0
+step 1 /bin/uucp: exit=0
+step 2 uustat: exit=0
+ 0001	root	other	01/05-11:40	01/05-11:40	4000
+ 0001	root	other	01/05-08:53	01/05-08:55	2050
+ 0004	root	third	09/11-18:53	09/11-18:53	511
+step 3 uustat: exit=0
+step 4 uustat: exit=0
+step 5 sh: exit=0
+ 0001	   root	  other	600000000	600000000	   4000
+ 0001 root other 599990000 599990100 2048
+ 0003 hans third 599000000 599000500 1537
+ 0004 root third 590000000 590000001 511
+ other 599999000 2
+ third 599000000 0
+ WEGA_A 590000000 11
+ C.othern0001
+ LOGFILE
+ dummy
+ remotelines
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 644 /usr/lib/uucp/R_stat
+ 0001	   root	  other	600000000	600000000	   4000
+ 0001 root other 599990000 599990100 2048
+ 0003 hans third 599000000 599000500 1537
+ 0004 root third 590000000 590000001 511
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f /tmp/f root -dc D.0 644 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-100) QUE'D (C.othern0001)
+file 0 /usr/spool/uucp/dummy empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== kill-user (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+step 2 uustat: exit=0
+step 3 sh: exit=0
+ 0003 hans third 599000000 599000500 1537
+ 0004 root third 590000000 590000001 511
+ other 599999000 2
+ third 599000000 0
+ WEGA_A 590000000 11
+ LOGFILE
+ dummy
+ remotelines
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat
+ 0003 hans third 599000000 599000500 1537
+ 0004 root third 590000000 590000001 511
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 0 /usr/spool/uucp/dummy empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== machine-status (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+ other	01/05-11:23	WRONG TIME TO CALL
+ third	12/24-21:53	CONVERSATION SUCCEEDED
+ WEGA_A	09/11-18:53	CALL SUCCEEDED
+step 2 uustat: exit=0
+ other	01/05-11:23	WRONG TIME TO CALL
+step 3 uustat: exit=1
+ -- stderr
+ system nosys or its status unknown
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat as L/usr/lib/uucp/R_stat given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== no-files (zeus)
+host 0: exit=0
+step 1 uustat: exit=255
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 2 uustat: exit=255
+ -- stderr
+ File /usr/lib/uucp/L_stat access denied
+step 3 uustat: exit=255
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== none (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+ 0001	root	other	01/05-08:53	01/05-08:55	2050
+ 0004	root	third	09/11-18:53	09/11-18:53	511
+step 2 uustat: exit=0
+ 0001	root	other	01/05-08:53	01/05-08:55
+ A BAD UUCP COMMAND GENERATED
+ CAN'T COPY TO REMOTE DIRECTORY
+ COPY FINISHED, JOB DELETED
+ 0004	root	third	09/11-18:53	09/11-18:53
+ COPY FAIL
+ A BAD UUCP COMMAND GENERATED
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat as L/usr/lib/uucp/R_stat given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== none-user (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+ 0002	hans	other	01/04-07:53	01/04-10:40	1024
+ 0003	hans	third	12/24-21:53	12/24-22:01	1537
+step 2 uustat: exit=0
+ 0002	hans	other	01/04-07:53	01/04-10:40
+ REMOTE ACCESS TO FILE DENIED
+ REMOTE CAN'T CREATE TEMP FILE
+ COPY (PARTIALLY) SUCCEEDED
+ 0003	hans	third	12/24-21:53	12/24-22:01
+ COPY FAIL
+ LOCAL ACCESS TO FILE DENIED
+ REMOTE ACCESS TO FILE DENIED
+ A BAD UUCP COMMAND GENERATED
+ REMOTE CAN'T CREATE TEMP FILE
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+ COPY (PARTIALLY) SUCCEEDED
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat as L/usr/lib/uucp/R_stat given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== select (zeus)
+host 0: exit=0
+step 1 uustat: exit=0
+ 0002	hans	other	01/04-07:53	01/04-10:40	1024
+ 0003	hans	third	12/24-21:53	12/24-22:01	1537
+step 2 uustat: exit=0
+ 0003	hans	third	12/24-21:53	12/24-22:01
+ COPY FAIL
+ LOCAL ACCESS TO FILE DENIED
+ REMOTE ACCESS TO FILE DENIED
+ A BAD UUCP COMMAND GENERATED
+ REMOTE CAN'T CREATE TEMP FILE
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+ COPY (PARTIALLY) SUCCEEDED
+ 0004	root	third	09/11-18:53	09/11-18:53
+ COPY FAIL
+ A BAD UUCP COMMAND GENERATED
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+step 3 uustat: exit=0
+ 0001	root	other	01/05-08:53	01/05-08:55	2050
+ 0002	hans	other	01/04-07:53	01/04-10:40	1024
+ 0003	hans	third	12/24-21:53	12/24-22:01	1537
+ 0004	root	third	09/11-18:53	09/11-18:53	511
+step 4 uustat: exit=0
+step 5 uustat: exit=0
+ 0002	hans	other	01/04-07:53	01/04-10:40	1024
+step 6 uustat: exit=0
+ 0004	root	third	09/11-18:53	09/11-18:53
+ COPY FAIL
+ A BAD UUCP COMMAND GENERATED
+ CAN'T COPY TO LOCAL DIRECTORY - FILE LEFT IN PUBDIR/USER/FILE
+ CAN'T EXECUTE UUCP
+step 7 uustat: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/L_stat as L/usr/lib/uucp/L_stat given
+file 666 /usr/lib/uucp/R_stat as L/usr/lib/uucp/R_stat given
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+== usage (zeus)
+step 0 uustat: exit=2
+ -- stderr
+ uustat: illegal option -- z
+ Usage: uustat [-j* -v] [-m*] [-k*] [-c*] [-v]
+ 		[-u* -s* -o* -y* -v]
+step 1 uustat: exit=2
+ -- stderr
+ Usage: uustat [-j* -v] [-m*] [-k*] [-c*] [-v]
+ 		[-u* -s* -o* -y* -v]
+step 2 uustat: exit=2
+ -- stderr
+ Usage: uustat [-j* -v] [-m*] [-k*] [-c*] [-v]
+ 		[-u* -s* -o* -y* -v]
+step 3 uustat: exit=2
+ -- stderr
+ Usage: uustat [-j* -v] [-m*] [-k*] [-c*] [-v]
+ 		[-u* -s* -o* -y* -v]
+--- the tree (layer) ---
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200

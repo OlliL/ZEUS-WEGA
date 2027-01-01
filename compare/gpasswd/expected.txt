@@ -1,0 +1,372 @@
+== accept-both-cases
+host 0: exit=0
+step 1 gpasswd: exit=0
+~New password:\x0d
+~Retype new password:\x0d
+~mail: can't send to a\x0d
+~mail: can't send to b\x0d
+~mail: can't send to c\x0d
+~Mail saved in dead.letter\x0d
+step 2 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty::22:\x0d
+~last:YNjVTDJKPUKWQ:23:a,b,c\x0d
+file 644 dead.letter
+ To:  a b c 
+ hans has changed the password for last group
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty::22:
+ last:YNjVTDJKPUKWQ:23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== accept-capitals-digits
+host 0: exit=0
+step 1 gpasswd: exit=0
+~New password:\x0d
+~Retype new password:\x0d
+~mail: can't send to a\x0d
+~mail: can't send to b\x0d
+~mail: can't send to c\x0d
+~Mail saved in dead.letter\x0d
+step 2 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty::22:\x0d
+~last:YNcXs9ipKTzi2:23:a,b,c\x0d
+file 644 dead.letter
+ To:  a b c 
+ hans has changed the password for last group
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty::22:
+ last:YNcXs9ipKTzi2:23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== accept-letters-digits
+host 0: exit=0
+step 1 gpasswd: exit=0
+~New password:\x0d
+~Retype new password:\x0d
+~mail: can't send to a\x0d
+~mail: can't send to b\x0d
+~mail: can't send to c\x0d
+~Mail saved in dead.letter\x0d
+step 2 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty::22:\x0d
+~last:YNGqn2seJr9r6:23:a,b,c\x0d
+file 644 dead.letter
+ To:  a b c 
+ hans has changed the password for last group
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty::22:
+ last:YNGqn2seJr9r6:23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== change (wega)
+host 0: exit=0
+step 1 gpasswd: exit=0
+~Changing password for users group\x0d
+~New password:\x0d
+~Retype new password:\x0d
+step 2 cat: exit=0
+~From hans Thu Jan  5 05:40:00 1989\x0d
+~To:  hans fritz \x0d
+~hans has changed the password for users group\x0d
+~\x0d
+\ 4 lines more, as the 4 above over and over
+step 3 cat: exit=0
+~system::0:\x0d
+~users:YNALeodv/fpYA:7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty::22:\x0d
+~last::23:a,b,c\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users:YNALeodv/fpYA:7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty::22:
+ last::23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz
+ From hans Thu Jan  5 05:40:00 1989
+ To:  hans fritz 
+ hans has changed the password for users group
+ 
+file 664 /usr/spool/mail/hans as /usr/spool/mail/fritz
+== change (zeus)
+host 0: exit=0
+step 1 gpasswd: exit=0
+~Changing password for users group\x0d
+~New password:\x0d
+~Retype new password:\x0d
+step 2 cat: exit=0
+~From hans Thu Jan  5 02:40:00 1989\x0d
+~To:  hans fritz \x0d
+~hans has changed the password for users group\x0d
+~\x0d
+\ 4 lines more, as the 4 above over and over
+step 3 cat: exit=0
+~system::0:\x0d
+~users:YNALeodv/fpYA:7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty::22:\x0d
+~last::23:a,b,c\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users:YNALeodv/fpYA:7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty::22:
+ last::23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz
+ From hans Thu Jan  5 02:40:00 1989
+ To:  hans fritz 
+ hans has changed the password for users group
+ 
+file 664 /usr/spool/mail/hans as /usr/spool/mail/fritz
+== denied
+host 0: exit=0
+step 1 gpasswd: exit=1
+~Permission denied.\x0d
+--- the tree (layer) ---
+file 644 /etc/group as L/etc/group given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== etc-full
+host 0: exit=0
+step 1 gpasswd: exit=1
+~New password:\x0d
+~Retype new password:\x0d
+~Cannot write temporary file--no change made\x0d
+step 2 cat: exit=0
+~last::99:\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/group as L/etc/group given
+file 644 /etc/passwd as L/etc/passwd given
+== etc-no-inode
+host 0: exit=0
+step 1 gpasswd: exit=1
+~New password:\x0d
+~Retype new password:\x0d
+~Cannot create temporary file\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/group as L/etc/group given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== no-group
+host 0: exit=0
+step 1 gpasswd: exit=1
+~usage: gpasswd group-name\x0d
+--- the tree (layer) ---
+file 644 /etc/group as L/etc/group given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== old-password (wega)
+host 0: exit=0
+step 1 gpasswd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Retype new password:\x0d
+step 2 gpasswd: exit=1
+~Old password:\x0d
+~Sorry.\x0d
+step 3 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:YN18X8NIj3c1c:21:hans\x0d
+~empty::22:\x0d
+~last::23:a,b,c\x0d
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:YN18X8NIj3c1c:21:hans
+ empty::22:
+ last::23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+file 664 /usr/spool/mail/hans
+ From hans Thu Jan  5 05:40:00 1989
+ hans has changed the password for secret group
+ 
+== old-password (zeus)
+host 0: exit=0
+step 1 gpasswd: exit=0
+~Old password:\x0d
+~New password:\x0d
+~Retype new password:\x0d
+step 2 gpasswd: exit=1
+~Old password:\x0d
+~Sorry.\x0d
+step 3 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:YN18X8NIj3c1c:21:hans\x0d
+~empty::22:\x0d
+~last::23:a,b,c\x0d
+file 644 t.in as given
+file 644 t2 as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:YN18X8NIj3c1c:21:hans
+ empty::22:
+ last::23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+file 664 /usr/spool/mail/hans
+ From hans Thu Jan  5 02:40:00 1989
+ hans has changed the password for secret group
+ 
+== other
+step 0 gpasswd: exit=1
+ Permission denied.
+== read-error
+host 0: exit=0
+step 1 gpasswd: exit=1
+~Permission denied.\x0d
+--- the tree (layer) ---
+file 644 /etc/group as L/etc/group given
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== root
+host 0: exit=0
+step 1 gpasswd: exit=0
+~New password:\x0d
+~Retype new password:\x0d
+~No mail.\x0d
+step 2 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty:YNnlrOm/3ihQc:22:\x0d
+~last::23:a,b,c\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty:YNnlrOm/3ihQc:22:
+ last::23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== rules
+host 0: exit=0
+step 1 gpasswd: exit=0
+~New password:\x0d
+~Please use at least one non-numeric character.\x0d
+~New password:\x0d
+~Please use a longer password.\x0d
+~New password:\x0d
+~Retype new password:\x0d
+~mail: can't send to a\x0d
+~mail: can't send to b\x0d
+~mail: can't send to c\x0d
+~Mail saved in dead.letter\x0d
+step 2 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty::22:\x0d
+~last:YNaSVXhzkpLAY:23:a,b,c\x0d
+step 3 gpasswd: exit=1
+~New password:\x0d
+~Password unchanged.\x0d
+step 4 gpasswd: exit=1
+~New password:\x0d
+~Retype new password:\x0d
+~Mismatch - password unchanged.\x0d
+file 644 dead.letter
+ To:  a b c 
+ hans has changed the password for last group
+file 644 t.in as given
+file 644 t2 as given
+file 644 t3 as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty::22:
+ last:YNaSVXhzkpLAY:23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== salt
+host 0: exit=0
+step 1 gpasswd: exit=0
+~New password:\x0d
+~Retype new password:\x0d
+~No mail.\x0d
+step 2 cat: exit=0
+~system::0:\x0d
+~users::7:hans,fritz\x0d
+~secret:cd5ERaAfKNqHU:21:hans\x0d
+~empty:.a/JZN4LB91nQ:22:\x0d
+~last::23:a,b,c\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+w /etc/group
+file 644 /etc/group
+ system::0:
+ users::7:hans,fritz
+ secret:cd5ERaAfKNqHU:21:hans
+ empty:.a/JZN4LB91nQ:22:
+ last::23:a,b,c
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /etc/utmp as L/etc/utmp given
+file 644 /usr/spool/mail/fritz empty
+== unknown
+step 0 gpasswd: exit=1
+ Permission denied.

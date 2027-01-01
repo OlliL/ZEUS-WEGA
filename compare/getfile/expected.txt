@@ -1,0 +1,460 @@
+== again (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000         41 Jan  5 05:40 in
+step 3 cat: exit=0
+ one
+file 644 f
+ one
+file 644 in as given
+== again (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000         41 Jan  5 02:40 in
+step 3 cat: exit=0
+ one
+file 644 f
+ one
+file 644 in as given
+== binary (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x01\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
+ getfile: 2 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 3
+ -rwxr-xr-x 1 1000     1000          4 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 g
+ -rw-r--r-- 1 1000     1000         29 Jan  5 05:40 in
+step 3 cat: exit=0
+~one\x0done
+file 755 f
+~one\x0d
+\ no newline
+file 644 g
+ one
+file 644 in as given
+== binary (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x01\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
+ getfile: 2 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 3
+ -rwxr-xr-x 1 1000     1000          4 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 g
+ -rw-r--r-- 1 1000     1000         29 Jan  5 02:40 in
+step 3 cat: exit=0
+~one\x0done
+file 755 f
+~one\x0d
+\ no newline
+file 644 g
+ one
+file 644 in as given
+== binary-all (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x0d\x02f\x03f\x06\x01\x1bS\x0d\x02g\x03g\x06
+ getfile: 2 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 3
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 g
+ -rw-r--r-- 1 1000     1000         29 Jan  5 05:40 in
+step 3 cat: exit=0
+~one\x0done\x0d
+\ no newline
+file 644 f
+~one\x0d
+\ no newline
+file 644 g as f
+file 644 in as given
+== binary-all (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x0d\x02f\x03f\x06\x01\x1bS\x0d\x02g\x03g\x06
+ getfile: 2 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 3
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 g
+ -rw-r--r-- 1 1000     1000         29 Jan  5 02:40 in
+step 3 cat: exit=0
+~one\x0done\x0d
+\ no newline
+file 644 f
+~one\x0d
+\ no newline
+file 644 g as f
+file 644 in as given
+== full (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x18disk write error
+~\x0d
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 1
+ -rw-r--r-- 1 1000     1000          0 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000         15 Jan  5 05:40 in
+step 3 cat: exit=0
+file 644 f empty
+file 644 in as given
+== full (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x18disk write error
+~\x0d
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 1
+ -rw-r--r-- 1 1000     1000          0 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000         15 Jan  5 02:40 in
+step 3 cat: exit=0
+file 644 f empty
+file 644 in as given
+== name-again (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x02f\x03f\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x18
+ getfile: 1 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000         30 Jan  5 05:40 in
+step 3 cat: exit=0
+ one
+file 644 f
+ one
+file 644 in as given
+== name-again (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x02f\x03f\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x02g\x03g\x18
+ getfile: 1 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000         30 Jan  5 02:40 in
+step 3 cat: exit=0
+ one
+file 644 f
+ one
+file 644 in as given
+== no-file (wega)
+host 0: exit=0
+step 1 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02dir\x03\x7f\x18
+ 
+~unable to open file on remote system\x0d
+ 
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 2: exit=0
+step 3 ls: exit=0
+ total 2
+ drwxr-xr-x 2 1000     1000         32 Jan  5 05:40 dir
+ -rw-r--r-- 1 1000     1000          8 Jan  5 05:40 in
+step 4 cat: exit=0
+~\x06\x06\x06x\x03z\x18
+d 755 dir
+file 644 in as given
+== no-file (zeus)
+host 0: exit=0
+step 1 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02dir\x03\x7f\x18
+ 
+~unable to open file on remote system\x0d
+ 
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 2: exit=0
+step 3 ls: exit=0
+ total 2
+ drwxr-xr-x 2 1000     1000         32 Jan  5 02:40 dir
+ -rw-r--r-- 1 1000     1000          8 Jan  5 02:40 in
+step 4 cat: exit=0
+~\x06\x06\x06x\x03z\x18
+d 755 dir
+file 644 in as given
+== none
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+ 
+ getfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+== one-file (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x06\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          8 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000         24 Jan  5 05:40 in
+step 3 cat: exit=0
+ one
+ two
+file 644 f
+ one
+ two
+file 644 in as given
+== one-file (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x06\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          8 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000         24 Jan  5 02:40 in
+step 3 cat: exit=0
+ one
+ two
+file 644 f
+ one
+ two
+file 644 in as given
+== options-only
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+ 
+ getfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+== query-no
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~replace t.in (y/n)?n\x0d
+ 
+ getfile: 0 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+file 644 in as given
+file 644 t.in as given
+== query-yes (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~replace f (y/n)?y\x0d
+~\x01\x1bS\x02\x02f\x03f\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000         16 Jan  5 05:40 in
+step 3 cat: exit=0
+ one
+file 644 f
+ one
+file 644 in as given
+== query-yes (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~replace f (y/n)?y\x0d
+~\x01\x1bS\x02\x02f\x03f\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 2
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000         16 Jan  5 02:40 in
+step 3 cat: exit=0
+ one
+file 644 f
+ one
+file 644 in as given
+== refused
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x18
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+file 644 t.in as given
+== stopped (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
+ getfile: 0 successful transfers  2 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 3
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000          4 Jan  5 05:40 g
+ -rw-r--r-- 1 1000     1000         29 Jan  5 05:40 in
+step 3 cat: exit=0
+ one
+ one
+file 644 f
+ one
+file 644 g as f
+file 644 in as given
+== stopped (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x06\x01\x1bS\x00\x02g\x03g\x06
+ getfile: 0 successful transfers  2 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 3
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000          4 Jan  5 02:40 g
+ -rw-r--r-- 1 1000     1000         29 Jan  5 02:40 in
+step 3 cat: exit=0
+ one
+ one
+file 644 f
+ one
+file 644 g as f
+file 644 in as given
+== ten-times (wega)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x15\x15\x15\x15\x15\x15\x18
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 1
+ -rw-r--r-- 1 1000     1000          0 Jan  5 05:40 f
+ -rw-r--r-- 1 1000     1000         96 Jan  5 05:40 in
+step 3 cat: exit=0
+file 644 f empty
+file 644 in as given
+== ten-times (zeus)
+step 0 getfile: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x15\x15\x15\x15\x15\x15\x15\x15\x15\x18
+ getfile: 0 successful transfers  1 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+host 1: exit=0
+step 2 ls: exit=0
+ total 1
+ -rw-r--r-- 1 1000     1000          0 Jan  5 02:40 f
+ -rw-r--r-- 1 1000     1000         96 Jan  5 02:40 in
+step 3 cat: exit=0
+file 644 f empty
+file 644 in as given
+== timeout
+step 0 sh: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x15\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+step 1 ls: exit=0
+ a
+ b
+ f
+step 2 cat: exit=0
+ one
+file 644 a as given
+file 644 b as given
+file 644 f
+ one
+== timeout-etx
+step 0 sh: exit=0
+ 
+ getfile: unable to write protect the terminal
+~\x01\x1bS\x00\x02f\x03f\x15\x06
+ getfile: 1 successful transfers  0 unsuccessful transfers
+ 
+ getfile: unable to un-write protect the terminal
+step 1 ls: exit=0
+ a
+ b
+ f
+step 2 cat: exit=0
+ one
+file 644 a as given
+file 644 b as given
+file 644 f
+ one

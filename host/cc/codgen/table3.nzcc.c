@@ -1,5 +1,5 @@
 /* the table of codgen (table3.c includes it): 152 entries, found at data offset 0x3c42 */
-static char tabsccs[] = "@(#)table3.n.c\t1.2  8/28/84 - Zilog Inc";
+static char tabsccs[] __attribute__((unused)) = "@(#)table3.n.c\t1.2  8/28/84 - Zilog Inc";
 
 struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 0 */
@@ -85,7 +85,7 @@ struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 16 */
 		SFLD,	TANY,
 		STAREG,	TANY,
-		2*NAREG,	0x15,	RRIGHT,
+		2*NAREG,	0x24,	RRIGHT,
 		"/* 015 */\nF\tld\tA2,AR\n\tsla\tAR,#H\n\tand\tAR,#M\n\tld\tA1,AL\n\tand\tA1,#N\n\tor\tA1,AR\n\tld\tAL,A1\nF\tld\tAR,A2\n" },
 	{ ASSIGN,	FOREFF|INAREG,		/* 17 */
 		SFLD,	TANY,
@@ -237,11 +237,21 @@ struct optab table[] = {
 		SANY,	TLONG|TULONG,
 		NAREG,	0x11,	RESC1,
 		"/* 044 */\n\tfldtl\trA1,AL\n" },
-	{ SCONV,	FOREFF|INBREG|INTBREG,		/* 47 */
+	{ SCONV,	FOREFF|INBREG,		/* 47 */
 		SBREG|STBREG,	TFLOAT|TDOUBLE,
 		SANY,	TFLOAT|TDOUBLE,
 		0,	0x0,	RLEFT,
 		"/* 045 */\n" },
+	{ SCONV,	INTBREG,		/* 47b */
+		STBREG,	TFLOAT|TDOUBLE,
+		SANY,	TFLOAT|TDOUBLE,
+		0,	0x0,	RLEFT,
+		"/* 045b*/\n" },
+	{ SCONV,	INTBREG,		/* 47a: a register variable is not changed in place */
+		SBREG,	TFLOAT|TDOUBLE,
+		SANY,	TFLOAT|TDOUBLE,
+		NBREG,	0x0,	RESC1,
+		"/* 045a*/\n\tfldd\tA1,AL\n" },
 	{ SCONV,	FOREFF|INBREG|INTBREG,		/* 48 */
 		SBREG|STBREG|SNAME|SOREG,	TFLOAT|TDOUBLE,
 		SANY,	TFLOAT|TDOUBLE,
@@ -475,7 +485,7 @@ struct optab table[] = {
 	{ OPCOMM,	FOREFF|INAREG|INTAREG|FORCC,		/* 94 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TCHAR|TINT|TPOINT|TUCHAR|TUNSIGNED,
 		STAREG,	TFIT,
-		0,	0x1a,	RRIGHT|RESCC,
+		0,	0x1b,	RRIGHT|RESCC,
 		"/* 090 */\n\tOIZB\tAR,AL\n" },
 	{ PLUS,	FOREFF|INAREG|INTAREG,		/* 95 */
 		SAREG|STAREG,	TINT|TPOINT|TUNSIGNED,
@@ -500,8 +510,8 @@ struct optab table[] = {
 	{ ASG MUL,	FOREFF|INAREG|INTAREG|FORCC,		/* 99 */
 		STAREG,	TINT|TPOINT|TUNSIGNED,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TINT|TPOINT|TUNSIGNED,
-		NAREG,	0x13,	RESC1|RESCC,
-		"/* 095 */\n\tmult\tVA1X,AR\n" },
+		NAREG|NASL,	0x13,	RESC1|RESCC,
+		"/* 095 */\nZM\tmult\tVA1X,AR\n" },
 	{ ASG MUL,	FOREFF|INAREG|INTAREG|FORCC,		/* 100 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TCHAR|TINT|TPOINT|TUCHAR|TUNSIGNED,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TINT|TPOINT|TUNSIGNED,
@@ -650,17 +660,17 @@ struct optab table[] = {
 	{ STASG,	FOREFF,		/* 129 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
-		NAREG,	0x20,	RNULL,
+		NAREG,	0x12,	RNULL,
 		"/* 122 */\nZS" },
 	{ STASG,	INTEMP,		/* 130 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
-		NAREG,	0x20,	RLEFT,
+		NAREG,	0x12,	RLEFT,
 		"/* 123 */\nZs" },
 	{ STASG,	INTAREG,		/* 131 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
-		NAREG,	0x20,	RRIGHT,
+		NAREG,	0x12,	RRIGHT,
 		"/* 124 */\nZS" },
 	{ STARG,	INTAREG|FORARG,		/* 132 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,

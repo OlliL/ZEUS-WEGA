@@ -8,7 +8,7 @@ TYPE
 
 EXTERNAL
   fatal PROCEDURE (BYTE)
-  files ARRAY [9 PB]
+  files ARRAY [11 PB]
   optlist BYTE
   opttree BYTE
   optshare BYTE
@@ -87,6 +87,7 @@ INTERNAL
   getname PROCEDURE (lu BYTE)
   ENTRY
     skipblanks
+    IF isend(cmdptr^) = 1 THEN fatal(3) FI  ! -o without a name !
     files[lu] := nameptr
     cmdptr, nameptr := copyname(cmdptr, nameptr)
   END getname

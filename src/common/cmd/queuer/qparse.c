@@ -51,6 +51,7 @@ int seq, count, fl;
 	prog = name;
 	flags = fl;
 	lineno = 0;
+	clear(&h, sizeof(h));
 	if (openacf())
 		return (-1);
 	fseek(cfp, 0L, 0);
@@ -111,6 +112,8 @@ queue()
 	char *p;
 	char buf[100];
 
+	clear(&cl, sizeof(cl));
+	clear(&cs, sizeof(cs));
 	if (!(state & 1)) {
 		sprintf(buf, "%s: queue entry misplaced, line %d", prog, lineno);
 		ERR(86)
@@ -126,7 +129,7 @@ queue()
 		}
 	strcpy(curq, cl.c_name);
 	if ((c = nextc()) == 0) {
-		if (errno == 1)
+		if (errno == 2)
 			sprintf(buf, "%s: no status for queue %s on line %d", prog, cl.c_name, lineno);
 		else
 			sprintf(buf, "%s: invalid status for queue %s on line %d", prog, cl.c_name, lineno);
@@ -138,7 +141,7 @@ queue()
 	}
 	cs.cs_state = lc == 'r' ? 6 : 3;
 	if ((c = nextc()) == 0) {
-		if (errno == 1)
+		if (errno == 2)
 			sprintf(buf, "%s: no priority for queue %s on line %d", prog, cl.c_name, lineno);
 		else
 			sprintf(buf, "%s: invalid priority for queue %s on line %d", prog, cl.c_name, lineno);
@@ -148,9 +151,9 @@ queue()
 		sprintf(buf, "%s: invalid priority ('%c') for queue %s on line %d", prog, c, cl.c_name, lineno);
 		ERR(92)
 	}
-	cs.cs_prio = lc == 'n' ? 1 : c == 'r' ? 0 : 2;
+	cs.cs_prio = lc == 'n' ? 1 : lc == 'r' ? 0 : 2;
 	if ((c = nextc()) == 0) {
-		if (errno == 1)
+		if (errno == 2)
 			sprintf(buf, "%s: no selection for queue %s on line %d", prog, cl.c_name, lineno);
 		else
 			sprintf(buf, "%s: invalid selection for queue %s on line %d", prog, cl.c_name, lineno);
@@ -161,13 +164,9 @@ queue()
 		ERR(94)
 	}
 	cs.cs_select = lc == 'f' ? 0 : 1;
-	if (c = nextc()) {
-		sprintf(buf, "%s: extra characters on line for queue %s on line %d", prog, lineno);
+	if (nextc() || errno != 2) {
+		sprintf(buf, "%s: extra characters on line for queue %s on line %d", prog, cl.c_name, lineno);
 		ERR(95)
-	}
-	if (errno != 2) {
-		sprintf(buf, "%s: extra characters on line for queue %s on line %d", prog, lineno);
-		ERR(96)
 	}
 	strcpy(cl.c_stat, STATDIR);
 	strcat(cl.c_stat, cl.c_name);
@@ -187,7 +186,7 @@ queue()
 	lseek(acffd, off, 0);
 	if (write(acffd, &cl, sizeof(cl)) != sizeof(cl)) {
 		sprintf(buf, "%s: i/o error on write of acf for queue %s", prog, cl.c_name);
-		return (-1);
+		ERR(99)
 	}
 	lseek(acffd, coff, 0);
 	if (write(acffd, &off, 4) != 4) {
@@ -213,6 +212,8 @@ device()
 	char buf[100];
 	int n;
 
+	clear(&d, sizeof(d));
+	clear(&ds, sizeof(ds));
 	if (!(state & 2)) {
 		sprintf(buf, "%s: device entry misplaced, line %d", prog, lineno);
 		ERR(101)
@@ -222,10 +223,10 @@ device()
 		ERR(102)
 	}
 	if ((c = nextc()) == 0) {
-		if (errno == 1)
+		if (errno == 2)
 			sprintf(buf, "%s: no status for device %s on line %d", prog, d.d_name, lineno);
 		else
-			sprintf(buf, "%s: invalid status for queue %s on line %d", prog, d.d_name, lineno);
+			sprintf(buf, "%s: invalid status for device %s on line %d", prog, d.d_name, lineno);
 		ERR(103)
 	}
 	if ((lc = c | 040) != 'r' && lc != 'd') {
@@ -287,6 +288,16 @@ device()
 	off += sizeof(d);
 	state |= 7;
 	return (0);
+}
+
+/* the structures go into the files as they are: no member may hold what the stack held */
+static
+clear(p, n)
+register char *p;
+register int n;
+{
+	while (--n >= 0)
+		*p++ = 0;
 }
 
 getline()

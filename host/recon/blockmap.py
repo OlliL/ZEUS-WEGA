@@ -12,7 +12,7 @@ import sys,os,json,re
 import progcfg,zcode
 CFG=progcfg.load(); sys.path.insert(0,progcfg.TOOLS)
 from sout import SOut
-g=SOut(open(os.path.join(CFG.ROOT,CFG.ORIG_BIN),'rb').read()); gc=bytes(g.image)[:g.segs[0]['code']]
+g=SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN),'rb').read()); gc=bytes(g.image)[:g.segs[0]['code']]
 o=SOut(open(CFG.STRICT_INPUT,'rb').read()); oc=bytes(o.image)[:o.segs[0]['code']]
 sym={s['name']:s['value'] for s in o.symbols}
 text=sorted(set(s['value'] for s in o.symbols if s['type'] in (31,34)))

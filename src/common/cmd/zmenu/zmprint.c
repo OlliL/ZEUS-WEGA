@@ -19,15 +19,9 @@ struct option {
 char	upath[80] = ".menupath";
 char	gpath[14] = "/etc/menupath";
 char	gotpath = 0;
-int	hhiflag = 0;
-int	ohiflag = 0;
-int	mhiflag = 0;
-int	belflag = 0;
 int	ctrflag = 0;
 int	colflag = 1;
 int	tzflag = 0;
-int	shflag = 0;
-int	intflag = 0;
 char	file[80] = ".menu";
 char	prompt[80] = "Please make a selection: ";
 
@@ -40,89 +34,43 @@ char	save[80];
 char	*getenv(), *getlogin();
 FILE	*menopn();
 
+/*
+ * is the variable set, and to this value?
+ */
+isset(name, val)
+char *name;
+char *val;
+{
+	char *cp;
+
+	return ((cp = getenv(name)) != NULL && strcmp(cp, val) == 0);
+}
+
 main(argc, argv)
 int argc;
 char **argv;
 {
-	int i;
-	int c;
 	int j;
-	int unused1;
-	char buf[20];
-	int unused2;
 	int nhdr;
 	int nopts;
 	int line;
-	int sel;
-	int unused3;
 	char *cp;
 	FILE *fp;
 
 	nhdr = 2;
-	cp = getenv("ZMINTIGN");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "YES")) == 0)
-		intflag = 1;
 	if ((cp = getenv("MENUPATH")) != NULL) {
 		strcpy(root, cp);
 		if (strcmp(root, "/"))
 			strcat(root, "/");
 		gotpath = 1;
 	}
-	cp = getenv("ZMSHELL");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "/bin/sh")) == 0)
-		shflag = 1;
-	if ((i = strcmp(home, "/bin/csh")) == 0)
-		shflag = 2;
-	else
-		shflag = 0;
-	cp = getenv("ZMMHILITE");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "YES")) == 0)
-		mhiflag = 1;
-	else
-		mhiflag = 0;
-	cp = getenv("ZMBELL");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "YES")) == 0)
-		belflag = 1;
-	else
-		belflag = 0;
-	cp = getenv("ZMHHILITE");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "YES")) == 0)
-		hhiflag = 1;
-	else
-		hhiflag = 0;
-	cp = getenv("ZMOHILITE");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "YES")) == 0)
-		ohiflag = 1;
-	else
-		ohiflag = 0;
-	cp = getenv("ZMCOLUMNS");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "TWO")) == 0)
-		colflag = 2;
-	else
-		colflag = 1;
-	cp = getenv("ZMTIME");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "AMPM")) == 0)
-		tzflag = 1;
-	else
-		tzflag = 0;
-	cp = getenv("ZMCENTER");
-	strcpy(home, cp);
-	if ((i = strcmp(home, "YES")) == 0)
-		ctrflag = 1;
-	else
-		ctrflag = 0;
+	colflag = isset("ZMCOLUMNS", "TWO") ? 2 : 1;
+	tzflag = isset("ZMTIME", "AMPM");
+	ctrflag = isset("ZMCENTER", "YES");
 	if ((cp = getenv("ZMPROMPT")) != NULL)
 		strcpy(prompt, cp);
-	cp = getenv("HOME");
-	strcpy(home, cp);
+	if ((cp = getenv("HOME")) != NULL)
+		strcpy(home, cp);
 	if (strcmp(home, "/"))
 		strcat(home, "/");
 	strcpy(save, home);
@@ -186,7 +134,8 @@ char **argv;
 	}
 	for (line = line + nopts; line < 56; line++)
 		printf("\n");
-	line = phelp();
+	phelp();
+	exit(0);
 }
 
 long	time();
@@ -217,7 +166,8 @@ phelp()
 	if ((fp = fopen(fname, "r")) == NULL)
 		return (0);
 	i = 0;
-	user = getlogin();
+	if ((user = getlogin()) == NULL)
+		user = "";
 	strcpy(head, "Help for ");
 	strcat(head, save);
 	strcat(head, ". User = ");
@@ -388,7 +338,6 @@ FILE *fp;
 	int min;
 	char ap[3];
 	char field[27];
-	char line[54];
 	char *cp;
 	char date[29];
 	char tbuf[26];
@@ -400,37 +349,32 @@ FILE *fp;
 		ungetc(c, fp);
 		wrkdir[0] = '\0';
 	} else {
-		for (i = 0; c != '\n'; i++) {
-			c = getc(fp);
-			wrkdir[i] = c;
-		}
-		i--;
+		for (i = 0; (c = getc(fp)) != '\n' && c != EOF; )
+			if (i < 79)
+				wrkdir[i++] = c;
 		wrkdir[i] = '\0';
 	}
 	printf(".----------------------------------------");
 	printf("----------------------------------------.\n");
 	for (i = 0; i < n; i++) {
-		for (j = 0; (c = getc(fp)) != ':'; ) {
-			if (c == '\n')
-				continue;
-			field[j] = c;
-			j++;
+		for (j = 0; (c = getc(fp)) != ':' && c != EOF; ) {
+			if (c != '\n' && j < 26)
+				field[j++] = c;
 		}
 		for (; j < 26; j++)
 			field[j] = ' ';
 		field[26] = '\0';
 		printf("|%s ", field);
-		for (j = 0; (c = getc(fp)) != ':'; ) {
-			if (c == '\n')
-				continue;
-			field[j] = c;
-			j++;
+		for (j = 0; (c = getc(fp)) != ':' && c != EOF; ) {
+			if (c != '\n' && j < 26)
+				field[j++] = c;
 		}
 		if (ctrflag == 1 && j < 25) {
 			c = (26 - j) / 2;
 			for (k = 0; k < c; k++)
 				sp[k] = ' ';
 			sp[k] = '\0';
+			field[j] = '\0';
 			strcat(sp, field);
 			strcpy(field, sp);
 			j += c;
@@ -452,10 +396,7 @@ FILE *fp;
 			tm[j] = '\0';
 			if (tzflag == 1) {
 				strncpy(ap, tm, 2);
-#ifdef SHIPPED
-				/* ap[2] is not set: the original reads what the frame holds there */
 				ap[2] = '\0';
-#endif
 				hour = atou(ap);
 				for (c = 3, j = 0; c < 5; c++, j++)
 					ap[j] = tm[c];

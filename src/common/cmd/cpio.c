@@ -7,7 +7,6 @@ static char sccsid[] = "@[$]cpio.c\t2.5  06/01/84 14:57:37 - Zilog Inc";
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <signal.h>
-#include <sgtty.h>
 #ifdef RT
 #define S_IFEXT 0120000	/*  allocated by extents  */
 #define S_IF1EXT 0130000	/*  one extent  */
@@ -136,7 +135,7 @@ char **argv;
 	register i;
 
 	signal(SIGSYS, 1);
-	if(*argv[1] != '-')
+	if(argc < 2 || *argv[1] != '-')
 		usage();
 	Uid = getuid();
 	umask(0);
@@ -279,10 +278,13 @@ accerr:
 #endif
 			for(filesz=mklong(Hdr.h_filesize); filesz>0; filesz-= 512){
 				ct = filesz>512? 512: filesz;
-				   if(read(Ifile, Cflag? BBuf: (char *)Buf, ct) < 0) {
+				if((i = read(Ifile, Cflag? BBuf: (char *)Buf, ct)) < 0) {
 					fprintf(stderr, "Cannot read %s\n", Hdr.h_name);
-					continue;
-				   }
+					i = 0;
+				}
+				/* the header names the size: what is missing is zeros */
+				for(; i < ct; i++)
+					(Cflag? BBuf: (char *)Buf)[i] = 0;
 				Cflag? writehdr(BBuf,ct): bwrite(Buf,ct);
 			}
 			close(Ifile);
@@ -452,18 +454,43 @@ getname()
 bintochar(t)
 long t;
 {
-	sprintf(Chdr,"%6o%6o%6o%6o%6o%6o%6o%6o%11lo%6o%11lo%s",
+	sprintf(Chdr,"%06o%06o%06o%06o%06o%06o%06o%06o%011lo%06o%011lo%s",
 		MAGIC,Statb.st_dev,Statb.st_ino,Statb.st_mode,Statb.st_uid,
 		Statb.st_gid,Statb.st_nlink,Statb.st_rdev & 00000177777,
 		Statb.st_mtime,(short)strlen(Hdr.h_name)+1,t,Hdr.h_name);
 }
 
+/* the fields of an ASCII header have a fixed width; older archives
+ * have blanks for the leading zeros */
+long field(pp, w)
+char **pp;
+register w;
+{
+	register char *p = *pp;
+	long v = 0;
+
+	for(; --w >= 0; ++p)
+		if(*p >= '0' && *p <= '7')
+			v = (v<<3) + (*p - '0');
+	*pp = p;
+	return v;
+}
+
 chartobin()
 {
-	sscanf(Chdr,"%6o%6o%6o%6o%6o%6o%6o%6o%11lo%6o%11lo%s",
-		&Hdr.h_magic,&Hdr.h_dev,&Hdr.h_ino,&Hdr.h_mode,&Hdr.h_uid,
-		&Hdr.h_gid,&Hdr.h_nlink,&Hdr.h_rdev,&Longtime,&Hdr.h_namesize,
-		&Longfile);
+	char *p = Chdr;
+
+	Hdr.h_magic = field(&p, 6);
+	Hdr.h_dev = field(&p, 6);
+	Hdr.h_ino = field(&p, 6);
+	Hdr.h_mode = field(&p, 6);
+	Hdr.h_uid = field(&p, 6);
+	Hdr.h_gid = field(&p, 6);
+	Hdr.h_nlink = field(&p, 6);
+	Hdr.h_rdev = field(&p, 6);
+	Longtime = field(&p, 11);
+	Hdr.h_namesize = field(&p, 6);
+	Longfile = field(&p, 11);
 	MKSHORT(Hdr.h_filesize, Longfile);
 	MKSHORT(Hdr.h_mtime, Longtime);
 }
@@ -488,15 +515,16 @@ gethdr()
 			}
 	}
 
-	if(Hdr.h_magic != MAGIC) {
-		fprintf(stderr, "Out of phase--get help");
+	if(Hdr.h_magic != MAGIC
+	|| (ushort)Hdr.h_namesize > sizeof Hdr.h_name) {
+		fprintf(stderr, "Out of phase--get help\n");
 		exit(2);
 	}
 	if(!Cflag)
 	     bread(Hdr.h_name, Hdr.h_namesize);
 	else
 	     readhdr(Hdr.h_name, Hdr.h_namesize);
-	if(Swap)
+	if(Swap && Hswap)	/* every word of the archive is swapped */
 		swap(Hdr.h_name, Hdr.h_namesize);
 	if(EQ(Hdr.h_name, "TRAILER!!!"))
 		return 0;
@@ -648,6 +676,24 @@ skip_c:
 	return f;
 }
 
+/* fills a buffer from the archive, which may come from a pipe piece
+ * by piece or end within a block; 0: nothing is left */
+fill(b)
+register char *b;
+{
+	register n, ct;
+
+	errno = 0;
+	for(ct = 0; ct < Bufsize; ct += n)
+		if((n = read(Input, b+ct, Bufsize-ct)) <= 0)
+			break;
+	if(ct == 0)
+		return 0;
+	while(ct < Bufsize)
+		b[ct++] = 0;
+	return 1;
+}
+
 bread(b, c)
 register c;
 register short *b;
@@ -660,7 +706,7 @@ register short *b;
 	while(c--) {
 		if(!nleft) {
 again:
-			if(read(Input, Dbuf, Bufsize)!=Bufsize) {
+			if(!fill((char *)Dbuf)) {
 				Input = chgreel(0, Input);
 				goto again;
 			}
@@ -685,7 +731,7 @@ register char *b;
 	while(c--)  {
 		if(!nleft)  {
 again:
-			if(read(Input, Cbuf, Bufsize) != Bufsize)  {
+			if(!fill(Cbuf))  {
 				Input = chgreel(0, Input);
 				goto again;
 			}
@@ -964,21 +1010,20 @@ chgreel(x, fl)
 #endif
 again:
 	fprintf(stderr, "If you want to go on, type device/file name when ready\n");
-	devtty = fopen("/dev/tty", "r");
-	fgets(str, 20, devtty);
+	if((devtty = fopen("/dev/tty", "r")) == NULL
+	|| fgets(str, 20, devtty) == NULL)
+		exit(2);
+	fclose(devtty);		/* before the open: it may have the number of fl */
 	str[strlen(str) - 1] = '\0';
 	if(!*str)
 		exit(2);
 	close(fl);
 	if((f = open(str, x? 1: 0)) < 0) {
 		fprintf(stderr, "That didn't work");
-		fclose(devtty);
 		goto again;
 	}
 	return f;
 }
-char	*strrchr();
-
 missdir(namep)
 register char *namep;
 {

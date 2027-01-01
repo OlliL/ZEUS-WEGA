@@ -196,7 +196,7 @@ sscanf(s,"%*s %s (%*d/%*d-%*d:%*d) (%ld) %s %*s %ld",rmt,&oldtick,s_r,&bytes);
 		struct tm *tp, *localtime();
 		char *getenv();
  
-		*getenv("TZ") = '\0';
+		KERNTZ;
 		fp = us_open(L_sub, "r", "dummy", 1, 1);
 		if (fp==NULL) return(FAIL);
 		printf("sysname\t\#call\t\#ok\tlatest-oktime\t\#noacu\t\#login");
@@ -210,6 +210,7 @@ sscanf(s,"%*s %s (%*d/%*d-%*d:%*d) (%ld) %s %*s %ld",rmt,&oldtick,s_r,&bytes);
 		}
 		fclose(fp);
 	}
+	exit(0);
 }
  
 edit(flag,arg)	/* edit "L_sub" file */
@@ -259,5 +260,6 @@ char *arg;
 main(argc, argv)
 char **argv;
 {	fprintf(stderr, "Uusub is not implemented on this system\n");
+	exit(1);
 }
 #endif

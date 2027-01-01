@@ -410,21 +410,22 @@ rplnode(np, n)
 	NAMPTR		np;
 	INT		n;
 {
+	NAMPTR		rm;
+
 	IF np->namrgt
 	THEN	anc=np;
 		rplnode(np->namrgt, n+1);
 		return;
 	FI
+	/* the strings are not copied, they go with their node */
 	IF side==0
-	THEN	strcpy(parent->namlft->namid, np->namid);
-		strcpy(parent->namlft->namval, np->namval);
-		strcpy(parent->namlft->namenv, np->namenv);
-		parent->namlft->namflg=np->namflg;
-	ELSE	strcpy(parent->namrgt->namid, np->namid);
-		strcpy(parent->namrgt->namval, np->namval);
-		strcpy(parent->namrgt->namenv, np->namenv);
-		parent->namrgt->namflg=np->namflg;
+	THEN	rm=parent->namlft;
+	ELSE	rm=parent->namrgt;
 	FI
+	rm->namid=np->namid;
+	rm->namval=np->namval;
+	rm->namenv=np->namenv;
+	rm->namflg=np->namflg;
 	IF n
 	THEN	anc->namrgt=anc->namrgt->namlft;
 	ELSE	anc->namlft=anc->namlft->namlft;

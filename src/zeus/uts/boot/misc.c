@@ -130,8 +130,9 @@ long n;
 }
 
 char *
-gets(buf)
+gets(buf, n)
 char *buf;
+int n;
 {
 	register char *lp;
 	register c;
@@ -182,7 +183,8 @@ char *buf;
 			putchar('\n');
 			continue;
 		default:
-			*lp++ = c;
+			if (lp < &buf[n-1])
+				*lp++ = c;
 		}
 	}
 }

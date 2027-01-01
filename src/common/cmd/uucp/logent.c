@@ -69,7 +69,7 @@ FILE *fp;
 
 	if (!pid)
 		pid = getpid();
-	*getenv("TZ") = '\0';
+	KERNTZ;
 	time(&clock);
 	tp = localtime(&clock);
 	fprintf(fp, "%s %s ", User, Rmtname);
@@ -111,7 +111,7 @@ char *text;
 	FILE *fp;
 	char *getenv();
 
-	*getenv("TZ") = '\0';
+	KERNTZ;
 	time(&clock);
 	tp = localtime(&clock);
 	fp = fopen(SYSLOG, "a");

@@ -1,0 +1,32 @@
+== am-i (wega)
+step 0 who: exit=0
+ ?        tty??   Mar 10 09:57
+== am-i (zeus)
+step 0 who: exit=0
+ ?        tty??   Mar 10 06:57
+== file
+step 0 who: exit=0
+== group
+step 0 who: exit=0
+ group: system
+== group-none
+step 0 who: exit=0
+ group: 
+== illegal
+step 0 who: exit=2
+ -- stderr
+ who: illegal argument
+== missing
+step 0 who: exit=2
+ -- stderr
+ who: cannot open nofile
+== plain
+step 0 who: exit=0
+== utmp-file (wega)
+step 0 who: exit=0
+          root    Dec 31 19:00
+file 644 t.in as given
+== utmp-file (zeus)
+step 0 who: exit=0
+          root    Dec 31 16:00
+file 644 t.in as given

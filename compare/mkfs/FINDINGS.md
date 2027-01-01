@@ -14,7 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | s_tfree-- for the root directory, f_m = 9 (ZEUS 3.21; issue #244). |
 | gmode | 0x0674 | WEGA unrolled V7's (&m0)[i]: the parameters lie in registers (saved by ldm in the reverse order), so the four compares are written out. |
-| getstr | 0x0758 | V7: the end of a prototype file is getc's EOF (-1), which getstr does not end on (only '\0'): it fills string[50] past its end and does not return (a quirk of the original). |
 
 ## Differences from the base
 

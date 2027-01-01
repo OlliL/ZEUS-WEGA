@@ -1,0 +1,42 @@
+== alias (zeus)
+step 0 which: exit=0
+ l: aliased to ls -l
+ /bin/cat
+d 755 home
+file 644 home/.cshrc as given
+== found (zeus)
+step 0 which: exit=0
+ /bin/cat
+ /bin/ls
+ /bin/who
+== missing (zeus)
+step 0 which: exit=0
+ no nosuch in . /bin /usr/bin /etc .
+ /bin/cat
+== none (zeus)
+step 0 which: exit=0
+== path (zeus)
+host 0: exit=0
+step 1 which: exit=0
+ d2/tool
+step 2 which: exit=0
+ /bin/cat
+ d2/tool
+ /bin/cat
+d 755 d1
+d 755 d2
+d 755 d3
+file 644 d1/tool as given
+file 755 d2/tool as given
+d 755 d3/tool
+file 644 d3/tool/x as given
+== pattern (zeus)
+step 0 which: exit=0
+ no c* in . /bin /usr/bin /etc .
+== with-directory (zeus)
+step 0 which: exit=0
+ ./f
+ /bin/cat
+ ./g not found
+ /etc
+file 644 f as given

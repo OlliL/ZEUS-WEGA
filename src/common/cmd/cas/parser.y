@@ -18,16 +18,14 @@ unsigned fpmode = 0;		/* its rounding and infinity mode */
 int nround = 0;			/* the modes seen so far */
 int ninf = 0;
 int nameflag = 0;		/* a name was read: it is put to the symbol file */
-static char errmsg[80];
 
-int symmode;			/* how a name is looked up: 6 local, 0 global (not used) */
-struct lwalk lwalk;		/* the first word is never used */
-#define listp	lwalk.w_p	/* walks over a list of nodes */
+NODE *listp;			/* walks over a list of nodes */
 
-extern NODE *mknode1(), *mknode2(), *mknode6(), *mknode7(), *mkstring();
-extern NODE *dotval(), *opshort(), *opseg(), *opoff(), *opadd(), *opsub();
-extern NODE *opshl(), *opshr(), *opand(), *opor(), *opxor(), *opmul();
-extern NODE *opdiv(), *opneg(), *opplus();
+/* an error in the syntax: the message, the rest of the line is skipped, and the value of the rule is an invalid expression */
+#define SYNERR(m)	{ synrecover(m); yyval.np = synnode(); nfreed = nalloc; }
+
+extern NODE *synnode();
+extern NODE *dotval();
 extern int stenter();
 %}
 
@@ -133,11 +131,11 @@ program	: program line
 
 line	: lineinit stmt NL
 		{
-		chknodes(); curline++;
+		deflabels(); chknodes(); curline++;
 		}
 	| lineinit stmt error
 		{
-		yyerror("Expecting carriage return or linefeed"); chknodes(); yychar = -1; curline++;
+		SYNERR("Expecting carriage return or linefeed"); chknodes(); yychar = -1; curline++;
 		}
 	| NL
 		{
@@ -145,7 +143,7 @@ line	: lineinit stmt NL
 		}
 	| error
 		{
-		yyerror("Expecting beginning of line");
+		SYNERR("Expecting beginning of line");
 		}	;
 
 lineinit	: 
@@ -172,7 +170,7 @@ stmt	: LBRACE
 		}
 	| error
 		{
-		yyerror("Expecting beginning of program");
+		SYNERR("Expecting beginning of program");
 		}	;
 
 simpledir	: CODE
@@ -193,29 +191,29 @@ simpledir	: CODE
 		}
 	| ODD
 		{
-		odd();
+		odd(); deflabels();
 		}
 	| SEG
 		{
-		segmode++;
+		deflabels(); segmode = 1;
 		}
 	| NONSEG
 		{
-		segmode = 0;
+		deflabels(); segmode = 0;
 		}
 	| LINE NUMBER STRING
 	| LINE NUMBER
 	| LINE error
 		{
-		yyerror("Expecting line number in .line statement");
+		SYNERR("Expecting line number in .line statement");
 		}
 	| PSEC
 		{
-		setsec(0); iputb(0x29); iputb(0);
+		deflabels(); setsec(0); setsub(1); iputb(0x29); iputb(0);
 		}
 	| PSEC name
 		{
-		secname($2);
+		deflabels(); secname($2);
 		}	;
 
 instr	: opcode operands
@@ -236,7 +234,7 @@ instr	: opcode operands
 		}
 	| JPR error
 		{
-		yyerror("Expecting operand(s) after jpr pseudo-instruction");
+		SYNERR("Expecting operand(s) after jpr pseudo-instruction");
 		}
 	| CALLR operands
 		{
@@ -244,7 +242,7 @@ instr	: opcode operands
 		}
 	| CALLR error
 		{
-		yyerror("Expecting operand(s) after callr pseudo-instruction");
+		SYNERR("Expecting operand(s) after callr pseudo-instruction");
 		}	;
 
 opcode	: OPCODE
@@ -262,7 +260,7 @@ operands	: operand COMMA operands
 		}
 	| operand COMMA error
 		{
-		yyerror("Expecting operand after comma in list of operands");
+		SYNERR("Expecting operand after comma in list of operands");
 		}
 	| operand
 		{
@@ -326,7 +324,7 @@ modes	: mode COMMA modes
 		}
 	| mode COMMA error
 		{
-		yyerror("Expecting floating point mode after comma");
+		SYNERR("Expecting floating point mode after comma");
 		}
 	| mode
 		{
@@ -360,7 +358,7 @@ flags	: flag COMMA flags
 		}
 	| flag COMMA error
 		{
-		yyerror("Expecting floating point flag after comma");
+		SYNERR("Expecting floating point flag after comma");
 		}
 	| flag
 		{
@@ -377,11 +375,11 @@ idxop	: sexpr LPAR REG RPAR
 		}
 	| sexpr LPAR error
 		{
-		yyerror("Expecting register number after left parenthesis in indexed operand");
+		SYNERR("Expecting register number after left parenthesis in indexed operand");
 		}
 	| sexpr LPAR REG error
 		{
-		yyerror("Expecting right parenthesis in indexed operand");
+		SYNERR("Expecting right parenthesis in indexed operand");
 		}	;
 
 baseop	: REG LPAR HASH sexpr RPAR
@@ -392,15 +390,15 @@ baseop	: REG LPAR HASH sexpr RPAR
 		}
 	| REG LPAR error
 		{
-		yyerror("Expecting # or register after left parenthesis");
+		SYNERR("Expecting # or register after left parenthesis");
 		}
 	| REG LPAR HASH error
 		{
-		yyerror("Expecting address expression after # in base addressed operand");
+		SYNERR("Expecting address expression after # in base addressed operand");
 		}
 	| REG LPAR HASH sexpr error
 		{
-		yyerror("Expecting right parenthesis in base addressed operand");
+		SYNERR("Expecting right parenthesis in base addressed operand");
 		}
 	| REGPAIR LPAR HASH sexpr RPAR
 		{
@@ -410,15 +408,15 @@ baseop	: REG LPAR HASH sexpr RPAR
 		}
 	| REGPAIR LPAR error
 		{
-		yyerror("Expecting # or register after left parenthesis");
+		SYNERR("Expecting # or register after left parenthesis");
 		}
 	| REGPAIR LPAR HASH error
 		{
-		yyerror("Expecting segmented address expression in base addressed operand");
+		SYNERR("Expecting segmented address expression in base addressed operand");
 		}
 	| REGPAIR LPAR HASH sexpr error
 		{
-		yyerror("Expecting right parenthesis in segmented base addressed operand");
+		SYNERR("Expecting right parenthesis in segmented base addressed operand");
 		}	;
 
 bidxop	: REG LPAR REG RPAR
@@ -431,7 +429,7 @@ bidxop	: REG LPAR REG RPAR
 		}
 	| REG LPAR REG error
 		{
-		yyerror("Expecting right parenthesis in base indexed operand");
+		SYNERR("Expecting right parenthesis in base indexed operand");
 		}
 	| REGPAIR LPAR REG RPAR
 		{
@@ -443,7 +441,7 @@ bidxop	: REG LPAR REG RPAR
 		}
 	| REGPAIR LPAR REG error
 		{
-		yyerror("Expecting right parenthesis in segmented base indexed operand");
+		SYNERR("Expecting right parenthesis in segmented base indexed operand");
 		}	;
 
 immop	: HASH sexpr
@@ -452,7 +450,7 @@ immop	: HASH sexpr
 		}
 	| HASH error
 		{
-		yyerror("Expecting address expression after # (immediate) operator");
+		SYNERR("Expecting address expression after # (immediate) operator");
 		}	;
 
 addrop	: sexpr
@@ -474,7 +472,7 @@ indop	: AT REG
 		}
 	| AT error
 		{
-		yyerror("Expecting register or register pair after @ (indirect) operator");
+		SYNERR("Expecting register or register pair after @ (indirect) operator");
 		}	;
 
 datadir	: datalist
@@ -487,7 +485,7 @@ externdir	: EXTERN externs
 		}
 	| EXTERN error
 		{
-		yyerror("Expecting identifier after .extern");
+		SYNERR("Expecting identifier after .extern");
 		}	;
 
 externs	: name COMMA externs
@@ -497,7 +495,7 @@ externs	: name COMMA externs
 		}
 	| name COMMA error
 		{
-		yyerror("Expecting identifier after comma in .extern statement");
+		SYNERR("Expecting identifier after comma in .extern statement");
 		}
 	| name
 		{
@@ -511,7 +509,7 @@ commdir	: COMM commargs
 		}
 	| COMM error
 		{
-		yyerror("Expecting numeric expression after .comm");
+		SYNERR("Expecting numeric expression after .comm");
 		}	;
 
 commargs	: expr COMMA commnames
@@ -520,11 +518,11 @@ commargs	: expr COMMA commnames
 		}
 	| expr error
 		{
-		yyerror("Expecting comma after numeric expression in .comm statement");
+		SYNERR("Expecting comma after numeric expression in .comm statement");
 		}
 	| expr COMMA error
 		{
-		yyerror("Expecting identifier in .comm statement");
+		SYNERR("Expecting identifier in .comm statement");
 		}	;
 
 commnames	: name COMMA commnames
@@ -534,7 +532,7 @@ commnames	: name COMMA commnames
 		}
 	| name COMMA error
 		{
-		yyerror("Expecting identifier after comma in .comm statement");
+		SYNERR("Expecting identifier after comma in .comm statement");
 		}
 	| name
 		{
@@ -589,7 +587,7 @@ datalist	: bytedir blist
 		{
 		deflabels();
 		if (exprtype($2) == 3)
-			locadv((int)$2->n_u.l);
+			locadvn($2->n_u.l, 0);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
@@ -597,14 +595,14 @@ datalist	: bytedir blist
 		}
 	| BLKB error
 		{
-		yyerror("Expecting numeric expression in .blkb statement");
+		SYNERR("Expecting numeric expression in .blkb statement");
 		}
 	| BLKW expr
 		{
 		even();
 		deflabels();
 		if (exprtype($2) == 3)
-			locadv((int)$2->n_u.l << 1);
+			locadvn($2->n_u.l, 1);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
@@ -612,14 +610,14 @@ datalist	: bytedir blist
 		}
 	| BLKW error
 		{
-		yyerror("Expecting numeric expression in .blkw statement");
+		SYNERR("Expecting numeric expression in .blkw statement");
 		}
 	| BLKL expr
 		{
 		even();
 		deflabels();
 		if (exprtype($2) == 3)
-			locadv((int)$2->n_u.l << 2);
+			locadvn($2->n_u.l, 2);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
@@ -627,7 +625,7 @@ datalist	: bytedir blist
 		}
 	| BLKL error
 		{
-		yyerror("Expecting numeric expression in .blkl statement");
+		SYNERR("Expecting numeric expression in .blkl statement");
 		}
 	| STABN expr COMMA expr COMMA expr COMMA STRING
 		{
@@ -635,31 +633,31 @@ datalist	: bytedir blist
 		}
 	| STABN error
 		{
-		yyerror("Expecting first argument in .stabn statement");
+		SYNERR("Expecting first argument in .stabn statement");
 		}
 	| STABN expr error
 		{
-		yyerror("Expecting comma after first argument in .stabn statement");
+		SYNERR("Expecting comma after first argument in .stabn statement");
 		}
 	| STABN expr COMMA error
 		{
-		yyerror("Expecting second argument in .stabn statement");
+		SYNERR("Expecting second argument in .stabn statement");
 		}
 	| STABN expr COMMA expr error
 		{
-		yyerror("Expecting comma after second argument in .stabn statement");
+		SYNERR("Expecting comma after second argument in .stabn statement");
 		}
 	| STABN expr COMMA expr COMMA error
 		{
-		yyerror("Expecting third argument in .stabn statement");
+		SYNERR("Expecting third argument in .stabn statement");
 		}
 	| STABN expr COMMA expr COMMA expr error
 		{
-		yyerror("Expecting comma after third argument in .stabn statement");
+		SYNERR("Expecting comma after third argument in .stabn statement");
 		}
 	| STABN expr COMMA expr COMMA expr COMMA error
 		{
-		yyerror("Expecting fourth argument in .stabn statement. Must be a string");
+		SYNERR("Expecting fourth argument in .stabn statement. Must be a string");
 		}
 	| STABR expr COMMA expr COMMA STRING
 		{
@@ -667,23 +665,23 @@ datalist	: bytedir blist
 		}
 	| STABR error
 		{
-		yyerror("Expecting first argument in .stabr statement");
+		SYNERR("Expecting first argument in .stabr statement");
 		}
 	| STABR expr error
 		{
-		yyerror("Expecting comma after first argument in .stabr statement");
+		SYNERR("Expecting comma after first argument in .stabr statement");
 		}
 	| STABR expr COMMA error
 		{
-		yyerror("Expecting second argument in .stabr statement");
+		SYNERR("Expecting second argument in .stabr statement");
 		}
 	| STABR expr COMMA expr error
 		{
-		yyerror("Expecting comma after second argument in .stabr statement");
+		SYNERR("Expecting comma after second argument in .stabr statement");
 		}
 	| STABR expr COMMA expr COMMA error
 		{
-		yyerror("Expecting third argument in .stabr statement. Must be a string");
+		SYNERR("Expecting third argument in .stabr statement. Must be a string");
 		}
 	| STABP expr COMMA expr COMMA expr COMMA expr COMMA STRING
 		{
@@ -691,48 +689,44 @@ datalist	: bytedir blist
 		}
 	| STABP error
 		{
-		yyerror("Expecting first argument in .stabp statement");
+		SYNERR("Expecting first argument in .stabp statement");
 		}
 	| STABP expr error
 		{
-		yyerror("Expecting comma after first argument in .stabp statement");
+		SYNERR("Expecting comma after first argument in .stabp statement");
 		}
 	| STABP expr COMMA error
 		{
-		yyerror("Expecting second argument in .stabp statement");
+		SYNERR("Expecting second argument in .stabp statement");
 		}
 	| STABP expr COMMA expr error
 		{
-		yyerror("Expecting comma after second argument in .stabp statement");
+		SYNERR("Expecting comma after second argument in .stabp statement");
 		}
 	| STABP expr COMMA expr COMMA error
 		{
-		yyerror("Expecting third argument in .stabp statement");
+		SYNERR("Expecting third argument in .stabp statement");
 		}
 	| STABP expr COMMA expr COMMA expr error
 		{
-		yyerror("Expecting comma after third argument in .stabp statement");
+		SYNERR("Expecting comma after third argument in .stabp statement");
 		}
 	| STABP expr COMMA expr COMMA expr COMMA error
 		{
-		yyerror("Expecting fourth argument in .stabp statement");
+		SYNERR("Expecting fourth argument in .stabp statement");
 		}
 	| STABP expr COMMA expr COMMA expr COMMA expr error
 		{
-		yyerror("Expecting comma after fourth argument in .stabp statement");
+		SYNERR("Expecting comma after fourth argument in .stabp statement");
 		}
 	| STABP expr COMMA expr COMMA expr COMMA expr COMMA error
 		{
-		yyerror("Expecting fifth argument in .stabp statement. Must be a string");
+		SYNERR("Expecting fifth argument in .stabp statement. Must be a string");
 		}
-	| STABL NUMBER
-		{
-		iputb(0x2c);
-		iputw((int)$2);
-		}
+	| STABL NUMBER	/* the line numbers of a debugger: nothing to do, as for .line */
 	| STABL error
 		{
-		yyerror("Expecting line number in .stabl statement");
+		SYNERR("Expecting line number in .stabl statement");
 		}	;
 
 bytedir	: BYTE
@@ -744,7 +738,7 @@ blist	: belem COMMA blist
 		{
 		switch ($1->n_type) {
 		case 6:
-			locadv($1->n_u.wl.w);
+			locadvn((long)(unsigned)$1->n_u.wl.w, 0);
 			$1->n_next = $3;
 			break;
 		case 1: case 9:
@@ -760,13 +754,13 @@ blist	: belem COMMA blist
 		}
 	| belem COMMA error
 		{
-		yyerror("Expecting address expression after comma in .byte statement");
+		SYNERR("Expecting address expression after comma in .byte statement");
 		}
 	| belem
 		{
 		switch ($1->n_type) {
 		case 6:
-			locadv($1->n_u.wl.w);
+			locadvn((long)(unsigned)$1->n_u.wl.w, 0);
 			$1->n_next = 0L;
 			break;
 		case 1: case 9:
@@ -789,16 +783,16 @@ belem	: expr LPAR sexpr RPAR
 			$3->n_type = 9;
 		else if ($3->n_type == 0x19)
 			$3->n_type = 23;
-		$$ = mknode6((int)$1->n_u.l, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
 		{
-		yyerror("Expecting address expression in repeat count in .byte statement");
+		SYNERR("Expecting address expression in repeat count in .byte statement");
 		}
 	| expr LPAR sexpr error
 		{
-		yyerror("Expecting right parenthesis after repeat count in .byte statement");
+		SYNERR("Expecting right parenthesis after repeat count in .byte statement");
 		}
 	| sexpr
 		{
@@ -822,19 +816,19 @@ worddir	: WORD
 wlist	: welem COMMA wlist
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_u.wl.w << 1);
+			locadvn((long)(unsigned)$1->n_u.wl.w, 1);
 		else
 			locadv(2);
 		$1->n_next = $3;
 		}
 	| welem COMMA error
 		{
-		yyerror("Expecting address expression after comma in .word statement");
+		SYNERR("Expecting address expression after comma in .word statement");
 		}
 	| welem
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_u.wl.w << 1);
+			locadvn((long)(unsigned)$1->n_u.wl.w, 1);
 		else
 			locadv(2);
 		$1->n_next = 0L;
@@ -848,16 +842,16 @@ welem	: expr LPAR sexpr RPAR
 			$3->n_type = 8;
 		else if ($3->n_type == 0x19)
 			$3->n_type = 24;
-		$$ = mknode6((int)$1->n_u.l, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
 		{
-		yyerror("Expecting address expression in repeat count in .word statement");
+		SYNERR("Expecting address expression in repeat count in .word statement");
 		}
 	| expr LPAR sexpr error
 		{
-		yyerror("Expecting right parenthesis after repeat count in .word statement");
+		SYNERR("Expecting right parenthesis after repeat count in .word statement");
 		}
 	| sexpr
 		{
@@ -874,38 +868,24 @@ adrdir	: ADDR
 		even(); deflabels();
 		}	;
 
-alist	: alist COMMA aelem
+alist	: aelem COMMA alist
 		{
-		if ($1->n_type == 6) {
-			if (segmode != 0)
-				locadv($1->n_u.wl.w << 2);
-			else
-				locadv($1->n_u.wl.w << 1);
-		} else {
-			if (segmode != 0)
-				locadv(4);
-			else
-				locadv(2);
+		if ($1->n_type == 6)
+			locadvn((long)(unsigned)$1->n_u.wl.w, segmode ? 2 : 1);
+		else
+			locadv(segmode ? 4 : 2);
+		$1->n_next = $3;
 		}
-		$1->n_next = $3;	/* sic: a third element replaces the second (issue #600) */
-		}
-	| alist COMMA error
+	| aelem COMMA error
 		{
-		yyerror("Expecting address expression after comma in .addr statement");
+		SYNERR("Expecting address expression after comma in .addr statement");
 		}
 	| aelem
 		{
-		if ($1->n_type == 6) {
-			if (segmode != 0)
-				locadv($1->n_u.wl.w << 2);
-			else
-				locadv($1->n_u.wl.w << 1);
-		} else {
-			if (segmode != 0)
-				locadv(4);
-			else
-				locadv(2);
-		}
+		if ($1->n_type == 6)
+			locadvn((long)(unsigned)$1->n_u.wl.w, segmode ? 2 : 1);
+		else
+			locadv(segmode ? 4 : 2);
 		$1->n_next = 0L;
 		}	;
 
@@ -919,16 +899,16 @@ aelem	: expr LPAR sexpr RPAR
 			else if ($3->n_type == 0x19)
 				$3->n_type = 24;
 		}
-		$$ = mknode6((int)$1->n_u.l, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
 		{
-		yyerror("Expecting address expression in repeat count in .addr statement");
+		SYNERR("Expecting address expression in repeat count in .addr statement");
 		}
 	| expr LPAR sexpr error
 		{
-		yyerror("Expecting right parenthesis after repeat count in .addr statement");
+		SYNERR("Expecting right parenthesis after repeat count in .addr statement");
 		}
 	| sexpr
 		{
@@ -950,19 +930,19 @@ longdir	: LONG
 llist	: lelem COMMA llist
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_u.wl.w << 2);
+			locadvn((long)(unsigned)$1->n_u.wl.w, 2);
 		else
 			locadv(4);
 		$1->n_next = $3;
 		}
 	| lelem COMMA error
 		{
-		yyerror("Expecting address expression after comma in .long statement");
+		SYNERR("Expecting address expression after comma in .long statement");
 		}
 	| lelem
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_u.wl.w << 2);
+			locadvn((long)(unsigned)$1->n_u.wl.w, 2);
 		else
 			locadv(4);
 		$1->n_next = 0L;
@@ -970,16 +950,16 @@ llist	: lelem COMMA llist
 
 lelem	: expr LPAR sexpr RPAR
 		{
-		$$ = mknode6((int)$1->n_u.l, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
 		{
-		yyerror("Expecting address expression in repeat count in .long statement");
+		SYNERR("Expecting address expression in repeat count in .long statement");
 		}
 	| expr LPAR sexpr error
 		{
-		yyerror("Expecting right parenthesis after repeat count in .long statement");
+		SYNERR("Expecting right parenthesis after repeat count in .long statement");
 		}
 	| sexpr	;
 
@@ -991,7 +971,7 @@ assign	: name GASSIGN sexpr
 		}
 	| name GASSIGN error
 		{
-		yyerror("Expecting address expression in global assignment statement");
+		SYNERR("Expecting address expression in global assignment statement");
 		}
 	| name LASSIGN sexpr
 		{
@@ -1001,7 +981,7 @@ assign	: name GASSIGN sexpr
 		}
 	| name LASSIGN error
 		{
-		yyerror("Expecting address expression or reserved word in local assignment statement");
+		SYNERR("Expecting address expression or reserved word in local assignment statement");
 		}
 	| name LASSIGN keyword
 		{
@@ -1011,7 +991,7 @@ assign	: name GASSIGN sexpr
 		}
 	| name error
 		{
-		yyerror("Expecting := , ::= , :: or : after identifier");
+		SYNERR("Expecting := , ::= , :: or : after identifier");
 		}
 	| DOT EQ expr
 		{
@@ -1020,11 +1000,11 @@ assign	: name GASSIGN sexpr
 		}
 	| DOT error
 		{
-		yyerror("Expecting = after . for assignment of pc.");
+		SYNERR("Expecting = after . for assignment of pc.");
 		}
 	| DOT EQ error
 		{
-		yyerror("Expecting numeric expression after .=");
+		SYNERR("Expecting numeric expression after .=");
 		}	;
 
 keyword	: COMM
@@ -1073,11 +1053,11 @@ sexpr	: BAR expr BAR
 		}
 	| BAR error
 		{
-		yyerror("Expecting numeric expression after short segmented address operator");
+		SYNERR("Expecting numeric expression after short segmented address operator");
 		}
 	| BAR expr error
 		{
-		yyerror("Expecting | at end of expression");
+		SYNERR("Expecting | at end of expression");
 		}
 	| SSEG expr
 		{
@@ -1085,7 +1065,7 @@ sexpr	: BAR expr BAR
 		}
 	| SSEG error
 		{
-		yyerror("Expecting numeric expression after ^S operator");
+		SYNERR("Expecting numeric expression after ^S operator");
 		}
 	| OSEG expr
 		{
@@ -1093,7 +1073,7 @@ sexpr	: BAR expr BAR
 		}
 	| OSEG error
 		{
-		yyerror("Expecting numeric expression after ^O operator");
+		SYNERR("Expecting numeric expression after ^O operator");
 		}
 	| expr	;
 
@@ -1103,7 +1083,7 @@ expr	: expr PLUS bexpr
 		}
 	| expr PLUS error
 		{
-		yyerror("Expecting expression to add");
+		SYNERR("Expecting expression to add");
 		}
 	| expr MINUS bexpr
 		{
@@ -1111,7 +1091,7 @@ expr	: expr PLUS bexpr
 		}
 	| expr MINUS error
 		{
-		yyerror("Expecting expression to subtract");
+		SYNERR("Expecting expression to subtract");
 		}
 	| bexpr	;
 
@@ -1121,7 +1101,7 @@ bexpr	: bexpr SHL term
 		}
 	| bexpr SHL error
 		{
-		yyerror("Expecting numeric expression after ^< (shift left)");
+		SYNERR("Expecting numeric expression after ^< (shift left)");
 		}
 	| bexpr SHR term
 		{
@@ -1129,7 +1109,7 @@ bexpr	: bexpr SHL term
 		}
 	| bexpr SHR error
 		{
-		yyerror("Expecting numeric expression after ^> (shift right)");
+		SYNERR("Expecting numeric expression after ^> (shift right)");
 		}
 	| bexpr AND term
 		{
@@ -1137,7 +1117,7 @@ bexpr	: bexpr SHL term
 		}
 	| bexpr AND error
 		{
-		yyerror("Expecting numeric expression after ^& (and)");
+		SYNERR("Expecting numeric expression after ^& (and)");
 		}
 	| bexpr OR term
 		{
@@ -1145,7 +1125,7 @@ bexpr	: bexpr SHL term
 		}
 	| bexpr OR error
 		{
-		yyerror("Expecting numeric expression after ^| (or)");
+		SYNERR("Expecting numeric expression after ^| (or)");
 		}
 	| bexpr XOR term
 		{
@@ -1153,7 +1133,7 @@ bexpr	: bexpr SHL term
 		}
 	| bexpr XOR error
 		{
-		yyerror("Expecting numeric expression after ^X (exclusive-or)");
+		SYNERR("Expecting numeric expression after ^X (exclusive-or)");
 		}
 	| term	;
 
@@ -1163,7 +1143,7 @@ term	: term MUL unary
 		}
 	| term MUL error
 		{
-		yyerror("Expecting multiplier expression");
+		SYNERR("Expecting multiplier expression");
 		}
 	| term DIV unary
 		{
@@ -1171,7 +1151,7 @@ term	: term MUL unary
 		}
 	| term DIV error
 		{
-		yyerror("Expecting divisor expression");
+		SYNERR("Expecting divisor expression");
 		}
 	| unary	;
 
@@ -1181,7 +1161,7 @@ unary	: MINUS primary
 		}
 	| MINUS error
 		{
-		yyerror("Expecting numeric expression after unary minus");
+		SYNERR("Expecting numeric expression after unary minus");
 		}
 	| PLUS primary
 		{
@@ -1189,7 +1169,7 @@ unary	: MINUS primary
 		}
 	| PLUS error
 		{
-		yyerror("Expecting numeric expression after unary plus");
+		SYNERR("Expecting numeric expression after unary plus");
 		}
 	| COMPL primary
 		{
@@ -1197,7 +1177,7 @@ unary	: MINUS primary
 		}
 	| COMPL error
 		{
-		yyerror("Expecting numeric expression after ^C operator");
+		SYNERR("Expecting numeric expression after ^C operator");
 		}
 	| primary	;
 
@@ -1211,15 +1191,15 @@ primary	: NUMBER
 		}
 	| LSEG error
 		{
-		yyerror("Expecting segment number after <<");
+		SYNERR("Expecting segment number after <<");
 		}
 	| LSEG NUMBER error
 		{
-		yyerror("Expecting >> after segment number");
+		SYNERR("Expecting >> after segment number");
 		}
 	| LSEG NUMBER RSEG error
 		{
-		yyerror("Expecting segment offset number");
+		SYNERR("Expecting segment offset number");
 		}
 	| DOT
 		{
@@ -1231,11 +1211,11 @@ primary	: NUMBER
 		}
 	| LPAR error
 		{
-		yyerror("Expecting numeric expression after left parenthesis");
+		SYNERR("Expecting numeric expression after left parenthesis");
 		}
 	| LPAR expr error
 		{
-		yyerror("Expecting right parenthesis in expression");
+		SYNERR("Expecting right parenthesis in expression");
 		}
 	| symref	;
 
@@ -1264,15 +1244,13 @@ label	: name DCOLON
 name	: NEWLOCAL
 		{
 		nameflag = 0;
-		symmode = 6;
-		$$ = mknode7(stenter($1, (unsigned char)symmode));
+		$$ = mknode7(stenter($1, 6));
 		nameflag++;
 		}
 	| NEWNAME
 		{
 		nameflag = 0;
-		symmode = 0;
-		$$ = mknode7(stenter($1, (unsigned char)symmode));
+		$$ = mknode7(stenter($1, 0));
 		nameflag++;
 		}
 	| SYMBOL
@@ -1284,31 +1262,29 @@ name	: NEWLOCAL
 
 %%
 
+/* called by the parser: the message proper comes from the rule with the error (SYNERR) */
 yyerror(s)
 char *s;
 {
-	if (strcmp(s, "yacc stack overflow") == 0) {
-		sprintf(errmsg, "%s\n", s);
-		error(4, errmsg);
-	} else if (strcmp(s, "syntax error") == 0) {
-		if (synerr == 0) {
-			fprintf(stderr, "Syntax error(s) found\n");
-			fprintf(stderr, "Syntax checking will continue\n");
-			fprintf(stderr, "No object file will be created\n");
-			synerr++;
-		}
-	} else {
-		sprintf(errmsg, "%s\n", s);
-		error(3, errmsg);
-		synrecover();
+	if (strcmp(s, "yacc stack overflow") == 0)
+		error(4, "yacc stack overflow\n");
+	if (synerr == 0) {
+		fprintf(stderr, "Syntax error(s) found\n");
+		fprintf(stderr, "Syntax checking will continue\n");
+		fprintf(stderr, "No object file will be created\n");
+		synerr++;
 	}
 }
 
-/* skip the rest of the line */
-synrecover()
+/* the message, then skip the rest of the line */
+synrecover(s)
+char *s;
 {
-	while (yychar != 30)
+	char msg[100];
+
+	sprintf(msg, "%s\n", s);
+	error(3, msg);
+	while (yychar != 30 && yychar > 0)
 		yychar = yylex();
 	yyerrflag = 0;
-	nfreed = nalloc;
 }

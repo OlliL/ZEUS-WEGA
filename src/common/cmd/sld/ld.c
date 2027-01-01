@@ -2,17 +2,18 @@
  * ld.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
  */
 
+#include <stdio.h>
+#include <ctype.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]ld.c\t3.10  08/30/84 09:08:35 - Zilog Inc";
 int stksegn = -1;
-int cmpmode = 0;
-int mlhead = 0;
 int mlcnt = 0;
 long tcum = 0;
 long dcum = 0;
-int unused484 = 0;
-long *libp = (long *)liblist;
+long *libp = liblist;
 char *aoutnam = "a.out";
 char *ofilename = "l.out";
 char tfname[] = "/tmp/ldaXXXXX";
@@ -46,12 +47,6 @@ char **argv;
 		pname = *argv;
 	else
 		pname++;
-	for (i = 0; i < 128; i++) {
-		reslist[i].bssptr = -1;
-		reslist[i].datptr = -1;
-		reslist[i].txtptr = -1;
-		reslist[i].res = -1;
-	}
 	symtab_alloc(nsym);
 	scan_options(argc, argv);
 	segtab_alloc(maxblk);
@@ -140,17 +135,16 @@ char **argv;
 		incmd = 0;
 	}
 	if (rflag && secspec)
-		printf("%s: warning, -r option overrides -t, -b\n", pname);
+		fprintf(stderr, "%s: warning, -r option overrides -t, -b\n", pname);
 	endload(argc, argv);
 }
 
 
-char tmpname[] = "l.out";
-
-/* delexit: signal handler: remove the temporary files and exit (0x0a5c..0x0aba of /bin/sld) */
+/* delexit: signal handler: remove l.out, the output before it gets its name, and exit (0x0a5c..0x0aba of /bin/sld) */
 delexit()
 {
-	unlink(tmpname);
+	if (!ofilfnd)
+		unlink("l.out");
 	if (!delarg && !(arflag && nundef) && !rflag) {
 		chmod(ofilename, (~umask(0)) & 0x1ff);
 	}
@@ -171,12 +165,10 @@ int scan_options(argc, argv)
 int argc;
 char **argv;
 {
-	int v08;
-	int v0a;
+	unsigned size;
 	int savec;
 	char **savev;
 	int fflag;
-	char **p;
 
 	fflag = 0;
 	argc--;
@@ -191,7 +183,7 @@ char **argv;
 					if (argc <= 1)
 						error(2, "Bad command file");
 					argv++;
-					cmdfile = (char **)*argv;
+					cmdfile = *argv;
 					argc--;
 					savev = argv;
 					savec = argc;
@@ -208,10 +200,10 @@ char **argv;
 					Sflag++;
 					break;
 				case 'R':
-					if (sscanf(*argv, "-R%d", &v0a) < 1)
+					if (!number(*argv + 2, &size))
 						error(2, "invalid syntax for R option");
 					nrflag++;
-					resv_seg(v0a, 'r');
+					resv_seg((int)size, 'r');
 					break;
 				case 'r':
 					rflag++;
@@ -226,8 +218,7 @@ char **argv;
 				case 'u':
 					if (argc <= 1)
 						error(2, "Bad 'use' or 'entry'");
-					p = (char **)slookup(argv[1]);
-					enter(p);
+					enter(slookup(argv[1]));
 					if ((*argv)[1] == 'e')
 						entrypt = lastsym;
 					argc--;
@@ -240,8 +231,6 @@ char **argv;
 					iflag++;
 					bseg = 1;
 					dseg = 1;
-					if (maxseg == 0)
-						maxseg++;
 					break;
 				case 'O':
 					Oflag++;
@@ -263,19 +252,18 @@ char **argv;
 						error(2, "Need size specification");
 					switch ((*argv)[2]) {
 					case 's':
-						if (sscanf(argv[1], "%d", &v08) != 1)
+						if (!number(argv[1], &size))
 							error(2, "Unable to convert symbol table size specification");
-						if ((long)(unsigned)v08 + 2 << 4 > 0xfff8L)
+						if (((long)size + 2) << 4 > 0xfff8L)
 							error(2, "Symbol table size specification is too big");
-						nsym = v08;
-						resize_symtab(v08);
+						resize_symtab(size);
 						break;
 					case 'p':
-						if (sscanf(argv[1], "%d", &v08) != 1)
+						if (!number(argv[1], &size))
 							error(2, "Unable to convert pass 1 segment table size specification");
-						if ((long)(unsigned)v08 + 2 << 2 > 0xfff8L)
+						if (((long)size + 2) << 2 > 0xfff8L)
 							error(2, "Pass 1 segment table size specification is too big");
-						maxblk = v08;
+						maxblk = size;
 						break;
 					default:
 						error(2, "Invalid character after -A");
@@ -313,51 +301,44 @@ char **argv;
 }
 
 
-/* read_words: read a command file (-f) and split it into the words of the argument list (0x0f26..0x1070 of /bin/sld) */
-int read_words(name)
+/* read_words: read a command file (-f) and split it into the words of the argument list */
+read_words(name)
 char *name;
 {
+	register char *p;
 	int fd;
 	int n;
-	int idx;
-	char c;
 	int inword;
-	char *p;
+	char c;
 
-	p = cmdbuf;
-	cmdargv[0] = cmdbuf;
 	fd = open(name, 0);
 	if (fd < 0)
 		error(2, "Unable to open command file");
+	p = cmdbuf;
+	cmdac = 0;
 	inword = 0;
-	idx = 0;
-	while (n = read(fd, &c, 1) != 0) {
-	if (n == -1)
-		error(2, "Bad command file read");
-	if (ctab[c] & 8) {
-		if (!inword) {
-			inword++;
-			*p = 0;
-			p++;
-			if (p > libname)
-				error(2, "Command file arguments too long");
-			idx++;
-			if (idx > 2000)
-				error(2, "Too many command file arguments");
-			cmdargv[idx] = p;
-		}
-	} else {
-		inword = 0;
-		*p = c;
-		p++;
-		if (p > libname)
+	while ((n = read(fd, &c, 1)) > 0) {
+		if (!isascii(c) || !isspace(c)) {
+			if (!inword) {
+				if (cmdac >= NCMDARG)
+					error(2, "Too many command file arguments");
+				cmdargv[cmdac++] = p;
+				inword++;
+			}
+		} else if (inword) {
+			c = 0;
+			inword = 0;
+		} else
+			continue;
+		if (p >= &cmdbuf[NCMDBUF - 1])
 			error(2, "Command file arguments too long");
+		*p++ = c;
 	}
-	}
+	if (n < 0)
+		error(2, "Bad command file read");
+	cmdargv[cmdac] = 0;
 	cmdav = cmdargv;
-	cmdac = idx;
 	close(fd);
-	return 0;
 }
 
 /* reg_sect_addr: read the address of a section option (-t, -d, -b) and check it (0x1070..0x11ea of /bin/sld) */
@@ -367,8 +348,6 @@ char *t;
 {
 	register int k;
 	register int g;
-	register char *u;
-	char *fmt;
 
 	secspec++;
 	switch (*(s + 1)) {
@@ -387,22 +366,14 @@ char *t;
 	default:
 		error(2, "-%.2s: invalid selector (must be t, d or b)", s);
 	}
-	u = t;
 	if (iflag && (k == 2 || k == 3))
 		g = 1;
 	else
 		g = 0;
-	if ((tab42b4 + g * 5)[k])
-		error(2, "-%.2s: -%c%c already specified", s, (tab42b4 + g * 5)[k], s[1]);
-	(tab42b4 + g * 5)[k] = *s;
-	fmt = "%o%c";
-	if (*u != '0')
-		fmt = "%d%c";
-	else if ((u[1] | 0x20) == 'x') {
-		u += 2;
-		fmt = "%x%c";
-	}
-	if (sscanf(u, fmt, &secorg[g][k]) != 1)
+	if (secflg[g][k])
+		error(2, "-%.2s: -%c%c already specified", s, secflg[g][k], s[1]);
+	secflg[g][k] = *s;
+	if (!number(t, &secorg[g][k]))
 		error(2, "-%.2s %s: bad address", s, t);
 	if (k == 0)
 		return 0;
@@ -433,7 +404,7 @@ char **argv;
 	av = argv + 1;
 	nblk = 0;
 	fblk = 0;
-	libp = (long *)liblist;
+	libp = liblist;
 	k = 1;
 	for (;;) {
 		while (k < argc) {
@@ -468,8 +439,7 @@ char **argv;
 					case 'M':
 						goto mm;
 					case 'R':
-						if (1) goto next;
-						load2arg(a);
+						goto next;
 					}
 					continue;
 				bt:
@@ -493,7 +463,7 @@ char **argv;
 						k++;
 						av++;
 					}
-					if (**av != '+')
+					if (k + 1 >= argc || **av != '+')
 						goto next;
 					do {
 						k++;
@@ -541,14 +511,12 @@ char *p;
 		rlcnt = archdr.asize / 12;
 		rltab = (struct rlent *)ensure_buf(archdr.asize);
 		lseek(infil, 28L, 0);
-		read(infil, rltab, rlcnt * 12);
+		if (read(infil, rltab, rlcnt * 12) != rlcnt * 12)
+			error(2, premeof);
 		chk_ranlib(rltab, rlcnt);
 		while (ranlib_scan())
 			;
-		*libp = -1;
-		if (libp == (long *)&liblist[4092])
-			error(2, "internal error: liblist overrun");
-		libp++;
+		addlib(-1L);
 		break;
 	case 3:
 		error(0, "out of date (warning)");
@@ -559,6 +527,15 @@ char *p;
 	close(infil);
 }
 
+/* addlib: an entry of the library list: the place of a member to load, or -1 at the end of an archive */
+addlib(p)
+long p;
+{
+	if (libp >= &liblist[NLIB])
+		error(2, "too many archive members to load");
+	*libp++ = p;
+}
+
 /* load_header: read the header of an object file or archive member (0x14a4..0x1560 of /bin/sld) */
 load_header(p)
 long p;
@@ -567,10 +544,7 @@ long p;
 
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
-		*libp = -1;
-		if (libp == (long *)&liblist[4092])
-			error(2, "internal error: liblist overrun");
-		libp++;
+		addlib(-1L);
 		return 0;
 	}
 	mget(&archdr, 0x1a);
@@ -579,10 +553,7 @@ long p;
 		magic = swap(magic);
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe607 || magic == 0xe611) {
 		if (load1(1, p + 13)) {
-			*libp = p;
-			if (libp == (long *)&liblist[4092])
-				error(2, "internal error: liblist overrun");
-			libp++;
+			addlib(p);
 		}
 	}
 	return 1;
@@ -619,20 +590,19 @@ int ranlib_scan()
 int add(x, y, a)
 int x;
 int y;
-long a;
+char *a;
 {
 	long s;
 
 	s = (long)(unsigned)x + (unsigned)y;
 	if (s >= 0x10000)
-		error(1);
+		error(1, a);
 	return s;
 }
 
 /* load1: pass one for one object: read the symbol table, enter the symbols (0x1696..0x18f2 of /bin/sld) */
-int load1(a, b, c)
+int load1(a, c)
 int a;
-int b;
 long c;
 {
 	register struct symbol *cur;
@@ -641,6 +611,7 @@ long c;
 	int n;
 	int cnt;
 	int saved;
+	int i;
 	char type;
 	char d;
 	struct symbol **p2;
@@ -689,11 +660,15 @@ long c;
 				continue;
 			cnt++;
 		}
-		cur->sseg = fblk + cursym.sseg;
-		ctrel = (blk = get_block(cur->sseg))->ctrel;
-		cdrel = blk->cdrel;
-		cbrel = blk->cbrel;
-		*(int *)&cur->svalue = 0;
+		i = cursym.stype & 0x1f;
+		if (i >= 2 && i <= 4) {
+			cur->sseg = fblk + cursym.sseg;
+			blk = obj_block(cur->sseg);
+			ctrel = blk->ctrel;
+			cdrel = blk->cdrel;
+			cbrel = blk->cbrel;
+		} else
+			cur->sseg = 0;
 		symreloc();
 		cur->stype = cursym.stype;
 		cur->svalue = cursym.svalue;
@@ -712,182 +687,12 @@ long c;
 	return 0;
 }
 
-/* place_sec: place the sections (text, data, bss) of the objects into segments and set the addresses (0x18f2..0x1f96 of /bin/sld) */
-int place_sec(p, k)
-register struct p2seg *p;
-int k;
-{
-	register int j;
-	register int i;
-	register int z;
-	register unsigned r8;
-	struct areas *q;
-	int a;
-	int b;
-	int c;
-
-	bsplseg = 0;
-	dsplseg = 0;
-	a = p->s_code;
-	b = p->s_data;
-	c = p->s_bss;
-	areas[1].kind = iflag ? 4 : 0;
-	areas[2].kind = iflag ? 0 : 1;
-	areas[3].kind = b ? 2 : 1;
-	areas[1].tsize = a;
-	areas[2].tsize = b;
-	areas[3].tsize = c;
-	for (i = 0; i <= 4; i++) {
-		areas[i].tend = 0;
-		areas[i].tstart = 0;
-	}
-	if (secflg[k][0]) {
-		i = iflag ? 2 : 1;
-		for (; i < 4; i++) {
-			if (secflg[k][i]) {
-				printf("%s: warning, -%c overrides -%c%c\n", pname, secflg[k][0], secflg[k][i], *secnam[i]);
-				secflg[k][i] = 0;
-			}
-		}
-		areas[0].kind = 4;
-		areas[1].kind = 0;
-		areas[2].kind = 1;
-		areas[0].tsize = a + b + c;
-		placekd = 1;
-		if (c)
-			placekd = 3;
-		else if (b)
-			placekd = 2;
-	}
-	j = secflg[k][0] ? 0 : 1;
-	for (; j < 4; j++) {
-		q = &areas[j];
-		r8 = areas[q->kind].tend;
-		switch (secflg[k][j]) {
-		case 't':
-			if (q->tsize > secorg[k][j])
-				error(1, "top address of %s in segment %d too low", secnam[j], k);
-			if ((r8 = secorg[k][j] & 0xff00) != secorg[k][j])
-				printf("%s: warning, top address of %s in segment %d relocated to 0x%x\n", pname, secnam[j], k, r8);
-			r8 = (r8 - q->tsize) & 0xff00;
-			q->tsize = (q->tsize + 255) & 0xff00;
-			break;
-		case 'b':
-			r8 = secorg[k][j] & 0xff00;
-			if (r8 != secorg[k][j])
-				printf("%s: warning, bottom address of %s in segment %d relocated to 0x%x\n", pname, secnam[j], k, r8);
-			break;
-		}
-		areas[0].tsize = 0;
-		q->tend = r8 + q->tsize;
-		if (r8 > q->tend)
-			error(1, "%s area wrap around", secnam[j]);
-		for (i = 1; i < j; i++) {
-			if (r8 < areas[i].tend && q->tend > areas[i].tstart) {
-				printf("sld: warning, %s and %s overlap in segment %d - creating overlay segment\n", secnam[i], secnam[j], k);
-				split_seg(p, j);
-				if (j == 2) {
-					areas[2].tend = 0;
-					areas[3].kind = 1;
-					dsplf++;
-				} else {
-					areas[3].tend = 0;
-					bsplf++;
-				}
-				Oflag++;
-			}
-		}
-		q->tstart = r8;
-	}
-	p->torig = areas[1].tstart;
-	(dsplf ? dsplseg : p)->dorig = areas[2].tstart;
-	(bsplf ? bsplseg : p)->borig = areas[3].tstart;
-	if (secflg[k][0]) {
-		i = 1;
-		if (!a) {
-			i = 2;
-			if (!b)
-				i = 3;
-		}
-		secflg[k][i] = 1;
-	}
-	if (secflg[k][1]) {
-		p->atr |= 0x10;
-		p->s_coff = high_byte(p->torig);
-	}
-	if (secflg[k][2]) {
-		if (dsplf) {
-			dsplseg->atr |= 0x20;
-			dsplseg->s_doff = high_byte(dsplseg->dorig);
-		} else {
-			p->atr |= 0x20;
-			p->s_doff = high_byte(p->dorig);
-		}
-	}
-	if (bsplf) {
-		bsplseg->atr |= 0x40;
-		if (!secflg[k][3])
-			bsplseg->borig = (p->s_data + p->dorig + 255) & 0xff00;
-		bsplseg->s_boff = high_byte(bsplseg->borig);
-	} else if (secflg[k][3]) {
-		p->atr |= 0x40;
-		p->s_boff = high_byte(p->borig);
-	}
-	if (!secflg[k][0]) {
-		if (dsplf || bsplf)
-			placekd = 0;
-		else {
-			placekd = 1;
-			if (areas[1].tend < areas[2].tend)
-				placekd = 2;
-			else if (areas[1].tend < areas[3].tend)
-				placekd = 3;
-			switch (placekd) {
-			case 2:
-				if (areas[2].tend < areas[3].tend)
-					placekd = 3;
-				break;
-			case 3:
-				if (areas[2].tend > areas[3].tend)
-					placekd = 2;
-				break;
-			}
-		}
-	}
-}
-
-/* split_seg: start a new pass-two segment when the section does not fit (0x1f96..0x2056 of /bin/sld) */
-split_seg(p, kind)
-struct p2seg *p;
-int kind;
-{
-	if (np2seg > 0x100)
-		error(2, "Pass2 segment table overflow");
-	if (kind == 2) {
-		dsplseg = table32_entry(np2seg++);
-		dsplseg->segno = 0xff;
-		dsplseg->s_data = p->s_data;
-		dsplseg->atr |= 2;
-		p->s_data = 0;
-		p->atr &= ~2;
-		p->s_doff = 0;
-	} else {
-		bsplseg = table32_entry(np2seg++);
-		bsplseg->segno = 0xff;
-		bsplseg->s_bss = p->s_bss;
-		bsplseg->atr |= 4;
-		p->s_bss = 0;
-		p->atr &= ~4;
-		p->s_boff = 0;
-	}
-}
-
 /* setupout: open the output and temporary files, write the header (0x2056..0x22a4 of /bin/sld) */
 int setupout()
 {
 	register int n;
 	register struct p2seg *p;
-	char arr[8192];
+	struct fseg seg;
 	char hdr[24];
 
 	tcreat(&toutb, 0);
@@ -914,7 +719,7 @@ int setupout()
 	} else {
 		for (p = p2head; p; p = p->nxt) {
 			if (p->s_code) {
-				filhdr.entry = ((unsigned)p->torig & 0xffffL) + ((long)p->segno << 24);
+				filhdr.entry = SEGADDR(p, p->torig);
 				break;
 			}
 		}
@@ -923,26 +728,18 @@ int setupout()
 	filhdr.fstamp[1] = 0;
 	filhdr.relflg = rflag ? 0 : 1;
 	n = 0;
-	for (p = p2head; p; p = p->nxt) {
-#ifdef SHIPPED		/* issue #760: the shipped scc stops at a structure from a register pointer to a computed address (SRC-7 b) */
-		{
-			struct fseg *q;
-
-			q = (struct fseg *)p;
-			*(struct fseg *)(arr + (n << 4)) = *q;
-		}
-#else
-		*(struct fseg *)(arr + (n << 4)) = *(struct fseg *)p;
-#endif
-		if (swapflg)
-			swap_quad(arr + (n << 4));
+	for (p = p2head; p; p = p->nxt)
 		n++;
-	}
 	init_entry(hdr, n);
 	if (swapflg)
 		swab(hdr, hdr, 0x18);
 	mput(&toutb, hdr, 0x18);
-	mput(&toutb, arr, n << 4);
+	for (p = p2head; p; p = p->nxt) {
+		seg = *(struct fseg *)p;
+		if (swapflg)
+			swap_quad(&seg);
+		mput(&toutb, &seg, sizeof seg);
+	}
 }
 
 /* tcreat: create a temporary or output file (0x22a4..0x2346 of /bin/sld) */
@@ -1009,15 +806,11 @@ char *acp;
 	} else {
 		lp = libp;
 		while (*lp != -1) {
-			if (lp == (long *)&liblist[4092])
-				break;
 			dseek(&text, *lp, 26);
 			mget(&archdr, 26);
 			load2(*lp + 13, (char *)&archdr);
 			lp++;
 		}
-		if (lp == (long *)&liblist[4092])
-			error(2, "internal error: liblist overrun");
 		lp++;
 		libp = lp;
 	}
@@ -1062,7 +855,7 @@ char *b;
 		if (!rec)
 			error(2, "internal error: symbol not found");
 		if (cursym.stype == 0x20) {
-			if (t >= (struct local *)&symtab)
+			if (t >= &local[NLOCAL])
 				error(2, "Local symbol overflow");
 			t->locindex = k;
 			t->locsymbol = rec;
@@ -1072,8 +865,8 @@ char *b;
 		if (rec->stype == cursym.stype && cursym.svalue == rec->svalue)
 			continue;
 		if (put_name(cursym.sname) < 8)
-			putchar(9);
-		putchar(9);
+			putc('\t', stderr);
+		putc('\t', stderr);
 		error(1, "- Multiply defined");
 	}
 	load2seg(a, t);
@@ -1174,6 +967,8 @@ struct buf *r;
 			case 2:
 				if (!(w13 & 1))
 					error(2, "bad segmented bit in relocation word");
+				if ((w13 & 0xe) == 0)		/* absolute: the word stays */
+					break;
 				cursym.stype = ((w13 & 7) >> 1) + 1;
 				cursym.svalue = (long)(w12 & 0xff);
 				cursym.sseg = (unsigned)w13 >> 8;
@@ -1189,9 +984,11 @@ struct buf *r;
 				w10 = w12;
 				cursym.sseg = (unsigned)w13 >> 8;
 				cursym.stype = ((w13 & 7) >> 1) + 1;
-				cursym.svalue = (long)w12;
-				map_sym();
-				w10 = (w10 & 0x8000) | (int)(cursym.svalue >> 16);
+				if (w13 & 0xe) {
+					cursym.svalue = (unsigned)w12;
+					map_sym();
+					w10 = (w10 & 0x8000) | (int)(cursym.svalue >> 16);
+				}
 				if (swapflg)
 					w10 = swap_bytes(w10);
 				put_int_buf(w10, q);
@@ -1206,7 +1003,7 @@ struct buf *r;
 					}
 					cursym.sseg = (unsigned)w13 >> 8;
 					cursym.stype = ((w13 & 7) >> 1) + 1;
-					cursym.svalue = (long)w12;
+					cursym.svalue = (unsigned)w12;
 					map_sym();
 				}
 				if (flag) {
@@ -1227,14 +1024,16 @@ struct buf *r;
 			}
 		} else {
 			e = lookloc(p, w13);
-			if (e->stype == 0x20)
+			if (e->stype == 0x20) {
+				if (rflag && index16(e) + nsymf > 0x0fff)
+					error(2, "too many symbols for the relocation");
 				w13 = (((w13 & 8) ? w13 : (w13 >> 4)) & 7) + ((index16(e) + nsymf) << 4) + 8;
-			else
+			} else
 				switch (((w13 & 8) ? w13 : (w13 >> 4)) & 7) {
 				case 2:
 					w13 = (e->stype - 0x21) * 2 + 0x21;
 					w13 = (e->sseg << 8) + (w13 & 0xff);
-					if ((w12 = ((int)e->svalue + 0xff) & w12) & 0xff00)
+					if ((w12 = (int)e->svalue + (w12 & 0xff)) & 0xff00)
 						error(2, "short segment offset too large");
 					w12 += ((int)(e->svalue >> 16)) & 0xff00;
 					break;
@@ -1290,6 +1089,7 @@ finishout()
 		put_all();
 	}
 	flush(&toutb);
+	patch_hdr();
 	close(toutb.fildes);
 	if (!ofilfnd) {
 		unlink(aoutnam);
@@ -1297,27 +1097,18 @@ finishout()
 		ofilename = aoutnam;
 	}
 	delarg = errlev;
-	patch_hdr();
 	delexit();
 }
 
-/* patch_hdr: rewrite the header of the output file with the final values (0x2d4c..0x2dde of /bin/sld) */
+/* patch_hdr: the size of the symbol table into the header of the output */
 patch_hdr()
 {
-	int n;
-	struct {
-		int pad[6];
-		int syms;
-		int rest[5];
-	} h;
-
-	n = open(ofilename, 1);
-	if (n == -1)
-		error(2, "Unable to reopen output file");
-	if (lseek(n, (long)((char *)&h.syms - (char *)&h), 0) == -1)
-		error(2, "Unable to seek in output file");
+	if ((unsigned)nwsym > 0xffff / 14)
+		error(2, "symbol table overflow");
 	nwsym = nwsym * 14;
-	if (write(n, &nwsym, 2) != 2)
+	if (lseek(toutb.fildes, 12L, 0) == -1)
+		error(2, "Unable to seek in output file");
+	if (write(toutb.fildes, &nwsym, 2) != 2)
 		error(2, "Unable to write in output file");
 }
 
@@ -1339,6 +1130,8 @@ struct buf *buf;
 			put_int_buf(*q++, &toutb);
 		} while (--c);
 	}
+	if (c < 0)
+		error(2, "cannot read temp");
 	close(n);
 }
 
@@ -1392,7 +1185,6 @@ int *a;
 int an;
 {
 	register int k;
-	register int x;
 	register int *aloc;
 
 	aloc = a;
@@ -1472,25 +1264,13 @@ struct stream *sp;
 	return *q->ptr++;
 }
 
-/*
- * The prefixes of the library search ("", "/usr", "/z/bin") lie in front of the other strings of getfile in the data of the
- * original and the empty string is shared by its three uses: they are strings of their own before the function.
- */
-static char pfx0[] = "";
-static char pfx1[] = "/usr";
-static char pfx2[] = "/z/bin";
-
 /* getfile: open an input file, searching the library directories (0x3144..0x3408 of /bin/sld) */
 int getfile(name)
 char *name;
 {
 	register char *s;
 	register char *p;
-	struct {
-		char pad[0x16];
-		long mtime;
-		long ctime;
-	} st;
+	struct stat st;
 
 	s = name;
 
@@ -1498,6 +1278,8 @@ char *name;
 	archdr.aname[0] = 0;
 	filname = name;
 	if (s[0] == '-' && s[1] == 'l') {
+		if (strlen(s + 2) > LIBNAME)
+			error(2, "library name too long");
 		if (segmode == 1) {
 			strcpy(libname, "/lib/slib");
 			p = rindex(libname, '/') + 5;
@@ -1510,17 +1292,14 @@ char *name;
 			s = "-lc";
 		strcpy(p, s + 2);
 		strcat(p, ".a");
-		strcpy(libpath, pfx0);
-		strcat(libpath, libname);
+		strcpy(libpath, libname);
 		infil = open(libpath, 0);
 		if (infil == -1) {
-			strcpy(libpath, pfx0);
-			strcat(libpath, pfx1);
+			strcpy(libpath, "/usr");
 			strcat(libpath, libname);
 			infil = open(libpath, 0);
 			if (infil == -1) {
-				strcpy(libpath, pfx0);
-				strcat(libpath, pfx2);
+				strcpy(libpath, "/z/bin");
 				strcat(libpath, libname);
 				infil = open(libpath, 0);
 				if (infil == -1)
@@ -1552,7 +1331,7 @@ char *name;
 	if (strncmp(archdr.aname, symdef, 14))
 		return 1;
 	fstat(infil, &st);
-	if (st.mtime > archdr.atime)
+	if (st.st_mtime > archdr.atime)
 		return 3;
 	return 2;
 }
@@ -1568,18 +1347,19 @@ int d;
 int e;
 {
 	if (!errlev)
-		printf("%s: ", pname);
+		fprintf(stderr, "%s: ", pname);
 	if (filname) {
-		printf("%s", filname);
+		fprintf(stderr, "%s", filname);
 		if (archdr.aname[0])
-			printf("(%.14s)", archdr.aname);
-		printf(": ");
+			fprintf(stderr, "(%.14s)", archdr.aname);
+		fprintf(stderr, ": ");
 	}
-	printf(msg, a, b, c, d, e);
-	printf("\n");
+	fprintf(stderr, msg, a, b, c, d, e);
+	fprintf(stderr, "\n");
 	if (level > 1)
 		delexit();
-	errlev = level;
+	if (level > errlev)
+		errlev = level;
 }
 
 /* lookloc: find an entry of the local symbol table (botch on failure) (0x34b8..0x3516 of /bin/sld) */
@@ -1588,7 +1368,6 @@ struct local *end;
 int a;
 {
 	register int k;
-	register int x;
 	register struct local *p;
 	register struct local *e;
 
@@ -1600,7 +1379,6 @@ int a;
 			return p->locsymbol;
 		p++;
 	}
-	printf("botch on %x\n", a);
 	error(2, "Local symbol botch");
 }
 
@@ -1622,11 +1400,8 @@ int b;
 		magic = swap_bytes(magic);
 	if (magic == 0xe607 || magic == 0xe611)
 		segmode = 1;
-	if (magic != 0xe707 && magic != 0xe711) {
-		if (!segmode)
-			return;
-	}
-	segobj += 1;
+	else if (magic != 0xe707 && magic != 0xe711)
+		error(2, "Bad format");
 	hdrsz = 0x18;
 	dseek(&text, a, hdrsz);
 	mget(&tmp, hdrsz);
@@ -1634,6 +1409,8 @@ int b;
 		swab(&tmp, &tmp, hdrsz);
 	segtsz = tmp.hsegsz;
 	n = segtsz / 16;
+	if (n < 0 || n > 512)
+		error(2, "Bad format");
 	dseek(&text, a + (unsigned)hdrsz / 2, segtsz);
 	mget(rec, segtsz);
 	if (swapflg) {
@@ -1670,91 +1447,54 @@ register struct fseg *src;
 register int n;
 register int kind;
 {
-	register int j;
-	int idx;
-	int loc[3];
-	char key[16];
-	struct p1seg *blk;
+	register struct p1seg *blk;
+	struct mlist *m;
+	char *p;
+	int text;
+	int data;
+	int bss;
 
 	fblk = nblk;
-	blk = get_block(nblk);
 	if (kind == 1) {
-		copy_leafname(filname, key);
-		j = mlhead;
-		idx = 0;
-		while (idx < mlcnt) {
-			if (eq(mlist[j].mname, key))
-				break;
-			j = mlist[j].mnext;
-			idx++;
-		}
-		loc[0] = tseg;
-		loc[1] = dseg;
-		loc[2] = bseg;
-		if (idx != mlcnt) {
-			if (mlist[j].mtext > -1)
-				loc[0] = mlist[j].mtext;
-			if (mlist[j].mdata > -1)
-				loc[1] = mlist[j].mdata;
-			if (mlist[j].mbss > -1)
-				loc[2] = mlist[j].mbss;
+		if (fblk + n > maxblk)
+			error(2, "pass one segment table overflow --Try -Ap option");
+		if (n && filhdr.fmagic != 0xe707 && filhdr.fmagic != 0xe607)
+			error(0, "warning: nonsegmented object");
+		text = tseg;
+		data = dseg;
+		bss = bseg;
+		p = strrchr(filname, '/');
+		m = find_file(p ? p + 1 : filname);
+		if (m) {
+			if (m->mtext > -1)
+				text = m->mtext;
+			if (m->mdata > -1)
+				data = m->mdata;
+			if (m->mbss > -1)
+				bss = m->mbss;
 		}
 	}
-	while (n--) {
-		if (nblk >= maxblk)
-			error(2, "pass one segment table overflow --Try -Ap option");
+	for (; n > 0; n--) {
+		blk = get_block(nblk++);
 		if (kind == 1) {
-#ifdef SHIPPED		/* issue #760 (SRC-7 b) */
-			struct fseg *q;
-
-			q = src++;
-			*(struct fseg *)blk = *q;
-#else
 			*(struct fseg *)blk = *src++;
-#endif
-			if (filhdr.fmagic != 0xe707 && filhdr.fmagic != 0xe607)
-				error(0, "warning: nonsegmented object");
+			blk->ctrel = 0;
+			blk->cdrel = 0;
+			blk->cbrel = 0;
 			if (filhdr.fmagic == 0xe707 || filhdr.fmagic == 0xe607) {
 				blk->cdrel = -blk->s_code;
 				blk->cbrel = blk->cdrel - blk->s_data;
-			} else {
-				blk->cdrel = 0;
-				blk->cbrel = 0;
 			}
-			blk->ctrel = 0;
-			blk->ncoff = loc[0];
-			blk->ndoff = loc[1];
-			blk->nboff = loc[2];
-			blk->xtnext = -1;
-			blk->datnext = -1;
-			blk->bssnext = -1;
+			blk->ncoff = text;
+			blk->ndoff = data;
+			blk->nboff = bss;
 		} else {
 			blk->tbase = tcum;
 			tcum += (unsigned)blk->s_code;
 			blk->dbase = dcum;
 			dcum += (unsigned)blk->s_data;
 		}
-		nblk++;
-		blk = get_block(nblk);
 	}
-}
-
-/* eq: compare two names: in cmpmode the difference of the first unequal characters, else 1 when equal and 0 when not (0x3a30..0x3a88 of /bin/sld) */
-int eq(p, q)
-char *p;
-char *q;
-{
-	while (*p == *q) {
-		q++;
-		if (*p++ == 0) {
-			if (!cmpmode)
-				return 1;
-			return 0;
-		}
-	}
-	if (cmpmode)
-		return *p - *q;
-	return 0;
 }
 
 /* put_int_buf: write a word to an output buffer (0x3a88..0x3ac6 of /bin/sld) */
@@ -1782,24 +1522,6 @@ register struct buf *p;
 	p->nleft = 0x100;
 }
 
-/* swab12: swap the bytes of 12 words (never called) (0x3b1e..0x3b58 of /bin/sld) */
-swab12(a)
-char *a;
-{
-	register int k;
-	register int t;
-	register char *p;
-
-	p = a;
-	k = 12;
-	do {
-		t = p[0];
-		p[0] = p[1];
-		p[1] = t;
-		p += 2;
-	} while (--k);
-}
-
 /* warn_sym_redef: warn that a symbol is redefined in an archive (0x3b58..0x3c16 of /bin/sld) */
 warn_sym_redef(p, a)
 struct symbol *p;
@@ -1812,11 +1534,11 @@ struct symbol *a;
 		return;
 	if (p != 0) {
 		c = p->stype;
-		if (!c & 0x20 || c == 0x20)
+		if ((c & 0x20) == 0 || c == 0x20)
 			return;
 	}
 	c = a->stype;
-	if (!c & 0x20 || c == 0x20)
+	if ((c & 0x20) == 0 || c == 0x20)
 		return;
 	s = a->sname;
 	if (*s & 0x80)
@@ -1827,7 +1549,7 @@ struct symbol *a;
 			return;
 	}
 	if (put_name(a->sname) < 8)
-		putchar(9);
-	putchar(0x20);
+		putc('\t', stderr);
+	putc(' ', stderr);
 	error(0, "- warning: symbol redefined in archive");
 }

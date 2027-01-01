@@ -35,13 +35,13 @@ char *argv[];
 		printf(M_INFO2);
 		printf(M_INFO3);
 		fflush(stdout);
-		gets(sname=subname);
+		answer(sname=subname);
 		if (sname[0] == '\0') {
 			list("Xinfo");
 			do {
 				printf(M_WHICH);
 				fflush(stdout);
-				gets(sname=subname);
+				answer(sname=subname);
 			} while (sname[0] == '\0');
 		}
 	}
@@ -52,7 +52,7 @@ char *argv[];
 		printf(M_START3);
 		printf(M_START4);
 		fflush(stdout);
-		gets(ans2);
+		answer(ans2);
 		if (ans2[0]==0)
 			strcpy(ans2,"0");
 		for (cp=ans2; *cp; cp++)
@@ -83,6 +83,18 @@ char *argv[];
 	if (level[0] == '-')	/* no lesson names start with - */
 		ask = 1;
 	start(level);
+}
+
+/* a line of the input; learn ends with it, and its directory goes away when it is made */
+answer(s)
+char *s;
+{
+	if (gets(s) != NULL)
+		return;
+	printf("\n");
+	if (dir != 0)
+		wrapup(1);
+	exit(1);
 }
 
 chknam(name)

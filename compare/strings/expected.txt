@@ -1,0 +1,126 @@
+== high
+step 0 strings: exit=0
+ abcd
+ efgh
+file 644 f as given
+== length
+step 0 strings: exit=0
+ abcdef
+ abcdefghij
+file 644 f as given
+== length-two-digits
+step 0 strings: exit=0
+ abcdefghijkl
+file 644 f as given
+== missing
+step 0 strings: exit=1
+ -- stderr
+ nosuch: No such file or directory
+== newline
+step 0 strings: exit=0
+ line one
+~line two\x0cwith ff
+file 644 f as given
+== object
+step 0 strings: exit=0
+ abcd
+ abcde
+ a longer text with blanks
+ here
+ lines
+ hidden behind
+ %d: percent
+ back\slash "quotes"
+ control
+ characters
+~high\x80bit
+ initialised array
+ used by a static pointer
+ ABabcdefgh
+ zzzz
+file 755 words as given
+== object-all
+step 0 strings: exit=0
+ b./i
+ abcd
+ abcde
+ a longer text with blanks
+ here
+ lines
+ hidden behind
+ %d: percent
+ back\slash "quotes"
+ control
+ characters
+~high\x80bit
+ initialised array
+ used by a static pointer
+ ABabcdefgh
+ zzzz
+file 755 words as given
+== offset
+step 0 strings: exit=0
+     417 abcd
+     422 abcde
+     428 a longer text with blanks
+     458 here
+     467 lines
+     477 hidden behind
+     491 %d: percent
+     503 back\slash "quotes"
+     525 control
+     533 characters
+~    545 high\x80bit
+     558 initialised array
+     578 used by a static pointer
+     604 ABabcdefgh
+     618 zzzz
+file 755 words as given
+== separate
+step 0 strings: exit=0
+ abcd
+ abcde
+ a longer text with blanks
+ here
+ lines
+ hidden behind
+ %d: percent
+ back\slash "quotes"
+ control
+ characters
+~high\x80bit
+ initialised array
+ used by a static pointer
+ ABabcdefgh
+ zzzz
+file 755 wordsi as given
+== separate-data
+host 0: exit=0
+step 1 strings: exit=0
+ datastring
+file 644 p
+ 000000  e711 0000 0020 0000 0000 0020 0000 0000  ..... ..... ....
+ 000010  0000 0000 0000 0000 0000 0000 0010 0000  ................
+ 000020  0000 0000 0000 0000 0000 0000 0000 0010  ................
+ 000030  0000 0000 0000 0000 7465 7874 7374 7269  ........textstri
+ 000040  6e67 0000 0000 0000 6461 7461 7374 7269  ng......datastri
+ 000050  6e67 0000 0000 0000                      ng......
+== stdin
+step 0 strings: exit=0
+ standard input text
+file 644 f as given
+== text
+step 0 strings: exit=0
+ hello world
+ longer one
+file 644 f as given
+== two-files
+step 0 strings: exit=0
+ first file
+ second file
+file 644 a as given
+file 644 b as given
+== usage
+step 0 strings: exit=1
+ -- stderr
+ Usage: strings [ - ] [ -o ] [ -# ] [ file ... ]

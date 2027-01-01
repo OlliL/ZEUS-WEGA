@@ -1,0 +1,1034 @@
+== backwards
+step 0 csplit: exit=1
+ 12
+ -- stderr
+ 5 - out of range
+file 644 t.in as given
+== bad-line-number
+step 0 csplit: exit=1
+ -- stderr
+ 5x: bad line number
+file 644 t.in as given
+== cannot-create
+host 0: exit=0
+step 1 csplit: exit=1
+ 2
+ 2
+ -- stderr
+ Cannot create xx02
+step 2 csplit: exit=1
+ 2
+ 2
+ -1
+ -- stderr
+ Cannot create xx02
+host 3: exit=0
+step 4 csplit: exit=1
+ -- stderr
+ Cannot create xx00
+the case directory has the mode 555
+host 5: exit=0
+d 755 xx02
+file 644 t.in as given
+== cannot-open
+step 0 csplit: exit=1
+ -- stderr
+ Cannot open nosuch
+file 644 t.in as given
+== illegal-offset
+step 0 csplit: exit=1
+ -- stderr
+ /7/x: illegal offset
+file 644 t.in as given
+== illegal-option
+step 0 csplit: exit=1
+ -- stderr
+ illegal option string: -x
+file 644 t.in as given
+== illegal-re
+step 0 csplit: exit=1
+ -- stderr
+ /[/: Illegal Regular Expression
+file 644 t.in as given
+== illegal-repeat
+step 0 csplit: exit=1
+ 8
+ -- stderr
+ Illegal repeat count: {x}
+file 644 t.in as given
+== interrupt
+host 0: exit=0
+step 1 sh: exit=1
+ 28
+ 35
+ -- stderr
+ Interrupt - program aborted at arg '1000'
+step 2 sh: exit=1
+ 28
+ 35
+ 907
+ -- stderr
+ Interrupt - program aborted at arg '1000'
+file 644 l as given
+p 644 p
+file 644 w as given
+file 644 xx00
+ line 0
+ line 1
+ line 2
+ line 3
+file 644 xx01
+ line 4
+ line 5
+ line 6
+ line 7
+ line 8
+file 644 xx02
+ line 9
+ line 10
+ line 11
+ line 12
+ line 13
+ line 14
+ line 15
+ line 16
+ line 17
+ line 18
+ line 19
+ line 20
+ line 21
+ line 22
+ line 23
+ line 24
+ line 25
+ line 26
+ line 27
+ line 28
+ line 29
+ line 30
+ line 31
+ line 32
+ line 33
+ line 34
+ line 35
+ line 36
+ line 37
+ line 38
+ line 39
+ line 40
+ line 41
+ line 42
+ line 43
+ line 44
+ line 45
+ line 46
+ line 47
+ line 48
+ line 49
+ line 50
+ line 51
+ line 52
+ line 53
+ line 54
+ line 55
+ line 56
+ line 57
+ line 58
+ line 59
+ line 60
+ line 61
+ line 62
+ line 63
+ line 64
+ line 65
+ line 66
+ line 67
+ line 68
+ line 69
+ line 70
+ line 71
+ line 72
+ line 73
+ line 74
+ line 75
+ line 76
+ line 77
+ line 78
+ line 79
+ line 80
+ line 81
+ line 82
+ line 83
+ line 84
+ line 85
+ line 86
+ line 87
+ line 88
+ line 89
+ line 90
+ line 91
+ line 92
+ line 93
+ line 94
+ line 95
+ line 96
+ line 97
+ line 98
+ line 99
+ line 100
+ line 101
+ line 102
+ line 103
+ line 104
+ line 105
+ line 106
+ line 107
+ line 108
+ line 109
+ line 110
+ line 111
+ line 112
+ line 113
+ line 114
+ line 115
+ line 116
+ line 117
+ line 118
+ line 119
+== keep
+step 0 csplit: exit=1
+ 8
+ 43
+ -- stderr
+ 30 - out of range
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+file 644 xx01
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== line-zero
+step 0 csplit: exit=1
+ 51
+ -- stderr
+ 0 - out of range
+file 644 t.in as given
+== lines
+step 0 csplit: exit=0
+ 8
+ 16
+ 27
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+file 644 xx01
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+file 644 xx02
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== missing-brace
+step 0 csplit: exit=1
+ 8
+ -- stderr
+ {3: missing '}'
+file 644 t.in as given
+== missing-delimiter
+step 0 csplit: exit=1
+ -- stderr
+ /7: missing delimiter
+file 644 t.in as given
+== no-keep
+step 0 csplit: exit=1
+ 8
+ -- stderr
+ 30 - out of range
+file 644 t.in as given
+== no-operation
+step 0 csplit: exit=1
+ -- stderr
+ No operation for {2}
+file 644 t.in as given
+== numbers
+step 0 csplit: exit=0
+ 4
+ 4
+ 4
+step 1 csplit: exit=1
+ -- stderr
+ --: bad line number
+step 2 csplit: exit=1
+ -- stderr
+  -3 - out of range
+step 3 csplit: exit=0
+ 6
+ 6
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+file 644 xx01
+ 4
+ 5
+ 6
+file 644 xx02
+ 5
+ 6
+== offset
+step 0 csplit: exit=0
+ 16
+ 14
+ 21
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+file 644 xx01
+ 9
+ 10
+ 11
+ 12
+ 13
+file 644 xx02
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== open-group
+step 0 csplit: exit=1
+ -- stderr
+ /\(/: Illegal Regular Expression
+file 644 t.in as given
+== prefix-too-long
+step 0 csplit: exit=1
+ -- stderr
+ Prefix abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij too long
+file 644 t.in as given
+== re-backslash
+step 0 csplit: exit=1
+ 0
+ 4
+ 4
+ -- stderr
+ // - out of range
+step 1 csplit: exit=0
+ 4
+step 2 sh: exit=0
+ 0
+ 8
+step 3 csplit: exit=0
+ 0
+ 8
+step 4 csplit: exit=1
+ -- stderr
+ /a\: missing delimiter
+step 5 csplit: exit=1
+ -- stderr
+ /\(: missing delimiter
+step 6 csplit: exit=1
+ -- stderr
+ /a\{2/: Illegal Regular Expression
+step 7 csplit: exit=1
+ -- stderr
+ /a\{-/: Illegal Regular Expression
+file 644 s as given
+file 644 t.in as given
+file 644 w00 empty
+file 644 w01 as t.in given
+file 644 xx00 empty
+file 644 xx01
+ a/b
+file 644 xx02
+ c
+ d
+file 644 y00 as xx02
+file 644 z00 empty
+file 644 z01 as t.in given
+== re-characters
+step 0 csplit: exit=0
+ 0
+ 25
+step 1 csplit: exit=0
+ 5
+ 20
+step 2 csplit: exit=0
+ 10
+ 15
+step 3 sh: exit=0
+ 14
+ 11
+step 4 csplit: exit=0
+ 0
+ 25
+step 5 csplit: exit=0
+ 17
+ 8
+step 6 csplit: exit=0
+ 21
+ 4
+step 7 csplit: exit=0
+ 3
+ 22
+step 8 csplit: exit=0
+ 0
+ 25
+step 9 csplit: exit=1
+ 25
+ -- stderr
+ /ab*$/ - out of range
+file 644 ra00 empty
+file 644 ra01 as t.in given
+file 644 rb00
+ ab
+ b
+file 644 rb01
+ aaab
+ a.b
+ *a
+ xyz
+ a$b
+file 644 rc00
+ ab
+ b
+ aaab
+file 644 rc01
+ a.b
+ *a
+ xyz
+ a$b
+file 644 rd00
+ ab
+ b
+ aaab
+ a.b
+file 644 rd01
+ *a
+ xyz
+ a$b
+file 644 re00 empty
+file 644 re01 as t.in given
+file 644 rf00
+ ab
+ b
+ aaab
+ a.b
+ *a
+file 644 rf01
+ xyz
+ a$b
+file 644 rg00
+ ab
+ b
+ aaab
+ a.b
+ *a
+ xyz
+file 644 rg01
+ a$b
+file 644 rh00
+ ab
+file 644 rh01
+ b
+ aaab
+ a.b
+ *a
+ xyz
+ a$b
+file 644 ri00 empty
+file 644 ri01 as t.in given
+file 644 rj00 as t.in given
+file 644 t.in as given
+== re-classes
+step 0 csplit: exit=0
+ 0
+ 24
+step 1 csplit: exit=0
+ 0
+ 24
+step 2 csplit: exit=0
+ 4
+ 20
+step 3 csplit: exit=0
+ 8
+ 16
+step 4 csplit: exit=1
+ 24
+ -- stderr
+ /^[0-9]*9/ - out of range
+step 5 csplit: exit=0
+ 18
+ 6
+step 6 csplit: exit=0
+ 0
+ 24
+step 7 csplit: exit=0
+ 18
+ 6
+step 8 csplit: exit=0
+ 18
+ 6
+step 9 csplit: exit=1
+ 24
+ -- stderr
+ /^[ab]\{5\}/ - out of range
+file 644 ra00 empty
+file 644 ra01 as t.in given
+file 644 rb00 empty
+file 644 rb01 as t.in given
+file 644 rc00
+ abc
+file 644 rc01
+ 123
+ a-c
+ x9y
+ -
+ aabbz
+file 644 rd00
+ abc
+ 123
+file 644 rd01
+ a-c
+ x9y
+ -
+ aabbz
+file 644 re00 as t.in given
+file 644 rf00
+ abc
+ 123
+ a-c
+ x9y
+ -
+file 644 rf01
+ aabbz
+file 644 rg00 empty
+file 644 rg01 as t.in given
+file 644 rh00 as rf00
+file 644 rh01 as rf01
+file 644 ri00 as rf00
+file 644 ri01 as rf01
+file 644 rj00 as t.in given
+file 644 t.in as given
+== re-counts
+step 0 csplit: exit=0
+ 0
+ 22
+step 1 csplit: exit=0
+ 0
+ 22
+step 2 csplit: exit=0
+ 0
+ 22
+step 3 csplit: exit=0
+ 4
+ 18
+step 4 csplit: exit=0
+ 4
+ 18
+step 5 csplit: exit=0
+ 0
+ 22
+step 6 csplit: exit=1
+ 22
+ -- stderr
+ /^.\{9\}/ - out of range
+step 7 csplit: exit=0
+ 0
+ 22
+step 8 csplit: exit=0
+ 12
+ 10
+file 644 ra00 empty
+file 644 ra01 as t.in given
+file 644 rb00 empty
+file 644 rb01 as t.in given
+file 644 rc00 empty
+file 644 rc01 as t.in given
+file 644 rd00
+ aab
+file 644 rd01
+ aaab
+ ab
+ {2}
+ aaaaa
+file 644 re00 as rd00
+file 644 re01 as rd01
+file 644 rf00 empty
+file 644 rf01 as t.in given
+file 644 rg00 as t.in given
+file 644 rh00 empty
+file 644 rh01 as t.in given
+file 644 ri00
+ aab
+ aaab
+ ab
+file 644 ri01
+ {2}
+ aaaaa
+file 644 t.in as given
+== re-end
+step 0 csplit: exit=1
+ 5
+ -- stderr
+ /b$/ - out of range
+file 644 ra00 as t.in given
+file 644 t.in as given
+== re-errors
+step 0 csplit: exit=1
+ -- stderr
+ //: Illegal Regular Expression
+step 1 csplit: exit=1
+ -- stderr
+ /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/: Illegal Regular Expression
+step 2 csplit: exit=1
+ -- stderr
+ /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa[b]/: Illegal Regular Expression
+step 3 csplit: exit=1
+ -- stderr
+ /[abc/: Illegal Regular Expression
+step 4 csplit: exit=1
+ -- stderr
+ /[/: Illegal Regular Expression
+step 5 csplit: exit=1
+ -- stderr
+ /\(\(\(\(\(\(\(\(\(\(/: Illegal Regular Expression
+step 6 csplit: exit=1
+ -- stderr
+ /\)/: Illegal Regular Expression
+step 7 csplit: exit=1
+ -- stderr
+ /\(a\)\)/: Illegal Regular Expression
+step 8 csplit: exit=1
+ -- stderr
+ /a\{x\}/: Illegal Regular Expression
+step 9 csplit: exit=1
+ -- stderr
+ /a\{300\}/: Illegal Regular Expression
+step 10 csplit: exit=1
+ -- stderr
+ /a\{1,2,3\}/: Illegal Regular Expression
+step 11 csplit: exit=1
+ -- stderr
+ /a\{1\x/: Illegal Regular Expression
+step 12 csplit: exit=1
+ -- stderr
+ /a\{3,2\}/: Illegal Regular Expression
+step 13 csplit: exit=1
+ -- stderr
+ /\1/: Illegal Regular Expression
+step 14 csplit: exit=1
+ -- stderr
+ /\(a\)\2/: Illegal Regular Expression
+file 644 t.in as given
+== re-groups
+step 0 csplit: exit=0
+ 0
+ 25
+step 1 csplit: exit=0
+ 10
+ 15
+step 2 csplit: exit=0
+ 18
+ 7
+step 3 csplit: exit=1
+ -- stderr
+ /\(\(a\)b\)\2/: Illegal Regular Expression
+step 4 csplit: exit=0
+ 22
+ 3
+file 644 ra00 empty
+file 644 ra01 as t.in given
+file 644 rb00
+ abab
+ abcd
+file 644 rb01
+ ababab!
+ ab*
+ xx
+file 644 rc00
+ abab
+ abcd
+ ababab!
+file 644 rc01
+ ab*
+ xx
+file 644 re00
+ abab
+ abcd
+ ababab!
+ ab*
+file 644 re01
+ xx
+file 644 t.in as given
+== regexp
+step 0 csplit: exit=0
+ 12
+ 21
+ 18
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+file 644 xx01
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+file 644 xx02
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== regexp-no-match
+step 0 csplit: exit=1
+ -- stderr
+ /x/ - out of range
+file 644 t.in as given
+== repeat-lines
+step 0 csplit: exit=0
+ 8
+ 10
+ 15
+ 15
+ 3
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+file 644 xx01
+ 5
+ 6
+ 7
+ 8
+ 9
+file 644 xx02
+ 10
+ 11
+ 12
+ 13
+ 14
+file 644 xx03
+ 15
+ 16
+ 17
+ 18
+ 19
+file 644 xx04
+ 20
+== repeat-out-of-range
+step 0 csplit: exit=1
+ 8
+ 10
+ 15
+ 15
+ -- stderr
+ {9} - out of range
+file 644 t.in as given
+== repeat-regexp
+step 0 csplit: exit=0
+ 0
+ 18
+ 3
+ 30
+file 644 t.in as given
+file 644 xx00 empty
+file 644 xx01
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+file 644 xx02
+ 10
+file 644 xx03
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== repeat-too-large
+step 0 csplit: exit=1
+ 8
+ -- stderr
+ {123456789012}: Repeat count too large
+file 644 t.in as given
+== silent
+step 0 csplit: exit=0
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+file 644 xx01
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== skip-prefix
+step 0 csplit: exit=0
+ 12
+ 18
+file 644 p00
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+file 644 p01
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+file 644 t.in as given
+== stdin
+step 0 csplit: exit=0
+ 8
+ 43
+file 644 t.in as given
+file 644 xx00
+ 1
+ 2
+ 3
+ 4
+file 644 xx01
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+== too-many-files
+host 0: exit=0
+step 1 csplit: exit=1
+ -- stderr
+ 100 file limit reached at arg {110}
+step 2 csplit: exit=1
+ -- stderr
+ 100 file limit reached at arg {110}
+host 3: exit=0
+file 644 a
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35
+ 36
+ 37
+ 38
+ 39
+ 40
+ 41
+ 42
+ 43
+ 44
+ 45
+ 46
+ 47
+ 48
+ 49
+ 50
+ 51
+ 52
+ 53
+ 54
+ 55
+ 56
+ 57
+ 58
+ 59
+ 60
+ 61
+ 62
+ 63
+ 64
+ 65
+ 66
+ 67
+ 68
+ 69
+ 70
+ 71
+ 72
+ 73
+ 74
+ 75
+ 76
+ 77
+ 78
+ 79
+ 80
+ 81
+ 82
+ 83
+ 84
+ 85
+ 86
+ 87
+ 88
+ 89
+ 90
+ 91
+ 92
+ 93
+ 94
+ 95
+ 96
+ 97
+ 98
+ 99
+ 100
+ 101
+ 102
+ 103
+ 104
+ 105
+ 106
+ 107
+ 108
+ 109
+ 110
+ 111
+ 112
+ 113
+ 114
+ 115
+ 116
+ 117
+ 118
+ 119
+ 120
+ 121
+ 122
+ 123
+ 124
+ 125
+ 126
+ 127
+ 128
+ 129
+ 130
+file 644 n
+ 100
+== usage
+step 0 csplit: exit=1
+ -- stderr
+ Usage: csplit [-s] [-k] [-f prefix] file args ...
+file 644 t.in as given

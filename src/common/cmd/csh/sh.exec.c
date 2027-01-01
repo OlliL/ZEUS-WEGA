@@ -184,11 +184,13 @@ texec(f, t)
 			register int ff = open(f, 0);
 			int bad;
 			char buf[80];
-
+			static char shpath[80];
 			bad = 0;
 			vp = lastsh;
 			vp[0] = adrof("shell") ? value("shell") : SHELLPATH;
 			if (ff != -1) {
+				for (i = 0; i < 80; i++)
+					buf[i] = 0;
 				for (i = 0; i < 80; i++) {
 					if ((n = read(ff, &buf[i], 1)) > 0) {
 						if (buf[i] & 0200) {
@@ -197,7 +199,8 @@ texec(f, t)
 						}
 						if (buf[i] == '\n')
 							break;
-					}
+					} else
+						break;
 				}
 				if (buf[0] != '#')
 					vp[0] = OTHERSH;
@@ -206,12 +209,10 @@ texec(f, t)
 				else switch (buf[2]) {
 
 				case '/':
-					i = 2;
-					do {
-						vp[0][i - 2] = buf[i];
-						i++;
-					} while (buf[i] != '\n');
-					vp[0][i - 2] = 0;
+					for (i = 2; i < 80 && buf[i] && buf[i] != '\n'; i++)
+						shpath[i - 2] = buf[i];
+					shpath[i - 2] = 0;
+					vp[0] = shpath;
 					break;
 
 				case 's':

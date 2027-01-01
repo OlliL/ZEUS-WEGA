@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'adventure'
 ORIG = 'usr/games/adventure'
 PROG = 'adventure'
-CANDIDATES = {'wega': 'src/common/cmd/games/adv/adventure'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program
 VERSION = '3.21'
 TIMEOUT = 20

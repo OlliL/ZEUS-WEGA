@@ -152,7 +152,6 @@ GLOBAL
     len BYTE
     c BYTE
     q PB
-    unused WORD
   ENTRY
     r := 0
     symptr := symaddr(n)

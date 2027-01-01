@@ -1,0 +1,97 @@
+== common-path
+host 0: exit=0
+step 1 /etc/mvdir: exit=1
+ arguments have common path
+d 755 a
+== deep
+host 0: exit=0
+step 1 /etc/mvdir: exit=0
+d 755 a
+d 755 top
+file 644 top/f
+ f
+== dot
+step 0 /etc/mvdir: exit=2
+ mvdir: cannot move `.'
+== exists-file
+host 0: exit=0
+step 1 /etc/mvdir: exit=1
+ b exists
+host 2: exit=0
+ a-stays
+d 755 a
+file 644 b
+ x
+== exists-in-dir
+host 0: exit=0
+step 1 /etc/mvdir: exit=1
+ b/a exists
+d 755 a
+d 755 b
+d 755 b/a
+== into-dir
+host 0: exit=0
+step 1 /etc/mvdir: exit=0
+d 755 b
+d 755 b/a
+file 644 b/a/f
+ f
+== no-parent
+host 0: exit=0
+step 1 /etc/mvdir: exit=2
+ Cannot link to nodir/x
+host 2: exit=0
+ a-stays
+d 755 a
+== not-a-directory
+host 0: exit=0
+step 1 /etc/mvdir: exit=1
+ f must be a directory
+step 2 /etc/mvdir: exit=1
+ nof must be a directory
+file 644 f
+ x
+== not-a-directory-file
+host 0: exit=0
+step 1 /etc/mvdir: exit=1
+ f must be a directory
+file 644 f
+ x
+== other-parent
+host 0: exit=0
+step 1 /etc/mvdir: exit=0
+d 755 d
+d 755 d/z
+file 644 d/z/f
+ f
+== parents-dotdot
+host 0: exit=0
+step 1 /etc/mvdir: exit=0
+step 2 /bin/ls: exit=0
+step 3 /bin/ls: exit=0
+ n
+d 755 d
+d 755 d/n
+d 755 d/n/inner
+file 644 d/n/f
+ f
+== rename
+host 0: exit=0
+step 1 /etc/mvdir: exit=0
+d 755 b
+file 644 b/f
+ f
+== usage
+step 0 /etc/mvdir: exit=2
+ Usage: mvdir fromdir newname
+step 1 /etc/mvdir: exit=2
+ Usage: mvdir fromdir newname
+step 2 /etc/mvdir: exit=2
+ Usage: mvdir fromdir newname
+== user
+host 0: exit=0
+step 1 /etc/mvdir: exit=1
+ -- stderr
+ /etc/mvdir: /etc/mvdir: cannot execute
+the case directory has the mode 777
+d 755 a

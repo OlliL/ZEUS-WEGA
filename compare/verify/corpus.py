@@ -1,4 +1,4 @@
-"""Corpus of verify (host/recon/corpusrun.py): the original /bin/verify against the shipped build (version 1.5, the one the
+"""Corpus of verify (host/recon/corpusrun.py): /bin/verify (version 1.5, the one the
 build makes: src/wega/cmd/verify/Makefile), on the cases of compare/verify/tests.txt (host/recon/casefile.py): the console and the
 8-bit part behind /dev/ud (host/z8k-emu/models/ud8.py: the requests F, V, C of K.BLK.S on the image files of the
 drives)."""
@@ -12,7 +12,6 @@ import casefile  # noqa: E402
 NAME = 'verify'
 ORIG = 'bin/verify'
 PROG = 'verify'
-CANDIDATES = {'wega': 'src/wega/cmd/verify/1.5/verify'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 

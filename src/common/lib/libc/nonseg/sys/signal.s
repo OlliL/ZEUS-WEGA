@@ -20,7 +20,7 @@ $SDEFAULT
 	ld	r0,r7
 	ld	r1,r6
 	cp	r0,#%0014
-	jp	ge,cerror
+	jp	uge,cerror
 	ld	r3,r0
 	sla	r3,#1
 	ld	r2,L1(r3)
@@ -31,11 +31,16 @@ $SDEFAULT
 	lda	r1,L5(r3)
 L2:
 	sc	#48
+	jr	c,L4
+	test	r4
+	jr	z,L3
 	bit	r4,#0
-	jr	z,L4
+	ret	z
+L3:
 	ld	r2,r4
+	ret
 L4:
-	ret	nc
+	ld	r2,r4
 	jp	cerror
 L5:
 	calr	L7

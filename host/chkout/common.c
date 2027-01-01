@@ -1,6 +1,6 @@
 /* common.c: reading a chkfile and making a version from it (WEGA qcv(5), no System III source; reconstructed from
-   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT, ccv0), chkin that of
-   09/83 (cc); the source is the same. */
+   /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT), chkin that of
+   09/83; the source is the same. */
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>
@@ -11,7 +11,6 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <stdarg.h>
-#include <signal.h>
 #include "chkout.h"
 #include "proto.h"
 
@@ -77,14 +76,18 @@ struct ver *readchk(FILE *fp, int rel, int lev)
 				break;
 			}
 		} else if (!body) {
-			if (vp == 0) {	/* host: the original writes through the null pointer (issue #316): its fault */
-				signal(SIGSEGV, SIG_DFL);
-				raise(SIGSEGV);
+			if (vp == 0) {
+				fprintf(stderr, "%s: %s: corrupt chkfile\n", progname, chkname);
+				exit(1);
 			}
 			vp->start = off;
 			vp->pos = off;
 			body = 1;
 		}
+	}
+	if (head == 0) {
+		fprintf(stderr, "%s: %s: corrupt chkfile\n", progname, chkname);
+		exit(1);
 	}
 	if (rel) {
 		fprintf(stderr, "%s: %s: version %d.%d not found\n", progname, outname, rel, lev);
@@ -225,6 +228,7 @@ int notplain(char *name)
 
 	if (stat(name, &st) == 0 && (st.st_mode & S_IFMT) != S_IFREG) {
 		fprintf(stderr, "%s: %s is not a plain file\n", progname, name);
+		errors++;
 		return (1);
 	}
 	return (0);
@@ -268,7 +272,7 @@ void keyword(FILE *out, int rel, int lev, char *line)
 			case 'D':
 				t = wega_time();	/* host: the clock of WEGA (wtime.c) */
 				tm = wega_localtime(t);
-				wfprintf(out, "%02d/%02d/%02d %02d:%02d:%02d", tm->tm_mon + 1, tm->tm_mday, tm->tm_year,
+				wfprintf(out, "%02d/%02d/%02d %02d:%02d:%02d", tm->tm_mon + 1, tm->tm_mday, tm->tm_year % 100,
 				    tm->tm_hour, tm->tm_min, tm->tm_sec);
 				break;
 			case 'Z':

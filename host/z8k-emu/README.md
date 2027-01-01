@@ -87,7 +87,7 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `pace SLEEP [ALARM]` | the waits go by faster: a pause that waits for an alarm (sleep of the library) SLEEP times, an alarm over another call (a read, an open) ALARM times (default 1); the clock does not. Two waits that a program or a case measures against each other need the same factor. Test: `tests/pgrp.c` |
 | `space DIR BLOCKS [INODES]` | the file system of the files below DIR (a guest directory, `.` the one the steps start in) has that many free blocks of 512 bytes (and i-nodes) when the run begins: beyond them ENOSPC, as the kernel allocates (`fault.c`) |
 | `bad FILE BLOCK [write]` | block BLOCK (from 0) of FILE (a guest path, a file of the starting directory, the image of a device) gives EIO when read; `write`: when written too |
-| `board SWITCH [FLAGS [DRIVE]]` | the CPU board of a System 8000: c_switch and the low byte of c_flags of syscon (0), and the type of the disk drives (ioctl 'd'<<8; without it ENOTTY); model and wbz of ZEUS |
+| `board SWITCH [FLAGS [DRIVE [SPARE]]]` | the CPU board of a System 8000: c_switch and the low byte of c_flags of syscon (0), and the type of the disk drives (ioctl 'd'<<8; without it, or 0, ENOTTY); model and wbz of ZEUS. SPARE: c_spare1, on WEGA the clock module and the card of the second CPU (0); datem |
 | `fail PROG CALL N [ERRNO]` | the Nth system call CALL (`fork`, `pipe`, `break` or a number) of the program PROG (the last component of its path) does nothing and gives ERRNO (default: EAGAIN, ENFILE, ENOMEM; for a number it must stand there); counted from the exec, a child counts on from its parent's number. Test: `tests/fail.c` |
 | `memory FILE` | the memory of the machine: FILE in the format of a WEGA crash dump (see Memory) |
 | `tape ctN\|mtN FILE [size=BYTES]` | ZEUS: the tape FILE (a SIMH `.tap`, relative to DIR) is in drive N of the cartridge (ct) or of the streaming tape (mt); an empty file: a blank tape, no write permission: write protected, no file: no tape. size: the bytes per track (ct has four), for a short tape (`drv_tape.c`) |
@@ -127,7 +127,7 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
 ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"; ustat: a mounted device has 10000 free blocks and 4000 free i-nodes), mount, umount, lkdata,
-unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). On ZEUS also 65 and 66 (sread, swrite: a read or write that tells another process by a pipe; volcopy). exec and exece take at most 5119 characters of arguments and environment, each string with its null byte (NCARGS, `sys1.c`; more: E2BIG); the first program of the run, started by the host, has no such limit. Another call prints `unimplemented system call N` and fails with EINVAL.
+unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), lock (root only, no effect), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). On ZEUS also 65 and 66 (sread, swrite: a read or write that tells another process by a pipe; volcopy). exec and exece take at most 5119 characters of arguments and environment, each string with its null byte (NCARGS, `sys1.c`; more: E2BIG); the first program of the run, started by the host, has no such limit. Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users
 
@@ -170,6 +170,12 @@ text that another process uses. halt outside of adb goes to the program's SIGILL
   terminal, the clock as its start; its time the instructions done, 500000 a second). A process sees in the table the
   description, itself and its ancestors: the processes that run beside it (the other stages of a pipe) read as empty
   entries, since whether they are there when it looks depends on the host's timing.
+
+### Order of a directory
+
+The entries of a directory come in an order of their own, by a hash of the name (`dirscan`, fs.c): that of the host depends on its file system (ext4, tmpfs, APFS), and
+the recorded results of the corpora hold what `find`, `tar` or `du` print in it. Not the alphabet: a program that has to sort is seen when it does not. What is
+made while a program has the directory open takes a free place or one at the end, as in the kernel. /dev: the order of the table.
 
 ### Counters of the kernel
 

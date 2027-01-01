@@ -21,11 +21,9 @@ char	*lname;
 char	gname[32];
 char	*tname;
 struct	lockblk lk;
-int	unused;			/* a word of the bss of the original between lk and gr */
 struct	group *gr, *grp;
 char	*pw;
 char	pwbuf[10];
-char	line[512];		/* 512 bytes of the bss of the original behind pwbuf, not used */
 
 struct	group *getgrent(), *getgrgid();
 char	*crypt(), *getpass(), *getlogin(), *mktemp();
@@ -35,16 +33,14 @@ catlist(s, list)
 char *s;
 char **list;
 {
-	int unused;	/* a word of the frame of the original, not used */
-
-	while (*list) {
+	while (*list && strlen(s) + strlen(*list) + 2 <= sizeof mailcmd) {
 		strcat(s, *list++);
 		strcat(s, " ");
 	}
 }
 
 main(argc, argv)
-char **argv[];
+char *argv[];
 {
 	char *p;
 	int i;
@@ -52,7 +48,6 @@ char **argv[];
 	long salt;
 	int u;
 	int g;
-	int x, y;	/* three words of the frame of the original, not used (also z) */
 	int insist;
 	long lkret;
 	int mode;
@@ -75,8 +70,12 @@ char **argv[];
 		}
 		printf("Changing password for %s group\n", grp->gr_name);
 		strcpy(gname, grp->gr_name);
-	} else
+	} else if (strlen(argv[1]) < sizeof gname)
 		strcpy(gname, argv[1]);
+	else {
+		printf("Permission denied.\n");
+		goto bex;
+	}
 	lname = getlogin();
 	while ((gr = getgrent()) != NULL)
 		if (strcmp(gr->gr_name, gname) == 0)
@@ -158,11 +157,11 @@ tryagn:
 	}
 	if ((gf = fopen(grfile, "r")) == NULL) {
 		printf("Unable to open group file\n");
-		goto bex;
+		goto out;
 	}
 	if ((lkret = lkdata(fileno(gf), mode, &lk)) == -1) {
 		fprintf(stderr, "Error locking group file--no change made\n");
-		goto bex;
+		goto out;
 	}
 	while ((gr = getgrent()) != NULL) {
 		if (strcmp(gr->gr_name, gname) == 0) {
@@ -175,7 +174,7 @@ tryagn:
 			catlist(mailcmd, gr->gr_mem);
 			gr->gr_passwd = pw;
 		}
-		fprintf(tf, "%s:%s:%d:", gr->gr_name, gr->gr_passwd, gr->gr_gid);
+		fprintf(tf, "%s:%s:%u:", gr->gr_name, gr->gr_passwd, gr->gr_gid);
 		if (*gr->gr_mem == NULL)
 			fprintf(tf, "\n");
 		else
@@ -185,23 +184,28 @@ tryagn:
 			}
 	}
 	endgrent();
-	fclose(tf);
+	if (ferror(tf) | (fclose(tf) == EOF)) {	/* both, the stream is closed in any case */
+		fprintf(stderr, "Cannot write temporary file--no change made\n");
+		goto out;
+	}
 	if (unlink(grfile)) {
 		fprintf(stderr, "Change failed--unable to make new group file\n");
-		goto bex;
+		goto out;
 	}
-	if (link(temp, grfile) && unlink(grfile)) {
-		fprintf(stderr, "Group file destroyed.\nUpdated file in %s\n", grfile);
+	if (link(temp, grfile)) {
+		fprintf(stderr, "Group file destroyed.\nUpdated file in %s\n", temp);
 		goto bex;
 	}
 	unlk(fileno(gf), mode, &lk);
 	fclose(gf);
 	chmod(grfile, 0644);
 	notify(buf);
+	unlink(temp);
+	exit(0);
 out:
 	unlink(temp);
 bex:
-	exit(1);	/* sic: also after a change */
+	exit(1);
 }
 
 notify(s)
@@ -214,7 +218,7 @@ char *s;
 		return(1);
 	}
 	setbuf(fp, NULL);
-	fprintf(fp, "%s %s%s  group\n", lname, msg, gname);
+	fprintf(fp, "%s %s%s group\n", lname ? lname : "somebody", msg, gname);
 	pclose(fp);
 	return(0);
 }

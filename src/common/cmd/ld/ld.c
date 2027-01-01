@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include "ld.h"
 
 static char sccsid[] = "@[$]ld.c\t1.18  05/26/84 22:15:38 - Zilog Inc";
@@ -15,10 +17,7 @@ int nundef = 0;
 char tfname[] = "/tmp/ldaXXXXX";
 char *aoutnam = "a.out";
 
-/* bss of ld in the order of the original (addresses from 0x0abe): the order of these declarations is the link order
-   of the commons; the gaps are spare variables */
-int vindex;
-struct overlay vnodes[16];
+/* the variables of ld */
 struct page page[2];
 struct pghdr fpage;
 struct stream text;
@@ -27,14 +26,12 @@ int segtsz;
 int hdrsz;
 struct archdr archdr;
 struct filhdr filhdr;
-struct symbol cursym;
-char lnbuf[126];
-struct symbol sym16[600];
-char spare3212[140];
-struct symbol **symhash[2339];
+struct symbol curbuf[11];
+struct symbol sym16[600 + 10];	/* 600 and the rest of a long name that begins in the last one */
+struct symbol **symhash[NSYMB];
 struct symbol *lastsym;
 int symindex;
-struct symbol *hshtab[2341];
+struct symbol *hshtab[NHASH];
 struct local local[1000];
 struct symbol *p_etext, *p_edata, *p_end;
 struct symbol *entrypt;
@@ -49,7 +46,6 @@ int oflag;
 int dflag;
 int wflag;
 int iflag;
-int vflag;	/* -v was given */
 int swapflg;
 int noswap;	/* the program name does not start with s: libraries end in .a, else in .8 */
 int idsep;	/* the current object has separate I and D space (e711, e511) */
@@ -77,16 +73,13 @@ int torigin, dorigin, borigin;	/* start of text, data and bss of the current obj
 int corigin;	/* start of the common symbols (Plexus) */
 struct rlent *rltab;
 int rlcnt;
-long liblist[256];
-struct areas areas[4];
-char spare7024[8];
+long liblist[NLIB];
+struct areas areas[5];	/* the last one stays zero: place_sec reads it for a kind of 4 */
 char secspec;
 char secflg[5];	/* option letter (t or b) given for the area all, text, data, bss */
 int secorg[4];
-char spare703c[2];
 int errlev;
-char libpath[20];
-char spare7054[6];
+char libpath[LIBNAME + 20];	/* "/z/bin/lib/lib", the name, ".a" */
 
 /* delexit: the exit path of ld (also the handler of SIGINT and SIGTERM): the symbol count with -T, remove l.out,
    make the output executable when there was no error, remove it on an error, exit with delarg (Plexus delexit;
@@ -97,7 +90,8 @@ delexit()
 
 	if (trace)
 		limit_msg();
-	unlink("l.out");
+	if (!ofilfnd)
+		unlink("l.out");
 	if (!delarg) {
 		if (!arflag || !nundef) {
 			mode = ~umask(0) & 0x1ff;
@@ -120,8 +114,6 @@ char **argv;
 	int num;
 	register char *ap;
 	register char **p;
-	int found;
-	int vscan;
 	char save;
 	struct symbol **sp;
 
@@ -167,25 +159,6 @@ char **argv;
 					enter(sp);
 					if (ap[i] == 'e')
 						entrypt = lastsym;
-					break;
-				case 'v':
-					c++;
-					if (c >= argc)
-						error(2, "-v: arg missing");
-					vflag = 1;
-					vscan = vindex;
-					found = 0;
-					while (--vscan >= 0) {
-						if (found)
-							break;
-						found = eq(vnodes[vscan].vname, *p);
-					}
-					if (found) {
-						endload(c, argv);
-						restore(vscan);
-					} else
-						record(c, *p);
-					p++;
 					break;
 				case 'l':
 					i--;
@@ -260,6 +233,39 @@ next:
 	endload(argc, argv);
 }
 
+/* number: the value of the number s (0x...: hexadecimal, 0...: octal) into *vp; 0 when it is none or has more than 16 bits */
+number(s, vp)
+register char *s;
+int *vp;
+{
+	register int c;
+	int base;
+	long n;
+
+	base = 10;
+	if (*s == '0') {
+		base = 8;
+		if (s[1] == 'x' || s[1] == 'X') {
+			base = 16;
+			s += 2;
+		}
+	}
+	n = 0;
+	do {
+		c = *s++;
+		if (c >= '0' && c <= '9')
+			c -= '0';
+		else if ((c |= 0x20) >= 'a' && c <= 'f')
+			c -= 'a' - 10;
+		else
+			return 0;
+		if (c >= base || (n = n * base + c) > 0xffffL)
+			return 0;
+	} while (*s);
+	*vp = n;
+	return 1;
+}
+
 /* reg_sect_addr: read the address of a section option (-t, -d, -b with the selector t, d, b or none) into secorg; 1
    when a selector was given (sld reg_sect_addr; 0x0370..0x045e of /bin/ld) */
 int reg_sect_addr(s, t)
@@ -267,8 +273,6 @@ char *s;
 char *t;
 {
 	register int k;
-	char *fmt;
-	register char *u;
 
 	secspec++;
 	switch (*(s + 1)) {
@@ -287,18 +291,10 @@ char *t;
 	default:
 		error(2, "-%.2s: invalid selector (must be t, d or b)", s);
 	}
-	u = t;
 	if (secflg[k])
 		error(2, "-%.2s: -%c%c already specified", s, secflg[k], s[1]);
 	secflg[k] = *s;
-	fmt = "%o%c";
-	if (*u != '0')
-		fmt = "%d%c";
-	else if ((u[1] | 0x20) == 'x') {
-		u += 2;
-		fmt = "%x%c";
-	}
-	if (sscanf(u, fmt, &secorg[k]) != 1)
+	if (!number(t, &secorg[k]))
 		error(2, "-%.2s %s: bad address", s, t);
 	if (k == 0)
 		return 0;
@@ -337,7 +333,6 @@ char **argv;
 				case 'e':
 				case 'o':
 				case 'u':
-				case 'v':
 					c++;
 					p++;
 					break;
@@ -356,55 +351,6 @@ next:
 		c++;
 	}
 	finishout();
-}
-
-/* record: save the state of the load before the object named y (argument index x) in the next entry of vnodes: the symbol
-   count, libp, the totals and the relocation bases, for a later restore by -v (Plexus record; 0x050c..0x057c of
-   /bin/ld) */
-record(c, nam)
-int c;
-char *nam;
-{
-	register struct overlay *v;
-
-	v = &vnodes[vindex++];
-	v->argsav = c;
-	v->symsav = symindex;
-	v->libsav = libp;
-	v->vname = nam;
-	v->offt = tsize;
-	v->offd = dsize;
-	v->offb = bsize;
-	v->offs = ssize;
-	v->ctsav = ctrel;
-	v->cdsav = cdrel;
-	v->cbsav = cbrel;
-}
-
-/* restore: go back to the state saved by record in entry i of vnodes (libp, the relocation bases, the totals, vindex) and
-   clear the hash slots of the symbols entered since then (Plexus restore; 0x057c..0x0608 of /bin/ld) */
-restore(vscan)
-int vscan;
-{
-	register struct overlay *v;
-	register int saved;
-
-	v = &vnodes[vscan];
-	vindex = vscan + 1;
-	libp = v->libsav;
-	ctrel = v->ctsav;
-	cdrel = v->cdsav;
-	cbrel = v->cbsav;
-	tsize = v->offt;
-	dsize = v->offd;
-	bsize = v->offb;
-	ssize = v->offs;
-	saved = v->symsav;
-	while (symindex > saved) {
-		symindex--;
-		*symhash[symindex] = 0;
-		symhash[symindex] = 0;
-	}
 }
 
 /* load1arg: pass one for one argument: an object, an archive without table of contents (every member through
@@ -430,11 +376,12 @@ char *acp;
 		rlcnt = archdr.asize / 12;
 		rltab = (struct rlent *)ensure_buf(archdr.asize);
 		lseek(infil, 28L, 0);
-		read(infil, rltab, rlcnt * 12);
+		if (read(infil, rltab, rlcnt * 12) != rlcnt * 12)
+			error(2, premeof);
 		chk_ranlib(rltab, rlcnt);
 		while (ranlib_scan())
 			;
-		*libp++ = -1;
+		addlib(-1L);
 		unlock_rlbuf();
 		break;
 	case 3:
@@ -446,6 +393,15 @@ char *acp;
 	close(infil);
 }
 
+/* addlib: an entry of the library list: the place of a member to load, or -1 at the end of an archive */
+addlib(p)
+long p;
+{
+	if (libp >= &liblist[NLIB])
+		error(2, "too many archive members to load");
+	*libp++ = p;
+}
+
 /* load_header: read the header of the archive member at word offset p; an object member whose symbols are needed is
    entered in the library list (libp); 0 at the end of the archive (sld load_header; 0x0714..0x07b2 of /bin/ld) */
 load_header(p)
@@ -455,7 +411,7 @@ long p;
 
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
-		*libp++ = -1;
+		addlib(-1L);
 		return 0;
 	}
 	mget(&archdr, 0x1a);
@@ -464,7 +420,7 @@ long p;
 		magic = swap(magic);
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe507 || magic == 0xe511) {
 		if (load1(1, p + 13))
-			*libp++ = p;
+			addlib(p);
 	}
 	return 1;
 }
@@ -593,7 +549,8 @@ long off;
 	}
 	while (symindex > savindex) {
 		symindex--;
-		*symhash[symindex] = 0;
+		if (symhash[symindex])		/* 0: the rest of a long name */
+			*symhash[symindex] = 0;
 		symhash[symindex] = 0;
 	}
 	return 0;
@@ -634,9 +591,9 @@ middle()
 	comsize = 0;
 	if (dflag == 0 && rflag)
 		goto dolayout;
-	ldrsym(p_etext, (unsigned long)(unsigned)tsize, '"');
-	ldrsym(p_edata, (unsigned long)(unsigned)dsize, '#');
-	ldrsym(p_end, (unsigned long)(unsigned)bsize, '$');
+	ldrsym(p_etext, (long)(unsigned)tsize, '"');
+	ldrsym(p_edata, (long)(unsigned)dsize, '#');
+	ldrsym(p_end, (long)(unsigned)bsize, '$');
 	s = table16_entry(0);
 	while (s < ep1) {
 		if (s->stype == ' ') {
@@ -691,6 +648,16 @@ dolayout:
 	nlocsym = (unsigned)ssize / 14;
 }
 
+/* page256: n up to the next multiple of 256; error(1) with the message s when that is 0x10000 */
+page256(n, s)
+unsigned n;
+char *s;
+{
+	if (n > 0xff00)
+		error(1, s);
+	return((n + 255) & 0xff00);
+}
+
 /* place_sec: place the text, data and bss areas of the output: sizes, the -t/-b addresses (secorg), rounding to 256
    bytes, the wrap and overlap checks, then the relocation bases (sld place_sec; 0x0d9c..0x108e of /bin/ld) */
 place_sec()
@@ -703,9 +670,9 @@ place_sec()
 	areas[1].kind = iflag ? 4 : 0;
 	areas[3].kind = n8rel4 ? 4 : 2;
 	areas[2].kind = iflag ? 0 : 1;
-	areas[1].tsize = iflag && n8rel4 == 0 && n8swap == 0 && rflag == 0 ? (tsize + 255) & 0xff00 : tsize;
+	areas[1].tsize = iflag && n8rel4 == 0 && n8swap == 0 && rflag == 0 ? page256(tsize, "text overflow") : tsize;
 	areas[2].tsize = dsize;
-	areas[3].tsize = comsize + bsize;
+	areas[3].tsize = add(comsize, bsize, "bss overflow");
 	if (secflg[0]) {
 		for (i = iflag ? 2 : 1; i < 4; i++) {
 			if (secflg[i]) {
@@ -714,7 +681,7 @@ place_sec()
 			}
 		}
 		areas[0].kind = 4;
-		areas[0].tsize = dsize + comsize + bsize + iflag ? 0 : tsize;
+		areas[0].tsize = add(add(dsize, areas[3].tsize, "bss overflow"), iflag ? 0 : tsize, "text overflow");
 	}
 	for (n = secflg[0] ? 0 : 1; n < 4; n++) {
 		ap = &areas[n];
@@ -737,7 +704,7 @@ place_sec()
 		ap->tend = org + ap->tsize;
 		if (secflg[n + 1]) {
 			if (n8rel4 == 0 && n8swap == 0)
-				ap->tend = (ap->tend + 255) & 0xff00;
+				ap->tend = page256(ap->tend, "address overflow");
 			ap->tsize = ap->tend - org;
 		}
 		if (org > (unsigned)ap->tend)
@@ -921,7 +888,6 @@ char *acp;
 /* load2: pass two for one object: its local symbols into the local table, its global symbols checked against the
    table, then the text and the data with load2td. (sld load2,
    Plexus load2; 0x1452..0x172e of /bin/ld) */
-char *calloc();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 load2(a)
 long a;
 {
@@ -1154,17 +1120,18 @@ copy(buf)
 struct buf *buf;
 {
 	register f, n;
-	int spare;
 	unsigned char *q;
 
 	flush(buf);
 	lseek(f = buf->fildes, 0L, 0);
-	while ((n = read(f, tmpoutb.iobuf, 256)) > 1) {
+	while ((n = read(f, tmpoutb.iobuf, 256)) > 0) {
 		q = (unsigned char *)tmpoutb.iobuf;
 		do
 			put_int_buf(*q++, &toutb);
 		while (--n);
 	}
+	if (n < 0)
+		error(2, "cannot read temp");
 	close(f);
 }
 
@@ -1274,7 +1241,6 @@ int i;
 
 /* get: next word of the input stream p; "Premature EOF" when the stream is exhausted (sld get, Plexus get;
    0x1c6c..0x1ce2 of /bin/ld) */
-char *strchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 get(asp)
 struct stream *asp;
 {
@@ -1295,40 +1261,34 @@ struct stream *asp;
 	return(*sp->ptr++);
 }
 
-/*
- * The library prefixes and the library name are arrays between "/usr" and "/z/bin" in the data of the original: after
- * the jump tables of the file and before its string literals, so they are declared here, after the last switch.
- */
+/* the library prefixes and the library name */
 static char pfx1[] = "/usr";
-char libname[] = "/lib/libxxxxxxxxxxx";
+char libname[LIBNAME + 12] = "/lib/lib";
 static char pfx2[] = "/z/bin";
 
 /* getfile: open an input file; -lx searches /lib/libx.a (or .8), /usr/lib, /z/bin/lib; 0 for an object, 1 for an
    archive, 2 for an archive with a current __.SYMDEF, 3 for an outdated one (sld getfile, Plexus getfile;
    0x1ce2..0x1e86 of /bin/ld) */
-char *strrchr();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 getfile(acp)
 char *acp;
 {
 	register char *cp;
 	register char *p;
 	register int c;
-	struct {
-		char pad[0x16];
-		long mtime;
-		long ctime;
-	} st;
+	struct stat st;
 
 	cp = acp;
 	infil = -1;
 	archdr.aname[0] = 0;
 	filname = acp;
 	if (cp[0] == '-' && cp[1] == 'l') {
+		if (strlen(cp + 2) > LIBNAME)
+			error(2, "library name too long");
 		filname = libpath;
 		if (cp[2] == 0)
 			cp = "-lc";
 		p = rindex(libname, '/') + 4;
-		strncpy(p, cp + 2, &libname[18] - p);
+		strcpy(p, cp + 2);
 		strcat(p, noswap ? ".a" : ".8");
 		infil = open(libname, 0);
 		if (infil != -1)
@@ -1367,7 +1327,7 @@ char *acp;
 	if (strncmp(archdr.aname, symdef, 14))
 		return 1;
 	fstat(infil, &st);
-	if (st.mtime > archdr.atime)
+	if (st.st_mtime > archdr.atime)
 		return 3;
 	return 2;
 }
@@ -1395,7 +1355,8 @@ int e;
 	fprintf(stderr, "\n");
 	if (n > 1)
 		delexit();
-	errlev = n;
+	if (n > errlev)
+		errlev = n;
 }
 
 /* lookloc: the symbol of the local index in the relocation word a, searched in the local table up to end (sld
@@ -1421,7 +1382,6 @@ int r;
 
 /* readhdr: read the header of the object at word offset a and set filhdr (sizes, entry, symbols, relocation flag) from
    its segment records (sld readhdr, Plexus readhdr; 0x1f64..0x21f2 of /bin/ld) */
-int atoi();	/* nothing uses it: the count of the symbol entries (SYMPTOMS S-FRAME-SIZE 3) */
 readhdr(a)
 long a;
 {
@@ -1499,20 +1459,6 @@ long a;
 		filhdr.bsize = (filhdr.bsize + 1) & 0xfffe;
 		filhdr.ftsize = filhdr.tsize;
 		filhdr.fdsize = filhdr.dsize;
-	}
-}
-
-/* eq: 1 when the strings are equal, else 0 (sld eq, Plexus eq; 0x21f2..0x221e of /bin/ld) */
-eq(s1, s2)
-char *s1, *s2;
-{
-	for (;;) {
-		if (*s1 == *s2++) {
-			if (*s1++)
-				continue;
-			return(1);
-		}
-		return(0);
 	}
 }
 

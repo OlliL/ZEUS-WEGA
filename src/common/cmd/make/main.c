@@ -26,9 +26,6 @@ NAMEBLOCK firstname;
 LINEBLOCK sufflist;
 VARBLOCK firstvar;
 PATTERN firstpat ;
-OPENDIR firstod;
-
-
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -342,18 +339,8 @@ int prntflag;
 	NAMEBLOCK p;
 	DEPBLOCK dp;
 	VARBLOCK vp;
-	OPENDIR od;
 	SHBLOCK sp;
 	LINEBLOCK lp;
-
-#ifdef unix
-	if(prntflag)
-	{
-		fprintf(stderr,"Open directories:\n");
-		for(od=firstod; od!=0; od = od->nextopendir)
-			fprintf(stderr,"\t%d: %s\n", fileno(od->dirfc), od->dirn);
-	}
-#endif
 
 	if(firstvar != 0) fprintf(stderr,"Macros:\n");
 	for(vp=firstvar; vp!=0; vp=vp->nextvar)

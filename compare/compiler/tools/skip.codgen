@@ -1,0 +1,4 @@
+constaddr.c	codgen	-eee -E x	differs exit 0 0: stdout
+constaddr.c	scodgen	-eee -E x	differs exit 0 0: stdout
+g_expr.c	codgen	-eee -E x	differs exit 0 0: stdout
+g_expr.c	scodgen	-eee -E x	differs exit 0 0: stdout

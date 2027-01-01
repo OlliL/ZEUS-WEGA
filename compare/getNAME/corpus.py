@@ -1,4 +1,4 @@
-"""Corpus of getNAME (host/recon/corpusrun.py): the original /usr/bin/getNAME against the build (src/common/cmd/getNAME.c: 2.9BSD getNAME.c with the WEGA sccsid, ccv0, oldv7, libc-v11), on the cases of
+"""Corpus of getNAME (host/recon/corpusrun.py): /usr/bin/getNAME (src/common/cmd/getNAME.c: 2.9BSD getNAME.c with the WEGA sccsid), on the cases of
 compare/getNAME/tests.txt (host/recon/casefile.py): the man page (getNAME.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'getNAME'
 ORIG = 'usr/bin/getNAME'
 PROG = 'getNAME'
-CANDIDATES = {'wega': 'src/common/cmd/getNAME'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

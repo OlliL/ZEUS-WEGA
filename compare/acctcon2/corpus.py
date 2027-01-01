@@ -1,5 +1,5 @@
-"""Corpus of acctcon2 (host/recon/corpusrun.py): the original /usr/lib/acct/acctcon2 against the build (src/common/cmd/acct/acctcon2.c:
-System III's with the WEGA sccsid, ccv1r, libc-v10), on the cases of compare/acctcon2/tests.txt (host/recon/casefile.py):
+"""Corpus of acctcon2 (host/recon/corpusrun.py): /usr/lib/acct/acctcon2 (src/common/cmd/acct/acctcon2.c:
+System III's with the WEGA sccsid), on the cases of compare/acctcon2/tests.txt (host/recon/casefile.py):
 acctcon2: ctmp lines (dev, uid, name, prime, nonprime connect seconds, start) on stdin become tacct records (binary) on stdout."""
 import os
 import sys
@@ -11,10 +11,8 @@ import casefile  # noqa: E402
 NAME = 'acctcon2'
 ORIG = 'usr/lib/acct/acctcon2'
 PROG = 'acctcon2'
-CANDIDATES = {'wega': 'src/common/cmd/acct/acctcon2'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

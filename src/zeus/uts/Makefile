@@ -9,7 +9,7 @@ SHELL = /bin/sh
 
 PREFIX = /
 SUBDIRS = dev icp conf fpe boot
-SLD = sldvx
+SLD = sld
 
 # the common part
 SYS = ../../common/uts/sys
@@ -32,10 +32,10 @@ install:
 	cd $(SYS) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) $(SYSV)
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) || exit 1 ; cd .. ; done
 	$(MAKE) $(MAKEARGS) zeus
-	rm -f $(PREFIX)/zeus $(PREFIX)/zeus2_3.21
+	rm -f $(PREFIX)/zeus $(PREFIX)/zeus2_3.3
 	cp zeus $(PREFIX)/zeus
 	chmod 755 $(PREFIX)/zeus
-	ln $(PREFIX)/zeus $(PREFIX)/zeus2_3.21
+	ln $(PREFIX)/zeus $(PREFIX)/zeus2_3.3
 
 clean:
 	cd $(SYS) ; $(MAKE) clean

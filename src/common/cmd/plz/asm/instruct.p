@@ -7,7 +7,6 @@ instruct MODULE
 
 CONSTANT
   TRUE := %FF
-  FALSE := 0
   ALIGN := 1
 
 TYPE
@@ -220,14 +219,13 @@ GLOBAL
     lastlabelid := n
   END deflabel
 
-  ! A list of flags (kind %65) ORed into one byte (%20 and the byte into opbuffer); error %5C when one repeats. !
+  ! A list of flags (kind %65) ORed into one byte (%20 and the byte into opbuffer). !
   makemode PROCEDURE
   LOCAL
     f BYTE
   ENTRY
     f := 0
     DO
-      IF BYTE slocation AND FALSE AND f <> 0 THEN error(%5C) FI
       f := BYTE slocation OR f
       advance
       IF tok <> %65 THEN EXIT FI
@@ -315,100 +313,97 @@ GLOBAL
     oprexprflag := 0
     r := 1
     opkind := tok
-    DO
-      IF tok
-      CASE %8E THEN r := operand
-      CASE %64 THEN
-        putc2(opkind)
-        f := BYTE slocation
-        DO
-          advance
-          IF tok <> %64 THEN EXIT FI
-          f := BYTE slocation OR f
-        OD
-        putb(%20)
-        putb(f)
-      CASE %65 THEN
-        putc2(opkind)
-        makemode
-      CASE %8F THEN
+    IF tok
+    CASE %8E THEN r := operand
+    CASE %64 THEN
+      putc2(opkind)
+      f := BYTE slocation
+      DO
         advance
-        IF segmode = %FF THEN
-          IF tok = %54 THEN
-            putc2(%47)
-          ELSE
-            IF tok = %55 THEN putc2(%41) ELSE error(%5C) FI
-          FI
+        IF tok <> %64 THEN EXIT FI
+        f := BYTE slocation OR f
+      OD
+      putb(%20)
+      putb(f)
+    CASE %65 THEN
+      putc2(opkind)
+      makemode
+    CASE %8F THEN
+      advance
+      IF segmode = %FF THEN
+        IF tok = %54 THEN
+          putc2(%47)
+        ELSE
+          IF tok = %55 THEN putc2(%41) ELSE error(%5C) FI
+        FI
+        pname(%FF)
+        advance
+      ELSE
+        IF tok = %54 THEN
+          putc2(%41)
           pname(%FF)
           advance
         ELSE
-          IF tok = %54 THEN
-            putc2(%41)
-            pname(%FF)
-            advance
-          ELSE
-            IF ALIGN = 0 THEN
-              IF tok = %55 THEN
-                putc2(%42)
-                pname(%FF)
-                advance
-              ELSE
-                r := oprexpr
-                IF r <> 0 THEN putc2(%40) FI
-              FI
-            ELSE
-              error(%5C)
-            FI
-          FI
-        FI
-      CASE %58 %5D %59 %5B %61 %62 %63 %5F %60 THEN
-        condcode := sflags
-        putc2(opkind)
-        pname(0)
-        advance
-      CASE %54 %55 THEN r := address
-      CASE %56 %57 THEN
-        putc2(opkind)
-        pname(0)
-        advance
-      CASE %51 %52 %53 THEN r := 0
-      ELSE
-        IF tok = %95 THEN
-          IF segmode = 0 THEN eolerror(%AA) FI
-          shortseg := TRUE
-          putb(%48)
-          advance
-        FI
-        r := oprexpr
-        IF r <> 0 THEN
-          IF shortseg = %FF THEN
-            IF tok <> %95 THEN error(%AB) ELSE advance FI
-          FI
-          IF tok = %89 ANDIF nexttok = %54 THEN
-            IF oprexprflag = %FF THEN
-              putb(%18)
-              oprexprflag := 0
-            ELSE
-              deloprbyte
-            FI
-            advance
-            pname(%FF)
-            putc2(%43)
-            advance
-            IF tok <> %8A THEN
-              error(%28)
-              r := 0
-            ELSE
+          IF ALIGN = 0 THEN
+            IF tok = %55 THEN
+              putc2(%42)
+              pname(%FF)
               advance
+            ELSE
+              r := oprexpr
+              IF r <> 0 THEN putc2(%40) FI
             FI
-            RETURN
           ELSE
-            putc2(%52)
+            error(%5C)
           FI
         FI
       FI
-      EXIT
-    OD
+    CASE %58 %5D %59 %5B %61 %62 %63 %5F %60 THEN
+      condcode := sflags
+      putc2(opkind)
+      pname(0)
+      advance
+    CASE %54 %55 THEN r := address
+    CASE %56 %57 THEN
+      putc2(opkind)
+      pname(0)
+      advance
+    CASE %51 %52 %53 THEN r := 0
+    ELSE
+      IF tok = %95 THEN
+        IF segmode = 0 THEN eolerror(%AA) FI
+        shortseg := TRUE
+        putb(%48)
+        advance
+      FI
+      r := oprexpr
+      IF r <> 0 THEN
+        IF shortseg = %FF THEN
+          IF tok <> %95 THEN error(%AB) ELSE advance FI
+        FI
+        IF tok = %89 ANDIF nexttok = %54 THEN
+          IF oprexprflag = %FF THEN
+            putb(%18)
+            oprexprflag := 0
+          ELSE
+            deloprbyte
+          FI
+          advance
+          pname(%FF)
+          putc2(%43)
+          advance
+          IF tok <> %8A THEN
+            error(%28)
+            r := 0
+          ELSE
+            advance
+          FI
+          RETURN
+        ELSE
+          putc2(%52)
+        FI
+      FI
+    FI
     IF oprexprflag = %FF THEN
       putb(%18)
       oprexprflag := 0
@@ -446,8 +441,6 @@ GLOBAL
   ! One line of the source: a label (name:), DO, IF, EXIT, REPEAT, JPR/CALLR (jmpop), an instruction, a directive,
     a data line (BVAL, WVAL, LVAL); warning %5B for anything else. seencode after the first. !
   line PROCEDURE
-  LOCAL
-    unused WORD
   ENTRY
     IF nexttok = %91 THEN
       deflabel

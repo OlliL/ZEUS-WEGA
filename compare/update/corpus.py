@@ -1,5 +1,5 @@
-"""Corpus of update (host/recon/corpusrun.py): the original /etc/update against the build (src/common/cmd/update.c: written from
-the binary, ccv1, libc-v9.a), on the cases of compare/update/tests.txt (host/recon/casefile.py): the parent ends at once
+"""Corpus of update (host/recon/corpusrun.py): /etc/update (src/common/cmd/update.c: written from
+the binary), on the cases of compare/update/tests.txt (host/recon/casefile.py): the parent ends at once
 with exit 0, the child stays (it ignores the signals 1 .. 19) until SIGKILL; the process numbers fixed (machine: pids)."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'update'
 ORIG = 'etc/update'
 PROG = 'update'
-CANDIDATES = {'wega': 'src/common/cmd/update'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

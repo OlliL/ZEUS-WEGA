@@ -1,0 +1,178 @@
+== log (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 su: exit=0
+ y
+step 3 cat: exit=0
+ SU 1/5 5:40 + tty?? wega-bin
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-bin
+== log (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 su: exit=0
+ y
+step 3 cat: exit=0
+ SU 1/5 2:40 + tty?? zeus-bin
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zeus-bin
+== root-command (wega)
+host 0: exit=0
+step 1 su: exit=0
+ hello
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-bin
+== root-command (zeus)
+host 0: exit=0
+step 1 su: exit=0
+ hello
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zeus-bin
+== root-dash (wega)
+host 0: exit=0
+step 1 su: exit=0
+ /bin :/bin:/usr/bin P8
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-bin
+== root-dash (zeus)
+host 0: exit=0
+step 1 su: exit=0
+ /bin :/bin:/usr/bin P8
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zeus-bin
+== root-dash-longshell (wega)
+host 0: exit=0
+step 1 su: exit=0
+ /usr/lib/uucp/uucico
+ :/bin:/usr/bin
+ uucp
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-uucp
+== root-dash-longshell (zeus)
+host 0: exit=0
+step 1 su: exit=0
+ /usr/lib/uucp/uucico
+ :/bin:/usr/bin
+ uucp
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zeus-uucp
+== root-dash-noterm (wega)
+host 0: exit=0
+step 1 su: exit=0
+ 
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-adm
+== root-dash-noterm (zeus)
+host 0: exit=0
+step 1 su: exit=0
+ 
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zeus-adm
+== root-default (wega)
+host 0: exit=0
+step 1 su: exit=0
+ x
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-wega
+== root-default (zeus)
+host 0: exit=0
+step 1 su: exit=1
+ -- stderr
+ Unknown id: wega
+== root-id-env (wega)
+host 0: exit=0
+step 1 su: exit=0
+ / /bin:/usr/bin
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? wega-bin
+== root-id-env (zeus)
+host 0: exit=0
+step 1 su: exit=0
+ / /bin:/usr/bin
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zeus-bin
+== root-own-environment (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 su: exit=0
+ AAA=1
+ HOME=/
+ PATH=/bin:/etc:/usr/bin
+ TZ=EST5EDT
+--- the tree (layer) ---
+file 644 /etc/passwd
+ zero::0:0::/:
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 + tty?? zero-zero
+== root-own-environment (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 su: exit=0
+ AAA=1
+ HOME=/
+ PATH=/bin:/etc:/usr/bin
+ TZ=PST8PDT
+--- the tree (layer) ---
+file 644 /etc/passwd
+ zero::0:0::/:
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 + tty?? zero-zero
+== unknown
+host 0: exit=0
+step 1 su: exit=1
+ -- stderr
+ Unknown id: nosuch
+== unknown-user
+host 0: exit=0
+step 1 su: exit=1
+ -- stderr
+ Unknown id: nosuch
+== user-nopass (wega)
+host 0: exit=0
+step 1 su: exit=2
+ -- stderr
+ Password:
+ Sorry
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 - console (null)-bin
+== user-nopass (zeus)
+host 0: exit=0
+step 1 su: exit=2
+ -- stderr
+ Password:
+ Sorry
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 - console (null)-bin
+== user-password-wrong (wega)
+host 0: exit=0
+step 1 su: exit=2
+ -- stderr
+ Password:
+ Sorry
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 5:40 - console (null)-uucp
+== user-password-wrong (zeus)
+host 0: exit=0
+step 1 su: exit=2
+ -- stderr
+ Password:
+ Sorry
+--- the tree (layer) ---
+file 644 /usr/adm/sulog
+ SU 1/5 2:40 - console (null)-uucp

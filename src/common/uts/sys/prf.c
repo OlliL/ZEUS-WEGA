@@ -278,7 +278,7 @@ proc_disp()
 	int idle;
 	int i;
 	int unit;
-	int pend;
+	long pend;
 	int seg;
 
 	pend = 0;
@@ -286,19 +286,23 @@ proc_disp()
 	if (last_int_serv)
 		printf("Last vectored interrupt serviced: %s", msg[last_int_serv]);
 
-	/* the result is never shown: issue #711 */
-	for (i = 0; pend == 0 && i < numterms; i++) {
+	/* the bits of the chips, a chip for two lines; first all of them: the output changes their registers */
+	for (i = 0; i < numterms; i++) {
 		unit = (hpcpu && minor(i) > 1) ? i+6 : i;
 		sccflg = (hpcpu && minor(i) <= 1) ? 1 : 0;
 		if (sccflg)
 			outb(sioaddrs[unit][0] | 0x0004, 3);
-		pend = inb(sioaddrs[unit][0] | 0x0004) & sccmask[sccflg];
+		if (inb(sioaddrs[unit][0] | 0x0004) & sccmask[sccflg])
+			pend |= 1L << (i >> 1);
 	}
 
 	printf("\nPending I/O interrupts- ");
-	if (zd_flag == 0 && smd_flag == 0 && md_flag == 0 && mt_flag == 0 && ct_flag == 0)
+	if (pend == 0 && zd_flag == 0 && smd_flag == 0 && md_flag == 0 && mt_flag == 0 && ct_flag == 0)
 		printf("none");
 	else {
+		for (i = 0; i < 32; i++)
+			if (pend & (1L << i))
+				printf(" sio-tty%d/%d", 2*i, 2*i+1);
 		if (zd_flag)
 			printf(" zd");
 		if (smd_flag)
@@ -331,9 +335,9 @@ proc_disp()
 	}
 	if (u.u_segmented) {
 		printf("sgmnts:");
-		for (seg = 1; seg <= 8 && seg < u.u_nsegs; seg++) {
+		for (seg = 0; seg < 8 && seg < u.u_nsegs; seg++) {
 			pr_seg(seg);
-			if (seg % 2 == 0)
+			if (seg % 2)
 				printf("\n       ");
 			else
 				printf("|");

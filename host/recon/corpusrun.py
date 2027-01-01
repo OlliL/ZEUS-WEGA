@@ -1,42 +1,39 @@
 #!/usr/bin/env python3
-"""corpusrun.py - the corpus test of a program (increment 110): the original of the WEGA tree and every candidate on the same
-cases, compared. Usage: corpusrun.py [-c CANDIDATE[,CANDIDATE]] [-k] [-f FILTER] [--nocache] [--show] NAME|DIR   (normally
-host/tools/corpus.sh). --show: only the original, every case printed (run in parallel, JOBS, printed in order) (steps with output and exit status, the files
-afterwards, the expectations that fail); no store, no candidate: for writing cases.
+"""corpusrun.py - one run of a case of a corpus (increment 110): the starting files, the machine, the steps, what is left behind. The corpora are run by
+host/recon/corpusref.py (host/tools/corpus.sh): the programs of 3.3 against the recorded results.
 
-A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, SYSTEMS (('zeus', 'wega')
-by default ('wega',): a run of its own for each, `-s SYSTEM` one of them (increment 235). The original runs on its root (ZEUS_ROOT, WEGA_ROOT), the
-candidate in the complete tree of its system (SHIP_ZEUS, SHIP_WEGA: src `make shipinstall`), at its own place there. ORIG may be a dict by
-system. Differences of WEGA from WEGA 3.1 that are meant stand in compare/NAME/differs.wega.json, written by `-s wega --mark 'REASON' [-f CASE]`:
-exactly these pass, another one fails, and so does a mark without its difference; the expect: lines must then hold on the candidate),
-VERSION (the release the program is at, '3.1' until it is worked on), INPUT_FILES (files of the tree the program only works on, as the libc.a ld links: a candidate gets the original's), RC_UNDEFINED (True or the names of cases or programs: the exit status is not compared:
-main of the original ends without exit), NEW_IN_WEGA (WEGA 3.1 had no such program: its path in WEGA 3.21; on wega the original of ZEUS
-runs there, in the tree of WEGA made here), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
-etc/mnttab), ROOT_WRITES (paths of the tree, a directory with a trailing /, that the program may write without a copy:
-every other write into the tree that the case did not put into the layer itself and that is a change at the end fails the
-case; z8k-emu Z8K_WRITELOG), COMPANIONS ({candidate: {path in the tree: path in the repository}}: files that belong to the
-candidate (the passes of /bin/as: /lib/as2 ...), put at their place in the case's layer for that candidate, part of its
-key; left out of the listing of the layer while unchanged, a step that removes or replaces one shows as with the
-original), NATIVE_NA (patterns of case names, fnmatch: cases a native candidate (host) cannot run, e.g. those that change
-files of the tree it does not read; counted as the cases with user:), INSTALLED (the candidate lies at its place in the tree, ORIG and
-the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
-is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
-directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
-generate(), normalize(), after_step(), fixed(), host_keep(), host_fixed()) and
-the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting files in `in/`). The case file (one field per line,
-# a comment line):
+A corpus is compare/NAME/corpus.py:
+  NAME, PROG          its name, the word of the steps that is the program under test
+  ORIG                the path of the program in the root of its system (SHIP_ZEUS, SHIP_WEGA)
+  CANDIDATES          {'host': PATH}: the host program of the compiler chain, run on the same cases and compared with the native one
+  SYSTEMS             ('zeus', 'wega'): a run of its own for each; default ('wega',)
+  ALIASES             {word: path}: further names of the program (cp, ln for mv)
+  TIMEOUT             seconds per step, default 600
+  ENV, HOST_ENV       the environment of every step; of the host program (or a function of its root)
+  ROOT_COPY           files of the root a case may change: each case gets a copy in its layer, e.g. etc/mnttab
+  ROOT_WRITES         paths of the root (a directory with a trailing /) the program may write without a copy: every other write into it that the case did not
+                      put into the layer itself and that is a change at the end fails the case (z8k-emu Z8K_WRITELOG)
+  INSTALLED           the program is also called from shells: the host program lies at its place in the case's layer over the root (z8k-emu Z8K_OVERLAY)
+  IN_TMP              the case directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd
+  NATIVE_NA           patterns of the names of cases a host program cannot run (those with machine: user too)
+  HOST_KNOWN          {pattern: the issue}: cases where the host program is known to do something else than the native one
+  generate(g)         makes cases (host/recon/casefile.py: from tests.txt)
+  normalize(what, data), after_step(argv, rc, out, err, dir)    cut what a run leaves undefined, before anything is recorded
+  host_setup(dir), host_keep(dir), host_fixed(case, native, host, kept, dir)    for the host program: what it needs beside it; what is kept of the native
+                      one's files; the name of the fix of the host program that explains every difference, else None
+and the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting files in `in/`). A shell script is run as execvp() of the libc does it: by /bin/csh
+when its first byte is #, else by /bin/sh. The case file (one field per line, # a comment line):
   step: WORDS         a run of a WEGA program under the emulator; first word PROG (or a name of ALIASES of the corpus, e.g.
-                      cp, ln for mv: {word: path of the original}): the program under test (the original, or the candidate
-                      under that name, beside the case directory), another: /bin/WORD of the WEGA tree, or the path when
-                      the word is one (/usr/bin/NAME); the original for both sides; argv[0] is the word (z8k-emu -0), as a shell gives it; shell-like words, no
+                      cp, ln for mv: {word: path}): the program under test (at
+                      its place in the root; a host program lies beside the case directory), another: /bin/WORD of the root, or the path when
+                      the word is one (/usr/bin/NAME); argv[0] is the word (z8k-emu -0), as a shell gives it; shell-like words, no
                       shell operators; a word with * ? [ is expanded in the case directory as by the shell, $V by the
                       words of the variant
   stdin: FILE         stdin of the step before (a file of the case directory after in/)
   env: NAME=VALUE     environment of the step before, or of every step when it comes before the first one
   host: LINE          a line of the host shell between the steps (preparation; WEGA_ROOT and WEGA_HOST (host) are
                       set; each line its own shell)
-The whole run has umask 022 (main: the starting files written here, every step and host line), whatever the umask of
-the caller: the modes of the files are not in the keys of the store.
+The whole run has umask 022 (the starting files, every step and host line), whatever the umask of the caller.
   signal: SIG after SECONDS | signal: SIG at 'TEXT' | signal: SIG at file NAME 'TEXT'
                       (after a step) the signal SIG (a WEGA name: INT QUIT ... USR1, or a number) to the process group
                       of the step, as ^C of a terminal: after SECONDS (and when every process of the step is
@@ -59,8 +56,7 @@ the caller: the modes of the files are not in the keys of the store.
                       removes one. The kinds:
                       user UID GID: the steps run as the WEGA user UID, group GID (the kernel's permission rules, root is 0;
                         the owners of the files: those of the case belong to UID, GID, those of ROOT to root;
-                        host/z8k-emu/README.md, "Users"); the candidate belongs to root as the original in the tree; a
-                        native candidate (host) does not run the case
+                        host/z8k-emu/README.md, "Users"); a host program does not run the case
                       time SECONDS: the clock of the guest stands at SECONDS since 1970: times written to files or printed
                         do not change between the runs
                       console [keep]: the minimal terminal: stdin/out of the steps are the console for isatty, ttyname,
@@ -91,53 +87,20 @@ the caller: the modes of the files are not in the keys of the store.
                       drive N FILE [ro], ud, eprom FILE TYPE ...: the floppy drives and the 8-bit part (machine_text)
   variant: N=V ...    the case runs once per variant line with that environment (default: once, none)
   system: NAME ...    the systems the case runs on (wega, zeus; default: every system of SYSTEMS in corpus.py); a name
-                      that corpus.py does not declare is an error. The system is part of the case and of its key
-  expect-wega: ..., expect-zeus: ...    an expect: that holds on this system only; fixed-wega:, fixed-zeus: too
+                      that corpus.py does not declare is an error
+  expect-wega: ..., expect-zeus: ...    an expect: that holds on this system only
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
-                      checked on the original's run
-  fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO
-                      a quirk of the original that the sources fix under -DSHIPPED (an issue of ZEUS-WEGA with the label
-                      fixed-in-shipped): the candidates are compared with the original's result in which OLD is replaced by NEW
-                      (in the output of the steps, or in the file PATH afterwards; escapes as in output is), or the bytes
-                      FROM .. TO-1 of the file are 0; file PATH '' 'NEW': a file the original did not write, or left empty
-                      (it stops before, e.g. a crash the fix removes), with the contents NEW, mode 644 (an empty one: its own); the same for every case:
-                      fixed(name, data) of corpus.py (a file afterwards as the fixed program writes it)
-A host candidate that always has its fixes, while the build of src/ is the original byte for byte: host_keep(dir) of
-corpus.py gives what is needed of the original's files afterwards (kept with its result), and host_fixed(case, orig, host,
-kept, dir) is asked only for the candidate host and only when its result differs: the name of the fixed bug when every
-difference is one that this bug explains, else None (DIFF as ever). The other candidates are compared as before, but those
-of SHIPPED_FIXED in corpus.py (e.g. ('wega',): the sources have the same fix under -DSHIPPED) are asked too. The
-numbers of these cases are printed by the name of the bug
-Compared: per step its output (stdout, then stderr apart; after_step(argv, rc, out, err, dir) of the corpus may cut what the
-original leaves undefined) and exit status, afterwards every entry of the directory: type, mode, size,
-checksum, link count (not owner and times), and every file of the layer over the tree (what the steps wrote into the
-tree: the tree itself never changes, z8k-emu copies on write; a removed name as a whiteout).
-
-The files of the tree (ROOT) a run or a preparation reads through the emulator are measured (Z8K_ROOTLOG) and kept with
-the result: a result or prepared input whose files have changed since is made again; the candidate's key holds them too.
-ROOT_FILES and prep_files remain for files read outside the emulator.
-Store (.corpus, or CORPUS_DB): results/orig/KEY (the original's result; computed twice, kept only when both are
-equal), results/ok/KEY (a candidate was identical), inputs/KEY (prepared starting files; KEY.made: the mark of this making, an
-original's result of another making is made again), locks/. Every use sets the
-time of an entry: host/tools/corpus_prune.py removes what a full run of checkall has not used. Keys: case (case file and in/ by names and contents) + variant +
-original binary + ROOT_FILES + emulator + this runner -> original; + candidate binary + DEPENDS -> candidate. Written by rename;
-one run computes a key at a time (flock).
-Output: one line per differing case (with the differing lines), then per candidate "NAME [CAND]: N of M inputs identical";
-exit status 1 when a case differs, an expectation fails or the original is unstable.
+                      checked on every run of the native program
+Recorded: per step its output (stdout, then stderr apart) and exit status, afterwards every entry of the directory: type, mode, size, checksum, link count (not
+owner and times), and every file of the layer over the root (what the steps wrote into it: the root itself never changes, z8k-emu copies on write; a removed
+name as a whiteout).
 """
-import base64
 import re
-import concurrent.futures
 import fcntl
-import filecmp
-import fnmatch
 import functools
 import glob
-import ast
 import hashlib
-import inspect
 import importlib.util
-import json
 import os
 import shlex
 import shutil
@@ -156,65 +119,12 @@ import mkmachine  # noqa: E402
 import paths  # noqa: E402
 ROOT = paths.WEGA_ROOT
 EMU = os.environ.get('EMU') or os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
-STORE = os.environ.get('CORPUS_DB') or os.path.join(REPO, '.corpus')
 WORK = os.path.join(os.environ.get('CORPUS_TMP', '/tmp/wega_corpus'), 'corpusrun')
-os.environ.setdefault('WEGA_ROOT', ROOT)
-# every emulator writes the guest paths it looks up below its ROOT to this file of its starting directory (Z8K_ROOTLOG):
-# the measured dependencies of a run or a preparation on the WEGA tree
-ROOTLOG = '.z8k_rootlog'
-os.environ['Z8K_ROOTLOG'] = ROOTLOG
-RUNROOT = ROOT		# the tree the original and the WEGA programs of the steps run in (ROOT_ENV of the corpus, else ROOT)
-# the system of the corpus (SYSTEM of corpus.py, increment 207): 'wega' (default) runs on WEGA_ROOT, 'zeus' on ZEUS_ROOT with the TZ
-# of ZEUS's /etc/profile in every step (without TZ the tzset of ZEUS 3.21 indexes its table by the zone of ftime, -60 in the
-# emulator as in the WEGA kernel: /bin/date ends with a memory fault, issue #586; the runs of WEGA set EST5EDT, what
-# the libc of WEGA 3.1 takes without TZ: the libc of the candidates asks the kernel); ENV of corpus.py
-# ({'TZ': 'EST5EDT'}: the times of its cases are those of that zone; None: not set) and env: of a case win. VERSION of corpus.py: the release the program is at ('3.1' until it is worked on, increment 200)
+# the systems: the root and the TZ of its /etc/profile, in every step (without TZ the tzset of ZEUS indexes its table by the zone of ftime, -60 in the emulator
+# as in the WEGA kernel: /bin/date ends with a memory fault, issue #586); ENV of corpus.py ({'TZ': 'EST5EDT'}; None: not set) and env: of a case win
 SYSTEMS = {'wega': (paths.WEGA_ROOT, {'TZ': 'EST5EDT'}), 'zeus': (paths.ZEUS_ROOT, {'TZ': 'PST8PDT'})}
 SYSENV = {}
 SYSNAME = 'wega'		# the system of the run
-# the candidate runs in a complete tree of its system (increment 235: src `make shipinstall`, over the original root for what is not made yet):
-# SHIP_ZEUS, SHIP_WEGA; it lies there under its own name, with the /etc, the tools and the libraries of that tree
-SHIPROOT = {'wega': os.environ.get('SHIP_WEGA'), 'zeus': os.environ.get('SHIP_ZEUS')}
-CANDROOT = None
-ORIGBIN = None		# NEW_IN_WEGA on WEGA: the original of ZEUS, which takes the place of ours in the tree of WEGA
-
-
-def side_root(side):
-    """the root a side runs in; the host build is no program of a tree: it takes the libraries of the original's"""
-    return RUNROOT if side in ('orig', 'orig2', 'host') else CANDROOT
-
-_SHA = {}
-
-
-def sha1file(p):
-    if p not in _SHA:
-        h = hashlib.sha1()
-        with open(p, 'rb') as f:
-            for b in iter(lambda: f.read(1 << 20), b''):
-                h.update(b)
-        _SHA[p] = h.hexdigest()
-    return _SHA[p]
-
-
-def fstate(p):
-    """a file as an input of a case: its contents and its mode (the cases copy files with their mode, and listing() shows it)"""
-    return '%s %o' % (sha1file(p), os.stat(p).st_mode & 0o7777)
-
-
-def sha1tree(p):
-    if os.path.isfile(p):
-        return fstate(p)
-    h = hashlib.sha1()
-    for dp, dn, fn in os.walk(p):
-        dn.sort()
-        for f in sorted(fn):
-            q = os.path.join(dp, f)
-            h.update(os.path.relpath(q, p).encode() + b'\0' + (fstate(q) if os.path.isfile(q) else 'x').encode())
-    return h.hexdigest()
-
-
-def mix(*parts):
-    return hashlib.sha1('\n'.join(parts).encode()).hexdigest()
 
 
 # ---- the case -----------------------------------------------------------------------------------------------------------
@@ -234,7 +144,7 @@ MACHINE = {
     'pace': (r'[1-9]\d*( [1-9]\d*)?$', ()),	# pace SLEEP [ALARM]
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
     'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
-    'board': (r'\w+( \w+( \w+)?)?$', ()),	# board SWITCH [FLAGS [DRIVE]]
+    'board': (r'\w+( \w+( \w+( \w+)?)?)?$', ()),	# board SWITCH [FLAGS [DRIVE [SPARE]]]
     'fail': (r'\S+ (fork|pipe|break|\d+) \d+( \d+)?$', (0, 1, 2)),	# fail PROG CALL N [ERRNO]
     'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]
@@ -336,7 +246,7 @@ def wega_signal(h):
 
 def parse_case(text, where):
     """{'env': {..}, 'steps': [{'kind': 'step'|'host', 'argv'|'line', 'stdin', 'env'}], 'variants': [{..}], 'expect': [..]}"""
-    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'fixed': [], 'system': [], 'expect_on': {}}
+    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'system': [], 'expect_on': {}}
     for n, line in enumerate(text.split('\n'), 1):
         line = line.rstrip()
         if not line.strip() or line.lstrip().startswith('#'):
@@ -410,13 +320,6 @@ def parse_case(text, where):
             c['expect'].append(shlex.split(v))
             if k != 'expect':
                 c['expect_on'][len(c['expect']) - 1] = k[7:]
-        elif k in ('fixed', 'fixed-wega', 'fixed-zeus'):
-            ws = shlex.split(v)
-            if not (ws[:1] == ['output'] and len(ws) == 3 or ws[:1] == ['file'] and len(ws) == 4 and ws[2] != 'zero' or
-                    ws[:1] == ['file'] and len(ws) == 5 and ws[2] == 'zero' and ws[3].isdigit() and ws[4].isdigit()):
-                raise CaseError("%s:%d: fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO" % (where, n))
-            if k in ('fixed', 'fixed-' + SYSNAME):
-                c['fixed'].append(ws)
         elif k == 'machine':
             ws = shlex.split(v)
             err = machine_check(ws)
@@ -433,16 +336,6 @@ def parse_case(text, where):
         if not ok:
             raise CaseError('%s: unknown expect %s' % (where, ' '.join(e)))
     return c
-
-
-def case_hash(d):
-    h = hashlib.sha1()
-    for dp, dn, fn in os.walk(d):
-        dn.sort()
-        for f in sorted(fn):
-            q = os.path.join(dp, f)
-            h.update(os.path.relpath(q, d).encode() + b'\0' + fstate(q).encode() + b'\n')
-    return h.hexdigest()
 
 
 # ---- running ------------------------------------------------------------------------------------------------------------
@@ -931,7 +824,7 @@ def layer_listing(ov, skip, norm=None):
     """the files of the layer over the tree after a case (z8k-emu Z8K_OVERLAY: what the program wrote into the tree, the
     tree itself stays as it is): type, mode, size, checksum as listing(), the names as guest paths (/etc/mnttab); a
     whiteout (.wh.NAME, a name of the tree removed) as "w PATH"; not the directories (the layer makes the ones above a
-    file) and not the paths in skip (the candidate at its place in the tree: INSTALLED)"""
+    file) and not the paths in skip (the host program at its place in the tree: INSTALLED)"""
     out = []
     for dp, dn, fn in os.walk(ov):
         dn.sort()
@@ -1025,15 +918,6 @@ def readall(p):
                 return f.read()
         finally:
             os.chmod(p, m & 0o7777)
-
-
-def _read_rootlog(p, paths):
-    # not the work directories of the run themselves: a program that finds its working directory by name (find, pwd) looks up
-    # the path of the case directory, which differs by side and run (orig, orig2) and is no file of the tree
-    own = '/' + os.path.basename(os.path.dirname(WORK)) + '/' + os.path.basename(WORK) + '/'
-    paths.update(l for l in open(p, encoding='latin-1').read().split('\n')
-                 if l and not l.startswith(('/tmp/', '/dev/')) and l != '/tmp' and own not in l + '/')
-    os.remove(p)
 
 
 DEVTAB = os.path.join(REPO, 'host', 'z8k-emu', 'devtab.wega')
@@ -1156,60 +1040,14 @@ def _fd_names():
     return names
 
 
-def collect_rootlog(d, extra=None):
-    """the guest paths the emulators started below d (or writing to the file extra) looked up in their ROOT (the log
-    files are removed); not /tmp, /dev"""
-    paths = set()
-    for dp, dn, fn in os.walk(d):
-        if ROOTLOG in fn:
-            _read_rootlog(os.path.join(dp, ROOTLOG), paths)
-    if extra and os.path.exists(extra):
-        _read_rootlog(extra, paths)
-    return paths
-
-
-_DEPMEMO = {}
-_DEPLOCK = threading.Lock()
-
-
-def dep_hash(root, g):
-    """the state of the guest path g of the tree root: a file by its contents and mode, a directory by its names and mode,
-    '-' when missing"""
-    p = root + g
-    try:
-        st = os.stat(p)
-    except OSError:
-        return '-'
-    k = (p, st.st_ino, st.st_mtime_ns, st.st_size, st.st_mode)
-    with _DEPLOCK:
-        if k in _DEPMEMO:
-            return _DEPMEMO[k]
-    if os.path.isdir(p):
-        h = 'd%o ' % (st.st_mode & 0o7777) + hashlib.sha1('\n'.join(sorted(os.listdir(p))).encode('latin-1', 'replace')).hexdigest()
-    else:
-        try:
-            h = fstate(p)
-        except OSError:
-            h = '?'
-    with _DEPLOCK:
-        _DEPMEMO[k] = h
-    return h
-
-
-def deps_of(root, paths):
-    return {g: dep_hash(root, g) for g in sorted(paths)}
-
-
-def deps_ok(root, deps):
-    """the files of the tree a result was made from are as they were"""
-    return all(dep_hash(root, g) == h for g, h in (deps or {}).items())
+_LOCK = threading.Lock()
 
 
 STAGE = threading.Lock()
 
 
 def staged(cfg_name, binary, mode):
-    """a native candidate as a file of its own with this mode, one per binary and mode: a hardlink to it is the program of every run.
+    """a host program as a file of its own with this mode, one per binary and mode: a hardlink to it is the program of every run.
     macOS examines the code of every new file at its first exec (some 120 ms against 6), a copy per run paid that every time.
     The links stay until the work directory goes: a program that is started while another link of its file is removed is
     killed now and then (SIGKILL, seen 1 in 5000 on macOS)"""
@@ -1227,38 +1065,9 @@ def staged(cfg_name, binary, mode):
 
 
 def origmode(cfg):
-    """the mode of the original for a candidate; always readable for its owner: the host user owns the candidate and the emulator
-    must open it (ZEUS's uucp has 4115; the original in the tree is root's and readable for the others)"""
-    return os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777 | 0o400
-
-
-_NORC = set()
-
-
-def rc_undefined(cfg, cname, argv):
-    """the exit status of a step says nothing: RC_UNDEFINED of the corpus (True, or the names of cases or programs), or the program of the step
-    is one whose own corpus has it (od in a case of xstr), with sh -c the last command of the line"""
-    u = getattr(cfg, 'RC_UNDEFINED', False)
-    if u is True or u and cname in u:
-        return True
-    with _DEPLOCK:
-        if not _NORC:
-            _NORC.add('')
-            for d in os.listdir(os.path.join(REPO, 'compare')):
-                p = os.path.join(REPO, 'compare', d, 'corpus.py')
-                if os.path.exists(p) and re.search(r'^RC_UNDEFINED = True', open(p, encoding='utf-8').read(), re.M):
-                    _NORC.add(d)
-    prog = argv[0]
-    if u and os.path.basename(prog) in u:
-        return True
-    if os.path.basename(prog) == 'sh' and argv[1:2] == ['-c'] and len(argv) > 2:
-        prog = (re.split(r'[|;&\n]', argv[2].strip())[-1].split() or [''])[0]
-    return os.path.basename(prog) in _NORC
-
-
-def input_files(cfg):
-    """INPUT_FILES of the corpus, those the original's tree has"""
-    return [f for f in getattr(cfg, 'INPUT_FILES', ()) if os.path.isfile(os.path.join(RUNROOT, f))]
+    """the mode of the native program for the host program in its place; always readable for its owner: the host user owns it and the emulator
+    must open it (ZEUS's uucp has 4115)"""
+    return os.stat(os.path.join(ROOT, cfg.ORIG)).st_mode & 0o7777 | 0o400
 
 
 def run_case(cfg, indir, case, variant, side, binary, rd):
@@ -1274,8 +1083,31 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     return res
 
 
+def host_root(root, overlay, to):
+    """the tree a host program looks its libraries up in (WEGA_ROOT): it knows no layer, so what the case has laid over the tree lies in a
+    directory of links beside it; the root itself when there is nothing"""
+    def merge(r, o, t):
+        os.makedirs(t)
+        over = {n for n in os.listdir(o) if not n.startswith('.wh.')}
+        gone = {n[4:] for n in os.listdir(o) if n.startswith('.wh.')}
+        for n in over:
+            a, b = os.path.join(o, n), os.path.join(r, n)
+            if os.path.isdir(a) and not os.path.islink(a) and os.path.isdir(b):
+                merge(b, a, os.path.join(t, n))
+            else:
+                os.symlink(a, os.path.join(t, n))
+        for n in os.listdir(r) if os.path.isdir(r) else ():
+            if n not in over and n not in gone:
+                os.symlink(os.path.join(r, n), os.path.join(t, n))
+    shutil.rmtree(to, ignore_errors=True)
+    if not os.listdir(overlay):
+        return root
+    merge(root, overlay, to)
+    return to
+
+
 def run_once(cfg, indir, case, variant, side, binary, rd):
-    """one run of the case (its starting files in indir): side 'orig', or a candidate name with its binary; the result as a
+    """one run of the case (its starting files in indir): side 'native' (the program of the root) or 'host' with its binary; the result as a
     dict of strings"""
     shutil.rmtree(rd, ignore_errors=True)
     if os.path.isdir(indir):
@@ -1283,62 +1115,31 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
     else:
         os.makedirs(rd)
     native = side == 'host'
-    root = side_root(side)
-    guest = side != 'orig' and not native	# the candidate of the tree: called by its path in the tree, as the original
-    # the candidate lies beside the case directory, not in it (a program that reads its directory must not see it), under
+    root = ROOT
+    # the host program lies beside the case directory, not in it (a program that reads its directory must not see it), under
     # every name of ALIASES (one binary, several names: mv, cp, ln)
     aliases = dict(getattr(cfg, 'ALIASES', {}))
-    aliases.setdefault(cfg.PROG, cfg.CANDPATH if guest else cfg.ORIG)
+    aliases.setdefault(cfg.PROG, cfg.ORIG)
     progdir = rd + '.prog'
     shutil.rmtree(progdir, ignore_errors=True)
     if native:
         os.makedirs(progdir)
-        if native:
-            mode = stat.S_IMODE(os.stat(binary).st_mode)
-            if getattr(cfg, 'INSTALLED', False) or mline(case, 'user') is not None:	# the original's mode (see below)
-                mode = origmode(cfg)
-            os.link(staged(cfg.NAME, binary, mode), os.path.join(progdir, cfg.PROG))
-        else:
-            with SPAWN:
-                shutil.copy(binary, os.path.join(progdir, cfg.PROG))
+        os.link(staged(cfg.NAME, binary, origmode(cfg) if getattr(cfg, 'INSTALLED', False) else stat.S_IMODE(os.stat(binary).st_mode)), os.path.join(progdir, cfg.PROG))
         for a in aliases:
             if a != cfg.PROG:
                 os.link(os.path.join(progdir, cfg.PROG), os.path.join(progdir, a))
-        if native and hasattr(cfg, 'host_setup'):
+        if hasattr(cfg, 'host_setup'):
             cfg.host_setup(progdir)
     # the layer over the tree (z8k-emu Z8K_OVERLAY): what a case writes below a directory of it stays there; a program of
-    # INSTALLED lies there at its place in the tree (the candidate, under every name of ALIASES), the original in ROOT
+    # INSTALLED lies there at its place in the tree (the host program, under every name of ALIASES)
     overlay = rd + '.overlay'
     shutil.rmtree(overlay, ignore_errors=True)
     os.makedirs(overlay)
-    placed = []
-    if side == 'orig' and ORIGBIN:
-        binary = ORIGBIN
-    if side == 'zeus' or side == 'orig' and ORIGBIN:	# the original of ZEUS in the tree of WEGA (AS_ZEUS_HERE, NEW_IN_WEGA), under every name
-        for path in aliases.values():
-            dest = os.path.join(overlay, path)
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            shutil.copy2(binary, dest)
-            ours = os.path.join(CANDROOT, path)	# the mode of our program: INSTALLED it has that of the original, else it runs from our tree
-            mode = origmode(cfg) if getattr(cfg, 'INSTALLED', False) or not os.path.exists(ours) else os.stat(ours).st_mode & 0o7777
-            os.chmod(dest, mode | 0o400)	# the emulator reads it
-            placed.append(dest)
     if getattr(cfg, 'INSTALLED', False) and native:
         for a, path in aliases.items():
             dest = os.path.join(overlay, path)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             os.link(os.path.join(progdir, a), dest)
-        if not native:
-            os.chmod(os.path.join(progdir, cfg.PROG), origmode(cfg))
-    for path, src in ({} if guest else getattr(cfg, 'COMPANIONS', {}).get(side, {})).items():	# files that belong to the candidate
-        dest = os.path.join(overlay, path)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        shutil.copy2(os.path.join(REPO, src), dest)
-        os.chmod(dest, os.stat(os.path.join(root, path)).st_mode & 0o7777)	# the mode of the original
-    for path in input_files(cfg) if guest and side != 'orig2' else ():	# what the program works on, not what is under test: the original's
-        dest = os.path.join(overlay, path)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        shutil.copy2(os.path.join(RUNROOT, path), dest)
     for f in getattr(cfg, 'ROOT_COPY', []):	# files of the tree a case changes: a copy of its own in the layer
         dest = os.path.join(overlay, f)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -1352,13 +1153,12 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
         shutil.rmtree(md, ignore_errors=True)
     os.makedirs(md)
     env = dict(os.environ)
-    env['WEGA_ROOT'] = root	# a native program looks its libraries up in the tree the original runs in (SYSTEM)
+    env['WEGA_ROOT'] = root	# a host program looks its libraries up in the root of the system
     env['Z8K_MACHINE'] = md
     env['Z8K_OVERLAY'] = overlay
     env['Z8K_WEGAFS'] = os.path.join(REPO, 'host', 'tools', 'wegafs.py')
     env['Z8K_KILLLOG'] = os.path.join(md, 'kill.log')	# for the host: lines: the signals to the numbers of a process table model
     env['Z8K_MOUNTS'] = os.path.join(md, 'mounts')	# for the host: lines: the table of the mounts, the trees beside it (mounts.N)
-    env['Z8K_ROOTLOG'] = rd + '.rootlog'	# beside the case directory: a program that reads its directory must not see it
     env['Z8K_WRITELOG'] = rd + '.writelog'	# what the steps change in the tree (in the layer): held against ROOT_WRITES
     if os.path.exists(rd + '.writelog'):
         os.remove(rd + '.writelog')
@@ -1370,23 +1170,6 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
             os.remove(rd + '.sctrace')
     wpos, undecl = 0, set()
     pre = layer_names(overlay)	# what the case has put into the layer before a step
-    if mline(case, 'user') is not None and native:	# the user model: the candidate belongs to root as the original in
-        cand = os.path.join(progdir, cfg.PROG)	# the tree does, with the original's mode (its set-user-id bit: mv, rmdir; the
-        if not native:
-            os.chmod(cand, origmode(cfg))	# build does not set it)
-        st = os.stat(cand)
-        with open(os.path.join(md, 'owners'), 'a') as f:
-            f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
-    if placed and mline(case, 'user') is not None:	# root's, as the candidate and the directories of the tree
-        dirs = set()
-        for p in placed:
-            while os.path.dirname(p) != overlay:
-                p = os.path.dirname(p)
-                dirs.add(p)
-        with open(os.path.join(md, 'owners'), 'a') as f:
-            for p in placed + sorted(dirs):
-                st = os.stat(p)
-                f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
     with open(os.path.join(md, 'machine'), 'w') as f:	# every case on a machine: WEGA's /dev, never the host's
         f.write(machine_text(cfg, case, rd, md, root))
     if getattr(cfg, 'IN_TMP', False):	# the case directory is /tmp/NAME of the guest (pwd works: z8k-emu, Z8K_TMPDIR)
@@ -1396,8 +1179,6 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
         shutil.rmtree(td, ignore_errors=True)
         os.makedirs(td)
         env['Z8K_TMPDIR'] = td
-    if os.path.exists(rd + '.rootlog'):
-        os.remove(rd + '.rootlog')
     env.pop('TZ', None)
     env['LC_ALL'] = 'C'
     genv = dict(case['env'])
@@ -1407,7 +1188,7 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
     for i, st in enumerate(case['steps']):
         if st['kind'] == 'host':
             e = dict(env)
-            e['WEGA_ROOT'] = ROOT
+            e['WEGA_ROOT'] = root
             e['WEGA_HOST'] = os.path.join(REPO, 'host')	# the tools of the repository (e.g. $WEGA_HOST/tools/udosfs.py)
             e['TZ'] = 'Europe/Berlin'	# the zone the dates of the cases (touch -d without UTC, ls output) are written for
             if sys.platform == 'darwin':	# GNU touch -d and stat -c for the host steps
@@ -1429,13 +1210,15 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
         if argv[0] in aliases and native:
             e = dict(env)
             he = getattr(cfg, 'HOST_ENV', {})
-            e.update(he(root) if callable(he) else he)	# the root the original runs on (SYSTEM)
+            hroot = host_root(root, overlay, rd + '.hroot')
+            e['WEGA_ROOT'] = hroot
+            e.update(he(hroot) if callable(he) else he)	# the root of the system
             e.update(SYSENV)		# the environment of the system (SYSTEM)
             e.update(senv)		# the env: of the case over HOST_ENV
             args = [os.path.join(progdir, argv[0])] + argv[1:]
         else:
             if argv[0] in aliases:
-                prog = '/' + aliases[argv[0]] if not native else os.path.relpath(os.path.join(progdir, argv[0]), rd)
+                prog = '/' + aliases[argv[0]]
             elif argv[0].startswith('/'):
                 prog = argv[0]		# a program of the tree by its path (e.g. /usr/bin/dosls)
             else:
@@ -1470,6 +1253,9 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
                 fin.close()
         settle(md)
         out, err = out.decode('latin-1'), err.decode('latin-1')
+        if native:	# a host program names the files of the tree by their path on the host
+            for r in (rd + '.hroot', root):
+                out, err = out.replace(r + '/', '/'), err.replace(r + '/', '/')
         if hasattr(cfg, 'after_step'):
             out, err = cfg.after_step(argv, rc, out, err, rd)
         text = joined(out, err)
@@ -1478,10 +1264,7 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
             text = norm('output', text)
         bad, wpos = undeclared_writes(cfg, aliases, rd + '.writelog', wpos, pre)
         undecl |= bad
-        if rc >= 0 and rc_undefined(cfg, os.path.basename(rd).rsplit('.', 1)[0], argv):	# main of the original ends without exit: its status is a register left over
-            res['steps'].append('step %d %s: exit=undefined\n%s' % (i, argv[0], text))
-        else:
-            res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
+        res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
         own_mode(rd, mode, res)
     left = wait_run(md)
     MACHINES.discard(md)
@@ -1492,25 +1275,13 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
     if os.path.exists(rd + '.udcon'):	# what the 8-bit part printed on its console
         res['steps'].append('8-bit console:\n' + open(rd + '.udcon', encoding='latin-1').read())
         os.remove(rd + '.udcon')
-    used = collect_rootlog(rd, rd + '.rootlog')
     res['tree'] = listing(rd, getattr(cfg, 'normalize', None), dir_links(md))
-    for p in placed:	# not a file of the case, unless a step has changed it
-        if os.path.isfile(p) and filecmp.cmp(p, binary, shallow=False):
-            os.remove(p)
-    lay = layer_listing(overlay, ({'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and native else set())
-                        | {'/' + p for p, src in ({} if guest else getattr(cfg, 'COMPANIONS', {}).get(side, {})).items()	# a companion only
-                           if os.path.isfile(os.path.join(overlay, p))	# as copied: removed or replaced, it shows as
-                           and filecmp.cmp(os.path.join(overlay, p), os.path.join(REPO, src), shallow=False)}	# the original's
-                        | {'/' + p for p in (input_files(cfg) if guest and side != 'orig2' else ())
-                           if os.path.isfile(os.path.join(overlay, p))
-                           and filecmp.cmp(os.path.join(overlay, p), os.path.join(RUNROOT, p), shallow=False)},
-                        getattr(cfg, 'normalize', None))
+    lay = layer_listing(overlay, {'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and native else set(), getattr(cfg, 'normalize', None))
     if lay:	# what the steps wrote into the tree: compared as the files of the case directory
         res['tree'] += ('\n' if res['tree'] else '') + '--- the tree (layer) ---\n' + lay
     undecl = {g for g in undecl if tree_changed(overlay, g, root)}	# what the tree holds changed at the end, not every call
     if undecl:
         res['undeclared'] = sorted(undecl)
-    res['deps'] = deps_of(root, used)
     if not native:
         shutil.rmtree(progdir, ignore_errors=True)
     return res
@@ -1555,105 +1326,6 @@ def check_expect(case, res, rd):
     return bad
 
 
-def _esc(t):
-    return t.encode('latin-1').decode('unicode_escape')
-
-
-def fixed_result(cfg, case, res, rd):
-    """the original's result as the program with its quirks fixed (-DSHIPPED) gives it: the fixed: lines of the case and
-    fixed() of corpus.py; (result or None, [the fixed: lines that change nothing])"""
-    hook = getattr(cfg, 'fixed', None)
-    if not case['fixed'] and not hook:
-        return None, []
-    stale = []
-    steps = list(res['steps'])
-    for f in case['fixed']:
-        if f[0] == 'output':
-            old, new = _esc(f[1]), _esc(f[2])
-            if not any(old in s for s in steps):
-                stale.append(' '.join(f))
-            steps = [s.replace(old, new) for s in steps]
-    files = {}
-    create = {}	# file PATH '' 'NEW': written into rd for the listing, removed afterwards
-    for f in case['fixed']:
-        if f[0] == 'file' and f[2] == '':
-            p = os.path.join(rd, f[1])
-            if os.path.isfile(p) and not os.path.getsize(p) and f[1] not in files:	# there, but empty
-                files[f[1]] = [lambda d, new=_esc(f[3]).encode('latin-1'): new]
-            elif os.path.lexists(p) or f[1] in create:
-                stale.append(' '.join(f))
-            else:
-                create[f[1]] = _esc(f[3]).encode('latin-1')
-    for f in case['fixed']:
-        if f[0] != 'file' or f[2] == '':
-            continue
-        p = os.path.join(rd, f[1])
-        data = open(p, 'rb').read() if os.path.isfile(p) else create.get(f[1])
-        if f[2] == 'zero':
-            a, b = int(f[3]), int(f[4])
-            op = (lambda d, a=a, b=b: d[:a] + bytes(len(d[a:b])) + d[b:])
-            if data is None or len(data) < b or not any(data[a:b]):
-                stale.append(' '.join(f))
-        else:
-            old, new = _esc(f[2]).encode('latin-1'), _esc(f[3]).encode('latin-1')
-            op = (lambda d, old=old, new=new: d.replace(old, new))
-            if data is None or old not in data:
-                stale.append(' '.join(f))
-        files.setdefault(f[1], []).append(op)
-    norm = getattr(cfg, 'normalize', None)
-
-    def fix(rel, data):
-        if norm:
-            data = norm(rel, data)
-        if hook:
-            data = hook(rel, data)
-        for op in files.get(rel, []):
-            data = op(data)
-        return data
-    made = []
-    try:
-        for rel, data in sorted(create.items()):
-            p = os.path.join(rd, rel)
-            with open(p, 'wb') as fh:
-                fh.write(data)
-            os.chmod(p, 0o644)
-            made.append(p)
-        r = {'steps': steps, 'tree': listing(rd, fix)}
-    finally:
-        for p in made:
-            os.unlink(p)
-    lay = layer_listing(rd + '.overlay', set(), fix)	# the original's side: the candidate is not in its layer
-    if lay:
-        r['tree'] += ('\n' if r['tree'] else '') + '--- the tree (layer) ---\n' + lay
-    return (r if r != {'steps': res['steps'], 'tree': res['tree']} else None), stale
-
-
-def full_diff(r1, r2):
-    """every line that differs between two results: what a mark of an allowed difference holds (marks())"""
-    import difflib
-    a, b = ['\n'.join(r['steps']).split('\n') + ['--tree--'] + r['tree'].split('\n') for r in (r1, r2)]
-    return [l for l in difflib.unified_diff(a, b, lineterm='', n=0) if not l.startswith(('---', '+++', '@@'))]
-
-
-AS_ZEUS = 'the result of the original of ZEUS 3.21'	# of a mark, in place of the difference
-AS_ZEUS_HERE = 'the result of the original of ZEUS 3.21 in the tree of WEGA'	# the same, the case run with that program (side zeus): the files, the name, the zone are WEGA's
-
-
-def marks_file(cfg, system):
-    return os.path.join(cfg.DIR, 'differs.%s.json' % system)
-
-
-def marks(cfg, system):
-    """the allowed and expected differences of the system from its original (increment 235; compare/NAME/differs.wega.json: {case: {"why": the
-    reason, "diff": the lines}}): WEGA has the programs of ZEUS 3.21, WEGA 3.1 had older ones. The difference must be exactly the marked one:
-    another one fails, and so does a mark whose difference is gone. AS_ZEUS in place of the lines: the result must be that of the original of ZEUS
-    for the same case (the run on ZEUS stores it), so that such a mark holds nothing that changes. AS_ZEUS_HERE: the result must be that of the original
-    program of ZEUS run in our tree of WEGA in place of ours (increment 255, A4). --mark 'REASON' writes those of the cases that ran (-f)"""
-    try:
-        with open(marks_file(cfg, system), encoding='utf-8') as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
 
 
 def explain(r1, r2, n=12):
@@ -1665,93 +1337,13 @@ def explain(r1, r2, n=12):
     if len(dl) > n:	# the start of both sides: a run that was cut off (timeout) shows by what the other one has
         dl = [l for l in dl if l[0] == '-'][:n // 2] + [l for l in dl if l[0] == '+'][:n // 2] + ['...']
     out.append(' | '.join(dl))
-    d1, d2 = r1.get('deps') or {}, r2.get('deps') or {}
-    if d1 != d2:	# the files of the tree the runs read differ (the measured dependencies)
-        out[0] += ' | deps differ: ' + ' '.join(sorted(set(d1) ^ set(d2))[:8])
     for k in sorted(set(r1) | set(r2)):	# another field (the undeclared writes)
-        if k not in ('steps', 'tree', 'deps') and r1.get(k) != r2.get(k):
+        if k not in ('steps', 'tree') and r1.get(k) != r2.get(k):
             out[0] += ' | %s: %r | %r' % (k, r1.get(k), r2.get(k))
     return out
 
 
-# ---- the store ----------------------------------------------------------------------------------------------------------
-# The keys hold every input file by its contents and its mode (fstate): the cases copy their files with the mode and
-# listing() shows it, so a tree whose modes differ (a snapshot by git archive: 664; one by tar of the working tree: the
-# modes there) must not reuse the results of the other (found 2026-11-21: cchain, scchain [host] against [wega] from the store).
-
-def store_path(kind, key):
-    return os.path.join(STORE, 'results', kind, key[:2], key)
-
-
-def store_read(kind, key):
-    try:
-        with open(store_path(kind, key), 'rb') as f:
-            os.utime(store_path(kind, key))
-            return json.loads(zlib.decompress(f.read()))
-    except (OSError, ValueError, zlib.error):
-        return None
-
-
-def store_write(kind, key, obj):
-    p = store_path(kind, key)
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    tmp = '%s.tmp%d.%d' % (p, os.getpid(), threading.get_ident())
-    with open(tmp, 'wb') as f:
-        f.write(zlib.compress(json.dumps(obj).encode(), 6))
-    os.replace(tmp, p)
-
-
-class KeyLock:
-    def __init__(self, key):
-        d = os.path.join(STORE, 'locks')
-        os.makedirs(d, exist_ok=True)
-        self.f = open(os.path.join(d, key), 'w')
-
-    def __enter__(self):
-        fcntl.flock(self.f, fcntl.LOCK_EX)
-        return self
-
-    def __exit__(self, *a):
-        self.f.close()
-
-
 # ---- the corpus ---------------------------------------------------------------------------------------------------------
-
-def strip_docs(tree):
-    """the syntax tree without the docstrings of the module, its classes and functions (text, no effect on a result)"""
-    for n in ast.walk(tree):
-        if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body:
-            b = n.body[0]
-            if isinstance(b, ast.Expr) and isinstance(getattr(b, 'value', None), ast.Constant) and isinstance(b.value.value, str):
-                n.body = n.body[1:] or [ast.Pass()]
-    return tree
-
-
-def code_key(path):
-    """a Python file as code: its syntax tree without docstrings (comments and layout are not in the tree), so that the
-    words of a comment or of the documentation do not make the stored results stale; another file by its bytes"""
-    if not path.endswith('.py'):
-        return sha1file(path)
-    return hashlib.sha1(ast.dump(strip_docs(ast.parse(open(path, encoding='utf-8').read()))).encode()).hexdigest()
-
-
-def corpus_key(path):
-    """what of corpus.py shapes the original's result: its syntax tree without the docstring and without the assignments to
-    CANDIDATES, DEPENDS, COMPANIONS (the candidates and their paths; increment 178: a move of the sources does not make the
-    stored results stale), comments and layout left out by the tree"""
-    tree = ast.parse(open(path, encoding='utf-8').read())
-    drop = {'CANDIDATES', 'DEPENDS', 'COMPANIONS', 'INPUT_FILES'}
-    body = []
-    for i, n in enumerate(tree.body):
-        if i == 0 and isinstance(n, ast.Expr) and isinstance(getattr(n, 'value', None), ast.Constant) and isinstance(n.value.value, str):
-            continue
-        if isinstance(n, (ast.Assign, ast.AnnAssign)):
-            ts = n.targets if isinstance(n, ast.Assign) else [n.target]
-            if all(isinstance(t, ast.Name) and t.id in drop for t in ts):
-                continue
-        body.append(n)
-    tree.body = body
-    return hashlib.sha1(ast.dump(tree).encode()).hexdigest()
 
 
 def systems(cfg):
@@ -1789,595 +1381,22 @@ def cases(cfg):
     return out
 
 
-_VALID = set()	# prepared inputs checked in this run
 
 
 class Generated:
-    """a derived case: its name, the source files it is made from, the preparation prep(src, work) -> base or None (made with
-    the original tools; None: the original cannot make it, the case is skipped), the text of the case"""
+    """a case made by generate() of corpus.py: its name, the function prep(src, directory) that makes its starting files (None: the directory is empty), the text of the case"""
 
-    def __init__(self, cfg, name, src, sources, prep, text, prep_files=()):
-        self.cfg, self.name, self.src, self.sources, self.prep, self.text = cfg, name, src, sources, prep, text
-        self.prep_files = prep_files
-        self._key = None
+    def __init__(self, name, src, prep, text):
+        self.name, self.src, self.prep, self.text = name, src, prep, text
 
-    def key(self):
-        if self._key is None:
-            pr = self.prep
-            if pr is None:
-                pn = 'none'
-            elif hasattr(pr, 'func'):	# functools.partial: the function and its arguments (no addresses)
-                pn = '%s %r %r' % (pr.func.__name__, pr.args, sorted(pr.keywords.items()))
-            else:
-                pn = pr.__name__
-            parts = ['in', pn, 'src ' + (os.path.basename(self.src) if self.src else '-'), sha1file(EMU), prep_key()]	# which file of the directory the case is made from
-            parts += [os.path.basename(f) + ' ' + fstate(f) for f in sorted(self.sources)]
-            parts += [f + ' ' + sha1tree(os.path.join(ROOT, f)) for f in self.prep_files if os.path.exists(os.path.join(ROOT, f))]
-            self._key = mix(*parts)
-        return self._key
-
-    def indir(self):
-        """the prepared starting files in the store (made when missing), or None when the original cannot make them"""
-        k = self.key()
-        d = os.path.join(STORE, 'inputs', k[:2], k)
-        r = self._valid(d)
-        if r is not False:
-            return r
-        with KeyLock('in' + k):
-            r = self._valid(d)
-            if r is not False:
-                return r
-            for old in (d, d + '.skip'):	# made from files of the tree that have changed since (rare: the tree is fixed)
-                if os.path.isdir(old):
-                    gone = '%s.old%d.%d' % (old, os.getpid(), threading.get_ident())
-                    os.rename(old, gone)
-                    shutil.rmtree(gone, ignore_errors=True)
-                elif os.path.exists(old):
-                    os.remove(old)
-            tmp = '%s.tmp%d.%d' % (d, os.getpid(), threading.get_ident())
-            shutil.rmtree(tmp, ignore_errors=True)
-            os.makedirs(tmp)
-            r = self.prep(self.src, tmp) if self.prep else True
-            deps = json.dumps(deps_of(ROOT, collect_rootlog(tmp)))
-            if r is None:
-                shutil.rmtree(tmp, ignore_errors=True)
-                with open(d + '.skip', 'w') as f:
-                    f.write(deps)
-                return None
-            with open(d + '.deps.tmp', 'w') as f:
-                f.write(deps)
-            os.replace(d + '.deps.tmp', d + '.deps')
-            with open(d + '.made.tmp', 'w') as f:	# which making of the input it is: an archive holds the time it was made
-                f.write(os.urandom(8).hex())
-            os.replace(d + '.made.tmp', d + '.made')
-            os.replace(tmp, d)
-            return d
-
-    def _valid(self, d):
-        """d when the prepared input is there and its files of the tree are unchanged, None for a valid skip, else False"""
-        for p, val in ((d, d), (d + '.skip', None)):
-            if os.path.exists(p):
-                if p in _VALID:
-                    return val
-                dp = d + '.deps' if val else p
-                try:
-                    deps = json.loads(open(dp).read() or '{}')
-                except (OSError, ValueError):
-                    return False
-                if deps_ok(ROOT, deps):
-                    _VALID.add(p)
-                    try:	# used: the time of use (host/tools/corpus_prune.py keeps what a run has used)
-                        os.utime(p)
-                    except OSError:
-                        pass
-                    return val
-                return False
-        return False
-
-
-def made_of(indir):
-    """the mark of a prepared input (None: a case of the corpus itself, or made before there were marks): a result of the
-    original counts only for the making of the input it ran on"""
-    try:
-        return open(indir + '.made').read()
-    except OSError:
-        return None
+    def indir(self, d):
+        """the starting files in the directory d, None when they cannot be made"""
+        os.makedirs(d)
+        return None if self.prep and self.prep(self.src, d) is None else d
 
 
 class Gen:
-    """what a generator of corpus.py gets: the sources of the tree and how a case is made of them"""
+    """what generate() of corpus.py gets"""
 
-    def __init__(self, cfg):
-        self.cfg = cfg
-
-    def c_sources(self):
-        import corpusc
-        return corpusc.c_sources()
-
-    def dir_files(self, src):
-        """the files git knows in the directory of src (what corpusc.copy_dir copies)"""
-        import corpusc
-        d = os.path.dirname(src)
-        names = corpusc.dir_names(d)
-        names = os.listdir(d) if names is None else sorted(names)
-        return [os.path.join(d, f) for f in names if os.path.isfile(os.path.join(d, f))]
-
-    def name(self, src):
-        return os.path.relpath(src, REPO)
-
-    def case(self, src, prep, text, prep_files=(), name=None, sources=None):
-        """a case made from the file src of the tree (with the files of its directory), or with src None from nothing
-        (an empty directory; name needed); sources: the files the preparation reads, when not those of src's directory
-        (cases with the same preparation and sources share one prepared directory)"""
-        if sources is None:
-            sources = self.dir_files(src) if src else []
-        return Generated(self.cfg, name or self.name(src), src, sources, prep, text, prep_files)
-
-
-HOST_TOOLS = ('dcpimg.py', 'tapfiles.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'kernel_layout.zeus.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
-
-
-@functools.lru_cache(maxsize=None)
-def prep_key():
-    """how the preparations run the original tools (corpusc.run: the fixed time of archives)"""
-    import corpusc
-    return '%s %s' % (corpusc.CLOCK, hashlib.sha1(inspect.getsource(corpusc.run).encode()).hexdigest())
-
-
-def runner_key():
-    """the runner and the tools of the cases' host: lines: a change of their code makes the stored results stale (code_key:
-    not of a comment or a docstring)"""
-    tools = [code_key(os.path.join(REPO, 'host', 'tools', t)) for t in HOST_TOOLS if os.path.exists(os.path.join(REPO, 'host', 'tools', t))]
-    return mix(code_key(os.path.abspath(__file__)), *tools)
-
-
-def timed_out(case, r):
-    """a step ended by its time limit though the case does not expect it: no result, also when both sides end so"""
-    return any('exit=-999' in s.split('\n', 1)[0] for s in r['steps']) and not any('-999' in str(x) for x in case.get('expect', ()))
-
-
-def model_key(case):
-    """the models of /dev/ud (ud8.py) and of a line (line.py) are part of a case that has one: a change makes those results stale"""
-    return [sha1file(m) for k, m in (('ud', UD8), ('line', LINE)) if mline(case, k) is not None and os.path.exists(m)]
-
-
-def proved_on_zeus(cfg, cname, sy, cands):
-    """a case made from a source of the repository, on WEGA, of a program that is the same file in both trees: ZEUS is its measure (owner
-    2026-12-23). The original of WEGA 3.1 is an older program there, and each change of a source would ask for a new mark"""
-    if not re.match(r'(src|old|contrib|host)/', cname) or 'zeus' not in sy or not SHIPROOT['zeus']:
-        return False
-    if 'wega' in cands:
-        z = os.path.join(SHIPROOT['zeus'], cfg.CANDPATH)
-        return os.path.isfile(z) and sha1file(z) == sha1file(cands['wega'])
-    return True
-
-
-def takes_over(cfg, case, cdir):
-    """the case can be the same run on both systems (increment 235): both run it, no machine: (terminal, user, processes: the kernels
-    differ), nothing on the host reads a tree, and no text of it names the TZ, the one variable that differs"""
-    if not {'zeus', 'wega'} <= set(systems(cfg)) or getattr(cfg, 'ROOT_ENV', None) or case.get('machine'):
-        return False
-    if hasattr(cfg, 'after_step') or any(st['kind'] == 'host' and 'ROOT' in json.dumps(st) for st in case['steps']):
-        return False
-    texts = [json.dumps({k: v for k, v in case.items() if k[0] != '_'}, default=str).encode()]
-    if cdir and os.path.isdir(cdir):
-        texts += [open(os.path.join(dp, f), 'rb').read() for dp, dn, fn in os.walk(cdir) for f in fn if os.path.isfile(os.path.join(dp, f))]
-    return not any(b'TZ' in t for t in texts)
-
-
-_TZ = {}
-
-
-def names_tz(p):
-    """the file has the text TZ: a program that reads the variable has it"""
-    if p not in _TZ:
-        _TZ[p] = os.path.isfile(p) and b'TZ' in open(p, 'rb').read()
-    return _TZ[p]
-
-
-def given_files(cfg):
-    """the files the runner itself puts into the layer of a candidate, by their state"""
-    return [dep_hash(CANDROOT, '/' + f) for f in getattr(cfg, 'ROOT_COPY', [])] + [
-        dep_hash(RUNROOT, '/' + f) for f in input_files(cfg)]
-
-
-def main():
-    os.umask(0o022)	# the modes of the starting files and of the files of the steps do not depend on the caller (checkall: 002)
-    # the steps start as from a terminal: INT and QUIT at their default, whatever the runner inherits (a corpus started
-    # with & by a shell script has them ignored, and an ignored signal stays ignored through exec, for the guest too)
-    signal.signal(signal.SIGINT, stopped)
-    signal.signal(signal.SIGTERM, stopped)
-    for f in (sys.stdout, sys.stderr):	# a DIFF whose bytes are no text
-        f.reconfigure(encoding='utf-8', errors='surrogateescape')
-    signal.signal(signal.SIGQUIT, signal.SIG_DFL)
-    # HUP: nohup leaves it ignored, and the steps would not die by it (the case signal of cas waited for ever). A handler of
-    # the runner that does nothing: the runner lives on when the terminal goes, and exec gives the steps the default
-    signal.signal(signal.SIGHUP, lambda s, f: None)
-    signal.pthread_sigmask(signal.SIG_SETMASK, [])	# and no blocked signal (QUIT may come blocked): the threads and
-    # the steps inherit the mask
-    a = sys.argv[1:]
-    cands_only = None
-    keep = nocache = show = False
-    filt = only = mark = None
-    while a and a[0].startswith('-'):
-        o = a.pop(0)
-        if o == '-c':
-            cands_only = a.pop(0).split(',')
-        elif o == '-k':
-            keep = True
-        elif o == '-f':
-            filt = a.pop(0)
-        elif o == '-s':
-            only = a.pop(0)
-        elif o == '--mark':
-            mark = a.pop(0)
-        elif o == '--nocache':
-            nocache = True
-        elif o == '--show':
-            show = True
-        else:
-            print(__doc__)
-            return 2
-    nocache = nocache or bool(os.environ.get('CORPUS_NOCACHE'))
-    cfg = load(a[0])
-    cands = {}
-    for c, p in cfg.CANDIDATES.items():
-        if show or (cands_only and c not in cands_only):
-            continue
-        path = os.environ.get('CORPUS_BIN_' + c.upper()) or os.path.join(REPO, p)
-        if c != 'wega' and not os.path.exists(path):
-            print('%s: %s (%s) not built' % (cfg.NAME, path, c))
-            return 1
-        cands[c] = path
-    global RUNROOT, SYSENV, CANDROOT, SYSNAME, ORIGBIN
-    if only is None and not show:	# a run of its own for every system of the corpus
-        return max(subprocess.call([sys.executable, os.path.abspath(__file__), '-s', x] + sys.argv[1:]) for x in systems(cfg))
-    system = only or systems(cfg)[0]
-    if system not in systems(cfg):
-        print('%s: not a corpus of %s' % (cfg.NAME, system))
-        return 0
-    if isinstance(cfg.ORIG, dict):	# the program lies elsewhere in the other system
-        cfg.CANDPATH = cfg.ORIG['zeus']	# the trees made here have the places of ZEUS 3.21
-        cfg.ORIG = cfg.ORIG[system]
-    else:
-        cfg.CANDPATH = cfg.ORIG
-    RUNROOT, SYSENV = SYSTEMS[system]
-    SYSNAME = system
-    CANDROOT = SHIPROOT[system]
-    if system == 'wega' and getattr(cfg, 'NEW_IN_WEGA', None):
-        ORIGBIN = os.path.join(SYSTEMS['zeus'][0], cfg.ORIG)
-        cfg.ORIG = cfg.CANDPATH = cfg.NEW_IN_WEGA
-        RUNROOT = CANDROOT
-    if 'wega' in cands:
-        path = os.path.join(CANDROOT or '', cfg.CANDPATH)
-        if not CANDROOT or not os.path.exists(path):
-            print('%s: %s of the tree of %s is not there (SHIP_%s)' % (cfg.NAME, cfg.CANDPATH, system, system.upper()))
-            return 1
-        cands['wega'] = path
-    marked = marks(cfg, system)
-    if system != 'wega':	# ENV of corpus.py: cases written for the zone of WEGA (EST) set it here
-        SYSENV = {k: v for k, v in dict(SYSENV, **getattr(cfg, 'ENV', {})).items() if v is not None}
-    if getattr(cfg, 'ROOT_ENV', None):
-        RUNROOT = os.environ.get(cfg.ROOT_ENV)
-        if not RUNROOT or not os.path.isdir(RUNROOT):
-            print('%s: the tree of the original (%s) is not set' % (cfg.NAME, cfg.ROOT_ENV))
-            return 1
-    # corpus.py too: its normalize() and after_step() shape the stored result (a change of them made stored results stale)
-    base = [fstate(ORIGBIN or os.path.join(RUNROOT, cfg.ORIG)), sha1file(EMU), runner_key(), corpus_key(os.path.abspath(cfg.__file__))]
-    base += sorted(code_key(m.__file__) for m in list(sys.modules.values())	# what the corpus imports beside it (its normalize())
-                   if (getattr(m, '__file__', None) or '').startswith(os.path.join(REPO, 'compare') + os.sep) and m is not cfg
-                   and os.path.abspath(m.__file__) != os.path.abspath(cfg.__file__))
-    # the same case on the other system: everything that shapes it but the trees and the TZ (takes_over); ROOT_FILES shape the original's side and what is
-    # made for the case (in its key), the candidate reads through the emulator
-    xbase = [sha1file(EMU)] + base[2:] + [json.dumps({k: v for k, v in sorted(SYSENV.items()) if k != 'TZ'})]
-    base += [f + ' ' + (sha1tree(os.path.join(RUNROOT, f)) if os.path.exists(os.path.join(RUNROOT, f)) else 'missing')
-             for f in getattr(cfg, 'ROOT_FILES', [])]
-    if system != 'wega':
-        base.append('system %s %s' % (system, sorted(SYSENV.items())))	# (not for wega: the keys of the store stay)
-    work = os.path.join(WORK, cfg.NAME + '.' + system)
-    shutil.rmtree(work, ignore_errors=True)
-    os.makedirs(work)
-    jobs = []
-    on_zeus = set()	# the cases left to the run on ZEUS (proved_on_zeus)
-    for cname, cdir in cases(cfg):
-        if filt and filt not in cname:
-            continue
-        try:
-            case = parse_case(open(os.path.join(cdir, 'case')).read(), os.path.join(cdir, 'case'))
-        except CaseError as e:
-            print('CASE %s' % e)
-            return 1
-        case['_dir'] = cdir
-        try:
-            sy = case_systems(case, cfg, os.path.join(cdir, 'case'))
-        except CaseError as e:
-            print('CASE %s' % e)
-            return 1
-        if system == 'wega' and not show and proved_on_zeus(cfg, cname, sy, cands):
-            on_zeus.add(cname)
-            continue
-        ch = case_hash(cdir)
-        indir = os.path.join(cdir, 'in')
-        for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
-            for so in [x for x in sy if x == system]:
-                case['_x'] = mix(*([ch] + model_key(case) + xbase))
-                jobs.append((cname, (lambda d=indir: d), case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True), 'system ' + so] + model_key(case) + base))))
-    if hasattr(cfg, 'generate'):
-        gen = Gen(cfg)
-        for g in cfg.generate(gen):
-            if filt and filt not in g.name:
-                continue
-            try:
-                case = parse_case(g.text, '%s (generated)' % g.name)
-            except CaseError as e:
-                print('CASE %s' % e)
-                return 1
-            case['_dir'] = None
-            try:
-                sy = case_systems(case, cfg, '%s (generated)' % g.name)
-            except CaseError as e:
-                print('CASE %s' % e)
-                return 1
-            if system == 'wega' and not show and proved_on_zeus(cfg, g.name, sy, cands):
-                on_zeus.add(g.name)
-                continue
-            pkey = g.key()
-            ch = mix(pkey, g.text)
-            for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
-                for so in [x for x in sy if x == system]:
-                    case['_x'] = mix(*([ch] + model_key(case) + xbase))
-                    jobs.append((g.name, g.indir, case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True), 'system ' + so] + model_key(case) + base))))
-    if show:
-        def show_one(job):	# the text of one case; the cases run in parallel, printed in their order
-            cname, getin, case, vi, var, okey = job
-            out = []
-            vt = ' '.join(['%s=%s' % kv for kv in var['env'].items()] + var['words'])
-            indir = getin()
-            out.append('=== %s%s' % (cname, ' [%s]' % vt if vt else ''))
-            if indir is None:
-                out.append('    skipped: the original tools cannot prepare it')
-                return out
-            rdir = os.path.join(work, 'show', '%s.%d' % (cname.replace('/', '_'), vi))
-            r = run_case(cfg, indir, case, var, 'orig', None, rdir)
-            for st in r['steps']:
-                out.append('    ' + st.rstrip('\n').replace('\n', '\n    '))
-            out.append('    files afterwards:\n      ' + (r['tree'].replace('\n', '\n      ') or '(none)'))
-            bad = check_expect(case, r, rdir)
-            out.append('    expectations: ' + ('FAILED: ' + '; '.join(bad) if bad else 'all hold (%d)' % len(case['expect'])))
-            fx, stale = fixed_result(cfg, case, r, rdir)
-            if fx:	# what the candidates are compared with
-                out.append('    with the quirks fixed:')
-                for st in fx['steps']:
-                    out.append('    ' + st.rstrip('\n').replace('\n', '\n    '))
-                out.append('    files afterwards, fixed:\n      ' + (fx['tree'].replace('\n', '\n      ') or '(none)'))
-            if stale:
-                out.append('    fixed: FAILED: ' + '; '.join(stale))
-            shutil.rmtree(rdir, ignore_errors=True)
-            return out
-        n = int(os.environ.get('JOBS') or max(1, (os.cpu_count() or 2) - 1))
-        with concurrent.futures.ThreadPoolExecutor(n) as ex:
-            for out in ex.map(show_one, jobs):
-                print('\n'.join(out), flush=True)
-        return 0
-    t0 = time.monotonic()
-    new_marks = {}
-    same = {c: 0 for c in cands}
-    bad = []
-    skipped = []
-    native_na = {}	# per candidate: the cases with user: and those of NATIVE_NA (not for a native program)
-    known = {}	# the cases whose difference host_fixed() of corpus.py explains: (label, candidate) -> the reason
-    taken = []	# the cases whose run on ZEUS counts for WEGA too (takes_over)
-    fixed_cases = []	# the cases compared with the original's result with its quirks fixed (fixed:, fixed())
-
-    def one(job):
-        cname, getin, case, vi, var, okey = job
-        vt = ' '.join(['%s=%s' % kv for kv in var['env'].items()] + var['words'])
-        label = cname + ('[%s]' % vt if vt else '')
-        base = '%s.%d' % (cname.replace('/', '_'), vi)
-        # every side runs in a directory of the same name (WORK/NAME/SIDE/CASE.N): a program that writes its working
-        # directory or leftover memory holding it (tar) gives the same bytes on every side
-        rd = lambda side: os.path.join(work, side, base)
-        msgs = []
-        def cached():
-            r = None if nocache else store_read('orig', okey)
-            return r if r is not None and deps_ok(RUNROOT, r.get('deps')) else None
-        def zeus_here(indir):
-            """the result of the original program of ZEUS in the tree of WEGA (its quirks fixed as ours), None without it"""
-            zp = os.path.join(SYSTEMS['zeus'][0] or '', cfg.CANDPATH)
-            if system != 'wega' or 'zeus' not in systems(cfg) or not os.path.isfile(zp):
-                return None
-            rz = run_case(cfg, indir, case, var, 'zeus', zp, rd('zeus'))
-            rz = fixed_result(cfg, case, rz, rd('zeus'))[0] or rz
-            if not keep:
-                shutil.rmtree(rd('zeus'), ignore_errors=True)
-            return {'steps': rz['steps'], 'tree': rz['tree']}
-        def original(indir):
-            """runs the original twice and keeps its result; a text when it is unstable"""
-            ra = run_case(cfg, indir, case, var, 'orig', None, rd('orig'))
-            rb = run_case(cfg, indir, case, var, 'orig', None, rd('orig2'))
-            if ra != rb:
-                return 'UNSTABLE original: ' + explain(ra, rb)[0]
-            shutil.rmtree(rd('orig2'), ignore_errors=True)
-            r1 = ra
-            if timed_out(case, ra) and label not in marked and mark is None:
-                return 'TIMEOUT of the original: no result to compare with (a longer TIMEOUT of corpus.py, a mark, or "expect: exit -999" when it is meant)'
-            r1['expect'] = check_expect(case, ra, rd('orig'))
-            fx, stale = fixed_result(cfg, case, ra, rd('orig'))
-            if fx:
-                r1['fixed'] = fx
-            if hasattr(cfg, 'host_keep') and 'host' in cands:
-                r1['keep'] = cfg.host_keep(rd('orig'))
-            if stale and system == systems(cfg)[0]:	# (the older original of the other system may not have the quirk) a fixed: line that finds nothing of the original's result to fix
-                r1['expect'] = r1['expect'] + ['fixed: %s not in the result' % s for s in stale]
-            r1['made'] = made_of(indir)
-            store_write('orig', okey, r1)
-            return r1
-        r1 = cached()
-        if r1 is None:
-            with KeyLock(okey):
-                r1 = cached()
-                if r1 is None:
-                    indir = getin()
-                    if indir is None:
-                        return label, None, {}
-                    r1 = original(indir)
-                    if isinstance(r1, str):
-                        return label, [r1], {c: False for c in cands}
-        zkey = mix('zeus', case['_x'], json.dumps(var, sort_keys=True))
-        if system == 'zeus' and set(systems(cfg)) >= {'zeus', 'wega'}:
-            z = {'steps': (r1.get('fixed') or r1)['steps'], 'tree': (r1.get('fixed') or r1)['tree']}
-            if store_read('zeus', zkey) != z:
-                store_write('zeus', zkey, z)
-        if r1.get('expect'):
-            msgs.append('EXPECT failed on the original: ' + '; '.join(r1['expect']))
-        if r1.get('fixed'):
-            fixed_cases.append(label)
-        res = {}
-        good = not msgs		# the expectations hold; what another candidate does wrong is not this one's
-        for c, path in cands.items():
-            if c == 'host' and (mline(case, 'user') is not None or	# a native program runs as the host user: user: is the emulator's
-                                any(fnmatch.fnmatchcase(cname, p) for p in getattr(cfg, 'NATIVE_NA', ())) or
-                                system == 'wega' and 'zeus' in (case['system'] or systems(cfg))):	# (the same program on both: proved on ZEUS)
-                res[c] = 'n/a'
-                continue
-            ckey = mix(okey, json.dumps(r1.get('deps', {}), sort_keys=True), sha1file(path), 'mark ' + json.dumps(marked.get(label), sort_keys=True) if c == 'wega' else '',
-                       *[sha1tree(os.path.join(REPO, d)) for d in getattr(cfg, 'DEPENDS', {}).get(c, [])],
-                       *[sha1tree(os.path.join(REPO, d)) for d in sorted(getattr(cfg, 'COMPANIONS', {}).get(c, {}).values())])
-            if c == 'wega' and label in marked and marked[label]['diff'] == AS_ZEUS:
-                ckey = mix(ckey, json.dumps(store_read('zeus', zkey), sort_keys=True))
-            if c == 'wega' and label in marked and marked[label]['diff'] == AS_ZEUS_HERE:
-                ckey = mix(ckey, sha1file(os.path.join(SYSTEMS['zeus'][0], cfg.CANDPATH)))
-            if c == 'wega' and getattr(cfg, 'INPUT_FILES', ()):
-                ckey = mix(ckey, *given_files(cfg))
-            ok = None if nocache else store_read('ok', ckey)
-            if isinstance(ok, dict) and deps_ok(side_root(c), ok.get('deps')) and mark is None:
-                res[c] = good
-                if ok.get('known'):
-                    known[label, c] = ok['known']
-                    if ok['known'].startswith('differs from the original: '):
-                        msgs[:] = [m for m in msgs if not m.startswith('EXPECT failed on the original')]
-                        res[c] = True
-                continue
-            indir = getin()
-            if indir is None:
-                return label, None, {}
-            if r1.get('made') != made_of(indir):	# the input was made again since the original ran (corpus_prune.py took it away): other times in it
-                with KeyLock(okey):
-                    r1 = cached()
-                    if r1 is None or r1.get('made') != made_of(indir):
-                        r1 = original(indir)
-                if isinstance(r1, str):
-                    return label, [r1], {c: False for c in cands}
-            r1c = r1.get('fixed') or {'steps': r1['steps'], 'tree': r1['tree']}
-            xkey = None
-            if c == 'wega' and not nocache and mark is None and label not in marked and takes_over(cfg, case, indir):
-                xkey = mix(case['_x'], json.dumps(var, sort_keys=True), sha1file(path), *given_files(cfg))
-            if xkey and system == 'wega':	# the run on ZEUS, when every file it looked up is the same here. It only ever proves a case identical:
-                x = store_read('cand', xkey)	# with any difference the case runs
-                if x and deps_ok(CANDROOT, x['deps']) and {'steps': x['steps'], 'tree': x['tree']} == r1c and not any(
-                        names_tz(CANDROOT + g) for g in x['deps']):
-                    store_write('ok', ckey, {'deps': x['deps']})
-                    res[c] = good
-                    taken.append(label)
-                    continue
-            r2 = run_case(cfg, indir, case, var, c, path, rd(c))
-            if xkey and system == 'zeus':
-                store_write('cand', xkey, {'steps': r2['steps'], 'tree': r2['tree'], 'deps': r2['deps']})
-            r2c = {'steps': r2['steps'], 'tree': r2['tree']}
-            diff = full_diff(r1c, r2c) if c == 'wega' and (label in marked or mark is not None) else None
-            if system == 'wega' and diff and c == 'wega' and (marked[label]['diff'] == AS_ZEUS if mark is None else store_read('zeus', zkey) == r2c):
-                if store_read('zeus', zkey) == r2c:	# a mark without the difference: the result is that of the original of ZEUS
-                    diff = AS_ZEUS
-            if system == 'wega' and diff and diff != AS_ZEUS and c == 'wega' and (mark is not None or marked[label]['diff'] == AS_ZEUS_HERE):
-                rz = zeus_here(indir)
-                if rz == r2c:
-                    diff = AS_ZEUS_HERE
-                elif mark is None:
-                    diff = explain(rz, r2c)[0] if rz else 'no original of ZEUS'
-            if mark is not None and c == 'wega' and diff:
-                new_marks[label] = {'why': 'as ZEUS 3.21' if diff == AS_ZEUS else mark, 'diff': diff}
-            if diff and (mark is not None or diff == marked[label]['diff']):	# an allowed difference; what the case expects must then hold on the candidate
-                late = check_expect(case, r2, rd(c)) if r1.get('expect') and diff not in (AS_ZEUS, AS_ZEUS_HERE) else []
-                if late:
-                    res[c] = False
-                    msgs.append('[%s] marked, but EXPECT fails on the candidate too: %s' % (c, '; '.join(late)))
-                    continue
-                store_write('ok', ckey, {'deps': r2['deps'], 'known': 'differs from the original: ' + new_marks.get(label, marked.get(label))['why']})
-                known[label, c] = 'differs from the original: ' + new_marks.get(label, marked.get(label))['why']
-                msgs[:] = [m for m in msgs if not m.startswith('EXPECT failed on the original')]
-                res[c] = True
-                if not keep:
-                    shutil.rmtree(rd(c), ignore_errors=True)
-                continue
-            if label in marked and c == 'wega' and mark is None:
-                res[c] = False
-                msgs.append('[%s] %s' % (c, 'another difference than the marked one: ' + (diff if isinstance(diff, str) else ' | '.join(diff[:12])) if diff else 'marked as different, but identical'))
-                continue
-            if r1c == r2c:
-                store_write('ok', ckey, {'deps': r2['deps']})
-                res[c] = good
-                if not keep:
-                    shutil.rmtree(rd(c), ignore_errors=True)
-                continue
-            why = None
-            if (c == 'host' or c in getattr(cfg, 'SHIPPED_FIXED', ())) and hasattr(cfg, 'host_fixed'):
-                why = cfg.host_fixed(cname, r1c, r2, r1.get('keep'), rd(c))
-            if why:
-                store_write('ok', ckey, {'deps': r2['deps'], 'known': why})
-                known[label, c] = why
-                res[c] = good
-                if not keep:
-                    shutil.rmtree(rd(c), ignore_errors=True)
-            else:
-                res[c] = False
-                msgs.append('[%s] %s' % (c, explain(r1c, {'steps': r2['steps'], 'tree': r2['tree']})[0]))
-        if not keep:
-            shutil.rmtree(rd('orig'), ignore_errors=True)
-        return label, msgs, res
-
-    n = int(os.environ.get('JOBS') or max(1, (os.cpu_count() or 2) - 1))
-    # a long corpus asks for more jobs (JOBS of its corpus.py): at least that many, also when checkall gives 2
-    n = max(n, getattr(cfg, 'JOBS', 0))
-    with concurrent.futures.ThreadPoolExecutor(n) as ex:
-        for label, msgs, res in ex.map(one, jobs):
-            if msgs is None:
-                skipped.append(label)
-                continue
-            for c, ok in res.items():
-                if ok == 'n/a':
-                    native_na[c] = native_na.get(c, 0) + 1
-                elif ok:
-                    same[c] += 1
-            if msgs:
-                bad.append(label)
-                print('DIFF %s: %s' % (label, '\n    '.join(msgs)), flush=True)
-    if mark is not None and new_marks:
-        marked.update(new_marks)
-        with open(marks_file(cfg, system), 'w', encoding='utf-8') as f:
-            json.dump(marked, f, indent=1, sort_keys=True, ensure_ascii=False)
-            f.write('\n')
-        print('%s %s: %d marks written' % (cfg.NAME, system, len(new_marks)))
-    if known:
-        for c in cands:
-            n = {}
-            for (_, kc), why in known.items():
-                if kc == c:
-                    n[why] = n.get(why, 0) + 1
-            if n:
-                print('%s [%s]: explained differences: %s' % (
-                    cfg.NAME + ' ' + system, c, ', '.join('%s %d' % kv for kv in sorted(n.items()))), flush=True)
-    for c in cands:
-        na = native_na.get(c, 0)
-        print('%s %s [%s]: %d of %d inputs identical (%d sources skipped%s%s)' % (
-            cfg.NAME, system, c, same[c], len(jobs) - len(skipped) - na, len(skipped),
-            ', %d not for a native program (user:, NATIVE_NA)' % na if na else '',
-            (', %d against the original with its quirks fixed' % len(fixed_cases) if fixed_cases else '')
-            + (', %d by their run on ZEUS' % len(taken) if taken and c == 'wega' else '')), flush=True)
-    if on_zeus:
-        print('%s %s: %d cases from the sources of the repository only on ZEUS (the program is the same file)' % (cfg.NAME, system, len(on_zeus)))
-    print('TIME %-8s wall %7.1f   %d cases' % (cfg.NAME + '.' + system, time.monotonic() - t0, len(jobs)))
-    return 1 if bad or any(same[c] != len(jobs) - len(skipped) - native_na.get(c, 0) for c in cands) else 0
-
-
-if __name__ == '__main__':
-    sys.exit(main())
+    def case(self, src, prep, text, name=None, sources=None):
+        return Generated(name, src, prep, text)

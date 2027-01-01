@@ -1,0 +1,292 @@
+== acucap_cc
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/cc: exit=0
+step 3 sh: exit=0
+ agetent r8 1
+ entry <r8|rm8|UDS RM-8:IF=S:SC=\002:EC=\003:AB=\002\004:TA=\072:PA=;:LD=?:RD=ab\003c:RC=C:RW=5:RA=7:SP=1200:FL:ST=long>
+ agetnum RW 5
+ agetnum SP 1200
+ agetnum none -1
+ agetflag FL 1
+ agetflag none 0
+ agetchar IF 83
+ agetchar octal 58
+ agetchar string 0
+ agetchar none -1
+ agetstr 4
+ agetstr <ab\003c>
+ agetstr last 4
+ agetstr last <long>
+ agetstr none 0
+ agetent none 0
+ getconfig 1
+ acutype <r8>
+ md_addr <5B>
+ do_num <>
+ get_acap 1
+ SC <\002>
+ EC <\003>
+ AB <\002\004>
+ RW 5
+ RA 7
+ SP 1200
+ PA 59
+ RC 67
+ bld_telno <\0025B55512;3:4?\003>
+ getconfig 1
+ acutype <ur>
+ md_addr <>
+ do_num <9>
+ get_acap 1
+ SC <ATDT>
+ EC <>
+ RA default 1
+ RW default 0
+ SP default 0
+ bld_telno <ATDT9551234\015>
+ bld_telno outside <ATDT9,5551234\015>
+ getconfig tty7 1
+ md_addr <4A>
+ getconfig the start of a name 0
+ agetent the second name 1
+ agetent the start of a name 0
+ getconfig no line 0
+ getconfig no unit 0
+ result: 0 wrong
+host 4: exit=0
+file 644 acucap.c as given
+--- the tree (layer) ---
+file 644 /usr/acu/acucap
+ qq|first:XX=1:
+ r8|rm8|UDS RM-8:IF=S:SC=\002:EC=\003:AB=\002\004:\
+ 	TA=\072:PA=;:LD=?:RD=ab\003c:RC=C:\
+ 	RW=5:RA=7:SP=1200:FL:ST=long
+ urp|other:SC=x:
+ ur|US Robotics:SC=ATDT:LD=\015:TA=,:
+file 644 /usr/acu/acutype
+ PN=acu00
+ TY=ur: another
+ MD=tty40.9F: tty40
+ 
+ PN=acu0
+ TY=r8: the first
+ MD=tty77.6C: tty77
+ MD=tty7.4A: tty7
+ MD=tty40.5B: tty40
+ 
+ PN=acu1
+ TY=ur: the second
+ DO=9: an exchange
+ MD=tty2: no address
+== acucap_scc
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/scc: exit=0
+step 3 sh: exit=0
+ agetent r8 1
+ entry <r8|rm8|UDS RM-8:IF=S:SC=\002:EC=\003:AB=\002\004:TA=\072:PA=;:LD=?:RD=ab\003c:RC=C:RW=5:RA=7:SP=1200:FL:ST=long>
+ agetnum RW 5
+ agetnum SP 1200
+ agetnum none -1
+ agetflag FL 1
+ agetflag none 0
+ agetchar IF 83
+ agetchar octal 58
+ agetchar string 0
+ agetchar none -1
+ agetstr 4
+ agetstr <ab\003c>
+ agetstr last 4
+ agetstr last <long>
+ agetstr none 0
+ agetent none 0
+ getconfig 1
+ acutype <r8>
+ md_addr <5B>
+ do_num <>
+ get_acap 1
+ SC <\002>
+ EC <\003>
+ AB <\002\004>
+ RW 5
+ RA 7
+ SP 1200
+ PA 59
+ RC 67
+ bld_telno <\0025B55512;3:4?\003>
+ getconfig 1
+ acutype <ur>
+ md_addr <>
+ do_num <9>
+ get_acap 1
+ SC <ATDT>
+ EC <>
+ RA default 1
+ RW default 0
+ SP default 0
+ bld_telno <ATDT9551234\015>
+ bld_telno outside <ATDT9,5551234\015>
+ getconfig tty7 1
+ md_addr <4A>
+ getconfig the start of a name 0
+ agetent the second name 1
+ agetent the start of a name 0
+ getconfig no line 0
+ getconfig no unit 0
+ result: 0 wrong
+host 4: exit=0
+file 644 acucap.c as given
+--- the tree (layer) ---
+file 644 /usr/acu/acucap
+ qq|first:XX=1:
+ r8|rm8|UDS RM-8:IF=S:SC=\002:EC=\003:AB=\002\004:\
+ 	TA=\072:PA=;:LD=?:RD=ab\003c:RC=C:\
+ 	RW=5:RA=7:SP=1200:FL:ST=long
+ urp|other:SC=x:
+ ur|US Robotics:SC=ATDT:LD=\015:TA=,:
+file 644 /usr/acu/acutype
+ PN=acu00
+ TY=ur: another
+ MD=tty40.9F: tty40
+ 
+ PN=acu0
+ TY=r8: the first
+ MD=tty77.6C: tty77
+ MD=tty7.4A: tty7
+ MD=tty40.5B: tty40
+ 
+ PN=acu1
+ TY=ur: the second
+ DO=9: an exchange
+ MD=tty2: no address
+== dial_cc
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /bin/cc: exit=0
+step 4 sh: exit=0
+~neither line nor number -9\x0d
+~unknown line -9\x0d
+~unknown speed -11\x0d
+~/dev/tty9: No such file or directory\x0d
+~line that does not open -6\x0d
+~lock gone -1\x0d
+~dial a number 0\x0d
+~lock 0\x0d
+~line is taken -8\x0d
+~answer <world>\x0d
+~world 0\x0d
+~lock gone -1\x0d
+~a direct line 0\x0d
+~an unknown line after a known one -9\x0d
+~`C' was returned\x0d
+~dial in debug mode 0\x0d
+~dial interrupted\x0d
+~interrupted -2\x0d
+~no attr 0\x0d
+~result: 0 wrong\x0d
+host 5: exit=0
+file 644 acu
+ expect \002
+ expect 5551
+ expect \003
+ send C
+\ no newline
+file 644 acu.log
+ == call 1
+ \00275551?\003
+ == call 2
+ \00275551?\003
+ == call 3
+ \0027777?\003\004
+ not seen: 5551
+file 644 dial.c as given
+file 644 peer
+ expect hello\r
+ send world\r
+file 644 peer.log
+ == call 1
+ hello\r
+ == call 2
+ not seen: hello\r
+ == call 3
+ not seen: hello\r
+ == call 4
+ not seen: hello\r
+--- the tree (layer) ---
+file 644 /usr/acu/acucap
+ r8|rm8:SC=\002:EC=\003:AB=\004:TA=,:PA=;:LD=?:RC=C:RD=again:RW=1:RA=2:
+file 644 /usr/acu/acutype
+ PN=tty3
+ TY=r8: the dialer
+ MD=tty2.7: the line
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+ ACU tty2 tty3 1200
+ DIR tty9 0 300
+== dial_scc
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /bin/scc: exit=0
+step 4 sh: exit=0
+~neither line nor number -9\x0d
+~unknown line -9\x0d
+~unknown speed -11\x0d
+~/dev/tty9: No such file or directory\x0d
+~line that does not open -6\x0d
+~lock gone -1\x0d
+~dial a number 0\x0d
+~lock 0\x0d
+~line is taken -8\x0d
+~answer <world>\x0d
+~world 0\x0d
+~lock gone -1\x0d
+~a direct line 0\x0d
+~an unknown line after a known one -9\x0d
+~`C' was returned\x0d
+~dial in debug mode 0\x0d
+~dial interrupted\x0d
+~interrupted -2\x0d
+~no attr 0\x0d
+~result: 0 wrong\x0d
+host 5: exit=0
+file 644 acu
+ expect \002
+ expect 5551
+ expect \003
+ send C
+\ no newline
+file 644 acu.log
+ == call 1
+ \00275551?\003
+ == call 2
+ \00275551?\003
+ == call 3
+ \0027777?\003\004
+ not seen: 5551
+file 644 dial.c as given
+file 644 peer
+ expect hello\r
+ send world\r
+file 644 peer.log
+ == call 1
+ hello\r
+ == call 2
+ not seen: hello\r
+ == call 3
+ not seen: hello\r
+ == call 4
+ not seen: hello\r
+--- the tree (layer) ---
+file 644 /usr/acu/acucap
+ r8|rm8:SC=\002:EC=\003:AB=\004:TA=,:PA=;:LD=?:RC=C:RD=again:RW=1:RA=2:
+file 644 /usr/acu/acutype
+ PN=tty3
+ TY=r8: the dialer
+ MD=tty2.7: the line
+file 644 /usr/lib/uucp/L-devices
+ DIR tty2 0 9600
+ ACU tty2 tty3 1200
+ DIR tty9 0 300

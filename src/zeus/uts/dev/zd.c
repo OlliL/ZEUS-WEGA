@@ -50,6 +50,8 @@ struct opn_tbl vd_zd[NZD] = {
 	0, 0, vd_dflt
 };
 
+extern struct iostat hpstat[];
+extern union iobusy hpbusy;
 struct iobuf zdtab;
 struct buf rzdbuf;
 struct drive {
@@ -74,7 +76,7 @@ zdopen(dev, flag)
 dev_t dev;
 {
 	static int first = 0;
-	int i, j;		/* j: not used */
+	int i;
 
 	if (first == 0) {
 		first++;
@@ -161,7 +163,7 @@ zdstart()
 	register unsigned blk;
 	register unsigned n;
 	register int unit;
-	int x1, x2, x3;		/* not used */
+	register struct iostat *hp;
 	int cnt;
 
 	if ((bp = zdnext) == (struct buf *)&zdtab)
@@ -177,6 +179,11 @@ zdstart()
 	out(zdioaddr+ZDCYLH, (n >> 8) & 0xff);
 	out(zdioaddr+ZDSEC, blk % drive[unit].d_sec);
 	n = min(bp->b_resid, MAXCNT);
+	hpbusy.io_drive[unit] = 1;
+	hp = &hpstat[unit];
+	hp->io_ops++;
+	if (zdtab.b_errcnt == 0)	/* not for a repetition */
+		hp->io_blks += (((long)n & 0xffffL)+BSIZE-1)>>BSHIFT;
 	cnt = (n >> 1) & 0xff;
 	out(zdioaddr+ZDCNTL, cnt);
 	out(zdioaddr+ZDCNTH, ((n >> 1) >> 8) & 0xff);
@@ -202,6 +209,7 @@ register struct state *sp;
 	}
 	zdtab.b_active = 0;
 	bp = zdnext;
+	hpbusy.io_drive[DSK_UNIT(bp->b_dev)] = 0;
 	if ((sp->s_eventid & 0x100) == 0) {
 		if ((bp->b_resid -= min(bp->b_resid, MAXCNT)) != 0) {
 			bp->b_blkno += MAXCNT/BSIZE;

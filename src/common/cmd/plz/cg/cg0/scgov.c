@@ -1,7 +1,6 @@
 /*
  * scgov.c: /usr/bin/plzcg 0x0044..0x021a, the overlay loader of plzcg: reads the data of a pass (/usr/lib/plzcg2d,
- * plzcg3d) into the data space from base on and execs its code (/usr/lib/plzcg2, plzcg3). Written from the binary;
- * ccv0z without -O, as plz/asm/dsasov.c.
+ * plzcg3d) into the data space from base on and execs its code (/usr/lib/plzcg2, plzcg3). Written from the binary.
  */
 char sccsid[] = "@[$]/plz/cg/cg0/scgov.c	1.1 12/03/81 17:44:51 Zilog, Inc.";
 char *ovfiles[] = {
@@ -12,10 +11,8 @@ char *datafile;
 char *codefile;
 extern int errno;
 
-#ifdef SHIPPED
 /*
- * The libc of the guest is larger than libc-v20.a: with its printf the code of plzcg2 does not fit into 64K. The same
- * messages by write.
+ * With the printf of the libc the code of plzcg2 does not fit into 64K: the messages by write.
  */
 static
 outs(s)
@@ -43,7 +40,6 @@ int n;
 	c = n % 10 + '0';
 	write(1, &c, 1);
 }
-#endif
 
 scgov(base, pass)
 {
@@ -53,13 +49,9 @@ scgov(base, pass)
 	if ((err = scgdov(base, pass)) == 0) {
 		err = 7;
 		execve(codefile, 0, 0);
-#ifdef SHIPPED
 		outs("errno: ");
 		outn(errno);
 		outs("\n");
-#else
-		printf("errno: %d\n", errno);
-#endif
 	}
 	switch (err) {
 	case 1:
@@ -78,15 +70,11 @@ scgov(base, pass)
 		msg = "I-space overlay error";
 		break;
 	}
-#ifdef SHIPPED
 	outs("Overlay file: ");
 	outs(codefile);
 	outs("\n");
 	outs(msg);
 	outs("\n");
-#else
-	printf("Overlay file: %s\n%s\n", codefile, msg);
-#endif
 	if (err < 4)
 		return (err);
 	exit(99);
@@ -117,13 +105,9 @@ scgdov(base, pass)
 		datafile = ovfiles[5];
 		break;
 	default:
-#ifdef SHIPPED
 		outs("scgdov: bad ovfflag ");
 		outn(pass);
 		outs("\n");
-#else
-		printf("scgdov: bad ovfflag %d\n", pass);
-#endif
 		exit(0);
 	}
 	p = 0;

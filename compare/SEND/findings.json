@@ -138,7 +138,7 @@
    "callers": [
     "0x0366"
    ],
-   "note": "the name a guess",
+   "note": "the name a guess. Ours (issue #434): N_MAGIC1; X_MAGIC1 as U8SEND.",
    "symptoms": []
   },
   "main": {

@@ -1,6 +1,6 @@
-"""Corpus of calprog (host/recon/corpusrun.py): the original /usr/lib/calprog against the build (src/common/cmd/calprog.c: System
-III's, ccv0, libc-v1), on the cases of compare/calprog/tests.txt (host/recon/casefile.py): the egrep pattern of calendar for
-the clock of the machine. main ends without exit: the exit status is not compared."""
+"""Corpus of calprog (host/recon/corpusrun.py): /usr/lib/calprog (src/common/cmd/calprog.c: System
+III's), on the cases of compare/calprog/tests.txt (host/recon/casefile.py): the egrep pattern of calendar for
+the clock of the machine."""
 import os
 import sys
 
@@ -11,10 +11,8 @@ import casefile  # noqa: E402
 NAME = 'calprog'
 ORIG = 'usr/lib/calprog'
 PROG = 'calprog'
-CANDIDATES = {'wega': 'src/common/cmd/calprog'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

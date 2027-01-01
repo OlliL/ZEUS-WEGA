@@ -46,7 +46,7 @@ expect: output contains "Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BAC
 expect: output contains "/usr/lib/lp"
 
 # the configuration file of each case below (-n parses it, flags 1: the messages on stderr); 97, 98, 108..111 need
-# a failing creat or write and are not tested; the %s of 95 and 96 is lineno taken as a pointer: only the prefix is held
+# a failing creat or write and are not tested
 == cfg-empty
 -- cfg
 -- case
@@ -121,7 +121,7 @@ Qa
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "invalid status for queue a on line 1"
+expect: output contains "no status for queue a on line 1"
 == cfg-queue-long-status
 -- cfg
 Qa,RR,N,S
@@ -130,7 +130,7 @@ D1,R,/dev/lp,/usr/lib/lp
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "no status for queue a on line 1"
+expect: output contains "invalid status for queue a on line 1"
 == cfg-queue-bad-status
 -- cfg
 Qa,X,N,S
@@ -147,7 +147,7 @@ Qa,R
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "invalid priority for queue a on line 1"
+expect: output contains "no priority for queue a on line 1"
 == cfg-queue-long-priority
 -- cfg
 Qa,R,NN,S
@@ -156,7 +156,7 @@ D1,R,/dev/lp,/usr/lib/lp
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "no priority for queue a on line 1"
+expect: output contains "invalid priority for queue a on line 1"
 == cfg-queue-bad-priority
 -- cfg
 Qa,R,X,S
@@ -173,7 +173,7 @@ Qa,R,N
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "invalid selection for queue a on line 1"
+expect: output contains "no selection for queue a on line 1"
 == cfg-queue-long-selection
 -- cfg
 Qa,R,N,SS
@@ -182,7 +182,7 @@ D1,R,/dev/lp,/usr/lib/lp
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "no selection for queue a on line 1"
+expect: output contains "invalid selection for queue a on line 1"
 == cfg-queue-bad-selection
 -- cfg
 Qa,R,N,X
@@ -227,7 +227,7 @@ D1
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "invalid status for queue 1 on line 2"
+expect: output contains "no status for device 1 on line 2"
 == cfg-device-long-status
 -- cfg
 Qa,R,N,S
@@ -236,7 +236,7 @@ D1,RR,/dev/lp,/usr/lib/lp
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 255
-expect: output contains "no status for device 1 on line 2"
+expect: output contains "invalid status for device 1 on line 2"
 == cfg-device-bad-status
 -- cfg
 Qa,R,N,S
@@ -286,6 +286,7 @@ expect: output contains "FIFO"
 expect: output contains "a:1"
 expect: output contains "/usr/lib/lp -x -y"
 == cfg-upper-rush-is-deferred
+# an upper-case R is rush too (issue #300)
 -- cfg
 QA,R,R,S
 D1,R,/dev/lp,/usr/lib/lp
@@ -293,7 +294,7 @@ D1,R,/dev/lp,/usr/lib/lp
 host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
 step: dqueuer -n
 expect: exit 0
-expect: output contains "DEFERRED"
+expect: output contains "RUSH"
 expect: output contains "SIZE"
 == cfg-down-normal-size
 -- cfg
@@ -682,8 +683,7 @@ step: /bin/cat /usr/spool/queuer/logfile
 expect: output contains 'terminated abnormally'
 
 == backend-missing
-# backmgr: the backend cannot be run: execv returns, its child goes on as the manager and ends with
-# # 255, which counts as printed: the request is gone without a message (the log is closed there)
+# backmgr: the backend cannot be run: that is in the log, the request stays (issue #303)
 -- L/usr/spool/queuer/in/f
 eins
 zwei
@@ -704,7 +704,9 @@ step: /usr/bin/nq /usr/spool/queuer/in/f
 step: /usr/bin/xq
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
+step: /bin/ls /usr/spool/queuer/requestdir
 step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'cannot execute backend /usr/lib/nobe'
 
 == device-missing
 # the special file cannot be opened: two tries, then offline; with the file there the next request brings the device online
@@ -1209,7 +1211,7 @@ step: /bin/cat /usr/spool/queuer/logfile
 
 == reparse
 # -r: a new configuration while requests wait: the number of the next request goes on; a wrong one ends the daemon, as a missing one
-# # (the tries of a new device are set only at the start of the daemon: what the stack held, here 0 by hand)
+# (the tries of a new device are set only at the start of the daemon: what the stack held, here 0 by hand)
 -- L/usr/spool/queuer/in/f
 eins
 zwei

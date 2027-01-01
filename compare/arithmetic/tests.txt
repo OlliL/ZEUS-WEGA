@@ -133,3 +133,43 @@ step: arithmetic 5
 step: arithmetic 200
 step: arithmetic x/
 stdin: t.in
+
+== input-ends
+# src getline: the program ends with its input (issue #686)
+-- t.in
+0
+-- case
+step: arithmetic
+stdin: t.in
+expect: exit 0
+
+== score-no-time
+# src score: 20 right answers while the clock stands: 0.0 seconds per problem (issue #748)
+-- t.in
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+\000
+-- case
+machine: time 500000000
+step: arithmetic 0
+stdin: t.in
+expect: output contains 'Rights 20; Wrongs 0; Score 100%'
+expect: output contains '0.0 seconds per problem'

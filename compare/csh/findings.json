@@ -807,7 +807,7 @@
    "file": "sh.func.c",
    "orig": "0x3fa0",
    "size_orig": 106,
-   "note": "4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623).",
+   "note": "4.1BSD csh. ZEUS 3.21: takes the string off envsz. In front of the first setenv this spoils the count (issue #623). Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -1684,12 +1684,6 @@
    "size_orig": 78,
    "status": "exact"
   },
-  "deletev": {
-   "file": "sh.set.c",
-   "orig": "0x87f4",
-   "size_orig": 26,
-   "status": "exact"
-  },
   "exportpath": {
    "file": "sh.set.c",
    "orig": "0x880e",
@@ -2136,9 +2130,6 @@
    },
    "shift": {
     "reached": "25/29"
-   },
-   "deletev": {
-    "reached": "0/11"
    },
    "donice": {
     "reached": "36/42"

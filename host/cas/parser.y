@@ -30,15 +30,13 @@ static void yyerror(const char *s);
 
 
 /*
- * an error in the syntax: the message, then the rest of the line is skipped. The value of the
- * rule is a node of the invalid type (synnode): the original leaves what happens to be on the stack here, and a
- * rule that takes the operand list or an expression goes on with it before the statement
- * is dropped.
+ * an error in the syntax: the message, the rest of the line is skipped, and the value of
+ * the rule is an invalid expression
  */
 #define SYNERR(m) do { \
 		snprintf(errmsg, sizeof errmsg, "%s\n", m); \
 		error(3, errmsg); \
-		while (yychar != 30 && yychar != -1 && yychar != 0) \
+		while (yychar != 30 && yychar > 0) \
 			yychar = yylex(); \
 		yyerrflag = 0; \
 		yyval.np = synnode(); \
@@ -148,7 +146,7 @@ program	: program line
 
 line	: lineinit stmt NL
 		{
-		chknodes(); curline++;
+		deflabels(); chknodes(); curline++;
 		}
 	| lineinit stmt error
 		{
@@ -208,15 +206,15 @@ simpledir	: CODE
 		}
 	| ODD
 		{
-		odd();
+		odd(); deflabels();
 		}
 	| SEG
 		{
-		segmode++;
+		deflabels(); segmode = 1;
 		}
 	| NONSEG
 		{
-		segmode = 0;
+		deflabels(); segmode = 0;
 		}
 	| LINE NUMBER STRING
 	| LINE NUMBER
@@ -226,11 +224,11 @@ simpledir	: CODE
 		}
 	| PSEC
 		{
-		setsec(0); iputb(0x29); iputb(0);
+		deflabels(); setsec(0); setsub(1); iputb(0x29); iputb(0);
 		}
 	| PSEC name
 		{
-		secname($2);
+		deflabels(); secname($2);
 		}	;
 
 instr	: opcode operands
@@ -604,7 +602,7 @@ datalist	: bytedir blist
 		{
 		deflabels();
 		if (exprtype($2) == 3)
-			locadv((int16_t)$2->n_val);
+			locadvn($2->n_val, 0);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
@@ -619,7 +617,7 @@ datalist	: bytedir blist
 		even();
 		deflabels();
 		if (exprtype($2) == 3)
-			locadv((int16_t)$2->n_val * 2);
+			locadvn($2->n_val, 1);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
@@ -634,7 +632,7 @@ datalist	: bytedir blist
 		even();
 		deflabels();
 		if (exprtype($2) == 3)
-			locadv((int16_t)$2->n_val * 4);
+			locadvn($2->n_val, 2);
 		else
 			error(2, "Block specifier must be constant\n");
 		nfreed++;
@@ -740,11 +738,7 @@ datalist	: bytedir blist
 		{
 		SYNERR("Expecting fifth argument in .stabp statement. Must be a string");
 		}
-	| STABL NUMBER
-		{
-		iputb(0x2c);
-		iputw((int)$2);
-		}
+	| STABL NUMBER	/* the line numbers of a debugger: nothing to do, as for .line */
 	| STABL error
 		{
 		SYNERR("Expecting line number in .stabl statement");
@@ -759,7 +753,7 @@ blist	: belem COMMA blist
 		{
 		switch ($1->n_type) {
 		case 6:
-			locadv($1->n_w);
+			locadvn((int32_t)(uint16_t)$1->n_w, 0);
 			$1->n_next = $3;
 			break;
 		case 1: case 9:
@@ -781,7 +775,7 @@ blist	: belem COMMA blist
 		{
 		switch ($1->n_type) {
 		case 6:
-			locadv($1->n_w);
+			locadvn((int32_t)(uint16_t)$1->n_w, 0);
 			$1->n_next = 0L;
 			break;
 		case 1: case 9:
@@ -804,7 +798,7 @@ belem	: expr LPAR sexpr RPAR
 			$3->n_type = 9;
 		else if ($3->n_type == 0x19)
 			$3->n_type = 23;
-		$$ = mknode6((int16_t)$1->n_val, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
@@ -837,7 +831,7 @@ worddir	: WORD
 wlist	: welem COMMA wlist
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_w * 2);
+			locadvn((int32_t)(uint16_t)$1->n_w, 1);
 		else
 			locadv(2);
 		$1->n_next = $3;
@@ -849,7 +843,7 @@ wlist	: welem COMMA wlist
 	| welem
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_w * 2);
+			locadvn((int32_t)(uint16_t)$1->n_w, 1);
 		else
 			locadv(2);
 		$1->n_next = 0L;
@@ -863,7 +857,7 @@ welem	: expr LPAR sexpr RPAR
 			$3->n_type = 8;
 		else if ($3->n_type == 0x19)
 			$3->n_type = 24;
-		$$ = mknode6((int16_t)$1->n_val, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
@@ -889,39 +883,25 @@ adrdir	: ADDR
 		even(); deflabels();
 		}	;
 
-alist	: alist COMMA aelem
+alist	: aelem COMMA alist
 		{
-		if ($1->n_type == 6) {
-			if (segmode != 0)
-				locadv($1->n_w * 4);
-			else
-				locadv($1->n_w * 2);
-		} else {
-			if (segmode != 0)
-				locadv(4);
-			else
-				locadv(2);
+		if ($1->n_type == 6)
+			locadvn((int32_t)(uint16_t)$1->n_w, segmode ? 2 : 1);
+		else
+			locadv(segmode ? 4 : 2);
+		$1->n_next = $3;
 		}
-		$1->n_next = $3;	/* sic: a third element replaces the second (issue #600) */
-		}
-	| alist COMMA error
+	| aelem COMMA error
 		{
 		SYNERR("Expecting address expression after comma in .addr statement");
 		}
 	| aelem
 		{
-		if ($1->n_type == 6) {
-			if (segmode != 0)
-				locadv($1->n_w * 4);
-			else
-				locadv($1->n_w * 2);
-		} else {
-			if (segmode != 0)
-				locadv(4);
-			else
-				locadv(2);
-		}
-		$1->n_next = 0L;
+		if ($1->n_type == 6)
+			locadvn((int32_t)(uint16_t)$1->n_w, segmode ? 2 : 1);
+		else
+			locadv(segmode ? 4 : 2);
+		$1->n_next = 0;
 		}	;
 
 aelem	: expr LPAR sexpr RPAR
@@ -934,7 +914,7 @@ aelem	: expr LPAR sexpr RPAR
 			else if ($3->n_type == 0x19)
 				$3->n_type = 24;
 		}
-		$$ = mknode6((int16_t)$1->n_val, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error
@@ -965,7 +945,7 @@ longdir	: LONG
 llist	: lelem COMMA llist
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_w * 4);
+			locadvn((int32_t)(uint16_t)$1->n_w, 2);
 		else
 			locadv(4);
 		$1->n_next = $3;
@@ -977,7 +957,7 @@ llist	: lelem COMMA llist
 	| lelem
 		{
 		if ($1->n_type == 6)
-			locadv($1->n_w * 4);
+			locadvn((int32_t)(uint16_t)$1->n_w, 2);
 		else
 			locadv(4);
 		$1->n_next = 0L;
@@ -985,7 +965,7 @@ llist	: lelem COMMA llist
 
 lelem	: expr LPAR sexpr RPAR
 		{
-		$$ = mknode6((int16_t)$1->n_val, $3);
+		$$ = mknode6(repcount($1), $3);
 		nfreed++;
 		}
 	| expr LPAR error

@@ -1,0 +1,1018 @@
+== abnormal
+step 0 timex: exit=0
+ -- stderr
+ Command terminated abnormally.
+ 
+ real T
+ user T
+ sys  T
+ 
+ cpu idle	P%
+ wait bio	P%
+ wait swap	P%
+ wait pio	P%
+ cpu user	P%
+ cpu sys		P%
+ swap in		0
+ swap out	0
+ chars read	0
+ chars written	0
+ block reads	0
+ logical reads	0
+ cached reads	NAN(400000)%
+ block writes	0
+ logical writes	0
+ cached writes	NAN(400000)%
+ disk0 I/O	0
+ disk1 I/O	0
+ disk2 I/O	0
+ disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
+ p switch	0
+ preempt		0
+ syscall		-2
+ iget		0
+ namei		0
+ dirblk		0
+== exit-status
+step 0 timex: exit=3
+ -- stderr
+ 
+ real T
+ user T
+ sys  T
+ 
+ cpu idle	P%
+ wait bio	P%
+ wait swap	P%
+ wait pio	P%
+ cpu user	P%
+ cpu sys		P%
+ swap in		0
+ swap out	0
+ chars read	0
+ chars written	0
+ block reads	0
+ logical reads	0
+ cached reads	NAN(400000)%
+ block writes	0
+ logical writes	0
+ cached writes	NAN(400000)%
+ disk0 I/O	0
+ disk1 I/O	0
+ disk2 I/O	0
+ disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
+ p switch	0
+ preempt		0
+ syscall		20
+ iget		2
+ namei		1
+ dirblk		2
+== no-command
+step 0 timex: exit=0
+== not-found
+step 0 timex: exit=1
+ -- stderr
+ nosuchcmd: No such file or directory
+ 
+ real T
+ user T
+ sys  T
+ 
+ cpu idle	P%
+ wait bio	P%
+ wait swap	P%
+ wait pio	P%
+ cpu user	P%
+ cpu sys		P%
+ swap in		0
+ swap out	0
+ chars read	0
+ chars written	37
+ block reads	0
+ logical reads	0
+ cached reads	NAN(400000)%
+ block writes	0
+ logical writes	0
+ cached writes	NAN(400000)%
+ disk0 I/O	0
+ disk1 I/O	0
+ disk2 I/O	0
+ disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
+ p switch	0
+ preempt		0
+ syscall		42
+ iget		5
+ namei		2
+ dirblk		5
+== report
+step 0 timex: exit=0
+ hi
+ -- stderr
+ 
+ real T
+ user T
+ sys  T
+ 
+ cpu idle	P%
+ wait bio	P%
+ wait swap	P%
+ wait pio	P%
+ cpu user	P%
+ cpu sys		P%
+ swap in		0
+ swap out	0
+ chars read	0
+ chars written	3
+ block reads	0
+ logical reads	0
+ cached reads	NAN(400000)%
+ block writes	0
+ logical writes	0
+ cached writes	NAN(400000)%
+ disk0 I/O	0
+ disk1 I/O	0
+ disk2 I/O	0
+ disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
+ p switch	0
+ preempt		0
+ syscall		6
+ iget		2
+ namei		1
+ dirblk		2
+== report-work
+host 0: exit=0
+step 1 timex: exit=0
+ -- stderr
+ 
+ real T
+ user T
+ sys  T
+ 
+ cpu idle	 0%
+ wait bio	 0%
+ wait swap	 0%
+ wait pio	 0%
+ cpu user	100%
+ cpu sys		 0%
+ swap in		0
+ swap out	0
+ chars read	3553
+ chars written	3553
+ block reads	0
+ logical reads	7
+ cached reads	100%
+ block writes	0
+ logical writes	7
+ cached writes	100%
+ disk0 I/O	0
+ disk1 I/O	0
+ disk2 I/O	0
+ disk3 I/O	0
+ disk0 blocks	0
+ disk0 busy	 0%
+ disk1 blocks	0
+ disk1 busy	 0%
+ disk2 blocks	0
+ disk2 busy	 0%
+ disk3 blocks	0
+ disk3 busy	 0%
+ p switch	0
+ preempt		0
+ syscall		42
+ iget		12
+ namei		7
+ dirblk		12
+file 644 f
+ line 0
+ line 919
+ line 838
+ line 757
+ line 676
+ line 595
+ line 514
+ line 433
+ line 352
+ line 271
+ line 190
+ line 109
+ line 28
+ line 947
+ line 866
+ line 785
+ line 704
+ line 623
+ line 542
+ line 461
+ line 380
+ line 299
+ line 218
+ line 137
+ line 56
+ line 975
+ line 894
+ line 813
+ line 732
+ line 651
+ line 570
+ line 489
+ line 408
+ line 327
+ line 246
+ line 165
+ line 84
+ line 3
+ line 922
+ line 841
+ line 760
+ line 679
+ line 598
+ line 517
+ line 436
+ line 355
+ line 274
+ line 193
+ line 112
+ line 31
+ line 950
+ line 869
+ line 788
+ line 707
+ line 626
+ line 545
+ line 464
+ line 383
+ line 302
+ line 221
+ line 140
+ line 59
+ line 978
+ line 897
+ line 816
+ line 735
+ line 654
+ line 573
+ line 492
+ line 411
+ line 330
+ line 249
+ line 168
+ line 87
+ line 6
+ line 925
+ line 844
+ line 763
+ line 682
+ line 601
+ line 520
+ line 439
+ line 358
+ line 277
+ line 196
+ line 115
+ line 34
+ line 953
+ line 872
+ line 791
+ line 710
+ line 629
+ line 548
+ line 467
+ line 386
+ line 305
+ line 224
+ line 143
+ line 62
+ line 981
+ line 900
+ line 819
+ line 738
+ line 657
+ line 576
+ line 495
+ line 414
+ line 333
+ line 252
+ line 171
+ line 90
+ line 9
+ line 928
+ line 847
+ line 766
+ line 685
+ line 604
+ line 523
+ line 442
+ line 361
+ line 280
+ line 199
+ line 118
+ line 37
+ line 956
+ line 875
+ line 794
+ line 713
+ line 632
+ line 551
+ line 470
+ line 389
+ line 308
+ line 227
+ line 146
+ line 65
+ line 984
+ line 903
+ line 822
+ line 741
+ line 660
+ line 579
+ line 498
+ line 417
+ line 336
+ line 255
+ line 174
+ line 93
+ line 12
+ line 931
+ line 850
+ line 769
+ line 688
+ line 607
+ line 526
+ line 445
+ line 364
+ line 283
+ line 202
+ line 121
+ line 40
+ line 959
+ line 878
+ line 797
+ line 716
+ line 635
+ line 554
+ line 473
+ line 392
+ line 311
+ line 230
+ line 149
+ line 68
+ line 987
+ line 906
+ line 825
+ line 744
+ line 663
+ line 582
+ line 501
+ line 420
+ line 339
+ line 258
+ line 177
+ line 96
+ line 15
+ line 934
+ line 853
+ line 772
+ line 691
+ line 610
+ line 529
+ line 448
+ line 367
+ line 286
+ line 205
+ line 124
+ line 43
+ line 962
+ line 881
+ line 800
+ line 719
+ line 638
+ line 557
+ line 476
+ line 395
+ line 314
+ line 233
+ line 152
+ line 71
+ line 990
+ line 909
+ line 828
+ line 747
+ line 666
+ line 585
+ line 504
+ line 423
+ line 342
+ line 261
+ line 180
+ line 99
+ line 18
+ line 937
+ line 856
+ line 775
+ line 694
+ line 613
+ line 532
+ line 451
+ line 370
+ line 289
+ line 208
+ line 127
+ line 46
+ line 965
+ line 884
+ line 803
+ line 722
+ line 641
+ line 560
+ line 479
+ line 398
+ line 317
+ line 236
+ line 155
+ line 74
+ line 993
+ line 912
+ line 831
+ line 750
+ line 669
+ line 588
+ line 507
+ line 426
+ line 345
+ line 264
+ line 183
+ line 102
+ line 21
+ line 940
+ line 859
+ line 778
+ line 697
+ line 616
+ line 535
+ line 454
+ line 373
+ line 292
+ line 211
+ line 130
+ line 49
+ line 968
+ line 887
+ line 806
+ line 725
+ line 644
+ line 563
+ line 482
+ line 401
+ line 320
+ line 239
+ line 158
+ line 77
+ line 996
+ line 915
+ line 834
+ line 753
+ line 672
+ line 591
+ line 510
+ line 429
+ line 348
+ line 267
+ line 186
+ line 105
+ line 24
+ line 943
+ line 862
+ line 781
+ line 700
+ line 619
+ line 538
+ line 457
+ line 376
+ line 295
+ line 214
+ line 133
+ line 52
+ line 971
+ line 890
+ line 809
+ line 728
+ line 647
+ line 566
+ line 485
+ line 404
+ line 323
+ line 242
+ line 161
+ line 80
+ line 999
+ line 918
+ line 837
+ line 756
+ line 675
+ line 594
+ line 513
+ line 432
+ line 351
+ line 270
+ line 189
+ line 108
+ line 27
+ line 946
+ line 865
+ line 784
+ line 703
+ line 622
+ line 541
+ line 460
+ line 379
+ line 298
+ line 217
+ line 136
+ line 55
+ line 974
+ line 893
+ line 812
+ line 731
+ line 650
+ line 569
+ line 488
+ line 407
+ line 326
+ line 245
+ line 164
+ line 83
+ line 2
+ line 921
+ line 840
+ line 759
+ line 678
+ line 597
+ line 516
+ line 435
+ line 354
+ line 273
+ line 192
+ line 111
+ line 30
+ line 949
+ line 868
+ line 787
+ line 706
+ line 625
+ line 544
+ line 463
+ line 382
+ line 301
+ line 220
+ line 139
+ line 58
+ line 977
+ line 896
+ line 815
+ line 734
+ line 653
+ line 572
+ line 491
+ line 410
+ line 329
+ line 248
+ line 167
+ line 86
+ line 5
+ line 924
+ line 843
+ line 762
+ line 681
+file 644 g
+ line 0
+ line 102
+ line 105
+ line 108
+ line 109
+ line 111
+ line 112
+ line 115
+ line 118
+ line 12
+ line 121
+ line 124
+ line 127
+ line 130
+ line 133
+ line 136
+ line 137
+ line 139
+ line 140
+ line 143
+ line 146
+ line 149
+ line 15
+ line 152
+ line 155
+ line 158
+ line 161
+ line 164
+ line 165
+ line 167
+ line 168
+ line 171
+ line 174
+ line 177
+ line 18
+ line 180
+ line 183
+ line 186
+ line 189
+ line 190
+ line 192
+ line 193
+ line 196
+ line 199
+ line 2
+ line 202
+ line 205
+ line 208
+ line 21
+ line 211
+ line 214
+ line 217
+ line 218
+ line 220
+ line 221
+ line 224
+ line 227
+ line 230
+ line 233
+ line 236
+ line 239
+ line 24
+ line 242
+ line 245
+ line 246
+ line 248
+ line 249
+ line 252
+ line 255
+ line 258
+ line 261
+ line 264
+ line 267
+ line 27
+ line 270
+ line 271
+ line 273
+ line 274
+ line 277
+ line 28
+ line 280
+ line 283
+ line 286
+ line 289
+ line 292
+ line 295
+ line 298
+ line 299
+ line 3
+ line 30
+ line 301
+ line 302
+ line 305
+ line 308
+ line 31
+ line 311
+ line 314
+ line 317
+ line 320
+ line 323
+ line 326
+ line 327
+ line 329
+ line 330
+ line 333
+ line 336
+ line 339
+ line 34
+ line 342
+ line 345
+ line 348
+ line 351
+ line 352
+ line 354
+ line 355
+ line 358
+ line 361
+ line 364
+ line 367
+ line 37
+ line 370
+ line 373
+ line 376
+ line 379
+ line 380
+ line 382
+ line 383
+ line 386
+ line 389
+ line 392
+ line 395
+ line 398
+ line 40
+ line 401
+ line 404
+ line 407
+ line 408
+ line 410
+ line 411
+ line 414
+ line 417
+ line 420
+ line 423
+ line 426
+ line 429
+ line 43
+ line 432
+ line 433
+ line 435
+ line 436
+ line 439
+ line 442
+ line 445
+ line 448
+ line 451
+ line 454
+ line 457
+ line 46
+ line 460
+ line 461
+ line 463
+ line 464
+ line 467
+ line 470
+ line 473
+ line 476
+ line 479
+ line 482
+ line 485
+ line 488
+ line 489
+ line 49
+ line 491
+ line 492
+ line 495
+ line 498
+ line 5
+ line 501
+ line 504
+ line 507
+ line 510
+ line 513
+ line 514
+ line 516
+ line 517
+ line 52
+ line 520
+ line 523
+ line 526
+ line 529
+ line 532
+ line 535
+ line 538
+ line 541
+ line 542
+ line 544
+ line 545
+ line 548
+ line 55
+ line 551
+ line 554
+ line 557
+ line 56
+ line 560
+ line 563
+ line 566
+ line 569
+ line 570
+ line 572
+ line 573
+ line 576
+ line 579
+ line 58
+ line 582
+ line 585
+ line 588
+ line 59
+ line 591
+ line 594
+ line 595
+ line 597
+ line 598
+ line 6
+ line 601
+ line 604
+ line 607
+ line 610
+ line 613
+ line 616
+ line 619
+ line 62
+ line 622
+ line 623
+ line 625
+ line 626
+ line 629
+ line 632
+ line 635
+ line 638
+ line 641
+ line 644
+ line 647
+ line 65
+ line 650
+ line 651
+ line 653
+ line 654
+ line 657
+ line 660
+ line 663
+ line 666
+ line 669
+ line 672
+ line 675
+ line 676
+ line 678
+ line 679
+ line 68
+ line 681
+ line 682
+ line 685
+ line 688
+ line 691
+ line 694
+ line 697
+ line 700
+ line 703
+ line 704
+ line 706
+ line 707
+ line 71
+ line 710
+ line 713
+ line 716
+ line 719
+ line 722
+ line 725
+ line 728
+ line 731
+ line 732
+ line 734
+ line 735
+ line 738
+ line 74
+ line 741
+ line 744
+ line 747
+ line 750
+ line 753
+ line 756
+ line 757
+ line 759
+ line 760
+ line 762
+ line 763
+ line 766
+ line 769
+ line 77
+ line 772
+ line 775
+ line 778
+ line 781
+ line 784
+ line 785
+ line 787
+ line 788
+ line 791
+ line 794
+ line 797
+ line 80
+ line 800
+ line 803
+ line 806
+ line 809
+ line 812
+ line 813
+ line 815
+ line 816
+ line 819
+ line 822
+ line 825
+ line 828
+ line 83
+ line 831
+ line 834
+ line 837
+ line 838
+ line 84
+ line 840
+ line 841
+ line 843
+ line 844
+ line 847
+ line 850
+ line 853
+ line 856
+ line 859
+ line 86
+ line 862
+ line 865
+ line 866
+ line 868
+ line 869
+ line 87
+ line 872
+ line 875
+ line 878
+ line 881
+ line 884
+ line 887
+ line 890
+ line 893
+ line 894
+ line 896
+ line 897
+ line 9
+ line 90
+ line 900
+ line 903
+ line 906
+ line 909
+ line 912
+ line 915
+ line 918
+ line 919
+ line 921
+ line 922
+ line 924
+ line 925
+ line 928
+ line 93
+ line 931
+ line 934
+ line 937
+ line 940
+ line 943
+ line 946
+ line 947
+ line 949
+ line 950
+ line 953
+ line 956
+ line 959
+ line 96
+ line 962
+ line 965
+ line 968
+ line 971
+ line 974
+ line 975
+ line 977
+ line 978
+ line 981
+ line 984
+ line 987
+ line 99
+ line 990
+ line 993
+ line 996
+ line 999

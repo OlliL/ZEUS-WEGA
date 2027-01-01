@@ -1,0 +1,172 @@
+== a-out
+step 0 sh: exit=0
+ magic:	e707	nonsegmented
+ imsize:	003c
+ bss:	0000
+ segt:	0010
+ syms:	0000
+ entry:	0000
+ flag:	0001:	no relocation info; 
+ lines:	0
+ 
+ Segment 0
+ atr:	0007	SG_CODE SG_DATA SG_BSS 
+ code:	0016
+ data:	0026
+ bss:	0000
+  status 0
+file 755 a.out as tiny given
+file 755 tiny as given
+== ld
+step 0 sh: exit=0
+ magic:	e711	nonsegmented separate I & D
+ imsize:	0852
+ bss:	03c4
+ segt:	0010
+ syms:	02f4
+ entry:	0000
+ flag:	0001:	no relocation info; 
+ lines:	0
+ 
+ Segment 0
+ atr:	0007	SG_CODE SG_DATA SG_BSS 
+ code:	0700
+ data:	0152
+ bss:	03c4
+  status 0
+file 755 calci as given
+== no-a-out
+step 0 sh: exit=0
+  status 1
+ -- stderr
+ Usage: objhdr infile
+== not-aout
+step 0 sh: exit=0
+  status 1
+ -- stderr
+ File is not in a.out format
+file 644 t.in as given
+== not-found
+step 0 sh: exit=0
+  status 2
+ -- stderr
+ objhdr: input file not found: nofile
+== object
+step 0 sh: exit=0
+ magic:	e711	nonsegmented separate I & D
+ imsize:	0024
+ bss:	0000
+ segt:	0010
+ syms:	0054
+ entry:	0000
+ flag:	0000
+ lines:	0
+ 
+ Segment 0
+ atr:	0007	SG_CODE SG_DATA SG_BSS 
+ code:	0022
+ data:	0002
+ bss:	0000
+  status 0
+file 644 crt0.o as given
+== segmented
+step 0 sh: exit=0
+ magic:	e611	segmented separate I & D
+ imsize:	0b00
+ bss:	0400
+ segt:	0030
+ syms:	0000
+ entry:	0000
+ flag:	0021:	no relocation info; stack in segt 0x7f; 
+ lines:	0
+ 
+ Segment 0
+ atr:	0001	SG_CODE 
+ code:	0900
+ data:	0000
+ bss:	0000
+ 
+ Segment 5
+ atr:	0002	SG_DATA 
+ code:	0000
+ data:	0200
+ bss:	0000
+ 
+ Segment 7
+ atr:	0004	SG_BSS 
+ code:	0000
+ data:	0000
+ bss:	0400
+  status 0
+file 755 calcs as given
+== short-header
+host 0: exit=0
+step 1 objhdr: exit=1
+ -- stderr
+ File is not in a.out format
+step 2 objhdr: exit=1
+ magic:	e707	nonsegmented
+ imsize:	003c
+ bss:	0000
+ segt:	0010
+ syms:	0000
+ entry:	0000
+ flag:	0001:	no relocation info; 
+ lines:	0
+ -- stderr
+ objhdr: segment table is cut off
+file 644 a
+ 000000  e707 0000 003c 0000 0000                 .....<....
+file 644 b
+ 000000  e707 0000 003c 0000 0000 0010 0000 0000  .....<..........
+ 000010  0000 0001 0000 0000 0000 0000 0016       ..............
+file 755 tiny as given
+== stripped-flag
+step 0 sh: exit=0
+ magic:	e707	nonsegmented
+ imsize:	003c
+ bss:	0000
+ segt:	0010
+ syms:	0000
+ entry:	0000
+ flag:	0001:	no relocation info; 
+ lines:	0
+ 
+ Segment 0
+ atr:	0007	SG_CODE SG_DATA SG_BSS 
+ code:	0016
+ data:	0026
+ bss:	0000
+  status 0
+file 755 tiny as given
+== swapped
+step 0 sh: exit=0
+ magic:	e707	nonsegmented byte swapped
+ imsize:	003c
+ bss:	0000
+ segt:	0010
+ syms:	0000
+ entry:	0000
+ flag:	0001:	no relocation info; 
+ lines:	0
+ 
+ Segment 0
+ atr:	0007	SG_CODE SG_DATA SG_BSS 
+ code:	0016
+ data:	0026
+ bss:	0000
+  status 0
+file 644 s
+ 000000  07e7 0000 3c00 0000 0000 1000 0000 0000  ....<...........
+ 000010  0000 0100 0000 0000 0000 0000 1600 2600  ..............&.
+ 000020  0000 0700 0000 0000 01bd 0176 1600 0221  ...........v...!
+ 000030  2600 047f 02e7 00bd 017f 01bd 017f 6874  &.............ht
+ 000040  2065 6d73 6c61 206c 6574 7473 7020 6f72   emsla lettsp or
+ 000050  7267 6d61 6f20 2066 6874 2065 6f63 7072  rgmao  fht eocpr
+ 000060  726f 0d61                                ro.a
+file 755 tiny as given
+== too-many
+step 0 sh: exit=0
+  status 1
+ -- stderr
+ Usage: objhdr infile

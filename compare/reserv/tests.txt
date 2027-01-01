@@ -1,5 +1,5 @@
 # The cases of the corpus of reserv (compare/reserv/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/reserv.c, man =
-# /usr/man/man1/reserv.1 of ZEUS. Mode 0 is a free drive (reservrc sets it). No case for -f on a drive never reserved: it kills -1 (issue #696).
+# /usr/man/man1/reserv.1 of ZEUS. Mode 0 is a free drive (reservrc sets it).
 # A drive that is reserved has a process that watches it (it holds the output: a file, redirected by a subshell, else sh leaves it a copy of the old one); every case ends with -f.
 
 == query-free
@@ -188,3 +188,32 @@ step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 host: printf '\000\144\000\012\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/usr/spool/reserv/qct0
 step: sh -c '(reserv -r; echo " status $?" > st) > out 2>&1 < /dev/null; cat st out'
 step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st out'
+
+== taper-query
+# man: taper is the other name of reserv (a link): the same messages and exit status
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+step: sh -c 'taper -q; echo status $?'
+expect: output contains 'status 0'
+
+== taper-reserve
+# man: taper reserves the drive, reserv sees it, taper -f frees it
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+step: sh -c '(taper; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+expect: output contains 'status 0'
+step: reserv -q
+step: sh -c 'taper -f'
+step: reserv -q
+
+== taper-bad-key
+# src: the usage names taper or reserv
+-- case
+step: sh -c 'taper -y; echo status $?'
+
+== free-free
+# man: -f of a drive nobody has reserved: exit status 1; src: no process is killed (issues #696, #697)
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+step: reserv -f
+expect: exit 1

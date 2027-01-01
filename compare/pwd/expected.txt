@@ -1,0 +1,44 @@
+== args
+step 0 pwd: exit=0
+ @CASE@
+== here
+step 0 pwd: exit=0
+ @CASE@
+== long
+step 0 sh: exit=0
+~\{/aaaabbbbccccdd*34}
+host 1: exit=0
+== no-read
+step 0 sh: exit=1
+ -- stderr
+ pwd: cannot open ..
+ pwd: cannot stat .!
+ chmod: can't access .
+step 1 sh: exit=0
+ 2
+ -- stderr
+ pwd: cannot chdir to ..
+host 2: exit=0
+d 755 d
+d 755 f
+d 755 d/e
+d 755 f/e
+d 755 f/e/g
+== removed
+step 0 sh: exit=0
+ 2
+ -- stderr
+ pwd: read error in ..
+d 755 d
+== root
+step 0 sh: exit=0
+ /
+ /bin
+ /usr
+ /usr/lib/uucp
+== with-files
+step 0 pwd: exit=0
+ @CASE@
+d 755 d
+file 644 e as given
+file 644 d/f as given

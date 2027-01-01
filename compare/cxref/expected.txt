@@ -1,0 +1,35 @@
+== functions
+step 0 /usr/bin/cxref: exit=0
+ foo(a)                                          5:
+ main()                                          1:
+file 644 a.c as given
+== keyword-names
+step 0 /usr/bin/cxref: exit=0
+ line()                                          1:
+ plain()                                         7:
+file 644 a.c as given
+== keyword-words
+step 0 cxref: exit=0
+ line(a, b)                                      1:
+ two(line)                                       4:
+step 1 cxref: exit=0
+ line(a, b)                                      line.c:1:
+ line(a, b)                                      line.c:1:
+ two(line)                                       line.c:4:
+ two(line)                                       line.c:4:
+file 644 line.c as given
+== no-file
+step 0 /usr/bin/cxref: exit=0
+ No lines in the buffer
+ -- stderr
+ grep: can't open nofile.c
+== static-and-types
+step 0 /usr/bin/cxref: exit=0
+ h()                                             10:
+file 644 a.c as given
+== two-files
+step 0 /usr/bin/cxref: exit=0
+ fa()                                            a.c:1:
+ fb()                                            b.c:1:
+file 644 a.c as given
+file 644 b.c as given

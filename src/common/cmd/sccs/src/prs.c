@@ -20,8 +20,6 @@
 */
 
 # include "../hdr/defines.h"
-# include <sys/inode.h>
-# include <termio.h>
 # include "../hdr/had.h"
 
 static char sccsid[] = "@[$]prs.c	2.2  05/19/84 14:45:37 - Zilog Inc";
@@ -493,7 +491,7 @@ struct	stats	*statp;
 				printf("%c",dtp->d_type);
 				break;
 			case 256*'y'+'D':	/* :Dy: Year delta created */
-				printf("%02d",Dtime->tm_year);
+				printf("%02d",Dtime->tm_year % 100);
 				break;
 			case 256*'m'+'D':	/* :Dm: Month delta created */
 				printf("%02d",(Dtime->tm_mon + 1));

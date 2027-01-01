@@ -106,10 +106,8 @@ GLOBAL
     advance
     IF tok <> %69 ANDIF tok <> %6A THEN
       error(%66)
-#ifdef SHIPPED
       ! the original returns an unset frame word here !
       r := 0
-#endif
       RETURN
     FI
     symptr := symaddr(curid)
@@ -234,7 +232,6 @@ GLOBAL
     n WORD
     off WORD
     q WORD
-    unused LW
     v LW
     t WORD
   ENTRY

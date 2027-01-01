@@ -51,7 +51,7 @@ main(argc,argv)
 	sargc = argc;
 	sargv = argv;
 	if (argc > 1){
-		fin = fopen(argv[++fptr], "r");		/* open argv[1] */
+		fin = fopen(argv[1], "r");		/* open argv[1] */
 		sargc--;
 		sargv++;
 		}

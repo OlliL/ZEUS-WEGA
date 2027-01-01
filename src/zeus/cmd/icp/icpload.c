@@ -47,21 +47,19 @@ main(argc, argv)
 int argc;
 char **argv;
 {
-	int x1, x2;		/* not used */
-	register i;		/* not used */
 	register char *p;
-	register j;		/* not used */
 
 	if (argc < 2)
 		fatal("Usage: icpload icp# [ [-k kernel] [-c ports:type] protocol ....]");
-	for (p = argv[1]; *p; p++)
+	for (p = argv[1]; *p; p++) {
 		if (isdigit(*p))
 			icpno = icpno * 10 + *p - '0';
 		else
 			fatal("`%s' Invalid icp number", argv[1]);
-	if (icpno < 0 || icpno > ICP_CMAX)
-		fatal("Invalid icp number: `%d'", icpno);
-	dev[8] = argv[1][0];
+		if (icpno >= ICP_CMAX)
+			fatal("Invalid icp number: `%s'", argv[1]);
+	}
+	dev[8] = icpno + '0';
 	if ((fd = open(dev, 2)) == -1)
 		fatal("Cannot open icp %d (error %d)", icpno, errno);
 	getglob();
@@ -77,6 +75,7 @@ char **argv;
 	if (flags)
 		putglob();
 	close(fd);
+	exit(0);
 }
 
 getglob()
@@ -118,7 +117,7 @@ char **av;
 	}
 }
 
-/* the ports of a list, 1,3-5:, go to ports; what is behind the colon */
+/* the ports of a list, 1,3-5:, go to ports; what is behind the colon (in buf, which stays), "" without one */
 char *
 getports(list)
 char *list;
@@ -131,7 +130,7 @@ char *list;
 	buf = calloc(1, strlen(list) + 1);
 	strcpy(buf, list);
 	p = strtok(list, "-,:");
-	while (1) {
+	while (p) {
 		if (buf[strlen(p) + (p - list)] == '-') {
 			lo = atoi(p);
 			range = 1;
@@ -150,13 +149,11 @@ char *list;
 				ports |= 1 << i;
 			}
 			if (buf[strlen(p) + (p - list)] == ':')
-				break;
+				return(&buf[strlen(p) + (p - list) + 1]);
 		}
-		if ((p = strtok(0, "-,:")) == 0)
-			break;
+		p = strtok(0, "-,:");
 	}
-	free(buf);
-	return(&buf[strlen(p) + (p - list) + 1]);
+	return("");
 }
 
 /* load a protocol, or the kernel */
@@ -363,11 +360,9 @@ char *name;
 char id;
 long addr, size;
 {
-	int x1;		/* not used */
 	register i;
 
-	/* never true: == is stronger than & */
-	if (addr == PHYSEG & GTABADR && addr < ENDDSTRUCTS)
+	if ((addr & PHYSEG) == (GTABADR & PHYSEG) && addr < ENDDSTRUCTS)
 		fatal("%s: protocol entry pt. is within the system data structures", name);
 again:
 	slot = 0;
@@ -387,7 +382,7 @@ again:
 				fatal("%s: overlaps another protocol", name);
 		} else if (mmtab[i].mm_entrypt + mmtab[i].mm_imsize > addr)
 			fatal("`%s': lies within another protocol", name);
-		else if ((addr + size & 0xffffL) > 0xffffL)
+		else if ((addr & 0xffffL) + size > 0x10000L)
 			fatal("`%s': goes across a segment boundary", name);
 	}
 	if (slot == 0)
@@ -397,7 +392,6 @@ again:
 status()
 {
 	register i, type;
-	int x1, x2;		/* not used */
 	char *name;
 	char empty;
 
@@ -533,6 +527,6 @@ char *s;
 		on = (ports >> i) & 1;
 		if (on)
 			if (glob.g_pproto[i] != glob.g_pproto[i + 1])
-				fatal("Ports `%d' and `%d' are adjacent and must configured to the same type.", i + 1);
+				fatal("Ports `%d' and `%d' are adjacent and must configured to the same type.", i, i + 1);
 	}
 }

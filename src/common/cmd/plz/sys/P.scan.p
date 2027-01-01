@@ -33,7 +33,7 @@ EXTERNAL
   rdword PROCEDURE RETURNS (WORD)
   newline BYTE
   noext BYTE
-  nextlen BYTE
+  nextlen WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.scan.p%T1.1 11/05/81 10:43:48 - Zilog, Inc.%00'
@@ -94,6 +94,10 @@ GLOBAL
   LOCAL
     n BYTE
   ENTRY
+    IF p = NIL ORIF q = NIL THEN  ! an object without a name !
+      r := 0
+      RETURN
+    FI
     n := q^
     IF q^ <> p^ THEN
       r := 0
@@ -331,7 +335,7 @@ GLOBAL
       FI
     OD
     prevpos := tokpos
-    tokpos := nextlen - 2
+    tokpos := BYTE (nextlen - 2)
   END next
 
 END scan

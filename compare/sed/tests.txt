@@ -634,3 +634,38 @@ stdin: t.in
 step: sed p
 stdin: ctl
 step: sed 1!G;h;$!d t.in
+
+== null-first
+# src: an empty expression repeats the last one; as the first of the script it is refused (issue #516)
+-- t.in
+a
+-- case
+step: sed 's//X/' t.in
+expect: output is '-- stderr\nFirst RE may not be null\n'
+expect: exit 2
+
+== y-open
+# src ycomp: y without its end is garbled (issue #516)
+-- t.in
+a
+-- case
+step: sed y/abc t.in
+expect: output contains 'command garbled'
+expect: exit 2
+
+== l-high
+# man: l writes what does not print by its number: bytes from 0200 on too (issue #516)
+-- t.in
+a\344b\377
+-- case
+step: sed -n l t.in
+expect: output contains '\344b'
+
+== open-group
+# regexp.h: a \( without its \) is an error (issue #376)
+-- t.in
+a
+-- case
+step: sed 's/\(a/b/' t.in
+expect: output contains 'command garbled'
+expect: exit 2

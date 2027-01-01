@@ -1,0 +1,84 @@
+== bad-option
+step 0 fgrep: exit=2
+ usage: fgrep [ -bclnvx ] [ -e exp ] [ -f file ] [ strings ] [ file ] ...
+ -- stderr
+ fgrep: illegal option -- z
+file 644 t.in as given
+== block-number
+step 0 fgrep: exit=0
+ 0:a
+file 644 t.in as given
+== cant-open
+step 0 fgrep: exit=2
+ -- stderr
+ fgrep: can't open nosuch
+== cant-open-f
+step 0 fgrep: exit=2
+ -- stderr
+ fgrep: can't open nosuch
+file 644 t.in as given
+== count
+step 0 fgrep: exit=0
+ 2
+file 644 t.in as given
+== count-two-files
+step 0 fgrep: exit=0
+ t.in:1
+ b.in:0
+file 644 b.in as given
+file 644 t.in as given
+== exact-line
+step 0 fgrep: exit=0
+ ab
+file 644 t.in as given
+== expression-e
+step 0 fgrep: exit=0
+ -x
+file 644 t.in as given
+== expression-e-stdin
+step 0 fgrep: exit=0
+ b
+file 644 t.in as given
+== file-f
+step 0 fgrep: exit=0
+ a
+ c
+file 644 t.in as given
+file 644 words as given
+== invert
+step 0 fgrep: exit=0
+ b
+file 644 t.in as given
+== line-numbers
+step 0 fgrep: exit=0
+ 2:a
+file 644 t.in as given
+== list-files
+step 0 fgrep: exit=0
+ t.in
+file 644 b.in as given
+file 644 t.in as given
+== list-stdin
+step 0 fgrep: exit=1
+file 644 t.in as given
+== no-match
+step 0 fgrep: exit=1
+file 644 t.in as given
+== one-string
+step 0 fgrep: exit=0
+ apple
+ pineapple
+file 644 t.in as given
+== stdin
+step 0 fgrep: exit=0
+ b
+file 644 t.in as given
+== two-files
+step 0 fgrep: exit=0
+ t.in:a
+ b.in:a
+file 644 b.in as given
+file 644 t.in as given
+== usage
+step 0 fgrep: exit=2
+ usage: fgrep [ -bclnvx ] [ -e exp ] [ -f file ] [ strings ] [ file ] ...

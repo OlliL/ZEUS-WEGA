@@ -6,14 +6,13 @@
 
 char	wstr[] = "@[$]sysgen.c		Rev : 4.16	08/20/84 11:34:56";
 
-char	verbose = 1;		/* not used */
 char	dflag = 0;		/* -d: the type of the system is given, no questions */
 char	smd = 0;		/* the disk drives of the system */
 char	zd = 0;
 char	md = 0;
 char	vermade = 0;		/* ver.o was not there: made and removed */
 char	zmade = 0;		/* the same for z.o */
-char	machine[] = "ZEUS8000";	/* not used */
+char	znew = 0;		/* the constants have changed: z.o is compiled again */
 char	name[80] = "zeus";
 
 /* the protocols: title, module, dummy */
@@ -48,7 +47,7 @@ char	*bs3t = "Bisynchronous 3270";
 char	*bs3o = "../icp/zpd/bs3/bs3.o";
 char	*bs3d = "../icp/zpd/bs3/bs3.d.o ";
 
-char	command[800];		/* the call of sld */
+char	command[1000];		/* the call of sld */
 char	objs[800];		/* its modules */
 char	type[4];
 
@@ -69,10 +68,18 @@ usage:
 		if (strcmp(*argv, "-f") == 0) {
 			argv++;
 			argc--;
+			if (argc <= 0)
+				goto usage;
+			if (strlen(*argv) >= sizeof name) {
+				printf("sysgen: %s: name too long\n", *argv);
+				exit(-1);
+			}
 			strcpy(name, *argv);
 		} else if (strcmp(*argv, "-d") == 0) {
 			argv++;
 			argc--;
+			if (argc <= 0 || strlen(*argv) >= sizeof type)
+				goto usage;
 			strcpy(type, *argv);
 			if (strcmp(type, "11") == 0 || strcmp(type, "11P") == 0 || strcmp(type, "21") == 0 || strcmp(type, "21P") == 0 || strcmp(type, "22") == 0 || strcmp(type, "31") == 0 || strcmp(type, "31P") == 0 || strcmp(type, "32") == 0)
 				dflag = 1;
@@ -92,46 +99,62 @@ usage:
 			smd = 1;
 	} else {
 		printf("Do you wish to change any system constants? (y or n): ");
-		if (getchar() == 'y') {
-			while (getchar() != '\n')
-				;
+		if (answer() == 'y') {
 			system("vi ../h/sysparm.h");
-			zmade = 1;
-		} else
-			while (getchar() != '\n')
-				;
+			znew = 1;
+		}
 		disks();
 	}
 	configure();
+	exit(0);
+}
+
+/* the next line of the input */
+line(buf, size)
+char *buf;
+int size;
+{
+	register int c, n;
+
+	n = 0;
+	while ((c = getchar()) != '\n') {
+		if (c == EOF) {
+			printf("\nsysgen: end of the input\n");
+			exit(-1);
+		}
+		if (n >= size - 1) {
+			printf("sysgen: answer too long\n");
+			exit(-1);
+		}
+		buf[n++] = c;
+	}
+	buf[n] = '\0';
+}
+
+/* the first letter of an answer */
+answer()
+{
+	char buf[200];
+
+	line(buf, sizeof buf);
+	return(buf[0]);
 }
 
 disks()
 {
 	for (;;) {
 		printf("\nDo you want to support MD type drives on your system? (y or n): ");
-		if (getchar() == 'y') {
-			while (getchar() != '\n')
-				;
+		if (answer() == 'y') {
 			md = 1;
-		} else
-			while (getchar() != '\n')
-				;
+		}
 		printf("\nDo you want to support ZD type drives on your system? (y or n): ");
-		if (getchar() == 'y') {
-			while (getchar() != '\n')
-				;
+		if (answer() == 'y') {
 			zd = 1;
-		} else
-			while (getchar() != '\n')
-				;
+		}
 		printf("\nDo you want to support SMD type drives on your system? (y or n): ");
-		if (getchar() == 'y') {
-			while (getchar() != '\n')
-				;
+		if (answer() == 'y') {
 			smd = 1;
-		} else
-			while (getchar() != '\n')
-				;
+		}
 		if (!smd && !zd && !md)
 			printf("sorry, you must configure at least one disk drive into your system...\n");
 		else
@@ -142,9 +165,9 @@ disks()
 /* the modules by the answers */
 configure()
 {
-	int i, j;
+	int i;
 	char c;
-	char driver[6][10];
+	char driver[40];
 	int icp, done;
 
 	strcpy(command, "sld -Ns -o ");
@@ -155,9 +178,7 @@ configure()
 		for (;;) {
 			printf("\nDo you have a nine track ");
 			printf("mag tape drive ? (y or n): ");
-			c = getchar();
-			while (getchar() != '\n')
-				;
+			c = answer();
 			if (c == 'y') {
 				strcat(objs, "../dev/mt.o ");
 				break;
@@ -169,9 +190,7 @@ configure()
 		}
 		for (;;) {
 			printf("\nDo you have any line printers ? (y or n): ");
-			c = getchar();
-			while (getchar() != '\n')
-				;
+			c = answer();
 			if (c == 'y') {
 				strcat(objs, "../dev/lpr.o ");
 				break;
@@ -184,9 +203,7 @@ configure()
 		for (;;) {
 			printf("\nDo you have any cartridge ");
 			printf("tape drives ? (y or n): ");
-			c = getchar();
-			while (getchar() != '\n')
-				;
+			c = answer();
 			if (c == 'y') {
 				strcat(objs, "../dev/ct.o ");
 				break;
@@ -201,9 +218,7 @@ configure()
 		while (done == 0) {
 			printf("\nDo you have any ICP 8/02 Intelligent ");
 			printf("Serial Processors? (y or n): ");
-			c = getchar();
-			while (getchar() != '\n')
-				;
+			c = answer();
 			switch (c) {
 			case 'y':
 				icp = 1;
@@ -233,28 +248,16 @@ configure()
 		}
 		printf("\nDo you wish to add any ");
 		printf("of your own device drivers? (y or n): ");
-		if (getchar() == 'y') {
-			while (getchar() != '\n')
-				;
+		if (answer() == 'y') {
 			for (i = 0; i < 6; i++) {
 				printf("%s%d%s", "Enter driver name ", i, ": ");
-				if ((c = getchar()) == '\n') {
-					strcat(objs, "");
+				line(driver, sizeof driver);
+				if (driver[0] == '\0')
 					break;
-				}
-				driver[i][0] = c;
-				j = 1;
-				while ((c = getchar()) != '\n') {
-					driver[i][j] = c;
-					j++;
-				}
-				driver[i][j] = '\0';
-				strcat(objs, driver[i]);
+				strcat(objs, driver);
 				strcat(objs, " ");
 			}
-		} else
-			while (getchar() != '\n')
-				;
+		}
 	} else {
 		strcat(command, "event.nicp.o ");
 		strcat(objs, "../dev/mt.d.o ../dev/lpr.o ../dev/ct.o ");
@@ -280,7 +283,7 @@ configure()
 /* compile what is missing, link the kernel */
 build()
 {
-	char cmd[38];
+	char cmd[sizeof name + 12];
 
 	printf("making %s\n", name);
 	if (access("ver.o", 4) == -1)
@@ -300,7 +303,7 @@ build()
 		}
 		unlink("ver.c");
 	}
-	if (zmade) {
+	if (zmade || znew) {
 		printf("%s\n", "scc -c z.c");
 		if (system("scc -c z.c ")) {
 			printf("sysgen: compile failed\n");
@@ -337,9 +340,7 @@ char *title, *obj, *dummy;
 	if (access(obj, 0) == 0) {
 		while (done == 0) {
 			printf("\nDo you wish to have the %s protocol included? (y or n): ", title);
-			c = getchar();
-			while (getchar() != '\n')
-				;
+			c = answer();
 			switch (c) {
 			case 'y':
 				strcat(objs, obj);

@@ -1,5 +1,5 @@
 /* the table of scodgen (table3.c includes it): 178 entries, found at data offset 0x3d00 */
-static char tabsccs[] = "@(#)table3.s.c\t1.2  8/28/84 - Zilog Inc";
+static char tabsccs[] __attribute__((unused)) = "@(#)table3.s.c\t1.2  8/28/84 - Zilog Inc";
 
 struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 0 */
@@ -85,7 +85,7 @@ struct optab table[] = {
 	{ ASSIGN,	FOREFF|INAREG|INTAREG,		/* 16 */
 		SFLD,	TANY,
 		STAREG,	TANY,
-		2*NAREG,	0x15,	RRIGHT,
+		2*NAREG,	0x24,	RRIGHT,
 		"/* 012 */\nF\tld\tA2,AR\n\tsla\tAR,#H\n\tand\tAR,#M\n\tld\tA1,AL\n\tand\tA1,#N\n\tor\tA1,AR\n\tld\tAL,A1\nF\tld\tAR,A2\n" },
 	{ ASSIGN,	FOREFF|INAREG,		/* 17 */
 		SFLD,	TANY,
@@ -262,11 +262,21 @@ struct optab table[] = {
 		SANY,	TLONG|TULONG,
 		NAREG,	0x11,	RESC1,
 		"/* 040d*/\n\tfldtl\trA1,AL\n" },
-	{ SCONV,	FOREFF|INBREG|INTBREG,		/* 52 */
+	{ SCONV,	FOREFF|INBREG,		/* 52 */
 		SBREG|STBREG,	TFLOAT|TDOUBLE,
 		SANY,	TFLOAT|TDOUBLE,
 		0,	0x0,	RLEFT,
 		"/* 040e*/\n" },
+	{ SCONV,	INTBREG,		/* 52b */
+		STBREG,	TFLOAT|TDOUBLE,
+		SANY,	TFLOAT|TDOUBLE,
+		0,	0x0,	RLEFT,
+		"/* 040h*/\n" },
+	{ SCONV,	INTBREG,		/* 52a: a register variable is not changed in place */
+		SBREG,	TFLOAT|TDOUBLE,
+		SANY,	TFLOAT|TDOUBLE,
+		NBREG,	0x0,	RESC1,
+		"/* 040i*/\n\tfldd\tA1,AL\n" },
 	{ SCONV,	FOREFF|INBREG|INTBREG,		/* 53 */
 		SBREG|STBREG|SNAME|SOREG,	TFLOAT|TDOUBLE,
 		SANY,	TFLOAT|TDOUBLE,
@@ -655,7 +665,7 @@ struct optab table[] = {
 	{ ASG PLUS,	FOREFF|INAREG,		/* 130 */
 		SAREG|STAREG|SNAME|SCON,	TPOINT,
 		STAREG,	TSHORT|TINT|TUSHORT|TUNSIGNED,
-		0,	0x19,	RLEFT,
+		0,	0x25,	RLEFT,
 		"/* 102 */\n\tadd\tAR,UL\n\tld\tUL,AR\n" },
 	{ ASG PLUS,	FOREFF|INAREG,		/* 131 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TPOINT,
@@ -780,17 +790,17 @@ struct optab table[] = {
 	{ STASG,	FOREFF,		/* 155 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
-		NAREG,	0x20,	RNULL,
+		NAREG,	0x12,	RNULL,
 		"/* 121 */\nZS" },
 	{ STASG,	INTEMP,		/* 156 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
-		NAREG,	0x20,	RLEFT,
+		NAREG,	0x12,	RLEFT,
 		"/* 122 */\nZs" },
 	{ STASG,	INTAREG,		/* 157 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,
-		NAREG,	0x20,	RRIGHT,
+		NAREG,	0x12,	RRIGHT,
 		"/* 123 */\nZS" },
 	{ STARG,	INTAREG|FORARG,		/* 158 */
 		SAREG|STAREG|SNAME|SCON|SOREG,	TANY,

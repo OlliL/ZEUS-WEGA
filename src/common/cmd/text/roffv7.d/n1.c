@@ -326,6 +326,7 @@ char a;
 	char *mktemp();
 	register i;
 
+	ttyod = 2;	/* before the options: their messages go there too */
 #ifndef NROFF
 	acctg();/*open troff actg file while mode 4755*/
 #endif
@@ -348,7 +349,6 @@ init2()
 	extern char *setbrk();
 	extern char *ttyname();
 
-	ttyod = 2;
 	if(((ttyp=ttyname(j=0)) != (char *)0) ||
 	   ((ttyp=ttyname(j=1)) != (char *)0) ||
 	   ((ttyp=ttyname(j=2)) != (char *)0)
@@ -409,14 +409,14 @@ char *a;
 mesg(f)
 int f;
 {
-	static int mode;
-
+	static int mode, did_mesg;
 	if(!f){
 		stat(ttyp,cbuf);
 		mode = ((struct stat *)(cbuf))->st_mode;
 		chmod(ttyp,mode & ~022);
+		did_mesg = 1;
 	}else{
-		chmod(ttyp,mode);
+		if(did_mesg)chmod(ttyp,mode);
 	}
 }
 prstrfl(s)

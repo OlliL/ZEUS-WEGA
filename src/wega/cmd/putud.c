@@ -22,7 +22,9 @@
 
 struct stat stbuf;
 
-char bufw[20], bufr[2];
+#define NAMSIZ	32	/* max length of a file name under UDOS */
+
+char bufw[NAMSIZ+3], bufr[2];
 int dd, k;
 
 char acknak, checksum, buffer[XFER_SIZE], high_count, low_count;
@@ -77,7 +79,9 @@ char **argv;
       }
     else				/* argument is a file name */
     {
-      if ((fd = open(*argv, 0)) == -1)	/* open file and test for error */
+      if (toolong(*argv))
+        printf ("\n%s file name too long\n", *argv);
+      else if ((fd = open(*argv, 0)) == -1)	/* open file and test for error */
         printf ("\n%s unable to open file\n", *argv);
       else				/* file was opened with no error */
       {
@@ -143,8 +147,8 @@ char **argv;
               for (i=0; i<n_read; i++)	/* checksum is xor of buffer chars */
               {
                 if (buffer[i] == '\n')	/* turn newlines into returns */
-                  if (!(flags & (BINARY | ALLBIN)))
-                    buffer[i] = '\r';	/* do not change binary file */
+                  if (!(flags & (BINARY | ALLBIN | FATAL)))
+                    buffer[i] = '\r';	/* do not change binary or procedure file */
                 checksum ^= buffer[i];
               }
 
@@ -192,6 +196,17 @@ char **argv;
 ende:
  return(unsuccess);
 
+}
+
+toolong(name)		/* the last part of name is too long for UDOS */
+char *name;
+{
+	register char *p, *s;
+
+	for (p = s = name; *p; p++)
+		if (*p == '/')
+			s = p + 1;
+	return(p - s > NAMSIZ);
 }
 
 del_pro()

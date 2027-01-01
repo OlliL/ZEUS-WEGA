@@ -4,6 +4,12 @@ static char sccsid[] = "@(#)local1.c\t1.2  8/28/84 - Zilog Inc";
 
 char *dignames[] = { "0", "1", "2" };	/* a name that starts with one of these gets $ (exname; name is a guess) */
 
+/* the operators whose code depends on the sign of their type */
+static
+signop( o ){
+	return( o == DIV || o == MOD || o == RS || o == ASG DIV || o == ASG MOD || o == ASG RS );
+	}
+
 NODE *
 cast( p, t ) register NODE *p; TWORD t; {
 	/* cast node p to type t */
@@ -28,8 +34,7 @@ clocal(p) NODE *p; {
 	register ml, m;
 	register struct symtab *q;
 	register NODE *r, *l;
-	register x;
-	int j, k, i;
+	int i;
 
 	l = p->in.left;
 	r = p->in.right;
@@ -146,6 +151,7 @@ clocal(p) NODE *p; {
 			}
 		else if( l->in.op == MUL && szty( ml ) - szty( m ) == 1 ) l->in.type = ml;	/* the product is long */
 		else if( tbytes( ml ) != tbytes( m ) ) break;
+		else if( ml != m && signop( l->in.op ) ) break;	/* (long)(ul / 3) is still an unsigned division */
 #ifdef SEG
 		else if( ISPTR(ml) ) break;
 #endif
@@ -155,13 +161,6 @@ clocal(p) NODE *p; {
 			p = l;
 			return( p );
 			}
-
-	case ASSIGN:
-		if( r->in.op == SCONV ){
-			ml = r->in.type;
-			m = r->in.left->in.type;
-			}
-		break;
 
 	case PVCONV:
 		if( nncon( r ) && (i = ispow2( r->tn.lval )) > 0 ){

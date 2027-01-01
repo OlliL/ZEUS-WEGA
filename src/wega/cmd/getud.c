@@ -19,7 +19,9 @@
 #include <stdio.h>
 #include <signal.h>
 
-char bufw[20], bufr[2];
+#define NAMSIZ	32	/* max length of a file name under UDOS */
+
+char bufw[NAMSIZ+3], bufr[2];
 int dd, k;
 
 char c, acknak, checksum, buffer[XFER_SIZE];
@@ -73,6 +75,8 @@ char **argv;
 	  verbose = 1;
 	  break;
       }
+    else if (toolong(*argv))
+      printf ("\n%s file name too long\n", *argv);
     else				/* argument is a file name */
     {
 	bufw[0]='S'; write(dd,bufw,1);
@@ -124,8 +128,7 @@ char **argv;
 	    look_for_etx();		/* flush chars coming from local sys */
 	    bufw[0]=CAN; write(dd,bufw,1);
             printf ("\nunable to open file\n");
-	    read(dd,bufr,1); c=bufr[0];
-	    c &= 0177;
+	    c = CAN;			/* the ACK is read below */
 	  }
 
           else				/* file was opened with no error */
@@ -159,8 +162,8 @@ char **argv;
                     read(dd,bufr,1); buffer[j]=bufr[0];
                     checksum ^= buffer[j]; /* checksum is xor of buffer chars */
                     if (buffer[j] == '\r') /* replace cr's with newlines */
-                      if (!(flags & (BINARY | ALLBIN)))
-                        buffer[j] = '\n';   /* do not change binary file */
+                      if (!(flags & (BINARY | ALLBIN | FATAL)))
+                        buffer[j] = '\n';   /* do not change binary or procedure file */
                   }
 
 		    aread();			/* next char should be etx */
@@ -188,8 +191,11 @@ char **argv;
                 if (acknak == ACK)
                 {  bufw[0]=acknak; write(dd,bufw,1); }
                 else
-                {
-                   bufw[0]=CAN; write(dd,bufw,1);
+                if (i<RETRIES)
+                {  bufw[0]=NAK; write(dd,bufw,1); }	/* the block again */
+                else
+                {  bufw[0]=CAN; write(dd,bufw,1);	/* give up */
+		   c=CAN; break;	/* the ACK is read below */
                 }
 		read(dd,bufr,1); c=bufr[0]&0177;
               }
@@ -214,6 +220,17 @@ char **argv;
   close(dd);
 ende:
   return(unsuccess);
+}
+
+toolong(name)		/* the last part of name is too long for UDOS */
+char *name;
+{
+	register char *p, *s;
+
+	for (p = s = name; *p; p++)
+		if (*p == '/')
+			s = p + 1;
+	return(p - s > NAMSIZ);
 }
 
 del_pro()

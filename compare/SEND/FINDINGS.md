@@ -19,7 +19,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | skip | 0x0180 | the name a guess; reads the four address digits (into the checksum), a / as the second one is an error |
 | getrec | 0x01b2 | the name a guess; c2 is not set when the count is 0 (read only behind the return of 0) |
 | putrec | 0x0268 | the name a guess; the loop bound is n, the length passed to substr is count - i |
-| header | 0x02b2 | the name a guess |
+| header | 0x02b2 | the name a guess. Ours (issue #434): N_MAGIC1; X_MAGIC1 as U8SEND. |
 | getch | 0x0448 | a second module without an SCCS line (getch.c, the name a guess): `call` (not calr) from SEND.c, and its data (hbuf[4], nbuf[6], initialised) lies behind the strings of SEND.c; includes the tail at 0x0466 |
 
 ## Not reached by the corpus

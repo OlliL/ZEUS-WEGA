@@ -17,7 +17,7 @@ int	lineno	1;
 #define	CADD	cbuf[clen++]=yytext[0]; if(clen>=CBUFLEN-1) {yyerror("string too long", cbuf); BEGIN A;}
 #define	CBUFLEN	150
 char	cbuf[CBUFLEN];
-int	clen, cflag;
+int	clen, cflag, skipc;
 %}
 
 A	[a-zA-Z]
@@ -36,7 +36,11 @@ WS	[ \t]
 	}
 
 <A>^\n		lineno++;
-<A>^{WS}*#.*\n	lineno++;	/* strip comment lines */
+<A>^{WS}*#	{	/* strip comment lines, of any length */
+			while((skipc = input()) != '\n' && skipc != 0) ;
+			lineno++;
+			NLSTATE;
+		}
 <A>{WS}		;
 <A,reg>"\\"\n	lineno++;
 <A>"||"		RETURN(BOR);

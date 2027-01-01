@@ -3,8 +3,6 @@
 */
 
 #include	<stdio.h>
-#include	<ctype.h>
-
 static char sccsid[] = "@[$]cmp.c\t2.1  11/18/83 12:54:32 - Zilog Inc";
 
 FILE	*file1,*file2;
@@ -16,9 +14,6 @@ int	lflg = 1;
 
 long	line = 1;
 long	chr = 0;
-long	skip1;
-long	skip2;
-
 main(argc, argv)
 char **argv;
 {
@@ -48,25 +43,6 @@ char **argv;
 	arg = argv[2];
 	if((file2 = fopen(arg, "r")) == NULL)
 		barg();
-	if (argc>3)
-		skip1 = otoi(argv[3]);
-	if (argc>4)
-		skip2 = otoi(argv[4]);
-	while (skip1) {
-		if ((c1 = getc(file1)) == EOF) {
-			arg = argv[1];
-			earg();
-		}
-		skip1--;
-	}
-	while (skip2) {
-		if ((c2 = getc(file2)) == EOF) {
-			arg = argv[2];
-			earg();
-		}
-		skip2--;
-	}
-
 	while(1) {
 		chr++;
 		c1 = getc(file1);
@@ -97,21 +73,6 @@ char **argv;
 		eflg = 1;
 		printf("%6ld %3o %3o\n", chr, c1, c2);
 	}
-}
-
-otoi(s)
-char *s;
-{
-	long v;
-	int base;
-
-	v = 0;
-	base = 10;
-	if (*s == '0')
-		base = 8;
-	while(isdigit(*s))
-		v = v*base + *s++ - '0';
-	return(v);
 }
 
 narg()

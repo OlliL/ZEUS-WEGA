@@ -331,34 +331,31 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 1304,
-  "of": 1577,
+  "measured": "2026-12-30",
+  "reached": 1380,
+  "of": 1491,
   "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "163/166"
+    "reached": "166/169"
    },
    "driver": {
     "reached": "59/65"
    },
    "init": {
-    "reached": "156/177"
+    "reached": "156/178"
    },
    "error": {
     "reached": "0/8"
    },
    "dexit": {
-    "reached": "15/16"
+    "reached": "16/17"
    },
    "callsys": {
     "reached": "27/45"
    },
    "compile": {
-    "reached": "52/90"
-   },
-   "put": {
-    "reached": "35/63"
+    "reached": "87/90"
    },
    "flsh": {
     "reached": "32/34"
@@ -368,12 +365,6 @@
    },
    "out": {
     "reached": "155/180"
-   },
-   "asym": {
-    "reached": "0/42"
-   },
-   "asw": {
-    "reached": "0/50"
    },
    "csw": {
     "reached": "47/49"
@@ -385,10 +376,7 @@
     "reached": "15/16"
    },
    "search": {
-    "reached": "139/154"
-   },
-   "conf": {
-    "reached": "31/37"
+    "reached": "141/154"
    },
    "wspace": {
     "reached": "10/12"

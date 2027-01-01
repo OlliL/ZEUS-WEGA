@@ -128,11 +128,6 @@ loop:
 	}
 	lastchar = getc(curfile);
 	if(lastchar != EOF)return(lastchar);
-	if(readptr != &readptr[0]){
-		readptr--;
-		if(*readptr == 0)curfile = stdin;
-		goto loop;
-	}
 	if(curfile != stdin){
 		fclose(curfile);
 		curfile = stdin;
@@ -179,16 +174,12 @@ struct blk *hptr;
 	register struct blk *p,*q,*dec;
 	int dig,dout,ct;
 
-	rewind(hptr);
-	while(sfeof(hptr) == 0){
-		if(sgetc(hptr)>99){
-			rewind(hptr);
-			while(sfeof(hptr) == 0){
-				printf("%c",sgetc(hptr));
-			}
-			printf("\n");
-			return;
-		}
+	if(hptr->str == 1){
+		rewind(hptr);
+		while(sfeof(hptr) == 0)
+			printf("%c",sgetc(hptr));
+		printf("\n");
+		return;
 	}
 	fsfile(hptr);
 	sc = sbackc(hptr);
@@ -574,7 +565,8 @@ command(){
 	default:
 		sl = line;
 		*sl++ = c;
-		while((c = readc()) != '\n')*sl++ = c;
+		while((c = readc()) != '\n')
+			if(sl < &line[sizeof line - 1])*sl++ = c;
 		*sl = 0;
 		if((pid = fork()) == 0){
 			execl("/bin/sh","sh","-c",line,0);
@@ -647,6 +639,7 @@ load(){
 					putwd(q,t);
 				}
 			}
+			q->str = ARRAY;
 			pushp(q);
 		}
 		else{
@@ -660,6 +653,22 @@ load(){
 		pushp(q);
 	}
 	return;
+}
+
+/* the value p for the register of an array: a loaded array with all its elements (V8), or an empty one for a number, as
+   0 for the arrays in auto of bc; behind the last element is one that is not set */
+struct blk *
+array(p)
+struct blk *p;
+{
+	register struct blk *q;
+	register int n;
+
+	if(p->str != ARRAY)create(p);
+	q = copy(p,length(p)+PTRSZ);
+	for(n = 0;n < PTRSZ;n++)sputc(q,0);
+	release(p);
+	return(q);
 }
 log2(n)
 long n;
@@ -691,6 +700,7 @@ int size;
 	hfree = (struct blk *)hdr->rd;
 	hdr->rd = hdr->wt = hdr->beg = ptr;
 	hdr->last = ptr+size;
+	hdr->str = 0;
 	return(hdr);
 }
 struct blk *
@@ -743,6 +753,7 @@ int size;
 	hdr->rd = hdr->beg = ptr;
 	hdr->last = ptr+size;
 	hdr->wt = ptr+sz;
+	hdr->str = hptr->str;
 	ptr = hdr->wt;
 	while(ptr<hdr->last)*ptr++ = '\0';
 	return(hdr);

@@ -1,0 +1,51 @@
+== asked (zeus)
+step 0 leave: exit=0
+~When do you have to leave? 703\x0d
+~Alarm set for Fri Mar 10 07:03:01 1989\x0d
+~\x0d
+file 644 i as given
+== empty (zeus)
+step 0 leave: exit=0
+ When do you have to leave? 
+\ no newline
+file 644 i as given
+== minutes (zeus)
+step 0 cp: exit=0
+step 1 sh: exit=0
+~Alarm set for Fri Mar 10 07:03:01 1989\x0d
+~\x0d
+~\x07\x07\x07You have to leave in 5 minutes\x0d
+~\x07\x07\x07Just one more minute!\x0d
+~\x07\x07\x07Time to leave!\x0d
+~\x07\x07\x07You're going to be late!\x0d
+file 644 u as given
+file 644 v as given
+--- the tree (layer) ---
+file 644 /etc/utmp as v given
+== no-login (zeus)
+step 0 leave: exit=0
+~Alarm set for Fri Mar 10 07:04:01 1989\x0d
+~\x0d
+== passed (zeus)
+step 0 leave: exit=0
+~That time has already passed!\x0d
+~Alarm set for Fri Mar 10 18:00:01 1989\x0d
+~\x0d
+== plus (zeus)
+step 0 cp: exit=0
+step 1 sh: exit=0
+~Alarm set for Fri Mar 10 06:58:01 1989\x0d
+~\x0d
+~\x07\x07\x07Time to leave!\x0d
+file 644 u as given
+--- the tree (layer) ---
+file 644 /etc/utmp empty
+== usage (zeus)
+step 0 leave: exit=1
+ usage: leave [hhmm | +minutes]
+step 1 leave: exit=1
+ usage: leave [hhmm | +minutes]
+step 2 leave: exit=1
+ usage: leave [hhmm | +minutes]
+step 3 leave: exit=1
+ usage: leave [hhmm | +minutes]

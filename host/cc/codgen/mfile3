@@ -11,7 +11,12 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <unistd.h>
-#define PASS3		/* codgen: what common.2.5 (and the other units) have for codgen only */
+#define PASS3		/* what mip/common and mip/rdr have for codgen only */
+#define RDFILE	stdin	/* mip/rdr */
+#define RDSYMS	3
+#define RDNAMES	"NULL\0~L1\0~L2"
+#define RDNLEN	21
+#define SYMMEM(n)	getmem((n) * sizeof (struct sym))
 #define NONAME	0		/* the rval of a constant without a name (as cparse, mfile1) */
 #include "../z8000/macdefs"
 #include "../z8000/mac2defs"
@@ -222,9 +227,8 @@ extern struct sym *fpsyms[];
 #define RKVAR	8	/* the register holds the symbol a getreg asked for */
 /* struct rs: flags */
 #define RSCONST	0x8000	/* the register holds a constant (fpsym1, off = the value; 'C' of expand); nothing tests it; rsprint prints bit 15 */
-#define RSD3J	0x4000	/* OLD_D3J: given back to a parameter after a jump (d3jmark) */
-#define RSD3H	0x2000	/* OLD_D3H: given out inside a condition */
-#define RSASG	0x0400	/* OLD_D2FA: named by the assignment of a computed value */
+#define RSD3H	0x2000	/* given out inside a condition */
+#define RSASG	0x0400	/* named by the assignment of a computed value */
 /* struct tmpent: inreg (bit 15 of the word +4) */
 /* getreg: flag */
 #define RJAM	0x1000	/* if no register is free, take one from the used list (regjam) */
@@ -235,7 +239,7 @@ struct rs {
 	char kind;	/* RKTEMP, RKVAR */
 	char busy;	/* use count */
 	long	off;		/* frame offset of the symbol it holds */
-	int	flags;		/* RSCONST, RSD3J, RSD3H, RSASG */
+	int	flags;		/* RSCONST, RSD3H, RSASG */
 	struct rs *next;
 	struct sym *sym;
 };
@@ -264,6 +268,8 @@ extern struct optab table[];
 
 struct rv { struct sym *sym; int rtag; int rreg; int rtype; int rcls; };
 struct hoptab { int op; char *str; int tword; };
+/* SEG: ~L1 + n fits into the 8 bits of a short offset (|...|); ~L1 is maxoff, rounded up at the end of the function */
+#define SHORTL1(n)	((unsigned long)(n) + (maxoff + ALSTACK - 1) / SZCHAR <= 0xFF)
 struct tmpent {
 	int	off;		/* +0: frame offset of the temporary, negative: end of the table */
 	char	done;		/* +2: not zero: the temporary is still needed */
@@ -296,7 +302,7 @@ extern int fltused;
 extern char fname[];
 extern long frame0;
 extern int fregs;
-extern char ftitle[];
+extern char ftitle[256];
 extern long maxtemp;
 extern int minreg;
 extern int negrel[];
@@ -305,6 +311,7 @@ extern NODE node[];
 extern int nosuffix;
 extern int nparmtab;
 extern int nsave;
+extern int remin6;
 extern long parmax;
 extern struct parment parmtab[];
 extern long paroff;
@@ -391,5 +398,5 @@ extern int rsflag2;
 extern int rsflag1;
 extern int mcountlab;
 extern int structlab;
-extern long structsz;
+extern unsigned structsz;
 extern struct tmpent tmptab[];

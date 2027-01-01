@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zeus_boot.py [-d DISK.chd] [-w DIR] [-q SECONDS] [COMMAND ...]: boot ZEUS 3.21 on the System 8000 of MAME (machine s8000) without picture, log in,
+"""zeus_boot.py [-d DISK.chd] [-w DIR] [-q SECONDS] [COMMAND ...]: boot ZEUS on the System 8000 of MAME (machine s8000) without picture, log in,
 type the commands, halt the system. The disk (default: the one of MAME_S8000, host/tools/paths.sh) is copied: MAME writes into it.
 The output of the commands goes to stdout, the whole console into DIR/console.log. Exit status 1: a step was not seen."""
 import argparse
@@ -144,12 +144,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('-d', dest='disk', default=DISK)
     ap.add_argument('-w', dest='work')
-    ap.add_argument('-q', dest='quiet', type=int, default=QUIET, help='a command may be silent for so many seconds')
+    ap.add_argument('-q', dest='quiet', type=int, default=QUIET, help='a command (and, when it is more than the default, a step of the boot) may be silent for so many seconds')
     ap.add_argument('commands', nargs='*')
     a = ap.parse_args()
     work = os.path.abspath(a.work or tempfile.mkdtemp(prefix='zeus_boot.', dir=paths.WORK))
     signal.signal(signal.SIGTERM, lambda *x: sys.exit('zeus_boot: stopped'))	# close() then ends MAME too
     z = Zeus(work, a.disk)
+    z.quiet = max(QUIET, a.quiet)	# fsck of an empty file system is silent for long when the host is busy
     try:
         z.boot()
         print('zeus_boot: booted, logged in (%s)' % work, flush=True)

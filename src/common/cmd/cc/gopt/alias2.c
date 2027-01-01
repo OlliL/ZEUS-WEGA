@@ -5,11 +5,11 @@
 static char sccsid[] = "@[$]alias2.c\t1.5  02/07/83 15:50:16 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
-extern struct nument numtab[];
+#define NADR	512	/* the variables whose address is taken, and the pointers, of a function */
+
 
 extern int *affect, *modval;
 extern int matw, affdim;
-struct aln { int x0; struct aln *next; struct aln *link; };	/* a node of the alias lists (guessed; link: 6, the list of the lists) */
 extern struct aln *alfree, *allist, *alcur, *alast;
 extern int ndist, nlist;
 extern struct quad *qhead;
@@ -45,7 +45,6 @@ setposition(cls, p, X, Y)
 	struct qa *p;
 	int *X, *Y;
 {
-	struct sym *u;
 	int i;
 	struct sym *v;
 	struct qa t;
@@ -60,7 +59,7 @@ setposition(cls, p, X, Y)
 		return;
 	if (symtab[p->w4].sclass == PARAM)
 		return;
-	if (symtab[p->w4].stype == 8 && symtab[p->w4].sx12 != -1) {
+	if (symtab[p->w4].stype == STRTY && symtab[p->w4].sx12 != -1) {
 		v = mapn(symtab[p->w4].sx12);
 		t.b2 = OANAME;
 		t.w4 = v - symtab;
@@ -71,9 +70,9 @@ setposition(cls, p, X, Y)
 			altab[nal++] = v - symtab;
 		} else
 			symtab[p->w4].sx14 = v->sx14;
-		for (i = v->sx12; numtab[i].tag > 0; i++) {
-			if (tagfind(numtab[i].tag) != -1) {
-				t.w4 = mapn(numtab[i].tag) - symtab;
+		for (i = v->sx12; numtab[i] > 0; i++) {
+			if (tagfind(numtab[i]) != -1) {
+				t.w4 = mapn(numtab[i]) - symtab;
 				t.b2 = OANAME;
 				if (!itfind(&t))
 					setposition(cls, &t, X, Y);
@@ -92,17 +91,18 @@ setposition(cls, p, X, Y)
 		for (i = 0; i < nptr; i++)
 			if (Y[i] == p->w4)
 				return;
-		Y[nptr++] = p->w4;
+		if (nptr < NADR)	/* more: aliasmat() finds more than MAXAL variables */
+			Y[nptr++] = p->w4;
 		return;
 	case QADDR:
 	case QPARV:
 		for (i = 0; i < nadr; i++)
 			if (X[i] == p->w4)
 				return;
-		X[nadr++] = p->w4;
-		if (p->b2 == OANAME && (symtab[p->w4].stype & 0x30) == 0x30 && (DECREF(symtab[p->w4].stype) & 0x30) == 0x10) {
+		if (nadr < NADR)
+			X[nadr++] = p->w4;
+		if (p->b2 == OANAME && ISARY(symtab[p->w4].stype) && ISPTR(DECREF(symtab[p->w4].stype)) && nptr < NADR)
 			Y[nptr++] = p->w4;
-		}
 		return;
 	case QCALL:
 		return;
@@ -118,8 +118,8 @@ aliasm()
 	struct quad *q;
 	struct qa s;
 	int cls;
-	int A[512];
-	int B[512];
+	int A[NADR];
+	int B[NADR];
 	int i, n;
 
 	nptr = 1;
@@ -154,7 +154,7 @@ aliasm()
 		if (q->op == QPARV) {
 			if (q->a.b2 == OATEMP && fndparm(q))
 				setposition(QPARV, &opnd70c8, B, A);
-			else if (q->a.b2 == OANAME && (DECREF(q->a.w0) & 0x30) == 0x10)
+			else if (q->a.b2 == OANAME && ISPTR(DECREF(q->a.w0)))
 				setposition(QIDR, &q->a, B, A);
 			continue;
 		}
@@ -171,40 +171,6 @@ aliasm()
 		altab[nal++] = A[i];
 	if (aflag)
 		pralias();
-}
-
-/* the position in the alias table for the index p (name from the strings) */
-int
-ind(p)
-	int p;
-{
-	int i, v, pos;
-
-	v = altab[p];
-	if (p < nptr) {
-		if (p < nadr) {
-			if ((symtab[altab[p]].stype & 0x30) == 0x10) {
-				for (i = nptr; i < nal; i++)
-					if (v == altab[i]) {
-						pos = i;
-						goto done;
-					}
-				cerror("ind: *p not found, p=%d\n", p);
-			}
-		neg:
-			pos = -1;
-		done:
-			if (aflag > 2)
-				printf("// ind(%d) = %d\n", p, pos);
-			return pos;
-		}
-		pos = symtab[v].sx14;
-		goto done;
-	}
-	if (p >= nal)
-		goto neg;
-	pos = p;
-	goto done;
 }
 
 /* bit j of the row i of the matrix m (rows of dim words) */
@@ -400,7 +366,7 @@ tmpsearch(p, tmpno, q)
 	else
 		s = p->c;
 	while (s.b2 != OATEMP || s.w4 != tmpno) {
-		if (p == q) {
+		if (q ? p == q : p->next == 0) {
 			if (found) {
 				found = 0;
 				if (aflag > 2)
@@ -409,8 +375,8 @@ tmpsearch(p, tmpno, q)
 				continue;
 			}
 			if (aflag > 2) {
-				prquad("p:\n");
-				prquad("q:\n");
+				printf("p:\n");
+				printf("q:\n");
 			}
 			cerror("tmpsearch: temp not found in il %d", tmpno);
 		}
@@ -493,7 +459,6 @@ checkops(q, mode)
 		} else
 			fl.fd = 0;
 	} else {
-m1:
 		if (mode == 1) {
 			s = q->a;
 			if (s.b2 != OATEMP) {
@@ -781,7 +746,6 @@ initaffect()
 	struct quad *q;
 	struct qa s;
 	int cls;
-	int i;
 
 	affect = (int *)taballoc(affdim * 2 * matw, 6);
 	modval = (int *)taballoc(affdim * 2 * matw, 6);
@@ -809,7 +773,7 @@ initaffect()
 		if (q->op == QPARV) {
 			if (q->a.b2 == OATEMP && fndparm(q))
 				addaffect(QPARV, &opnd70c8, 0, (struct qa *)0);
-			else if (q->a.b2 == OANAME && (DECREF(q->a.w0) & 0x30) == 0x10)
+			else if (q->a.b2 == OANAME && ISPTR(DECREF(q->a.w0)))
 				addaffect(QPARV, &q->a, QIDR, (struct qa *)0);
 			continue;
 		}
@@ -997,7 +961,7 @@ checkalias(q, ot)
 		printf("// checkalias opndtype = %d\n", ot);
 	if (ot == 2) {
 		if (q->a.b2 == OABTEMP)
-			pos = betatbl[q->a.w4].x0;
+			pos = betatbl[q->a.w4].alias;
 		else if (q->op == QADDR)
 			pos = almap(&q->a, QADDR);
 		else if (q->op == QIDR || q->op == QLOAD)
@@ -1006,12 +970,12 @@ checkalias(q, ot)
 			pos = almap(&q->a, QSTORE);
 	} else if (ot == 1) {
 		if (q->c.b2 == OABTEMP)
-			pos = betatbl[q->c.w4].x0;
+			pos = betatbl[q->c.w4].alias;
 		else
 			pos = almap(&q->c, QSTORE);
 	} else {
 		if (q->b.b2 == OABTEMP)
-			pos = betatbl[q->b.w4].x0;
+			pos = betatbl[q->b.w4].alias;
 		else
 			pos = almap(&q->b, QSTORE);
 	}
@@ -1027,14 +991,14 @@ checkalias(q, ot)
 	return n->next;
 }
 
-/* the size of the affect matrix (affdim bits per row, matw words) from the number of the aliased variables; the table area is made available (name guessed) */
+/* the size of the affect matrix (affdim bits per row, matw words) from the number of the aliased variables; 0: too many, or no room in the table area (name guessed) */
 int
 affsize()
 {
 	affdim = nal;
 	matw = affdim / 16 + 1;
-	if (affdim > 225)
-		cerror("affect matrix overflow");
+	if (affdim > MAXAL)
+		return 0;
 	return tabavail(affdim * 4 * matw + affdim * 3, 6);
 }
 
@@ -1052,7 +1016,7 @@ praldim()
 int
 aliasmat()
 {
-	int tmp[1800];
+	int tmp[MAXAL * (MAXAL / 16 + 1)];
 
 	if (!affsize())
 		return 0;

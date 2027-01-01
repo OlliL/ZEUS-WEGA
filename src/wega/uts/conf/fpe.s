@@ -276,7 +276,7 @@ L_0230:
 	popl	rr6, @rr14
 	bit	r8, #15
 	jr	nz, L_0256
-	addb	rl0, rl0
+	add	r0, r0
 	adc	r11, r11
 	adc	r10, r10
 	adc	r9, r9

@@ -1,5 +1,5 @@
-"""Corpus of echo (host/recon/corpusrun.py): the original /bin/echo against the build (src/common/cmd/echo, echo.c of System III
-with -n and the WEGA sccsid, ccv0, libc-v11.a), on the cases of compare/echo/tests.txt (host/recon/casefile.py): every
+"""Corpus of echo (host/recon/corpusrun.py): /bin/echo (src/common/cmd/echo, echo.c of System III
+with -n and the WEGA sccsid), on the cases of compare/echo/tests.txt (host/recon/casefile.py): every
 escape of the source, -n, the octal escape and its limits."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'echo'
 ORIG = 'bin/echo'
 PROG = 'echo'
-CANDIDATES = {'wega': 'src/common/cmd/echo'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

@@ -1,0 +1,56 @@
+macros.c cpp macros.c
+macros.c cpp -P macros.c
+macros.c cpp -C macros.c
+macros.c cpp -B macros.c
+macros.c cpp -R macros.c out
+macros.c cpp 
+macro-bad.c cpp macro-bad.c
+cond.c cpp cond.c
+cond.c cpp -DA=0 -DB -Uunix cond.c
+cond-bad.c cpp cond-bad.c
+include.c cpp include.c
+include.c cpp -Isub include.c
+include.c cpp -Isub -I. include.c
+line.c cpp line.c
+line.c cpp -P line.c
+line.c cpp -C line.c
+line.c cpp -B line.c
+line.c cpp -R line.c out
+line.c cpp 
+text.c cpp text.c
+text.c cpp -P text.c
+text.c cpp -C text.c
+text.c cpp -B text.c
+text.c cpp -R text.c out
+text.c cpp 
+deep.c cpp deep.c
+options.c cpp -DA options.c
+options.c cpp -DA=2 -DB=A options.c
+options.c cpp -D options.c
+options.c cpp -UA -DA options.c
+options.c cpp -Uunix options.c
+options.c cpp -E options.c
+options.c cpp -x options.c
+options.c cpp - options.c
+options.c cpp nofile
+options.c cpp options.c /nodir/out
+options.c cpp options.c out extra
+options.c cpp -I1 -I2 -I3 -I4 -I5 -I6 -I7 -I8 -I9 -I10 options.c
+options.c cpp -DX0 -DX1 -DX2 -DX3 -DX4 -DX5 -DX6 -DX7 -DX8 -DX9 -DX10 -DX11 -DX12 -DX13 -DX14 -DX15 -DX16 -DX17 -DX18 -DX19 options.c
+options.c cpp -UX0 -UX1 -UX2 -UX3 -UX4 -UX5 -UX6 -UX7 -UX8 -UX9 -UX10 -UX11 -UX12 -UX13 -UX14 -UX15 -UX16 -UX17 -UX18 -UX19 options.c
+options.c cpp '-DF(x)=x+x' options.c
+options.c cpp '-DA b' options.c
+many.c cpp many.c
+arg.c cpp arg.c
+long.c cpp long.c
+params.c cpp params.c
+names.c cpp names.c
+grow.c cpp grow.c
+arith.c cpp arith.c
+limits.c cpp limits.c
+limits.c cpp -R limits.c
+huge.c cpp huge.c
+options.c cpp -I0 -I1 -I2 -I3 -I4 -I5 -I6 -I7 -I8 -I9 -I10 -I11 -I12 -I13 -I14 -I15 -I16 -I17 -I18 -I19 -I20 -I21 -I22 -I23 -I24 -I25 -I26 -I27 -I28 -I29 -I30 -I31 -I32 options.c
+options.c cpp -DX0 -DX1 -DX2 -DX3 -DX4 -DX5 -DX6 -DX7 -DX8 -DX9 -DX10 -DX11 -DX12 -DX13 -DX14 -DX15 -DX16 -DX17 -DX18 -DX19 -DX20 -DX21 -DX22 -DX23 -DX24 -DX25 -DX26 -DX27 -DX28 -DX29 -DX30 -DX31 -DX32 -DX33 -DX34 -DX35 -DX36 -DX37 -DX38 -DX39 -DX40 -DX41 -DX42 -DX43 -DX44 -DX45 -DX46 -DX47 -DX48 -DX49 -DX50 -DX51 -DX52 -DX53 -DX54 -DX55 -DX56 -DX57 -DX58 -DX59 -DX60 -DX61 -DX62 -DX63 -DX64 -DX65 -DX66 -DX67 -DX68 -DX69 -DX70 -DX71 -DX72 -DX73 -DX74 -DX75 -DX76 -DX77 -DX78 -DX79 -DX80 -DX81 -DX82 -DX83 -DX84 -DX85 -DX86 -DX87 -DX88 -DX89 -DX90 -DX91 -DX92 -DX93 -DX94 -DX95 -DX96 -DX97 -DX98 -DX99 -DX100 options.c
+options.c cpp -UX0 -UX1 -UX2 -UX3 -UX4 -UX5 -UX6 -UX7 -UX8 -UX9 -UX10 -UX11 -UX12 -UX13 -UX14 -UX15 -UX16 -UX17 -UX18 -UX19 -UX20 -UX21 -UX22 -UX23 -UX24 -UX25 -UX26 -UX27 -UX28 -UX29 -UX30 -UX31 -UX32 -UX33 -UX34 -UX35 -UX36 -UX37 -UX38 -UX39 -UX40 -UX41 -UX42 -UX43 -UX44 -UX45 -UX46 -UX47 -UX48 -UX49 -UX50 -UX51 -UX52 -UX53 -UX54 -UX55 -UX56 -UX57 -UX58 -UX59 -UX60 -UX61 -UX62 -UX63 -UX64 -UX65 -UX66 -UX67 -UX68 -UX69 -UX70 -UX71 -UX72 -UX73 -UX74 -UX75 -UX76 -UX77 -UX78 -UX79 -UX80 -UX81 -UX82 -UX83 -UX84 -UX85 -UX86 -UX87 -UX88 -UX89 -UX90 -UX91 -UX92 -UX93 -UX94 -UX95 -UX96 -UX97 -UX98 -UX99 -UX100 options.c
+options.c cpp -DA=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx options.c

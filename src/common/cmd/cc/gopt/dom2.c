@@ -8,9 +8,6 @@ static char sccsid[] = "@[$]dom2.c\t1.2  01/07/83 13:38:58 Copr. 1981 Zilog Inc.
 
 extern int *dfn, *label, *ancest, *child, *size, *parent, *dom;
 extern int ndfs;
-struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree: 10 bytes (guessed) */
-struct bl { struct bl *next; int blk; };		/* a list of blocks */
-struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt; unsigned b15:1, b14:1, b13:1, b12:1, b11:1; };	/* a loop: the blocks, the header block, the next loop (6 bytes at 6: guessed) */
 extern struct dnode **darr;
 extern struct bl *pheaderlist, *looplist, *freebl;
 extern int nbl, nbl2, tailblk, nloops;
@@ -118,7 +115,7 @@ void
 addbucket(i, blk)
 	int i, blk;
 {
-	int t, prev;
+	int t, prev = 0;
 
 	if (ddebug > 2)
 		printf("addbucket(i=%d,blk=%d)\n", i, blk);
@@ -210,6 +207,8 @@ dominators()
 		w = vertex[i];
 		for (e = blks[w - 1]->a.w4; e >= 0; e = edges[e].next) {
 			v = edges[e].blk + 1;
+			if (dfn[v] == 0)	/* nothing reaches this one */
+				continue;
 			u = eval(v);
 			if (dfn[u] < dfn[w])
 				dfn[w] = dfn[u];
@@ -241,15 +240,7 @@ dominators()
 	dom[n] = -1;
 	for (i = 0; i < n - 1; i++) {
 		dom[i] = dom[i + 1] == -1 ? -1 : dom[i + 1] - 1;
-#ifdef SHIPPED
-		/* the shipped scodgen stores the -1 of the ?: through the pointer of dom (issue #557) */
-		if (vertex[i + 1] == -1)
-			vertex[i] = -1;
-		else
-			vertex[i] = vertex[i + 1] - 1;
-#else
 		vertex[i] = vertex[i + 1] == -1 ? -1 : vertex[i + 1] - 1;
-#endif
 		if (vertex[i] >= 0)
 			idfn[vertex[i]] = i;
 	}
@@ -585,7 +576,6 @@ pushblk(b, ip)
 	int b;
 	int *ip;
 {
-	int x;
 	struct bl *p;
 
 	for (p = looplist; p != 0; p = p->next)
@@ -600,7 +590,7 @@ int
 checkloop(b)
 	int b;
 {
-	int pb, x, e;
+	int pb, e;
 	struct bl *p;
 	int found;
 
@@ -662,7 +652,7 @@ mkloops()
 int
 domspace()
 {
-	int n, a, b, x, c;
+	int n, a, b, c;
 
 	n = blkno + 1;
 	a = n * 4 * 2;
@@ -695,8 +685,7 @@ domloops()
 	mkloops();
 	if (sdebug)
 		prlstats();
-	if (olevel > 3) {
+	if (olevel > 3)
 		loopopt();
-		return 1;
-	}
+	return 1;
 }

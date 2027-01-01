@@ -12,11 +12,12 @@
   dcpimg.py fillfat IMG            every FAT entry from 2 on that the FAT sectors can hold = FFF (the disk is full)
   dcpimg.py setfat IMG N VALUE     FAT entry N (all copies) = VALUE
   dcpimg.py fatentry IMG N         FAT entry N
-  dcpimg.py mkhd OUT TYPE[:BPS] [NAME=HOSTFILE ...]
+  dcpimg.py mkhd OUT TYPE[:BPS[:FREE]] [NAME=HOSTFILE ...]
                                    an image made here, not by dosformat: TYPE 0 a bare file system as a floppy has it, 1 or 4 a
                                    hard disk (sector 0 holds a partition table with one partition of that type, 1 = FAT12,
                                    4 = FAT16, starting at sector 1; the way dosdev.c reads it); the file system has BPS bytes
-                                   per sector (default 512) and per cluster (one sector), the files in the root directory
+                                   per sector (default 512) and per cluster (one sector), FREE clusters behind the files (default 2), the
+                                   files in the root directory
 """
 import struct
 import sys
@@ -57,7 +58,7 @@ def name11(s):
     return s.upper().ljust(11)[:11]
 
 
-def mkhd(out, typ, files, bps=512, ndir=32):
+def mkhd(out, typ, files, bps=512, free=2, ndir=32):
     """TYPE 0: a bare file system as a floppy has it (FAT12, the first byte of the image is the jump EB); 1 or 4: a hard disk,
     sector 0 holds a partition table with one partition of that type (1 FAT12, 4 FAT16) starting at sector 1. The file system
     has 1 sector of BPS bytes per cluster, 2 FATs, NDIR root entries and as many sectors as the files need."""
@@ -68,7 +69,7 @@ def mkhd(out, typ, files, bps=512, ndir=32):
     wide = typ == 4
     spf = 1
     while True:
-        tot = rsv + nfat * spf + rootsec + need + 2
+        tot = rsv + nfat * spf + rootsec + need + free
         if spf * bps >= ((tot + 2) * 2 if wide else (tot + 2) * 3 // 2 + 3):
             break
         spf += 1
@@ -119,8 +120,8 @@ def mkhd(out, typ, files, bps=512, ndir=32):
 
 def main(a):
     if a[0] == 'mkhd':
-        t, _, b = a[2].partition(':')
-        return mkhd(a[1], int(t), a[3:], int(b) if b else 512)
+        t, b, n = (a[2].split(':') + ['', ''])[:3]
+        return mkhd(a[1], int(t), a[3:], int(b) if b else 512, int(n) if n else 2)
     cmd, img = a[0], a[1]
     d = bytearray(open(img, 'rb').read())
     g = geometry(d)

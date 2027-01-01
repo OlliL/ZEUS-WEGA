@@ -568,7 +568,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "`shval = 0 - VERT(...) - b2` in place of `-VERT(...)` of System III: the original has ld r2,r3; neg r2; add r2,#0 (the zero addend of 0 - x)",
+   "note": "`shval = 0 - VERT(...) - b2` in place of `-VERT(...)` of System III: the original has ld r2,r3; neg r2; add r2,#0 (the zero addend of 0 - x) 3.3 (306): `-VERT(...)` again, as System III.",
    "symptoms": [
     "S-EXPR-FOLD",
     "S-ODD-FORM"
@@ -597,7 +597,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "exact by OLD_D2NW of v0 (2026-12-09): a word register keeps no name after an assignment, so `VERT((effps2*6)/2)` goes to rr2 (r3 idle from the store of b3); `supsh = 0 - VERT(...) - b3` as in bshiftb",
+   "note": "exact by OLD_D2NW of v0 (2026-12-09): a word register keeps no name after an assignment, so `VERT((effps2*6)/2)` goes to rr2 (r3 idle from the store of b3); `supsh = 0 - VERT(...) - b3` as in bshiftb 3.3 (306): `-VERT(...)` again, as System III.",
    "symptoms": [
     "S-ODD-FORM",
     "S-REG-RELOAD",

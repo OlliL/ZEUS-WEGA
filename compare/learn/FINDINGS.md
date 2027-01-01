@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | copy | 0x0042 | New against V7: #nocleanup and #cleanup set and clear leavefiles (28 and 29 in lrnref; the names of the numbers are ours). |
-| dounit | 0x06a0 | The question has no end when the input ends (issue #680). |
+| dounit | 0x06a0 | The question has no end when the input ends (issue #680). Mended in 3.3. |
 | start | 0x13a0 | leavefiles keeps the files of the lesson before. |
 
 ## Not reached by the corpus

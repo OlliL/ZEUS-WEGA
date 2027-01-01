@@ -177,12 +177,6 @@
    "size_orig": 42,
    "status": "exact"
   },
-  "yywrap": {
-   "file": "cpp.c",
-   "orig": "0x176a",
-   "size_orig": 8,
-   "status": "exact"
-  },
   "main": {
    "file": "cpp.c",
    "orig": "0x1772",
@@ -247,9 +241,6 @@
    },
    "strdex": {
     "reached": "13/16"
-   },
-   "yywrap": {
-    "reached": "0/4"
    },
    "main": {
     "reached": "387/409"

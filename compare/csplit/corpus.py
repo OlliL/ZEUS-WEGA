@@ -1,5 +1,5 @@
-"""Corpus of csplit (host/recon/corpusrun.py): the original /usr/bin/csplit against the build (src/common/cmd/csplit), on the cases of
-compare/csplit/tests.txt (host/recon/casefile.py): the man page (csplit.1) and every message and option of the source (System III csplit.c with the WEGA sccsid, ccvm, the shipped libc)."""
+"""Corpus of csplit (host/recon/corpusrun.py): /usr/bin/csplit (src/common/cmd/csplit), on the cases of
+compare/csplit/tests.txt (host/recon/casefile.py): the man page (csplit.1) and every message and option of the source (System III csplit.c with the WEGA sccsid, the shipped libc)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'csplit'
 ORIG = 'usr/bin/csplit'
 PROG = 'csplit'
-CANDIDATES = {'wega': 'src/common/cmd/csplit'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True	# called from a shell

@@ -65,7 +65,7 @@ int iord;
 	for (cur = &pkt->p_q; cur = (prev = cur)->q_next; )
 		if (cur->q_sernum <= ser)
 			break;
-	if (cur->q_sernum == ser)
+	if (cur && cur->q_sernum == ser)
 		fmterr(pkt);
 	prev->q_next = q = alloc(sizeof(*q));
 	q->q_next = cur;

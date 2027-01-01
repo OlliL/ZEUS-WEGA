@@ -1,0 +1,4057 @@
+== acf-no-room
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+step 5 /bin/cat: exit=0
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile empty
+file 666 /usr/spool/queuer/out empty
+== active (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
+step 7 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: request active: 1
+step 8 /usr/bin/xq: exit=0
+step 9 /usr/bin/xq: exit=0
+step 10 /usr/bin/xq: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 /usr/bin/nq: exit=0
+step 13 /usr/bin/xq: exit=0
+step 14 /bin/kill: exit=0
+step 15 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
+step 16 /usr/bin/xq: exit=0
+step 17 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+step 18 dqueuer: exit=0
+step 19 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 8
+ signal 5
+ signal 15
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ drei
+\ 4 lines more, as the 3 above over and over
+step 20 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 1 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 8
+ signal 5
+ signal 15
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ drei
+\ 4 lines more, as the 3 above over and over
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 2aed 0000 7765 6761 0000 0000  ....*...wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0003 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== active (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
+step 7 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: request active: 1
+step 8 /usr/bin/xq: exit=0
+step 9 /usr/bin/xq: exit=0
+step 10 /usr/bin/xq: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 /usr/bin/nq: exit=0
+step 13 /usr/bin/xq: exit=0
+step 14 /bin/kill: exit=0
+step 15 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
+step 16 /usr/bin/xq: exit=0
+step 17 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 18 dqueuer: exit=0
+step 19 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 8
+ signal 5
+ signal 15
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ drei
+\ 4 lines more, as the 3 above over and over
+step 20 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 1 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 8
+ signal 5
+ signal 15
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ drei
+\ 4 lines more, as the 3 above over and over
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 2aed 0000 7a65 7573 0000 0000  ....*...zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0003 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== active-user (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
+step 7 dqueuer: exit=0
+step 8 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+step 9 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+processes left running after the last step: 2 (killed after 20 s)
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 1 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 5696 0000 7765 6761 0000 0000  ....V...wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f66 0000 0000  /queuer/in/f....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 000a 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== active-user (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
+step 7 dqueuer: exit=0
+step 8 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+step 9 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+processes left running after the last step: 2 (killed after 20 s)
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 1 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 5696 0000 7a65 7573 0000 0000  ....V...zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f66 0000 0000  /queuer/in/f....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 000a 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-killed (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 2
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    wega     lpr            /usr/spo READY               1  1 05:40 
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-K][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-K][-b] uid 0 gid 0
+ drei
+step 11 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 05:40 29869 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 2 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -K']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 05:40 29869 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-K][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-K][-b] uid 0 gid 0
+ drei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 5696 0000 7765 6761 0000 0000  ....V...wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f66 0000 0000  /queuer/in/f....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 000a 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 600 /usr/spool/queuer/requestdir/Ra00100
+ 000000  0000 0004 74ad 0000 7765 6761 0000 0000  ....t...wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0002 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-killed (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 2
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    zeus     lpr            /usr/spo READY               1  1 02:40 
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-K][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-K][-b] uid 0 gid 0
+ drei
+step 11 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 02:40 29869 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 2 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -K']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 02:40 29869 019 device backend /usr/lib/be on device /usr/spool/queuer/out terminated abnormally 9:0 (Fatal)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-K][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-K][-b] uid 0 gid 0
+ drei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 5696 0000 7a65 7573 0000 0000  ....V...zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f66 0000 0000  /queuer/in/f....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 000a 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 600 /usr/spool/queuer/requestdir/Ra00100
+ 000000  0000 0004 74ad 0000 7a65 7573 0000 0000  ....t...zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0002 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-missing (wega)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/nq: exit=0
+step 3 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+step 4 dqueuer: exit=0
+step 5 /bin/cat: exit=0
+step 6 /bin/ls: exit=0
+ R000100
+step 7 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 012 cannot execute backend /usr/lib/nobe errno = 2 (Fatal)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+--- the tree (layer) ---
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 1 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/nobe', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 012 cannot execute backend /usr/lib/nobe errno = 2 (Fatal)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 5696 0000 7765 6761 0000 0000  ....V...wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f66 0000 0000  /queuer/in/f....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 000a 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-missing (zeus)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/nq: exit=0
+step 3 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 4 dqueuer: exit=0
+step 5 /bin/cat: exit=0
+step 6 /bin/ls: exit=0
+ R000100
+step 7 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 012 cannot execute backend /usr/lib/nobe errno = 2 (Fatal)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+--- the tree (layer) ---
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 1 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/nobe', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 012 cannot execute backend /usr/lib/nobe errno = 2 (Fatal)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 5696 0000 7a65 7573 0000 0000  ....V...zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f66 0000 0000  /queuer/in/f....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 23c3 4600  ............#.F.
+ 000140  0000 0000 0000 0000 0000 0000 000a 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-options (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 dqueuer: exit=0
+step 7 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-T][9600 -nl][-ab cd][][][e][-b] uid 0 gid 0
+ eins
+ zwei
+step 8 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'  -T "9600 -nl"\t-a"b c"d ""  "" e ']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-T][9600 -nl][-ab cd][][][e][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-options (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 dqueuer: exit=0
+step 7 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-T][9600 -nl][-ab cd][][][e][-b] uid 0 gid 0
+ eins
+ zwei
+step 8 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'  -T "9600 -nl"\t-a"b c"d ""  "" e ']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-T][9600 -nl][-ab cd][][][e][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-status (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 7 dqueuer: exit=0
+step 8 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-E][-b] uid 0 gid 0
+ eins
+ zwei
+step 9 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 664 /usr/spool/mail/wega
+ From wega Thu Jan  5 05:40:00 1989
+ File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 05:40:00 1989
+ 
+ File was printed by: wega
+ 
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -E']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-E][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== backend-status (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 7 dqueuer: exit=0
+step 8 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-E][-b] uid 0 gid 0
+ eins
+ zwei
+step 9 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 664 /usr/spool/mail/zeus
+ From zeus Thu Jan  5 02:40:00 1989
+ File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 02:40:00 1989
+ 
+ File was printed by: zeus
+ 
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -E']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-E][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== bad-option
+step 0 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid option: x
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+== bad-requests (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+host 5: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /bin/ls: exit=0
+ BRdir
+ BRshort
+ BRtrunc
+ other
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 11 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 035 error first off_t in a reqfl ... moving (Warning)
+ 01/05/89 05:40 24051 036 error req in a reqfl ... moving (Warning)
+ 01/05/89 05:40 24051 033 error while trying to open a req file (Warning)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 035 error first off_t in a reqfl ... moving (Warning)
+ 01/05/89 05:40 24051 036 error req in a reqfl ... moving (Warning)
+ 01/05/89 05:40 24051 033 error while trying to open a req file (Warning)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/requestdir/BRshort
+ ab
+\ no newline
+file 644 /usr/spool/queuer/requestdir/BRtrunc
+ 000000  0000 0004 6162 63                        ....abc
+file 644 /usr/spool/queuer/requestdir/other
+ x
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== bad-requests (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+host 5: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /bin/ls: exit=0
+ BRdir
+ BRshort
+ BRtrunc
+ other
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 11 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 035 error first off_t in a reqfl ... moving (Warning)
+ 01/05/89 02:40 24051 036 error req in a reqfl ... moving (Warning)
+ 01/05/89 02:40 24051 033 error while trying to open a req file (Warning)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 035 error first off_t in a reqfl ... moving (Warning)
+ 01/05/89 02:40 24051 036 error req in a reqfl ... moving (Warning)
+ 01/05/89 02:40 24051 033 error while trying to open a req file (Warning)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/requestdir/BRshort
+ ab
+\ no newline
+file 644 /usr/spool/queuer/requestdir/BRtrunc
+ 000000  0000 0004 6162 63                        ....abc
+file 644 /usr/spool/queuer/requestdir/other
+ x
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== bad-requests-start (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 dqueuer: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /bin/ls: exit=0
+ BRtrunc
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 11 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 058 error while reading req in reqfl (Warning)
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 058 error while reading req in reqfl (Warning)
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/requestdir/BRtrunc
+ 000000  0000 0004 6162 63                        ....abc
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== bad-requests-start (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+host 4: exit=0
+step 5 dqueuer: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /bin/ls: exit=0
+ BRtrunc
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 11 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 058 error while reading req in reqfl (Warning)
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 058 error while reading req in reqfl (Warning)
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/requestdir/BRtrunc
+ 000000  0000 0004 6162 63                        ....abc
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== cfg-bad-first-char
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid character at beginning of line 1: 'X' (hex 58)
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-comments-only
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: end of file not expected after line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-device-bad-status
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid status ('X') for device 1 on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-device-first
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: device entry misplaced, line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-device-long-status
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid status for device 1 on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-device-name-long
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: device name invalid on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-device-no-backend
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: device backend name invalid on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-device-no-special
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: device special file name invalid on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-device-no-status
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: no status for device 1 on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-device-options-long
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: device backend option list too long on line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-down-normal-size
+host 0: exit=0
+step 1 dqueuer: exit=0
+ 
+ Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS
+ 
+ a               DOWN    NORMAL    SIZE  
+ a:b             DOWN                     /dev/tty6  /usr/lib/text        
+ 
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0003 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/a:b
+ 000000  0003 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== cfg-empty
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: configuration file is empty
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config empty
+== cfg-lowercase-rush-fifo
+host 0: exit=0
+step 1 dqueuer: exit=0
+ 
+ Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS
+ 
+ a               READY   RUSH      FIFO  
+ a:1             DOWN                     /dev/lp   /usr/lib/lp -x -y  
+ 
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0000 0000                           ......
+file 644 /usr/spool/queuer/statusdir/a:1
+ 000000  0003 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== cfg-queue-bad-priority
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid priority ('X') for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-bad-selection
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid selection ('X') for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-bad-status
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid status ('X') for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-extra-char
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: extra characters on line for queue a on line <stack>
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-extra-word
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: extra characters on line for queue a on line <stack>
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-long-priority
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid priority for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-long-selection
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid selection for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-long-status
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid status for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-misplaced
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: queue entry misplaced, line 2
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-queue-name-colon
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: queue name invalid on line 1 (':' not allowed)
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-name-long
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: queue name invalid on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-no-priority
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: no priority for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-no-selection
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: no selection for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-no-status
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: no status for queue a on line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+== cfg-queue-without-device
+host 0: exit=0
+step 1 dqueuer: exit=255
+ -- stderr
+ dqueuer: end of file not expected after line 1
+ dqueuer: error while parsing. Cannot continue
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0001 0001                           ......
+== cfg-two-queues
+host 0: exit=0
+step 1 dqueuer: exit=0
+ 
+ Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS
+ 
+ a               READY   DEFERRED  SIZE  
+ a:1             READY                    /dev/lp   /usr/lib/lp        
+ a:2             READY                    /dev/tty5  /usr/lib/lp        
+ 
+ b               READY   NORMAL    FIFO  
+ b:1             READY                    /dev/tty6  /usr/lib/text        
+ 
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/a
+ 000000  0006 0002 0001                           ......
+file 644 /usr/spool/queuer/statusdir/a:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/a:2 as /usr/spool/queuer/statusdir/a:1
+file 644 /usr/spool/queuer/statusdir/b
+ 000000  0006 0001 0000                           ......
+file 644 /usr/spool/queuer/statusdir/b:1 as /usr/spool/queuer/statusdir/a:1
+== cfg-upper-rush-is-deferred
+host 0: exit=0
+step 1 dqueuer: exit=0
+ 
+ Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS
+ 
+ A               READY   RUSH      SIZE  
+ A:1             READY                    /dev/lp   /usr/lib/lp        
+ 
+file 644 cfg as given
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as cfg given
+file 644 /usr/spool/queuer/statusdir/A
+ 000000  0006 0000 0001                           ......
+file 644 /usr/spool/queuer/statusdir/A:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== daemon (wega)
+step 0 dqueuer: exit=0
+step 1 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ text            READY   NORMAL    
+ text:1          READY                     
+ 
+step 2 dqueuer: exit=0
+step 3 dqueuer: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (INACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ text            READY   NORMAL    
+ text:1          READY                     
+ 
+step 6 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+--- the tree (layer) ---
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 742 bytes
+ class 18 b'lpr' 380 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/dev/lp', b'/usr/lib/lp', b'']
+ class 380 b'text' 0 466 b'/usr/spool/queuer/statusdir/text'
+ device 466 b'1' 0 [b'/usr/spool/queuer/statusdir/text:1', b'/dev/tty6', b'/usr/lib/text', b' -T "9600 -nl"']
+\ no newline
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/text as /usr/spool/queuer/statusdir/lpr
+file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
+== daemon (zeus)
+step 0 dqueuer: exit=0
+step 1 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ text            READY   NORMAL    
+ text:1          READY                     
+ 
+step 2 dqueuer: exit=0
+step 3 dqueuer: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (INACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ text            READY   NORMAL    
+ text:1          READY                     
+ 
+step 6 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+--- the tree (layer) ---
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 742 bytes
+ class 18 b'lpr' 380 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/dev/lp', b'/usr/lib/lp', b'']
+ class 380 b'text' 0 466 b'/usr/spool/queuer/statusdir/text'
+ device 466 b'1' 0 [b'/usr/spool/queuer/statusdir/text:1', b'/dev/tty6', b'/usr/lib/text', b' -T "9600 onlcr"']
+\ no newline
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/text as /usr/spool/queuer/statusdir/lpr
+file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
+== daemon-ends (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 dqueuer: exit=0
+step 7 dqueuer: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (INACTIVE) Number of entries: 2
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    wega     lpr            /usr/spo READY               1  1 05:40 
+ 1    wega     lpr            /usr/spo RUNNING             1  1 05:40 
+step 10 /usr/bin/xq: exit=0
+step 11 /bin/kill: exit=0
+step 12 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (INACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    wega     lpr            /usr/spo READY               1  1 05:40 
+step 13 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: device not active
+step 14 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (INACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    wega     lpr            /usr/spo READY               1  1 05:40 
+step 15 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 16 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 15
+step 17 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGEMT (Fatal)
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGEMT (Fatal)
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 15
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/Ra00100
+ 000000  0000 0004 0000 0000 7765 6761 0000 0000  ........wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0002 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== daemon-ends (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 dqueuer: exit=0
+step 7 dqueuer: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (INACTIVE) Number of entries: 2
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           RUNNING                       1         42     50%
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    zeus     lpr            /usr/spo READY               1  1 02:40 
+ 1    zeus     lpr            /usr/spo RUNNING             1  1 02:40 
+step 10 /usr/bin/xq: exit=0
+step 11 /bin/kill: exit=0
+step 12 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (INACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 13 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: device not active
+step 14 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (INACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 15 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 16 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 15
+step 17 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGEMT (Fatal)
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b' -S']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGEMT (Fatal)
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-S][-b] uid 0 gid 0
+ eins
+ zwei
+ signal 15
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/Ra00100
+ 000000  0000 0004 0000 0000 7a65 7573 0000 0000  ........zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0002 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== device-missing (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+host 6: exit=0
+step 7 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           OFFLINE                   
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+host 8: exit=0
+step 9 /usr/bin/nq: exit=0
+host 10: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 13 dqueuer: exit=0
+step 14 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 05:40 29869 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 05:40 29869 124 device offline: /usr/spool/queuer/no/out (Warning)
+ 01/05/89 05:40 18692 168 device online: /usr/spool/queuer/no/out 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/no/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 22166 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 05:40 29869 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 05:40 29869 124 device offline: /usr/spool/queuer/no/out (Warning)
+ 01/05/89 05:40 18692 168 device online: /usr/spool/queuer/no/out 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/no/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== device-missing (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+host 6: exit=0
+step 7 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           OFFLINE                   
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+host 8: exit=0
+step 9 /usr/bin/nq: exit=0
+host 10: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 13 dqueuer: exit=0
+step 14 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 02:40 29869 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 02:40 29869 124 device offline: /usr/spool/queuer/no/out (Warning)
+ 01/05/89 02:40 18692 168 device online: /usr/spool/queuer/no/out 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/no/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 22166 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 02:40 29869 010 can't open special file: /usr/spool/queuer/no/out errno = 2 (Warning)
+ 01/05/89 02:40 29869 124 device offline: /usr/spool/queuer/no/out (Warning)
+ 01/05/89 02:40 18692 168 device online: /usr/spool/queuer/no/out 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/no/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== devices (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ lpr:2           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr:1          /usr/spo READY               1  1 05:40 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+step 11 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+step 12 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 1 18 0, 656 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 380 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+ device 380 b'2' 0 [b'/usr/spool/queuer/statusdir/lpr:2', b'/usr/spool/queuer/out2', b'/usr/lib/be', b' -x']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out empty
+file 666 /usr/spool/queuer/out2
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 0000 0000 7765 6761 0000 0000  ........wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0031 0000 0000 0000 0000  r......1........
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0003 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/lpr:2
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== devices (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ lpr:2           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr:1          /usr/spo READY               1  1 02:40 
+step 9 dqueuer: exit=0
+step 10 /bin/cat: exit=0
+step 11 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+step 12 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 1 18 0, 656 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 380 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+ device 380 b'2' 0 [b'/usr/spool/queuer/statusdir/lpr:2', b'/usr/spool/queuer/out2', b'/usr/lib/be', b' -x']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out empty
+file 666 /usr/spool/queuer/out2
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-x][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/R000100
+ 000000  0000 0004 0000 0000 7a65 7573 0000 0000  ........zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0031 0000 0000 0000 0000  r......1........
+ 000030  8000 0001 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0003 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/lpr:2
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== dispatched (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DISPCHD                   
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+host 9: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 dqueuer: exit=0
+step 13 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 14 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== dispatched (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DISPCHD                   
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+host 9: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 dqueuer: exit=0
+step 13 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 14 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== kill-without-dqueuer
+step 0 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+== long-option
+step 0 dqueuer: exit=255
+ -- stderr
+ dqueuer: invalid option: rn
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+== no-dash
+step 0 dqueuer: exit=255
+ -- stderr
+ dqueuer: '-' expected: r
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+== no-spool-directory (wega)
+host 0: exit=0
+step 1 /bin/rmdir: exit=0
+step 2 dqueuer: exit=0
+step 3 dqueuer: exit=0
+step 4 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+step 5 /bin/mkdir: exit=0
+step 6 /bin/rm: exit=0
+step 7 dqueuer: exit=0
+step 8 dqueuer: exit=0
+step 9 /bin/cat: exit=0
+--- the tree (layer) ---
+w /usr/spool/queuer/logfile
+w /usr/spool/queuer/requestdir
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== no-spool-directory (zeus)
+host 0: exit=0
+step 1 /bin/rmdir: exit=0
+step 2 dqueuer: exit=0
+step 3 dqueuer: exit=0
+step 4 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+step 5 /bin/mkdir: exit=0
+step 6 /bin/rm: exit=0
+step 7 dqueuer: exit=0
+step 8 dqueuer: exit=0
+step 9 /bin/cat: exit=0
+--- the tree (layer) ---
+w /usr/spool/queuer/logfile
+w /usr/spool/queuer/requestdir
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== order (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/nq: exit=0
+step 12 /usr/bin/nq: exit=0
+step 13 /usr/bin/nq: exit=0
+step 14 /usr/bin/nq: exit=0
+step 15 /usr/bin/nq: exit=0
+step 16 /usr/bin/nq: exit=0
+step 17 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 12
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ size            READY   NORMAL    
+ size:1          DOWN                      
+ 
+ fifo            READY   DEFERRED  
+ fifo:1          DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 9    wega     fifo           /usr/spo READY               1  1 05:40 
+ 8    wega     fifo           /usr/spo READY               1  1 05:40 
+ 6    wega     size           /usr/spo READY               1  1 05:40 
+ 7    wega     fifo           /usr/spo READY               2  1 05:40 
+ 3    wega     size           /usr/spo READY               1  1 05:40 
+ 2    wega     size           /usr/spo READY               1  1 05:40 
+ 1    wega     size           /usr/spo READY               2  1 05:40 
+ 4    wega     size           /usr/spo READY               2  1 05:40 
+ 5    wega     size           /usr/spo READY               1  1 05:40 
+ 10   wega     fifo           /usr/spo READY               2  1 05:40 
+ 12   wega     fifo           /usr/spo READY               1  1 05:40 
+ 11   wega     fifo           /usr/spo READY               1  1 05:40 
+step 18 /usr/bin/xq: exit=0
+host 19: exit=0
+step 20 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 7
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ size            READY   NORMAL    
+ size:1          READY                     
+ 
+ fifo            READY   DEFERRED  
+ fifo:1          DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 9    wega     fifo           /usr/spo READY               1  1 05:40 
+ 8    wega     fifo           /usr/spo READY               1  1 05:40 
+ 6    wega     size           /usr/spo READY               1  1 05:40 
+ 7    wega     fifo           /usr/spo READY               2  1 05:40 
+ 10   wega     fifo           /usr/spo READY               2  1 05:40 
+ 12   wega     fifo           /usr/spo READY               1  1 05:40 
+ 11   wega     fifo           /usr/spo READY               1  1 05:40 
+step 21 /usr/bin/xq: exit=0
+host 22: exit=0
+step 23 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ size            READY   NORMAL    
+ size:1          READY                     
+ 
+ fifo            READY   DEFERRED  
+ fifo:1          READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 6    wega     size           /usr/spo READY               1  1 05:40 
+step 24 dqueuer: exit=0
+step 25 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+step 26 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 12 1 18 0, 742 bytes
+ class 18 b'size' 380 104 b'/usr/spool/queuer/statusdir/size'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/size:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+ class 380 b'fifo' 0 466 b'/usr/spool/queuer/statusdir/fifo'
+ device 466 b'1' 0 [b'/usr/spool/queuer/statusdir/fifo:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/Re00100
+ 000000  0000 0004 0000 0000 7765 6761 0000 0000  ........wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 7369  .wega.........si
+ 000020  7a65 0000 0000 0000 0000 0000 0000 0000  ze..............
+ 000030  8000 0006 0002 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/fifo
+ 000000  0006 0002 0000                           ......
+file 644 /usr/spool/queuer/statusdir/fifo:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/size
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/size:1 as /usr/spool/queuer/statusdir/fifo:1
+== order (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/nq: exit=0
+step 11 /usr/bin/nq: exit=0
+step 12 /usr/bin/nq: exit=0
+step 13 /usr/bin/nq: exit=0
+step 14 /usr/bin/nq: exit=0
+step 15 /usr/bin/nq: exit=0
+step 16 /usr/bin/nq: exit=0
+step 17 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 12
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ size            READY   NORMAL    
+ size:1          DOWN                      
+ 
+ fifo            READY   DEFERRED  
+ fifo:1          DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 9    zeus     fifo           /usr/spo READY               1  1 02:40 
+ 8    zeus     fifo           /usr/spo READY               1  1 02:40 
+ 6    zeus     size           /usr/spo READY               1  1 02:40 
+ 7    zeus     fifo           /usr/spo READY               2  1 02:40 
+ 3    zeus     size           /usr/spo READY               1  1 02:40 
+ 2    zeus     size           /usr/spo READY               1  1 02:40 
+ 1    zeus     size           /usr/spo READY               2  1 02:40 
+ 4    zeus     size           /usr/spo READY               2  1 02:40 
+ 5    zeus     size           /usr/spo READY               1  1 02:40 
+ 10   zeus     fifo           /usr/spo READY               2  1 02:40 
+ 12   zeus     fifo           /usr/spo READY               1  1 02:40 
+ 11   zeus     fifo           /usr/spo READY               1  1 02:40 
+step 18 /usr/bin/xq: exit=0
+host 19: exit=0
+step 20 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 7
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ size            READY   NORMAL    
+ size:1          READY                     
+ 
+ fifo            READY   DEFERRED  
+ fifo:1          DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 9    zeus     fifo           /usr/spo READY               1  1 02:40 
+ 8    zeus     fifo           /usr/spo READY               1  1 02:40 
+ 6    zeus     size           /usr/spo READY               1  1 02:40 
+ 7    zeus     fifo           /usr/spo READY               2  1 02:40 
+ 10   zeus     fifo           /usr/spo READY               2  1 02:40 
+ 12   zeus     fifo           /usr/spo READY               1  1 02:40 
+ 11   zeus     fifo           /usr/spo READY               1  1 02:40 
+step 21 /usr/bin/xq: exit=0
+host 22: exit=0
+step 23 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ size            READY   NORMAL    
+ size:1          READY                     
+ 
+ fifo            READY   DEFERRED  
+ fifo:1          READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 6    zeus     size           /usr/spo READY               1  1 02:40 
+step 24 dqueuer: exit=0
+step 25 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+step 26 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 12 1 18 0, 742 bytes
+ class 18 b'size' 380 104 b'/usr/spool/queuer/statusdir/size'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/size:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+ class 380 b'fifo' 0 466 b'/usr/spool/queuer/statusdir/fifo'
+ device 466 b'1' 0 [b'/usr/spool/queuer/statusdir/fifo:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/big][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+~\{x*600}
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/Re00100
+ 000000  0000 0004 0000 0000 7a65 7573 0000 0000  ........zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 7369  .zeus.........si
+ 000020  7a65 0000 0000 0000 0000 0000 0000 0000  ze..............
+ 000030  8000 0006 0002 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0006 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/fifo
+ 000000  0006 0002 0000                           ......
+file 644 /usr/spool/queuer/statusdir/fifo:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/size
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/size:1 as /usr/spool/queuer/statusdir/fifo:1
+== reparse (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+host 7: exit=0
+step 8 dqueuer: exit=0
+host 9: exit=0
+step 10 /usr/bin/xq: exit=0
+host 11: exit=0
+step 12 /usr/bin/nq: exit=0
+host 13: exit=0
+step 14 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ zwei            READY   NORMAL    
+ zwei:1          READY                     
+ 
+host 15: exit=0
+step 16 dqueuer: exit=0
+step 17 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 18 dqueuer: exit=0
+host 19: exit=0
+step 20 dqueuer: exit=0
+step 21 /bin/rm: exit=0
+step 22 dqueuer: exit=0
+step 23 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 24 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 25 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-neu][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-neu][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 26 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 041 dqueuer: cannot open configuration file: /usr/spool/queuer/config (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+w /usr/spool/queuer/config
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 041 dqueuer: cannot open configuration file: /usr/spool/queuer/config (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-neu][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-neu][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/zwei
+ 000000  0006 0001 0000                           ......
+file 644 /usr/spool/queuer/statusdir/zwei:1 as /usr/spool/queuer/statusdir/lpr:1
+== reparse (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+host 7: exit=0
+step 8 dqueuer: exit=0
+host 9: exit=0
+step 10 /usr/bin/xq: exit=0
+host 11: exit=0
+step 12 /usr/bin/nq: exit=0
+host 13: exit=0
+step 14 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ zwei            READY   NORMAL    
+ zwei:1          READY                     
+ 
+host 15: exit=0
+step 16 dqueuer: exit=0
+step 17 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 18 dqueuer: exit=0
+host 19: exit=0
+step 20 dqueuer: exit=0
+step 21 /bin/rm: exit=0
+step 22 dqueuer: exit=0
+step 23 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 24 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 25 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-neu][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-neu][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 26 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 041 dqueuer: cannot open configuration file: /usr/spool/queuer/config (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+w /usr/spool/queuer/config
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 084 dqueuer: invalid character at beginning of line 1: 'u' (hex 75) (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 041 dqueuer: cannot open configuration file: /usr/spool/queuer/config (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-neu][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-neu][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/zwei
+ 000000  0006 0001 0000                           ......
+file 644 /usr/spool/queuer/statusdir/zwei:1 as /usr/spool/queuer/statusdir/lpr:1
+== request-dispatched (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+host 7: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 2
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    wega     lpr            /usr/spo DISPCHD             1  1 05:40 
+ 1    wega     lpr            /usr/spo DISPCHD             1  1 05:40 
+step 9 /usr/bin/xq: exit=0
+host 10: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    wega     lpr            /usr/spo DISPCHD             1  1 05:40 
+step 12 dqueuer: exit=0
+step 13 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 14 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/Ra00100
+ 000000  0000 0004 0000 0000 7765 6761 0000 0000  ........wega....
+ 000010  0077 6567 6100 0000 0000 0000 0000 6c70  .wega.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0002 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0005 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== request-dispatched (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+host 7: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 2
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    zeus     lpr            /usr/spo DISPCHD             1  1 02:40 
+ 1    zeus     lpr            /usr/spo DISPCHD             1  1 02:40 
+step 9 /usr/bin/xq: exit=0
+host 10: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 2    zeus     lpr            /usr/spo DISPCHD             1  1 02:40 
+step 12 dqueuer: exit=0
+step 13 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 14 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 2 1 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 600 /usr/spool/queuer/requestdir/Ra00100
+ 000000  0000 0004 0000 0000 7a65 7573 0000 0000  ........zeus....
+ 000010  007a 6575 7300 0000 0000 0000 0000 6c70  .zeus.........lp
+ 000020  7200 0000 0000 0000 0000 0000 0000 0000  r...............
+ 000030  8000 0002 0001 2f75 7372 2f73 706f 6f6c  ....../usr/spool
+ 000040  2f71 7565 7565 722f 696e 2f67 0000 0000  /queuer/in/g....
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000130  0000 0000 0000 0000 0000 0005 0000 0000  ................
+ 000140  0000 0000 0000 0000 0000 0000 0005 0001  ................
+ 000150  23c3 4600 0000 0000 0000 0000 0000 0000  #.F.............
+ 000160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001d0  0000 0000 0000 0000 0000                 ..........
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== several-in-a-file (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 4
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+ 2    wega     lpr            /usr/spo READY               1  1 05:40 
+ 3    wega     lpr            /usr/spo READY               1  1 05:40 
+ 4    wega     lpr            /usr/spo READY               1  1 05:40 
+step 7 /usr/bin/xq: exit=0
+host 8: exit=0
+step 9 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 10 /bin/ls: exit=0
+step 11 dqueuer: exit=0
+step 12 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/a][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ a
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/b][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ bbbbb
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/c][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ ccccccccccc
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/d][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ ddddddddddddddddd
+step 13 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/a][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ a
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/b][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ bbbbb
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/c][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ ccccccccccc
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/d][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ ddddddddddddddddd
+file 644 /usr/spool/queuer/in/a as L/usr/spool/queuer/in/a given
+file 644 /usr/spool/queuer/in/b as L/usr/spool/queuer/in/b given
+file 644 /usr/spool/queuer/in/c as L/usr/spool/queuer/in/c given
+file 644 /usr/spool/queuer/in/d as L/usr/spool/queuer/in/d given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== several-in-a-file (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 4
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+ 2    zeus     lpr            /usr/spo READY               1  1 02:40 
+ 3    zeus     lpr            /usr/spo READY               1  1 02:40 
+ 4    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 7 /usr/bin/xq: exit=0
+host 8: exit=0
+step 9 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 10 /bin/ls: exit=0
+step 11 dqueuer: exit=0
+step 12 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/a][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ a
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/b][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ bbbbb
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/c][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ ccccccccccc
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/d][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ ddddddddddddddddd
+step 13 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/a][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ a
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/b][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ bbbbb
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/c][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ ccccccccccc
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/d][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ ddddddddddddddddd
+file 644 /usr/spool/queuer/in/a as L/usr/spool/queuer/in/a given
+file 644 /usr/spool/queuer/in/b as L/usr/spool/queuer/in/b given
+file 644 /usr/spool/queuer/in/c as L/usr/spool/queuer/in/c given
+file 644 /usr/spool/queuer/in/d as L/usr/spool/queuer/in/d given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== signals (wega)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /bin/kill: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /bin/kill: exit=0
+host 6: exit=0
+step 7 dqueuer: exit=0
+step 8 /bin/kill: exit=0
+host 9: exit=0
+step 10 dqueuer: exit=0
+step 11 /bin/kill: exit=0
+host 12: exit=0
+step 13 dqueuer: exit=0
+step 14 /bin/kill: exit=0
+step 15 dqueuer: exit=0
+step 16 dqueuer: exit=0
+step 17 /bin/kill: exit=0
+host 18: exit=0
+step 19 dqueuer: exit=0
+step 20 /bin/kill: exit=0
+step 21 dqueuer: exit=0
+step 22 dqueuer: exit=0
+step 23 /bin/kill: exit=0
+host 24: exit=0
+step 25 dqueuer: exit=0
+step 26 /bin/kill: exit=0
+host 27: exit=0
+step 28 dqueuer: exit=0
+step 29 /bin/kill: exit=0
+host 30: exit=0
+step 31 dqueuer: exit=0
+step 32 /bin/kill: exit=0
+host 33: exit=0
+step 34 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 35 /bin/cat: exit=0
+step 36 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGILL (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGTRAP (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGIOT (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGFPE (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGSEGV (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGSYS (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGPIPE (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+--- the tree (layer) ---
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGILL (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGTRAP (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGIOT (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGFPE (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGSEGV (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGSYS (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 765 dqueuer incorrectly received SIGPIPE (Fatal)
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== signals (zeus)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /bin/kill: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /bin/kill: exit=0
+host 6: exit=0
+step 7 dqueuer: exit=0
+step 8 /bin/kill: exit=0
+host 9: exit=0
+step 10 dqueuer: exit=0
+step 11 /bin/kill: exit=0
+host 12: exit=0
+step 13 dqueuer: exit=0
+step 14 /bin/kill: exit=0
+step 15 dqueuer: exit=0
+step 16 dqueuer: exit=0
+step 17 /bin/kill: exit=0
+host 18: exit=0
+step 19 dqueuer: exit=0
+step 20 /bin/kill: exit=0
+step 21 dqueuer: exit=0
+step 22 dqueuer: exit=0
+step 23 /bin/kill: exit=0
+host 24: exit=0
+step 25 dqueuer: exit=0
+step 26 /bin/kill: exit=0
+host 27: exit=0
+step 28 dqueuer: exit=0
+step 29 /bin/kill: exit=0
+host 30: exit=0
+step 31 dqueuer: exit=0
+step 32 /bin/kill: exit=0
+host 33: exit=0
+step 34 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 35 /bin/cat: exit=0
+step 36 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGILL (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGTRAP (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGIOT (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGFPE (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGSEGV (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGSYS (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGPIPE (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+--- the tree (layer) ---
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGILL (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGTRAP (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGIOT (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGFPE (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGSEGV (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGSYS (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 765 dqueuer incorrectly received SIGPIPE (Fatal)
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== spool (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 11 /bin/ls: exit=0
+step 12 /bin/ls: exit=0
+ total 0
+step 13 /bin/cat: exit=0
+ From wega Thu Jan  5 05:40:00 1989
+ File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 05:40:00 1989
+ 
+ File was printed by: wega
+ 
+step 14 dqueuer: exit=0
+step 15 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-d][doc][-t][Titel][-b][-c][3] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][standard input][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ von stdin
+step 16 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+file 644 in as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 664 /usr/spool/mail/doc
+ From wega Thu Jan  5 05:40:00 1989
+ File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 05:40:00 1989
+ 
+ File was printed by: wega
+ 
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-d][doc][-t][Titel][-b][-c][3] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][wega][-f][standard input][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ von stdin
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== spool (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+step 5 /usr/bin/nq: exit=0
+step 6 /usr/bin/nq: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/nq: exit=0
+step 9 /usr/bin/nq: exit=0
+step 10 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 11 /bin/ls: exit=0
+step 12 /bin/ls: exit=0
+ total 0
+step 13 /bin/cat: exit=0
+ From zeus Thu Jan  5 02:40:00 1989
+ File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 02:40:00 1989
+ 
+ File was printed by: zeus
+ 
+step 14 dqueuer: exit=0
+step 15 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-d][doc][-t][Titel][-b][-c][3] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][standard input][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ von stdin
+step 16 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+file 644 in as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 664 /usr/spool/mail/doc
+ From zeus Thu Jan  5 02:40:00 1989
+ File printed: /usr/spool/queuer/in/f on device lpr:1 : Thu Jan  5 02:40:00 1989
+ 
+ File was printed by: zeus
+ 
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-d][doc][-t][Titel][-b][-c][3] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/g][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ drei
+ [/usr/lib/be][-F][zeus][-f][standard input][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ von stdin
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== status-no-inode (wega)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+step 5 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 097 dqueuer: unable to create status file for queue lpr (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 097 dqueuer: unable to create status file for queue lpr (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out empty
+== status-no-inode (zeus)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+step 5 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 097 dqueuer: unable to create status file for queue lpr (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 097 dqueuer: unable to create status file for queue lpr (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out empty
+== status-no-inode-device (wega)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+ lpr
+step 5 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 108 dqueuer: unable to create status file for device 1 on line 2 (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 108 dqueuer: unable to create status file for device 1 on line 2 (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+== status-no-inode-device (zeus)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+ lpr
+step 5 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 108 dqueuer: unable to create status file for device 1 on line 2 (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 108 dqueuer: unable to create status file for device 1 on line 2 (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+== status-no-room (wega)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+ lpr
+step 5 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 098 dqueuer: error on write of status file /usr/spool/queuer/statusdir/lpr (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 098 dqueuer: error on write of status file /usr/spool/queuer/statusdir/lpr (Warning)
+ 01/05/89 05:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/statusdir/lpr empty
+== status-no-room (zeus)
+host 0: exit=0
+step 1 dqueuer: exit=0
+step 2 /usr/bin/xq: exit=255
+ -- stderr
+ /usr/bin/xq: system configuration file status unknown
+step 3 dqueuer: exit=255
+ -- stderr
+ dqueuer: cannot find dqueuer
+step 4 /bin/ls: exit=0
+ lpr
+step 5 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 098 dqueuer: error on write of status file /usr/spool/queuer/statusdir/lpr (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 098 dqueuer: error on write of status file /usr/spool/queuer/statusdir/lpr (Warning)
+ 01/05/89 02:40 24051 043 dqueuer: error while parsing. Cannot continue (Fatal)
+ 01/05/89 02:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)
+file 666 /usr/spool/queuer/out empty
+file 644 /usr/spool/queuer/statusdir/lpr empty
+== summary (wega)
+step 0 dqueuer: exit=0
+ 
+ Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS
+ 
+ lpr             READY   NORMAL    SIZE  
+ lpr:1           READY                    /dev/lp   /usr/lib/lp        
+ 
+ text            READY   NORMAL    SIZE  
+ text:1          READY                    /dev/tty6  /usr/lib/text -T "9600 -nl"
+ 
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/text as /usr/spool/queuer/statusdir/lpr
+file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
+== summary (zeus)
+step 0 dqueuer: exit=0
+ 
+ Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS
+ 
+ lpr             READY   NORMAL    SIZE  
+ lpr:1           READY                    /dev/lp   /usr/lib/lp        
+ 
+ text            READY   NORMAL    SIZE  
+ text:1          READY                    /dev/tty6  /usr/lib/text -T "9600 onlcr"
+ 
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+file 644 /usr/spool/queuer/statusdir/text as /usr/spool/queuer/statusdir/lpr
+file 644 /usr/spool/queuer/statusdir/text:1 as /usr/spool/queuer/statusdir/lpr:1
+== timed-out (wega)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    wega     lpr            /usr/spo READY               1  1 05:40 
+step 9 /usr/bin/xq: exit=0
+host 10: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Wega Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 dqueuer: exit=0
+step 13 /bin/cat: exit=0
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 14 /bin/cat: exit=0
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 031 dqueuer: 1 placed out of service (timed out) (Warning)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 05:40 24051 026 dqueuer started 
+ 01/05/89 05:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 05:40 24051 031 dqueuer: 1 placed out of service (timed out) (Warning)
+ 01/05/89 05:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 05:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][wega][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 05:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== timed-out (zeus)
+host 0: exit=0
+step 1 /bin/cc: exit=0
+step 2 cp: exit=0
+host 3: exit=0
+step 4 dqueuer: exit=0
+host 5: exit=0
+host 6: exit=0
+step 7 /usr/bin/nq: exit=0
+step 8 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 1
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           DOWN                      
+ 
+ 
+ SEQN USER     Q:DEV          REQUEST  STATUS  FORM     BLKS  # TIME  TO
+ 1    zeus     lpr            /usr/spo READY               1  1 02:40 
+step 9 /usr/bin/xq: exit=0
+host 10: exit=0
+step 11 /usr/bin/xq: exit=0
+ 
+ Zeus Printer Spooler: (ACTIVE) Number of entries: 0
+ 
+ Q:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  % DONE
+ 
+ lpr             READY   NORMAL    
+ lpr:1           READY                     
+ 
+step 12 dqueuer: exit=0
+step 13 /bin/cat: exit=0
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+step 14 /bin/cat: exit=0
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 031 dqueuer: 1 placed out of service (timed out) (Warning)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 644 be.c as given
+--- the tree (layer) ---
+file 755 /usr/lib/be
+ the backend, a program
+\ no newline
+file 600 /usr/spool/queuer/activeconfig
+ head ab00 24051 0 0 18 0, 380 bytes
+ class 18 b'lpr' 0 104 b'/usr/spool/queuer/statusdir/lpr'
+ device 104 b'1' 0 [b'/usr/spool/queuer/statusdir/lpr:1', b'/usr/spool/queuer/out', b'/usr/lib/be', b'']
+\ no newline
+file 664 /usr/spool/queuer/config as L/usr/spool/queuer/config given
+file 640 /usr/spool/queuer/logfile
+ 01/05/89 02:40 24051 026 dqueuer started 
+ 01/05/89 02:40 24051 045 dqueuer: configuration file parsed 
+ 01/05/89 02:40 24051 031 dqueuer: 1 placed out of service (timed out) (Warning)
+ 01/05/89 02:40 100 177 dqueuer shutdown requested by an intruder 
+ 01/05/89 02:40 24051 027 dqueuer shutdown 
+file 666 /usr/spool/queuer/out
+ [/usr/lib/be][-F][zeus][-f][/usr/spool/queuer/in/f][-s][Thu Jan  5 02:40:00 1989][-b] uid 0 gid 0
+ eins
+ zwei
+file 644 /usr/spool/queuer/in/big as L/usr/spool/queuer/in/big given
+file 644 /usr/spool/queuer/in/f as L/usr/spool/queuer/in/f given
+file 644 /usr/spool/queuer/in/g as L/usr/spool/queuer/in/g given
+file 644 /usr/spool/queuer/statusdir/lpr
+ 000000  0006 0001 0001                           ......
+file 644 /usr/spool/queuer/statusdir/lpr:1
+ 000000  0006 0020 6f66 2033 3020 6279 7465 73    ... of 30 bytes
+== two-arguments
+step 0 dqueuer: exit=255
+ -- stderr
+ dqueuer: usage: dqueuer [-nrk]
+--- the tree (layer) ---
+file 664 /usr/spool/queuer/config as /usr/spool/queuer/config

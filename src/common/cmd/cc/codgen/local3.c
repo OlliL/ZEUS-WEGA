@@ -317,9 +317,10 @@ regargs(tot)
 	t = tot;
 	if (fflag && (last = ftab[fi].b) != -1)
 		first = ftab[fi].a;
-	else
+	else {
+		first = 0;
 		last = nparmtab - 1;
-	first = 0;	/* also behind ftab: every entry starts at 0 (issue #589) */
+	}
 	for (i = last; i >= first; i--) {
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
@@ -361,7 +362,7 @@ regargs(tot)
 			else
 				mn = fldd;
 #ifdef SEG
-			printf("\t%s\t|_stkseg+~L1+%ld|(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
+			printf(SHORTL1(s->soffset / SZCHAR) ? "\t%s\t|_stkseg+~L1+%ld|(fp),%s\n" : "\t%s\t_stkseg+~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
 #else
 			if (maxoff + s->soffset)
 				printf("\t%s\t~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
@@ -374,11 +375,11 @@ regargs(tot)
 		return;
 #ifdef SEG
 	if (hi == lo)
-		printf("\tld\t|_stkseg+~L1+%u|(fp),r%d\n", t, lo);
+		printf(SHORTL1(t) ? "\tld\t|_stkseg+~L1+%u|(fp),r%d\n" : "\tld\t_stkseg+~L1+%u(fp),r%d\n", t, lo);
 	else if (!(lo & 1) && hi - lo == 1)
-		printf("\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n", t, lo);
+		printf(SHORTL1(t) ? "\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n" : "\tldl\t_stkseg+~L1+%u(fp),rr%d\n", t, lo);
 	else
-		printf("\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n", t, lo, hi - lo + 1);
+		printf(SHORTL1(t) ? "\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n" : "\tldm\t_stkseg+~L1+%u(fp),r%d,#%d\n", t, lo, hi - lo + 1);
 #else
 	if (hi == lo) {
 		if ((long)(unsigned)t + maxoff)
@@ -658,6 +659,11 @@ zzzcode(p, c)
 		return;
 	case '0':
 		/* give the registers back that were moved around a call (nxwork 33 and 34) */
+		if ((p->in.op == MOD || p->in.op == ASG MOD) && nsave && p->in.left->tn.rval != R4) {
+			/* the value goes back into rr4: the remainder takes the place of the quotient */
+			printf("\n\tldl\trr6,rr4");
+			remin6 = 1;
+		}
 		while (nsave) {
 			int m, k;
 
@@ -816,9 +822,11 @@ zzzcode(p, c)
 		rg = getlr(p, '1');
 		rn = rg->tn.rval;
 		name = rnames[rn];
-		k2 = szty(rg->in.type) == 2 ? LONG : INT;
-		cls = rclass(rg->in.type, -1);
+		cls = n2 == 4 ? RCPAIR : rclass(rg->in.type, -1);	/* as allocreg() */
+		k2 = cls == RCPAIR ? LONG : INT;
 		rp2 = rfind(rn, cls);
+		if (!rp2)
+			cerror("zzzcode : can't find %d on rslist\n", rn);
 		rp2->busy = 1;
 		if (n2 <= 4) {
 			tmp = 0;
@@ -867,7 +875,8 @@ zzzcode(p, c)
 				if (!ISPTR(u->in.type))
 					u->in.type = INCREF(u->in.type);
 			}
-			if (!tshape(u, STAREG)) {
+			/* tmp, the copy of u, counts as a use of its register */
+			if (u->in.op != REG || !istreg(u->tn.rval) || regshared(u->tn.rval, u->in.type, tmp ? 2 : 1)) {
 				if (!tmp)
 					tmp = tcopy(u);
 				order(u, STAREG);
@@ -911,6 +920,7 @@ zzzcode(p, c)
 				}
 			}
 		}
+		rnforget();
 		if (c == 's')
 			p->in.type = p->in.left->in.type;
 		return;
@@ -947,13 +957,19 @@ zzzcode(p, c)
 			m3 = p->in.rall & 0xEFFF;
 			printf("%s,", rnames[m3]);
 			expand(p, FOREFF, "AL\n");
+			/* the base is read: the argument may lie in its register (issue #896) */
+			recl2(u);
+			if (u->in.op == OREG) {
+				u->in.op = ICON;
+				u->in.sname = 0;
+				u->tn.lval = 0;
+			}
 			k3 = getreg(n3 == 4 ? RCPAIR : RCWORD, m3, RJAM, p->in.sname);
 			if (m3 == k3) {
 				rbusy(m3, n3 == 4 ? LONG : INT, p->in.sname, p->tn.lval);
 				return;
 			}
-			rfree(k3, n3 == 4 ? LONG : INT);
-			rsreturn(n3 == 4 ? RCPAIR : RCWORD, k3);
+			cerror("structure argument: register %d not free", m3);
 			return;
 		}
 		if (!tshape(u, STAREG))
@@ -1267,13 +1283,13 @@ oregput(p)
 
 	if (p->tn.rval == FP) {
 #ifdef SEG
-		if ((p->in.sname == symtab0 && (unsigned)(int)p->tn.lval <= 0xFF) ||
-		    (p->in.sname == fpsym1 && (unsigned)(int)(p->tn.lval + maxoff) <= 0xFF)) {
+		if ((p->in.sname == symtab0 && (unsigned long)p->tn.lval <= 0xFF) ||
+		    (p->in.sname == fpsym1 && (unsigned long)(p->tn.lval + maxoff) <= 0xFF)) {
 			bar++;
 			putchar('|');
 		} else if (p->in.sname == 0) {
 			/* ZEUS 3.21: a frame operand without symbol is relative to _stkseg too */
-			if ((unsigned)(int)(p->tn.lval + maxoff) <= 0xFF) {
+			if ((unsigned long)(p->tn.lval + maxoff) <= 0xFF) {
 				bar++;
 				putchar('|');
 			}

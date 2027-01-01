@@ -1,4 +1,4 @@
-"""Corpus of bcmp (host/recon/corpusrun.py): the original /bin/bcmp against the build. The cases are the blocks of
+"""Corpus of bcmp (host/recon/corpusrun.py): /bin/bcmp. The cases are the blocks of
 compare/bcmp/tests.txt (host/recon/casefile.py: the format; the default file is a, the default step bcmp a b): the man
 page (equal files, differences, a file that is part of the other) and what the source has besides (which file ends first,
 bytes that are not printable, the messages). Every case has an expectation on the original, written from the man page or
@@ -15,11 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'bcmp'
 ORIG = 'bin/bcmp'
 PROG = 'bcmp'
-CANDIDATES = {'wega': 'src/wega/cmd/bcmp'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
-RC_UNDEFINED = True   # after the comparison main ends without exit: the status is what main leaves in r2
 
 
 def generate(g):

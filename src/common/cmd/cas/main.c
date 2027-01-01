@@ -44,7 +44,8 @@ FILE *osymf;
 FILE *listf;
 FILE *tmpf;
 char errbuf[80];
-char ibuf[14], rbuf[14], sbuf[14], obuf[14], lbuf[14], tbuf[14];
+#define FNSIZE	128
+char ibuf[FNSIZE], rbuf[FNSIZE], sbuf[FNSIZE], obuf[FNSIZE], lbuf[FNSIZE], tbuf[14];
 int (*oldint)();
 int (*oldquit)();
 int (*oldterm)();
@@ -72,7 +73,8 @@ char **argv;
 		if (argv[i][0] == '-') {
 			switch (argv[i][1]) {
 			case 'o':
-				i++;
+				if (++i == argc)
+					error(4, "no file name after -o\n");
 				outname = argv[i];
 				break;
 			case 'i':
@@ -108,6 +110,8 @@ char **argv;
 			}
 		} else {
 			srcname = argv[i];
+			if (strlen(srcname) >= FNSIZE)
+				error(4, "file name too long\n");
 			nfiles++;
 		}
 	}
@@ -200,8 +204,7 @@ char **argv;
 		optim(0, i);
 		optim(2, i);
 	}
-	iputb(0xF0);
-	sputb(0xF0);
+	iputend();
 
 	/* the listing: the source is read again from the start */
 	if (lflag == 0)
@@ -313,8 +316,11 @@ int code;
 {
 	if (vflag && code != -1)
 		printf("Assembly Complete\n");
-	if (code == -1)
+	if (code == -1) {
+		if (outf)		/* what is written of the object file is no use */
+			unlink(outname);
 		fprintf(stderr, "Assembler Abort\n");
+	}
 	signal(SIGINT, oldint);
 	signal(SIGQUIT, oldquit);
 	signal(SIGTERM, oldterm);

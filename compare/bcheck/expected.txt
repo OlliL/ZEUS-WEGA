@@ -1,0 +1,2548 @@
+== damaged
+host 0: exit=0
+step 1 sh: exit=0
+ ## 6.0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad data record free list format
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad data record free list format
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+ ## 8.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 8.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ 
+ ERROR: bad number of indexes
+ Fix number ? no
+ 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 8.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ 
+ ERROR: bad number of indexes
+ Fix number ? yes
+ 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 8.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 13.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 13.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 98 bad data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 2 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 13.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 98 bad data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 2 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 13.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 1 free
+ 
+ ## 18.0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 18.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ 
+ ERROR: bad number of indexes
+ Fix number ? no
+ 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 3 missing index node(s)
+ Fix index node free list ? no
+ 
+ 9 index node(s) used, 3 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 18.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ 
+ ERROR: bad number of indexes
+ Fix number ? yes
+ 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 3 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 2 index node(s) used, 10 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 18.0
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 25.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 25.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? no
+ 
+ 11 index node(s) used, 1 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 25.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 25.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+ ## 28.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 28.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: duplicate index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? no
+ 
+ 11 index node(s) used, 1 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 28.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: duplicate index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 28.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+ ## 30.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 30.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? no
+ 
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 30.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 30.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 32.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 32.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? no
+ 
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 32.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ 
+ ERROR: 7 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 32.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 33.255
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 33.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 missing data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 101 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 33.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad data file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 101 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 33.255
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+step 2 sh: exit=0
+ ## 36.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 36.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 97 bad data record(s)
+ Fix data record free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 3 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 36.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 97 bad data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 8 free -- 0 data record(s) used, 3 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 36.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 11 index node(s) used, 0 free -- 0 data record(s) used, 2 free
+ 
+ ## 37.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 37.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad index file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 37.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad index file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 37.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 49.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 49.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index node of the audit trail
+ 
+ 
+\ 23 lines more, as the 12 above over and over
+ ## 51.255
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 51.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index node of the audit trail
+ 
+ 
+\ 23 lines more, as the 12 above over and over
+ ## 5121.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5121.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index free list format
+ 
+ ERROR: 6 missing index node(s)
+ Fix index node free list ? no
+ 
+ 6 index node(s) used, 6 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5121.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index free list format
+ 
+ ERROR: 6 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5121.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 5122.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5122.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ Fix index node free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5122.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 bad index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5122.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ ## 5125.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5125.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ Fix index node free list ? no
+ 
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5125.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 duplicate index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ 5 index node(s) used, 7 free -- 0 data record(s) used, 100 free
+ 
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 5125.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+step 3 sh: exit=0
+ ## 6.255
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 6.255
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index record size
+ 
+ ## 14.0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 14.0
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad data record size
+ 
+ ## 14.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 14.3
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ 
+ ERROR: bad key description format
+ 
+ ## 15.3
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: 15.3
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad index node in key descriptors
+ 
+host 4: exit=0
+== good
+host 0: exit=0
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: good
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
+ 
+step 2 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: good.dat
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
+ 
+step 3 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: good.idx
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
+ 
+file 644 good.dat
+ 000000  0000 0007 6e61 6d65 3030 3030 3100 2020  ....name00001.  
+ 000010  2020 3100 0a00 0000 0e6e 616d 6530 3030    1......name000
+ 000020  3032 0020 2020 2032 000a 0000 0000 0000  02.    2........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 1c6e 616d 6530 3030 3034 0020 2020  ...name00004.   
+ 000050  2034 000a 0000 0023 6e61 6d65 3030 3030   4.....#name0000
+ 000060  3500 2020 2020 3500 0a00 0000 0000 0000  5.    5.........
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0031 6e61 6d65 3030 3030 3700 2020 2020  .1name00007.    
+ 000090  3700 0a00 0000 386e 616d 6530 3030 3038  7.....8name00008
+ 0000a0  0020 2020 2038 000a 0000 0000 0000 0000  .    8..........
+ 0000b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000c0  466e 616d 6530 3030 3130 0020 2020 3130  Fname00010.   10
+ 0000d0  000a 0000 004d 6e61 6d65 3030 3031 3100  .....Mname00011.
+ 0000e0  2020 2031 3100 0a00 0000 0000 0000 0000     11...........
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 005b  ...............[
+ 000100  6e61 6d65 3030 3030 3000 2020 2031 3300  name00000.   13.
+ 000110  0a00 0000 626e 616d 6530 3030 3031 0020  ....bname00001. 
+ 000120  2020 3134 000a 0000 0000 0000 0000 0000    14............
+ 000130  0000 0000 0000 0000 0000 0000 0000 0b6e  ...............n
+ 000140  616d 6530 3030 3033 0020 2020 3136 000a  ame00003.   16..
+ 000150  0000 0012 6e61 6d65 3030 3030 3400 2020  ....name00004.  
+ 000160  2031 3700 0a00 0000 0000 0000 0000 0000   17.............
+ 000170  0000 0000 0000 0000 0000 0000 0020 6e61  ............. na
+ 000180  6d65 3030 3030 3600 2020 2031 3900 0a00  me00006.   19...
+ 000190  0000 276e 616d 6530 3030 3037 0020 2020  ..'name00007.   
+ 0001a0  3230 000a 0000 0000 0000 0000 0000 0000  20..............
+ 0001b0  0000 0000 0000 0000 0000 0000 356e 616d  ............5nam
+ 0001c0  6530 3030 3039 0020 2020 3232 000a 0000  e00009.   22....
+ 0001d0  003c 6e61 6d65 3030 3031 3000 2020 2032  .<name00010.   2
+ 0001e0  3300 0a00 0000 0000 0000 0000 0000 0000  3...............
+ 0001f0  0000 0000 0000 0000 0000 004a 6e61 6d65  ...........Jname
+ 000200  3030 3031 3200 2020 2032 3500 0a00 0000  00012.   25.....
+ 000210  516e 616d 6530 3030 3030 0020 2020 3236  Qname00000.   26
+ 000220  000a 0000 0000 0000 0000 0000 0000 0000  ................
+ 000230  0000 0000 0000 0000 0000 5f6e 616d 6530  .........._name0
+ 000240  3030 3032 0020 2020 3238 000a 0000 0001  0002.   28......
+ 000250  6e61 6d65 3030 3030 3300 2020 2032 3900  name00003.   29.
+ 000260  0a00 0000 0000 0000 0000 0000 0000 0000  ................
+ 000270  0000 0000 0000 0000 000f 6e61 6d65 3030  ..........name00
+ 000280  3030 3500 2020 2033 3100 0a00 0000 166e  005.   31......n
+ 000290  616d 6530 3030 3036 0020 2020 3332 000a  ame00006.   32..
+ 0002a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002b0  0000 0000 0000 0000 246e 616d 6530 3030  ........$name000
+ 0002c0  3038 0020 2020 3334 000a 0000 002b 6e61  08.   34.....+na
+ 0002d0  6d65 3030 3030 3900 2020 2033 3500 0a00  me00009.   35...
+ 0002e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002f0  0000 0000 0000 0039 6e61 6d65 3030 3031  .......9name0001
+ 000300  3100 2020 2033 3700 0a00 0000 406e 616d  1.   37.....@nam
+ 000310  6530 3030 3132 0020 2020 3338 000a 0000  e00012.   38....
+ 000320  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000330  0000 0000 0000 4e6e 616d 6530 3030 3031  ......Nname00001
+ 000340  0020 2020 3430 000a 0000 0055 6e61 6d65  .   40.....Uname
+ 000350  3030 3030 3200 2020 2034 3100 0a00 0000  00002.   41.....
+ 000360  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000370  0000 0000 0063 6e61 6d65 3030 3030 3400  .....cname00004.
+ 000380  2020 2034 3300 0a00 0000 056e 616d 6530     43......name0
+ 000390  3030 3035 0020 2020 3434 000a 0000 0000  0005.   44......
+ 0003a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003b0  0000 0000 136e 616d 6530 3030 3037 0020  .....name00007. 
+ 0003c0  2020 3436 000a 0000 001a 6e61 6d65 3030    46......name00
+ 0003d0  3030 3800 2020 2034 3700 0a00 0000 0000  008.   47.......
+ 0003e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003f0  0000 0028 6e61 6d65 3030 3031 3000 2020  ...(name00010.  
+ 000400  2034 3900 0a00 0000 2f6e 616d 6530 3030   49...../name000
+ 000410  3131 0020 2020 3530 000a 0000 0000 0000  11.   50........
+ 000420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000430  0000 3d6e 616d 6530 3030 3030 0020 2020  ..=name00000.   
+ 000440  3532 000a 0000 0044 6e61 6d65 3030 3030  52.....Dname0000
+ 000450  3100 2020 2035 3300 0a00 0000 0000 0000  1.   53.........
+ 000460  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000470  0052 6e61 6d65 3030 3030 3300 2020 2035  .Rname00003.   5
+ 000480  3500 0a00 0000 596e 616d 6530 3030 3034  5.....Yname00004
+ 000490  0020 2020 3536 000a 0000 0000 0000 0000  .   56..........
+ 0004a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0004b0  026e 616d 6530 3030 3036 0020 2020 3538  .name00006.   58
+ 0004c0  000a 0000 0009 6e61 6d65 3030 3030 3700  ......name00007.
+ 0004d0  2020 2035 3900 0a00 0000 0000 0000 0000     59...........
+ 0004e0  0000 0000 0000 0000 0000 0000            ............
+file 644 good.idx
+ 000000  fe53 0202 0404 01ff 0002 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0800 0000  ................
+ 000020  0000 0000 3b00 0000 0800 0000 5200 0000  ....;.......R...
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0142 0000 0001 0000 001d 0000 0002 0000  .B..............
+ 000410  003a 0000 0005 0000 002c 0000 0007 0000  .:.......,......
+ 000420  0001 0000 0009 0000 003b 0000 000b 0000  .........;......
+ 000430  0010 0000 000e 0000 0002 0000 000f 0000  ................
+ 000440  001f 0000 0012 0000 0011 0000 0013 0000  ................
+ 000450  002e 0000 0016 0000 0020 0000 001a 0000  ......... ......
+ 000460  002f 0000 001c 0000 0004 0000 0020 0000  ./........... ..
+ 000470  0013 0000 0023 0000 0005 0000 0024 0000  .....#.......$..
+ 000480  0022 0000 0027 0000 0014 0000 0028 0000  ."...'.......(..
+ 000490  0031 0000 002b 0000 0023 0000 002f 0000  .1...+...#.../..
+ 0004a0  0032 0000 0031 0000 0007 0000 0035 0000  .2...1.......5..
+ 0004b0  0016 0000 0038 0000 0008 0000 0039 0000  .....8.......9..
+ 0004c0  0025 0000 003c 0000 0017 0000 003d 0000  .%...<.......=..
+ 0004d0  0034 0000 0040 0000 0026 0000 0044 0000  .4...@...&...D..
+ 0004e0  0035 0000 0046 0000 000a 0000 004a 0000  .5...F.......J..
+ 0004f0  0019 0000 004d 0000 000b 0000 004e 0000  .....M.......N..
+ 000500  0028 0000 0051 0000 001a 0000 0052 0000  .(...Q.......R..
+ 000510  0037 0000 0055 0000 0029 0000 0059 0000  .7...U...)...Y..
+ 000520  0038 0000 005b 0000 000d 0000 005f 0000  .8...[......._..
+ 000530  001c 0000 0062 0000 000e 0000 0063 0000  .....b.......c..
+ 000540  002b 0000 0000 0000 0000 0000 0000 0000  .+..............
+ 000550  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0032 6e61 6d65 3030 3030 3500 0001 0000  .2name00005.....
+ 000610  0005 6e61 6d65 3030 3030 3800 0003 0000  ..name00008.....
+ 000620  0007 6e61 6d65 3030 3030 3800 0001 0000  ..name00008.....
+ 000630  0006 0000 0000 0000 0000 0000 0000 0000  ................
+ 000640  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0007f0  0000 0000 0000 0000 0000 0000 0000 0100  ................
+ 000800  0122 6e61 6d65 3030 3030 3000 0000 0000  ."name00000.....
+ 000810  000d 6e61 6d65 3030 3030 3000 0001 0000  ..name00000.....
+ 000820  001a 6e61 6d65 3030 3030 3000 0003 0000  ..name00000.....
+ 000830  0034 6e61 6d65 3030 3030 3100 0000 0000  .4name00001.....
+ 000840  0001 6e61 6d65 3030 3030 3100 0001 0000  ..name00001.....
+ 000850  000e 6e61 6d65 3030 3030 3100 0003 0000  ..name00001.....
+ 000860  0028 6e61 6d65 3030 3030 3100 0004 0000  .(name00001.....
+ 000870  0035 6e61 6d65 3030 3030 3200 0000 0000  .5name00002.....
+ 000880  0002 6e61 6d65 3030 3030 3200 0002 0000  ..name00002.....
+ 000890  001c 6e61 6d65 3030 3030 3200 0003 0000  ..name00002.....
+ 0008a0  0029 6e61 6d65 3030 3030 3300 0001 0000  .)name00003.....
+ 0008b0  0010 6e61 6d65 3030 3030 3300 0002 0000  ..name00003.....
+ 0008c0  001d 6e61 6d65 3030 3030 3300 0004 0000  ..name00003.....
+ 0008d0  0037 6e61 6d65 3030 3030 3400 0000 0000  .7name00004.....
+ 0008e0  0004 6e61 6d65 3030 3030 3400 0001 0000  ..name00004.....
+ 0008f0  0011 6e61 6d65 3030 3030 3400 0003 0000  ..name00004.....
+ 000900  002b 6e61 6d65 3030 3030 3400 0004 0000  .+name00004.....
+ 000910  0038 6e61 6d65 3030 3030 3500 0000 0000  .8name00005.....
+ 000920  0005 0000 0000 0000 0000 0000 0000 0000  ................
+ 000930  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  00a2 6e61 6d65 3030 3030 3900 0001 0000  ..name00009.....
+ 000a10  0016 6e61 6d65 3030 3030 3900 0002 0000  ..name00009.....
+ 000a20  0023 6e61 6d65 3030 3031 3000 0000 0000  .#name00010.....
+ 000a30  000a 6e61 6d65 3030 3031 3000 0001 0000  ..name00010.....
+ 000a40  0017 6e61 6d65 3030 3031 3000 0003 0000  ..name00010.....
+ 000a50  0031 6e61 6d65 3030 3031 3100 0000 0000  .1name00011.....
+ 000a60  000b 6e61 6d65 3030 3031 3100 0002 0000  ..name00011.....
+ 000a70  0025 6e61 6d65 3030 3031 3100 0003 0000  .%name00011.....
+ 000a80  0032 6e61 6d65 3030 3031 3200 0001 0000  .2name00012.....
+ 000a90  0019 6e61 6d65 3030 3031 3200 0002 0000  ..name00012.....
+ 000aa0  0026 0000 0000 0000 0000 0000 0000 0000  .&..............
+ 000ab0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  00c2 6e61 6d65 3030 3030 3500 0002 0000  ..name00005.....
+ 000c10  001f 6e61 6d65 3030 3030 3500 0003 0000  ..name00005.....
+ 000c20  002c 6e61 6d65 3030 3030 3600 0001 0000  .,name00006.....
+ 000c30  0013 6e61 6d65 3030 3030 3600 0002 0000  ..name00006.....
+ 000c40  0020 6e61 6d65 3030 3030 3600 0004 0000  . name00006.....
+ 000c50  003a 6e61 6d65 3030 3030 3700 0000 0000  .:name00007.....
+ 000c60  0007 6e61 6d65 3030 3030 3700 0001 0000  ..name00007.....
+ 000c70  0014 6e61 6d65 3030 3030 3700 0003 0000  ..name00007.....
+ 000c80  002e 6e61 6d65 3030 3030 3700 0004 0000  ..name00007.....
+ 000c90  003b 6e61 6d65 3030 3030 3800 0000 0000  .;name00008.....
+ 000ca0  0008 6e61 6d65 3030 3030 3800 0002 0000  ..name00008.....
+ 000cb0  0022 6e61 6d65 3030 3030 3800 0003 0000  ."name00008.....
+ 000cc0  002f 0000 0000 0000 0000 0000 0000 0000  ./..............
+ 000cd0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0052 0000 0000 0000 0003 0000 0006 0000  .R..............
+ 000e10  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 000e20  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 000e30  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 000e40  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 000e50  0039 0000 0000 0000 0000 0000 0000 0000  .9..............
+ 000e60  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== index
+host 0: exit=0
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: big
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+file 644 big.dat
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000840  0000 0000 0000 0000 00                   .........
+file 644 big.idx
+ 000000  fe53 0202 0404 01ff 0002 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0c00 0000  ................
+ 000020  0b00 0000 6400 0000 0c00 0002 1700 0000  ....d...........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000410  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000a10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000c10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000e10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001000  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 001010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001200  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 001210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001400  001e 0000 0000 0000 000a 0000 0005 0000  ................
+ 001410  0009 0000 0007 0000 0008 0000 0006 0000  ................
+ 001420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0015f0  0000 0000 0000 0000 0000 0000 00fe 7f00  ................
+ 001600  0196 0000 0000 0000 0003 0000 0006 0000  ................
+ 001610  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 001620  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 001630  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 001640  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 001650  0039 0000 003c 0000 003f 0000 0042 0000  .9...<...?...B..
+ 001660  0045 0000 0048 0000 004b 0000 004e 0000  .E...H...K...N..
+ 001670  0051 0000 0054 0000 0057 0000 005a 0000  .Q...T...W...Z..
+ 001680  005d 0000 0060 0000 0063 0000 0001 0000  .]...`...c......
+ 001690  0004 0000 0007 0000 000a 0000 000d 0000  ................
+ 0016a0  0010 0000 0013 0000 0016 0000 0019 0000  ................
+ 0016b0  001c 0000 001f 0000 0022 0000 0025 0000  ........."...%..
+ 0016c0  0028 0000 002b 0000 002e 0000 0031 0000  .(...+.......1..
+ 0016d0  0034 0000 0037 0000 003a 0000 003d 0000  .4...7...:...=..
+ 0016e0  0040 0000 0043 0000 0046 0000 0049 0000  .@...C...F...I..
+ 0016f0  004c 0000 004f 0000 0052 0000 0055 0000  .L...O...R...U..
+ 001700  0058 0000 005b 0000 005e 0000 0061 0000  .X...[...^...a..
+ 001710  0064 0000 0002 0000 0005 0000 0008 0000  .d..............
+ 001720  000b 0000 000e 0000 0011 0000 0014 0000  ................
+ 001730  0017 0000 001a 0000 001d 0000 0020 0000  ............. ..
+ 001740  0023 0000 0026 0000 0029 0000 002c 0000  .#...&...)...,..
+ 001750  002f 0000 0032 0000 0035 0000 0038 0000  ./...2...5...8..
+ 001760  003b 0000 003e 0000 0041 0000 0044 0000  .;...>...A...D..
+ 001770  0047 0000 004a 0000 004d 0000 0050 0000  .G...J...M...P..
+ 001780  0053 0000 0056 0000 0059 0000 005c 0000  .S...V...Y...\..
+ 001790  005f 0000 0062 0000 0000 0000 0000 0000  ._...b..........
+ 0017a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0017f0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== list
+host 0: exit=0
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: good
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ 
+ btree level: 0, node: 3, used: 320
+ flag totln keyln dupnm recptr  leadc tailc key
+   0     8     4     0      29     0     0  1
+   0     8     4     0      58     0     0  2
+   0     8     4     0      44     0     0  5
+   0     8     4     0       1     0     0  7
+   0     8     4     0      59     0     0  9
+   0     8     4     0      16     0     0  11
+   0     8     4     0       2     0     0  14
+   0     8     4     0      31     0     0  15
+   0     8     4     0      17     0     0  18
+   0     8     4     0      46     0     0  19
+   0     8     4     0      32     0     0  22
+   0     8     4     0      47     0     0  26
+   0     8     4     0       4     0     0  28
+   0     8     4     0      19     0     0  32
+   0     8     4     0       5     0     0  35
+   0     8     4     0      34     0     0  36
+   0     8     4     0      20     0     0  39
+   0     8     4     0      49     0     0  40
+   0     8     4     0      35     0     0  43
+   0     8     4     0      50     0     0  47
+   0     8     4     0       7     0     0  49
+   0     8     4     0      22     0     0  53
+   0     8     4     0       8     0     0  56
+   0     8     4     0      37     0     0  57
+   0     8     4     0      23     0     0  60
+   0     8     4     0      52     0     0  61
+   0     8     4     0      38     0     0  64
+   0     8     4     0      53     0     0  68
+   0     8     4     0      10     0     0  70
+   0     8     4     0      25     0     0  74
+   0     8     4     0      11     0     0  77
+   0     8     4     0      40     0     0  78
+   0     8     4     0      26     0     0  81
+   0     8     4     0      55     0     0  82
+   0     8     4     0      41     0     0  85
+   0     8     4     0      56     0     0  89
+   0     8     4     0      13     0     0  91
+   0     8     4     0      28     0     0  95
+   0     8     4     0      14     0     0  98
+   0     8     4     0      43     0     0  99
+ **   Index 2 = duplicates  (4,10,0) 
+ 
+ btree level: 0, node: 4, used: 48
+ flag totln keyln dupnm recptr  leadc tailc key
+ 
+ btree level: 1, node: 5, used: 288
+ flag totln keyln dupnm recptr  leadc tailc key
+   0    16    10     0      13     0     0  name00000
+   0    16    10     1      26     0     0  name00000
+   0    16    10     3      52     0     0  name00000
+   0    16    10     0       1     0     0  name00001
+   0    16    10     1      14     0     0  name00001
+   0    16    10     3      40     0     0  name00001
+   0    16    10     4      53     0     0  name00001
+   0    16    10     0       2     0     0  name00002
+   0    16    10     2      28     0     0  name00002
+   0    16    10     3      41     0     0  name00002
+   0    16    10     1      16     0     0  name00003
+   0    16    10     2      29     0     0  name00003
+   0    16    10     4      55     0     0  name00003
+   0    16    10     0       4     0     0  name00004
+   0    16    10     1      17     0     0  name00004
+   0    16    10     3      43     0     0  name00004
+   0    16    10     4      56     0     0  name00004
+   0    16    10     0       5     0     0  name00005
+ 
+ btree level: 0
+   0    16    10     1       5     0     0  name00005
+ 
+ btree level: 1, node: 7, used: 192
+ flag totln keyln dupnm recptr  leadc tailc key
+   0    16    10     2      31     0     0  name00005
+   0    16    10     3      44     0     0  name00005
+   0    16    10     1      19     0     0  name00006
+   0    16    10     2      32     0     0  name00006
+   0    16    10     4      58     0     0  name00006
+   0    16    10     0       7     0     0  name00007
+   0    16    10     1      20     0     0  name00007
+   0    16    10     3      46     0     0  name00007
+   0    16    10     4      59     0     0  name00007
+   0    16    10     0       8     0     0  name00008
+   0    16    10     2      34     0     0  name00008
+   0    16    10     3      47     0     0  name00008
+ 
+ btree level: 0
+   0    16    10     3       7     0     0  name00008
+ 
+ btree level: 1, node: 6, used: 160
+ flag totln keyln dupnm recptr  leadc tailc key
+   0    16    10     1      22     0     0  name00009
+   0    16    10     2      35     0     0  name00009
+   0    16    10     0      10     0     0  name00010
+   0    16    10     1      23     0     0  name00010
+   0    16    10     3      49     0     0  name00010
+   0    16    10     0      11     0     0  name00011
+   0    16    10     2      37     0     0  name00011
+   0    16    10     3      50     0     0  name00011
+   0    16    10     1      25     0     0  name00012
+   0    16    10     2      38     0     0  name00012
+ 
+ btree level: 0
+   0    16    10     1       6     0     0  name00008
+ ** Check Data Record and Index Node Free Lists
+ 8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
+ 
+file 644 good.dat
+ 000000  0000 0007 6e61 6d65 3030 3030 3100 2020  ....name00001.  
+ 000010  2020 3100 0a00 0000 0e6e 616d 6530 3030    1......name000
+ 000020  3032 0020 2020 2032 000a 0000 0000 0000  02.    2........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 1c6e 616d 6530 3030 3034 0020 2020  ...name00004.   
+ 000050  2034 000a 0000 0023 6e61 6d65 3030 3030   4.....#name0000
+ 000060  3500 2020 2020 3500 0a00 0000 0000 0000  5.    5.........
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0031 6e61 6d65 3030 3030 3700 2020 2020  .1name00007.    
+ 000090  3700 0a00 0000 386e 616d 6530 3030 3038  7.....8name00008
+ 0000a0  0020 2020 2038 000a 0000 0000 0000 0000  .    8..........
+ 0000b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000c0  466e 616d 6530 3030 3130 0020 2020 3130  Fname00010.   10
+ 0000d0  000a 0000 004d 6e61 6d65 3030 3031 3100  .....Mname00011.
+ 0000e0  2020 2031 3100 0a00 0000 0000 0000 0000     11...........
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 005b  ...............[
+ 000100  6e61 6d65 3030 3030 3000 2020 2031 3300  name00000.   13.
+ 000110  0a00 0000 626e 616d 6530 3030 3031 0020  ....bname00001. 
+ 000120  2020 3134 000a 0000 0000 0000 0000 0000    14............
+ 000130  0000 0000 0000 0000 0000 0000 0000 0b6e  ...............n
+ 000140  616d 6530 3030 3033 0020 2020 3136 000a  ame00003.   16..
+ 000150  0000 0012 6e61 6d65 3030 3030 3400 2020  ....name00004.  
+ 000160  2031 3700 0a00 0000 0000 0000 0000 0000   17.............
+ 000170  0000 0000 0000 0000 0000 0000 0020 6e61  ............. na
+ 000180  6d65 3030 3030 3600 2020 2031 3900 0a00  me00006.   19...
+ 000190  0000 276e 616d 6530 3030 3037 0020 2020  ..'name00007.   
+ 0001a0  3230 000a 0000 0000 0000 0000 0000 0000  20..............
+ 0001b0  0000 0000 0000 0000 0000 0000 356e 616d  ............5nam
+ 0001c0  6530 3030 3039 0020 2020 3232 000a 0000  e00009.   22....
+ 0001d0  003c 6e61 6d65 3030 3031 3000 2020 2032  .<name00010.   2
+ 0001e0  3300 0a00 0000 0000 0000 0000 0000 0000  3...............
+ 0001f0  0000 0000 0000 0000 0000 004a 6e61 6d65  ...........Jname
+ 000200  3030 3031 3200 2020 2032 3500 0a00 0000  00012.   25.....
+ 000210  516e 616d 6530 3030 3030 0020 2020 3236  Qname00000.   26
+ 000220  000a 0000 0000 0000 0000 0000 0000 0000  ................
+ 000230  0000 0000 0000 0000 0000 5f6e 616d 6530  .........._name0
+ 000240  3030 3032 0020 2020 3238 000a 0000 0001  0002.   28......
+ 000250  6e61 6d65 3030 3030 3300 2020 2032 3900  name00003.   29.
+ 000260  0a00 0000 0000 0000 0000 0000 0000 0000  ................
+ 000270  0000 0000 0000 0000 000f 6e61 6d65 3030  ..........name00
+ 000280  3030 3500 2020 2033 3100 0a00 0000 166e  005.   31......n
+ 000290  616d 6530 3030 3036 0020 2020 3332 000a  ame00006.   32..
+ 0002a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002b0  0000 0000 0000 0000 246e 616d 6530 3030  ........$name000
+ 0002c0  3038 0020 2020 3334 000a 0000 002b 6e61  08.   34.....+na
+ 0002d0  6d65 3030 3030 3900 2020 2033 3500 0a00  me00009.   35...
+ 0002e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002f0  0000 0000 0000 0039 6e61 6d65 3030 3031  .......9name0001
+ 000300  3100 2020 2033 3700 0a00 0000 406e 616d  1.   37.....@nam
+ 000310  6530 3030 3132 0020 2020 3338 000a 0000  e00012.   38....
+ 000320  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000330  0000 0000 0000 4e6e 616d 6530 3030 3031  ......Nname00001
+ 000340  0020 2020 3430 000a 0000 0055 6e61 6d65  .   40.....Uname
+ 000350  3030 3030 3200 2020 2034 3100 0a00 0000  00002.   41.....
+ 000360  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000370  0000 0000 0063 6e61 6d65 3030 3030 3400  .....cname00004.
+ 000380  2020 2034 3300 0a00 0000 056e 616d 6530     43......name0
+ 000390  3030 3035 0020 2020 3434 000a 0000 0000  0005.   44......
+ 0003a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003b0  0000 0000 136e 616d 6530 3030 3037 0020  .....name00007. 
+ 0003c0  2020 3436 000a 0000 001a 6e61 6d65 3030    46......name00
+ 0003d0  3030 3800 2020 2034 3700 0a00 0000 0000  008.   47.......
+ 0003e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003f0  0000 0028 6e61 6d65 3030 3031 3000 2020  ...(name00010.  
+ 000400  2034 3900 0a00 0000 2f6e 616d 6530 3030   49...../name000
+ 000410  3131 0020 2020 3530 000a 0000 0000 0000  11.   50........
+ 000420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000430  0000 3d6e 616d 6530 3030 3030 0020 2020  ..=name00000.   
+ 000440  3532 000a 0000 0044 6e61 6d65 3030 3030  52.....Dname0000
+ 000450  3100 2020 2035 3300 0a00 0000 0000 0000  1.   53.........
+ 000460  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000470  0052 6e61 6d65 3030 3030 3300 2020 2035  .Rname00003.   5
+ 000480  3500 0a00 0000 596e 616d 6530 3030 3034  5.....Yname00004
+ 000490  0020 2020 3536 000a 0000 0000 0000 0000  .   56..........
+ 0004a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0004b0  026e 616d 6530 3030 3036 0020 2020 3538  .name00006.   58
+ 0004c0  000a 0000 0009 6e61 6d65 3030 3030 3700  ......name00007.
+ 0004d0  2020 2035 3900 0a00 0000 0000 0000 0000     59...........
+ 0004e0  0000 0000 0000 0000 0000 0000            ............
+file 644 good.idx
+ 000000  fe53 0202 0404 01ff 0002 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0800 0000  ................
+ 000020  0000 0000 3b00 0000 0800 0000 5200 0000  ....;.......R...
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0142 0000 0001 0000 001d 0000 0002 0000  .B..............
+ 000410  003a 0000 0005 0000 002c 0000 0007 0000  .:.......,......
+ 000420  0001 0000 0009 0000 003b 0000 000b 0000  .........;......
+ 000430  0010 0000 000e 0000 0002 0000 000f 0000  ................
+ 000440  001f 0000 0012 0000 0011 0000 0013 0000  ................
+ 000450  002e 0000 0016 0000 0020 0000 001a 0000  ......... ......
+ 000460  002f 0000 001c 0000 0004 0000 0020 0000  ./........... ..
+ 000470  0013 0000 0023 0000 0005 0000 0024 0000  .....#.......$..
+ 000480  0022 0000 0027 0000 0014 0000 0028 0000  ."...'.......(..
+ 000490  0031 0000 002b 0000 0023 0000 002f 0000  .1...+...#.../..
+ 0004a0  0032 0000 0031 0000 0007 0000 0035 0000  .2...1.......5..
+ 0004b0  0016 0000 0038 0000 0008 0000 0039 0000  .....8.......9..
+ 0004c0  0025 0000 003c 0000 0017 0000 003d 0000  .%...<.......=..
+ 0004d0  0034 0000 0040 0000 0026 0000 0044 0000  .4...@...&...D..
+ 0004e0  0035 0000 0046 0000 000a 0000 004a 0000  .5...F.......J..
+ 0004f0  0019 0000 004d 0000 000b 0000 004e 0000  .....M.......N..
+ 000500  0028 0000 0051 0000 001a 0000 0052 0000  .(...Q.......R..
+ 000510  0037 0000 0055 0000 0029 0000 0059 0000  .7...U...)...Y..
+ 000520  0038 0000 005b 0000 000d 0000 005f 0000  .8...[......._..
+ 000530  001c 0000 0062 0000 000e 0000 0063 0000  .....b.......c..
+ 000540  002b 0000 0000 0000 0000 0000 0000 0000  .+..............
+ 000550  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0032 6e61 6d65 3030 3030 3500 0001 0000  .2name00005.....
+ 000610  0005 6e61 6d65 3030 3030 3800 0003 0000  ..name00008.....
+ 000620  0007 6e61 6d65 3030 3030 3800 0001 0000  ..name00008.....
+ 000630  0006 0000 0000 0000 0000 0000 0000 0000  ................
+ 000640  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0007f0  0000 0000 0000 0000 0000 0000 0000 0100  ................
+ 000800  0122 6e61 6d65 3030 3030 3000 0000 0000  ."name00000.....
+ 000810  000d 6e61 6d65 3030 3030 3000 0001 0000  ..name00000.....
+ 000820  001a 6e61 6d65 3030 3030 3000 0003 0000  ..name00000.....
+ 000830  0034 6e61 6d65 3030 3030 3100 0000 0000  .4name00001.....
+ 000840  0001 6e61 6d65 3030 3030 3100 0001 0000  ..name00001.....
+ 000850  000e 6e61 6d65 3030 3030 3100 0003 0000  ..name00001.....
+ 000860  0028 6e61 6d65 3030 3030 3100 0004 0000  .(name00001.....
+ 000870  0035 6e61 6d65 3030 3030 3200 0000 0000  .5name00002.....
+ 000880  0002 6e61 6d65 3030 3030 3200 0002 0000  ..name00002.....
+ 000890  001c 6e61 6d65 3030 3030 3200 0003 0000  ..name00002.....
+ 0008a0  0029 6e61 6d65 3030 3030 3300 0001 0000  .)name00003.....
+ 0008b0  0010 6e61 6d65 3030 3030 3300 0002 0000  ..name00003.....
+ 0008c0  001d 6e61 6d65 3030 3030 3300 0004 0000  ..name00003.....
+ 0008d0  0037 6e61 6d65 3030 3030 3400 0000 0000  .7name00004.....
+ 0008e0  0004 6e61 6d65 3030 3030 3400 0001 0000  ..name00004.....
+ 0008f0  0011 6e61 6d65 3030 3030 3400 0003 0000  ..name00004.....
+ 000900  002b 6e61 6d65 3030 3030 3400 0004 0000  .+name00004.....
+ 000910  0038 6e61 6d65 3030 3030 3500 0000 0000  .8name00005.....
+ 000920  0005 0000 0000 0000 0000 0000 0000 0000  ................
+ 000930  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  00a2 6e61 6d65 3030 3030 3900 0001 0000  ..name00009.....
+ 000a10  0016 6e61 6d65 3030 3030 3900 0002 0000  ..name00009.....
+ 000a20  0023 6e61 6d65 3030 3031 3000 0000 0000  .#name00010.....
+ 000a30  000a 6e61 6d65 3030 3031 3000 0001 0000  ..name00010.....
+ 000a40  0017 6e61 6d65 3030 3031 3000 0003 0000  ..name00010.....
+ 000a50  0031 6e61 6d65 3030 3031 3100 0000 0000  .1name00011.....
+ 000a60  000b 6e61 6d65 3030 3031 3100 0002 0000  ..name00011.....
+ 000a70  0025 6e61 6d65 3030 3031 3100 0003 0000  .%name00011.....
+ 000a80  0032 6e61 6d65 3030 3031 3200 0001 0000  .2name00012.....
+ 000a90  0019 6e61 6d65 3030 3031 3200 0002 0000  ..name00012.....
+ 000aa0  0026 0000 0000 0000 0000 0000 0000 0000  .&..............
+ 000ab0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  00c2 6e61 6d65 3030 3030 3500 0002 0000  ..name00005.....
+ 000c10  001f 6e61 6d65 3030 3030 3500 0003 0000  ..name00005.....
+ 000c20  002c 6e61 6d65 3030 3030 3600 0001 0000  .,name00006.....
+ 000c30  0013 6e61 6d65 3030 3030 3600 0002 0000  ..name00006.....
+ 000c40  0020 6e61 6d65 3030 3030 3600 0004 0000  . name00006.....
+ 000c50  003a 6e61 6d65 3030 3030 3700 0000 0000  .:name00007.....
+ 000c60  0007 6e61 6d65 3030 3030 3700 0001 0000  ..name00007.....
+ 000c70  0014 6e61 6d65 3030 3030 3700 0003 0000  ..name00007.....
+ 000c80  002e 6e61 6d65 3030 3030 3700 0004 0000  ..name00007.....
+ 000c90  003b 6e61 6d65 3030 3030 3800 0000 0000  .;name00008.....
+ 000ca0  0008 6e61 6d65 3030 3030 3800 0002 0000  ..name00008.....
+ 000cb0  0022 6e61 6d65 3030 3030 3800 0003 0000  ."name00008.....
+ 000cc0  002f 0000 0000 0000 0000 0000 0000 0000  ./..............
+ 000cd0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0052 0000 0000 0000 0003 0000 0006 0000  .R..............
+ 000e10  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 000e20  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 000e30  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 000e40  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 000e50  0039 0000 0000 0000 0000 0000 0000 0000  .9..............
+ 000e60  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== magic
+host 0: exit=0
+step 1 bcheck: exit=1
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: magic
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: bad magic number
+ 
+file 644 magic.dat
+ 000000  0000 0007 6e61 6d65 3030 3030 3100 2020  ....name00001.  
+ 000010  2020 3100 0a00 0000 0e6e 616d 6530 3030    1......name000
+ 000020  3032 0020 2020 2032 000a 0000 0000 0000  02.    2........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 1c6e 616d 6530 3030 3034 0020 2020  ...name00004.   
+ 000050  2034 000a 0000 0023 6e61 6d65 3030 3030   4.....#name0000
+ 000060  3500 2020 2020 3500 0a00 0000 0000 0000  5.    5.........
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0031 6e61 6d65 3030 3030 3700 2020 2020  .1name00007.    
+ 000090  3700 0a00 0000 386e 616d 6530 3030 3038  7.....8name00008
+ 0000a0  0020 2020 2038 000a 0000 0000 0000 0000  .    8..........
+ 0000b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000c0  466e 616d 6530 3030 3130 0020 2020 3130  Fname00010.   10
+ 0000d0  000a 0000 004d 6e61 6d65 3030 3031 3100  .....Mname00011.
+ 0000e0  2020 2031 3100 0a00 0000 0000 0000 0000     11...........
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 005b  ...............[
+ 000100  6e61 6d65 3030 3030 3000 2020 2031 3300  name00000.   13.
+ 000110  0a00 0000 626e 616d 6530 3030 3031 0020  ....bname00001. 
+ 000120  2020 3134 000a 0000 0000 0000 0000 0000    14............
+ 000130  0000 0000 0000 0000 0000 0000 0000 0b6e  ...............n
+ 000140  616d 6530 3030 3033 0020 2020 3136 000a  ame00003.   16..
+ 000150  0000 0012 6e61 6d65 3030 3030 3400 2020  ....name00004.  
+ 000160  2031 3700 0a00 0000 0000 0000 0000 0000   17.............
+ 000170  0000 0000 0000 0000 0000 0000 0020 6e61  ............. na
+ 000180  6d65 3030 3030 3600 2020 2031 3900 0a00  me00006.   19...
+ 000190  0000 276e 616d 6530 3030 3037 0020 2020  ..'name00007.   
+ 0001a0  3230 000a 0000 0000 0000 0000 0000 0000  20..............
+ 0001b0  0000 0000 0000 0000 0000 0000 356e 616d  ............5nam
+ 0001c0  6530 3030 3039 0020 2020 3232 000a 0000  e00009.   22....
+ 0001d0  003c 6e61 6d65 3030 3031 3000 2020 2032  .<name00010.   2
+ 0001e0  3300 0a00 0000 0000 0000 0000 0000 0000  3...............
+ 0001f0  0000 0000 0000 0000 0000 004a 6e61 6d65  ...........Jname
+ 000200  3030 3031 3200 2020 2032 3500 0a00 0000  00012.   25.....
+ 000210  516e 616d 6530 3030 3030 0020 2020 3236  Qname00000.   26
+ 000220  000a 0000 0000 0000 0000 0000 0000 0000  ................
+ 000230  0000 0000 0000 0000 0000 5f6e 616d 6530  .........._name0
+ 000240  3030 3032 0020 2020 3238 000a 0000 0001  0002.   28......
+ 000250  6e61 6d65 3030 3030 3300 2020 2032 3900  name00003.   29.
+ 000260  0a00 0000 0000 0000 0000 0000 0000 0000  ................
+ 000270  0000 0000 0000 0000 000f 6e61 6d65 3030  ..........name00
+ 000280  3030 3500 2020 2033 3100 0a00 0000 166e  005.   31......n
+ 000290  616d 6530 3030 3036 0020 2020 3332 000a  ame00006.   32..
+ 0002a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002b0  0000 0000 0000 0000 246e 616d 6530 3030  ........$name000
+ 0002c0  3038 0020 2020 3334 000a 0000 002b 6e61  08.   34.....+na
+ 0002d0  6d65 3030 3030 3900 2020 2033 3500 0a00  me00009.   35...
+ 0002e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002f0  0000 0000 0000 0039 6e61 6d65 3030 3031  .......9name0001
+ 000300  3100 2020 2033 3700 0a00 0000 406e 616d  1.   37.....@nam
+ 000310  6530 3030 3132 0020 2020 3338 000a 0000  e00012.   38....
+ 000320  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000330  0000 0000 0000 4e6e 616d 6530 3030 3031  ......Nname00001
+ 000340  0020 2020 3430 000a 0000 0055 6e61 6d65  .   40.....Uname
+ 000350  3030 3030 3200 2020 2034 3100 0a00 0000  00002.   41.....
+ 000360  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000370  0000 0000 0063 6e61 6d65 3030 3030 3400  .....cname00004.
+ 000380  2020 2034 3300 0a00 0000 056e 616d 6530     43......name0
+ 000390  3030 3035 0020 2020 3434 000a 0000 0000  0005.   44......
+ 0003a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003b0  0000 0000 136e 616d 6530 3030 3037 0020  .....name00007. 
+ 0003c0  2020 3436 000a 0000 001a 6e61 6d65 3030    46......name00
+ 0003d0  3030 3800 2020 2034 3700 0a00 0000 0000  008.   47.......
+ 0003e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003f0  0000 0028 6e61 6d65 3030 3031 3000 2020  ...(name00010.  
+ 000400  2034 3900 0a00 0000 2f6e 616d 6530 3030   49...../name000
+ 000410  3131 0020 2020 3530 000a 0000 0000 0000  11.   50........
+ 000420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000430  0000 3d6e 616d 6530 3030 3030 0020 2020  ..=name00000.   
+ 000440  3532 000a 0000 0044 6e61 6d65 3030 3030  52.....Dname0000
+ 000450  3100 2020 2035 3300 0a00 0000 0000 0000  1.   53.........
+ 000460  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000470  0052 6e61 6d65 3030 3030 3300 2020 2035  .Rname00003.   5
+ 000480  3500 0a00 0000 596e 616d 6530 3030 3034  5.....Yname00004
+ 000490  0020 2020 3536 000a 0000 0000 0000 0000  .   56..........
+ 0004a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0004b0  026e 616d 6530 3030 3036 0020 2020 3538  .name00006.   58
+ 0004c0  000a 0000 0009 6e61 6d65 3030 3030 3700  ......name00007.
+ 0004d0  2020 2035 3900 0a00 0000 0000 0000 0000     59...........
+ 0004e0  0000 0000 0000 0000 0000 0000            ............
+file 644 magic.idx
+ 000000  0000 0202 0404 01ff 0002 0702 0000 1400  ................
+ 000010  0000 0200 0000 0000 0000 0000 0800 0000  ................
+ 000020  0000 0000 3b00 0000 0800 0000 5200 0000  ....;.......R...
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0142 0000 0001 0000 001d 0000 0002 0000  .B..............
+ 000410  003a 0000 0005 0000 002c 0000 0007 0000  .:.......,......
+ 000420  0001 0000 0009 0000 003b 0000 000b 0000  .........;......
+ 000430  0010 0000 000e 0000 0002 0000 000f 0000  ................
+ 000440  001f 0000 0012 0000 0011 0000 0013 0000  ................
+ 000450  002e 0000 0016 0000 0020 0000 001a 0000  ......... ......
+ 000460  002f 0000 001c 0000 0004 0000 0020 0000  ./........... ..
+ 000470  0013 0000 0023 0000 0005 0000 0024 0000  .....#.......$..
+ 000480  0022 0000 0027 0000 0014 0000 0028 0000  ."...'.......(..
+ 000490  0031 0000 002b 0000 0023 0000 002f 0000  .1...+...#.../..
+ 0004a0  0032 0000 0031 0000 0007 0000 0035 0000  .2...1.......5..
+ 0004b0  0016 0000 0038 0000 0008 0000 0039 0000  .....8.......9..
+ 0004c0  0025 0000 003c 0000 0017 0000 003d 0000  .%...<.......=..
+ 0004d0  0034 0000 0040 0000 0026 0000 0044 0000  .4...@...&...D..
+ 0004e0  0035 0000 0046 0000 000a 0000 004a 0000  .5...F.......J..
+ 0004f0  0019 0000 004d 0000 000b 0000 004e 0000  .....M.......N..
+ 000500  0028 0000 0051 0000 001a 0000 0052 0000  .(...Q.......R..
+ 000510  0037 0000 0055 0000 0029 0000 0059 0000  .7...U...)...Y..
+ 000520  0038 0000 005b 0000 000d 0000 005f 0000  .8...[......._..
+ 000530  001c 0000 0062 0000 000e 0000 0063 0000  .....b.......c..
+ 000540  002b 0000 0000 0000 0000 0000 0000 0000  .+..............
+ 000550  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0032 6e61 6d65 3030 3030 3500 0001 0000  .2name00005.....
+ 000610  0005 6e61 6d65 3030 3030 3800 0003 0000  ..name00008.....
+ 000620  0007 6e61 6d65 3030 3030 3800 0001 0000  ..name00008.....
+ 000630  0006 0000 0000 0000 0000 0000 0000 0000  ................
+ 000640  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0007f0  0000 0000 0000 0000 0000 0000 0000 0100  ................
+ 000800  0122 6e61 6d65 3030 3030 3000 0000 0000  ."name00000.....
+ 000810  000d 6e61 6d65 3030 3030 3000 0001 0000  ..name00000.....
+ 000820  001a 6e61 6d65 3030 3030 3000 0003 0000  ..name00000.....
+ 000830  0034 6e61 6d65 3030 3030 3100 0000 0000  .4name00001.....
+ 000840  0001 6e61 6d65 3030 3030 3100 0001 0000  ..name00001.....
+ 000850  000e 6e61 6d65 3030 3030 3100 0003 0000  ..name00001.....
+ 000860  0028 6e61 6d65 3030 3030 3100 0004 0000  .(name00001.....
+ 000870  0035 6e61 6d65 3030 3030 3200 0000 0000  .5name00002.....
+ 000880  0002 6e61 6d65 3030 3030 3200 0002 0000  ..name00002.....
+ 000890  001c 6e61 6d65 3030 3030 3200 0003 0000  ..name00002.....
+ 0008a0  0029 6e61 6d65 3030 3030 3300 0001 0000  .)name00003.....
+ 0008b0  0010 6e61 6d65 3030 3030 3300 0002 0000  ..name00003.....
+ 0008c0  001d 6e61 6d65 3030 3030 3300 0004 0000  ..name00003.....
+ 0008d0  0037 6e61 6d65 3030 3030 3400 0000 0000  .7name00004.....
+ 0008e0  0004 6e61 6d65 3030 3030 3400 0001 0000  ..name00004.....
+ 0008f0  0011 6e61 6d65 3030 3030 3400 0003 0000  ..name00004.....
+ 000900  002b 6e61 6d65 3030 3030 3400 0004 0000  .+name00004.....
+ 000910  0038 6e61 6d65 3030 3030 3500 0000 0000  .8name00005.....
+ 000920  0005 0000 0000 0000 0000 0000 0000 0000  ................
+ 000930  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  00a2 6e61 6d65 3030 3030 3900 0001 0000  ..name00009.....
+ 000a10  0016 6e61 6d65 3030 3030 3900 0002 0000  ..name00009.....
+ 000a20  0023 6e61 6d65 3030 3031 3000 0000 0000  .#name00010.....
+ 000a30  000a 6e61 6d65 3030 3031 3000 0001 0000  ..name00010.....
+ 000a40  0017 6e61 6d65 3030 3031 3000 0003 0000  ..name00010.....
+ 000a50  0031 6e61 6d65 3030 3031 3100 0000 0000  .1name00011.....
+ 000a60  000b 6e61 6d65 3030 3031 3100 0002 0000  ..name00011.....
+ 000a70  0025 6e61 6d65 3030 3031 3100 0003 0000  .%name00011.....
+ 000a80  0032 6e61 6d65 3030 3031 3200 0001 0000  .2name00012.....
+ 000a90  0019 6e61 6d65 3030 3031 3200 0002 0000  ..name00012.....
+ 000aa0  0026 0000 0000 0000 0000 0000 0000 0000  .&..............
+ 000ab0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  00c2 6e61 6d65 3030 3030 3500 0002 0000  ..name00005.....
+ 000c10  001f 6e61 6d65 3030 3030 3500 0003 0000  ..name00005.....
+ 000c20  002c 6e61 6d65 3030 3030 3600 0001 0000  .,name00006.....
+ 000c30  0013 6e61 6d65 3030 3030 3600 0002 0000  ..name00006.....
+ 000c40  0020 6e61 6d65 3030 3030 3600 0004 0000  . name00006.....
+ 000c50  003a 6e61 6d65 3030 3030 3700 0000 0000  .:name00007.....
+ 000c60  0007 6e61 6d65 3030 3030 3700 0001 0000  ..name00007.....
+ 000c70  0014 6e61 6d65 3030 3030 3700 0003 0000  ..name00007.....
+ 000c80  002e 6e61 6d65 3030 3030 3700 0004 0000  ..name00007.....
+ 000c90  003b 6e61 6d65 3030 3030 3800 0000 0000  .;name00008.....
+ 000ca0  0008 6e61 6d65 3030 3030 3800 0002 0000  ..name00008.....
+ 000cb0  0022 6e61 6d65 3030 3030 3800 0003 0000  ."name00008.....
+ 000cc0  002f 0000 0000 0000 0000 0000 0000 0000  ./..............
+ 000cd0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0052 0000 0000 0000 0003 0000 0006 0000  .R..............
+ 000e10  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 000e20  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 000e30  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 000e40  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 000e50  0039 0000 0000 0000 0000 0000 0000 0000  .9..............
+ 000e60  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== missing
+host 0: exit=0
+step 1 bcheck: exit=1
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: fehlt
+ 
+ 
+ ERROR: cannot open C-ISAM file
+ 
+ C-ISAM File: good
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 8 index node(s) used, 0 free -- 40 data record(s) used, 19 free
+ 
+file 644 good.dat
+ 000000  0000 0007 6e61 6d65 3030 3030 3100 2020  ....name00001.  
+ 000010  2020 3100 0a00 0000 0e6e 616d 6530 3030    1......name000
+ 000020  3032 0020 2020 2032 000a 0000 0000 0000  02.    2........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 1c6e 616d 6530 3030 3034 0020 2020  ...name00004.   
+ 000050  2034 000a 0000 0023 6e61 6d65 3030 3030   4.....#name0000
+ 000060  3500 2020 2020 3500 0a00 0000 0000 0000  5.    5.........
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0031 6e61 6d65 3030 3030 3700 2020 2020  .1name00007.    
+ 000090  3700 0a00 0000 386e 616d 6530 3030 3038  7.....8name00008
+ 0000a0  0020 2020 2038 000a 0000 0000 0000 0000  .    8..........
+ 0000b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000c0  466e 616d 6530 3030 3130 0020 2020 3130  Fname00010.   10
+ 0000d0  000a 0000 004d 6e61 6d65 3030 3031 3100  .....Mname00011.
+ 0000e0  2020 2031 3100 0a00 0000 0000 0000 0000     11...........
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 005b  ...............[
+ 000100  6e61 6d65 3030 3030 3000 2020 2031 3300  name00000.   13.
+ 000110  0a00 0000 626e 616d 6530 3030 3031 0020  ....bname00001. 
+ 000120  2020 3134 000a 0000 0000 0000 0000 0000    14............
+ 000130  0000 0000 0000 0000 0000 0000 0000 0b6e  ...............n
+ 000140  616d 6530 3030 3033 0020 2020 3136 000a  ame00003.   16..
+ 000150  0000 0012 6e61 6d65 3030 3030 3400 2020  ....name00004.  
+ 000160  2031 3700 0a00 0000 0000 0000 0000 0000   17.............
+ 000170  0000 0000 0000 0000 0000 0000 0020 6e61  ............. na
+ 000180  6d65 3030 3030 3600 2020 2031 3900 0a00  me00006.   19...
+ 000190  0000 276e 616d 6530 3030 3037 0020 2020  ..'name00007.   
+ 0001a0  3230 000a 0000 0000 0000 0000 0000 0000  20..............
+ 0001b0  0000 0000 0000 0000 0000 0000 356e 616d  ............5nam
+ 0001c0  6530 3030 3039 0020 2020 3232 000a 0000  e00009.   22....
+ 0001d0  003c 6e61 6d65 3030 3031 3000 2020 2032  .<name00010.   2
+ 0001e0  3300 0a00 0000 0000 0000 0000 0000 0000  3...............
+ 0001f0  0000 0000 0000 0000 0000 004a 6e61 6d65  ...........Jname
+ 000200  3030 3031 3200 2020 2032 3500 0a00 0000  00012.   25.....
+ 000210  516e 616d 6530 3030 3030 0020 2020 3236  Qname00000.   26
+ 000220  000a 0000 0000 0000 0000 0000 0000 0000  ................
+ 000230  0000 0000 0000 0000 0000 5f6e 616d 6530  .........._name0
+ 000240  3030 3032 0020 2020 3238 000a 0000 0001  0002.   28......
+ 000250  6e61 6d65 3030 3030 3300 2020 2032 3900  name00003.   29.
+ 000260  0a00 0000 0000 0000 0000 0000 0000 0000  ................
+ 000270  0000 0000 0000 0000 000f 6e61 6d65 3030  ..........name00
+ 000280  3030 3500 2020 2033 3100 0a00 0000 166e  005.   31......n
+ 000290  616d 6530 3030 3036 0020 2020 3332 000a  ame00006.   32..
+ 0002a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002b0  0000 0000 0000 0000 246e 616d 6530 3030  ........$name000
+ 0002c0  3038 0020 2020 3334 000a 0000 002b 6e61  08.   34.....+na
+ 0002d0  6d65 3030 3030 3900 2020 2033 3500 0a00  me00009.   35...
+ 0002e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002f0  0000 0000 0000 0039 6e61 6d65 3030 3031  .......9name0001
+ 000300  3100 2020 2033 3700 0a00 0000 406e 616d  1.   37.....@nam
+ 000310  6530 3030 3132 0020 2020 3338 000a 0000  e00012.   38....
+ 000320  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000330  0000 0000 0000 4e6e 616d 6530 3030 3031  ......Nname00001
+ 000340  0020 2020 3430 000a 0000 0055 6e61 6d65  .   40.....Uname
+ 000350  3030 3030 3200 2020 2034 3100 0a00 0000  00002.   41.....
+ 000360  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000370  0000 0000 0063 6e61 6d65 3030 3030 3400  .....cname00004.
+ 000380  2020 2034 3300 0a00 0000 056e 616d 6530     43......name0
+ 000390  3030 3035 0020 2020 3434 000a 0000 0000  0005.   44......
+ 0003a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003b0  0000 0000 136e 616d 6530 3030 3037 0020  .....name00007. 
+ 0003c0  2020 3436 000a 0000 001a 6e61 6d65 3030    46......name00
+ 0003d0  3030 3800 2020 2034 3700 0a00 0000 0000  008.   47.......
+ 0003e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003f0  0000 0028 6e61 6d65 3030 3031 3000 2020  ...(name00010.  
+ 000400  2034 3900 0a00 0000 2f6e 616d 6530 3030   49...../name000
+ 000410  3131 0020 2020 3530 000a 0000 0000 0000  11.   50........
+ 000420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000430  0000 3d6e 616d 6530 3030 3030 0020 2020  ..=name00000.   
+ 000440  3532 000a 0000 0044 6e61 6d65 3030 3030  52.....Dname0000
+ 000450  3100 2020 2035 3300 0a00 0000 0000 0000  1.   53.........
+ 000460  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000470  0052 6e61 6d65 3030 3030 3300 2020 2035  .Rname00003.   5
+ 000480  3500 0a00 0000 596e 616d 6530 3030 3034  5.....Yname00004
+ 000490  0020 2020 3536 000a 0000 0000 0000 0000  .   56..........
+ 0004a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0004b0  026e 616d 6530 3030 3036 0020 2020 3538  .name00006.   58
+ 0004c0  000a 0000 0009 6e61 6d65 3030 3030 3700  ......name00007.
+ 0004d0  2020 2035 3900 0a00 0000 0000 0000 0000     59...........
+ 0004e0  0000 0000 0000 0000 0000 0000            ............
+file 644 good.idx
+ 000000  fe53 0202 0404 01ff 0002 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0800 0000  ................
+ 000020  0000 0000 3b00 0000 0800 0000 5200 0000  ....;.......R...
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0142 0000 0001 0000 001d 0000 0002 0000  .B..............
+ 000410  003a 0000 0005 0000 002c 0000 0007 0000  .:.......,......
+ 000420  0001 0000 0009 0000 003b 0000 000b 0000  .........;......
+ 000430  0010 0000 000e 0000 0002 0000 000f 0000  ................
+ 000440  001f 0000 0012 0000 0011 0000 0013 0000  ................
+ 000450  002e 0000 0016 0000 0020 0000 001a 0000  ......... ......
+ 000460  002f 0000 001c 0000 0004 0000 0020 0000  ./........... ..
+ 000470  0013 0000 0023 0000 0005 0000 0024 0000  .....#.......$..
+ 000480  0022 0000 0027 0000 0014 0000 0028 0000  ."...'.......(..
+ 000490  0031 0000 002b 0000 0023 0000 002f 0000  .1...+...#.../..
+ 0004a0  0032 0000 0031 0000 0007 0000 0035 0000  .2...1.......5..
+ 0004b0  0016 0000 0038 0000 0008 0000 0039 0000  .....8.......9..
+ 0004c0  0025 0000 003c 0000 0017 0000 003d 0000  .%...<.......=..
+ 0004d0  0034 0000 0040 0000 0026 0000 0044 0000  .4...@...&...D..
+ 0004e0  0035 0000 0046 0000 000a 0000 004a 0000  .5...F.......J..
+ 0004f0  0019 0000 004d 0000 000b 0000 004e 0000  .....M.......N..
+ 000500  0028 0000 0051 0000 001a 0000 0052 0000  .(...Q.......R..
+ 000510  0037 0000 0055 0000 0029 0000 0059 0000  .7...U...)...Y..
+ 000520  0038 0000 005b 0000 000d 0000 005f 0000  .8...[......._..
+ 000530  001c 0000 0062 0000 000e 0000 0063 0000  .....b.......c..
+ 000540  002b 0000 0000 0000 0000 0000 0000 0000  .+..............
+ 000550  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0032 6e61 6d65 3030 3030 3500 0001 0000  .2name00005.....
+ 000610  0005 6e61 6d65 3030 3030 3800 0003 0000  ..name00008.....
+ 000620  0007 6e61 6d65 3030 3030 3800 0001 0000  ..name00008.....
+ 000630  0006 0000 0000 0000 0000 0000 0000 0000  ................
+ 000640  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0007f0  0000 0000 0000 0000 0000 0000 0000 0100  ................
+ 000800  0122 6e61 6d65 3030 3030 3000 0000 0000  ."name00000.....
+ 000810  000d 6e61 6d65 3030 3030 3000 0001 0000  ..name00000.....
+ 000820  001a 6e61 6d65 3030 3030 3000 0003 0000  ..name00000.....
+ 000830  0034 6e61 6d65 3030 3030 3100 0000 0000  .4name00001.....
+ 000840  0001 6e61 6d65 3030 3030 3100 0001 0000  ..name00001.....
+ 000850  000e 6e61 6d65 3030 3030 3100 0003 0000  ..name00001.....
+ 000860  0028 6e61 6d65 3030 3030 3100 0004 0000  .(name00001.....
+ 000870  0035 6e61 6d65 3030 3030 3200 0000 0000  .5name00002.....
+ 000880  0002 6e61 6d65 3030 3030 3200 0002 0000  ..name00002.....
+ 000890  001c 6e61 6d65 3030 3030 3200 0003 0000  ..name00002.....
+ 0008a0  0029 6e61 6d65 3030 3030 3300 0001 0000  .)name00003.....
+ 0008b0  0010 6e61 6d65 3030 3030 3300 0002 0000  ..name00003.....
+ 0008c0  001d 6e61 6d65 3030 3030 3300 0004 0000  ..name00003.....
+ 0008d0  0037 6e61 6d65 3030 3030 3400 0000 0000  .7name00004.....
+ 0008e0  0004 6e61 6d65 3030 3030 3400 0001 0000  ..name00004.....
+ 0008f0  0011 6e61 6d65 3030 3030 3400 0003 0000  ..name00004.....
+ 000900  002b 6e61 6d65 3030 3030 3400 0004 0000  .+name00004.....
+ 000910  0038 6e61 6d65 3030 3030 3500 0000 0000  .8name00005.....
+ 000920  0005 0000 0000 0000 0000 0000 0000 0000  ................
+ 000930  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  00a2 6e61 6d65 3030 3030 3900 0001 0000  ..name00009.....
+ 000a10  0016 6e61 6d65 3030 3030 3900 0002 0000  ..name00009.....
+ 000a20  0023 6e61 6d65 3030 3031 3000 0000 0000  .#name00010.....
+ 000a30  000a 6e61 6d65 3030 3031 3000 0001 0000  ..name00010.....
+ 000a40  0017 6e61 6d65 3030 3031 3000 0003 0000  ..name00010.....
+ 000a50  0031 6e61 6d65 3030 3031 3100 0000 0000  .1name00011.....
+ 000a60  000b 6e61 6d65 3030 3031 3100 0002 0000  ..name00011.....
+ 000a70  0025 6e61 6d65 3030 3031 3100 0003 0000  .%name00011.....
+ 000a80  0032 6e61 6d65 3030 3031 3200 0001 0000  .2name00012.....
+ 000a90  0019 6e61 6d65 3030 3031 3200 0002 0000  ..name00012.....
+ 000aa0  0026 0000 0000 0000 0000 0000 0000 0000  .&..............
+ 000ab0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  00c2 6e61 6d65 3030 3030 3500 0002 0000  ..name00005.....
+ 000c10  001f 6e61 6d65 3030 3030 3500 0003 0000  ..name00005.....
+ 000c20  002c 6e61 6d65 3030 3030 3600 0001 0000  .,name00006.....
+ 000c30  0013 6e61 6d65 3030 3030 3600 0002 0000  ..name00006.....
+ 000c40  0020 6e61 6d65 3030 3030 3600 0004 0000  . name00006.....
+ 000c50  003a 6e61 6d65 3030 3030 3700 0000 0000  .:name00007.....
+ 000c60  0007 6e61 6d65 3030 3030 3700 0001 0000  ..name00007.....
+ 000c70  0014 6e61 6d65 3030 3030 3700 0003 0000  ..name00007.....
+ 000c80  002e 6e61 6d65 3030 3030 3700 0004 0000  ..name00007.....
+ 000c90  003b 6e61 6d65 3030 3030 3800 0000 0000  .;name00008.....
+ 000ca0  0008 6e61 6d65 3030 3030 3800 0002 0000  ..name00008.....
+ 000cb0  0022 6e61 6d65 3030 3030 3800 0003 0000  ."name00008.....
+ 000cc0  002f 0000 0000 0000 0000 0000 0000 0000  ./..............
+ 000cd0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0052 0000 0000 0000 0003 0000 0006 0000  .R..............
+ 000e10  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 000e20  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 000e30  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 000e40  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 000e50  0039 0000 0000 0000 0000 0000 0000 0000  .9..............
+ 000e60  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== node
+host 0: exit=0
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: node
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+step 2 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: node
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+step 3 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: node
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 12 index node(s) used, 0 free -- 0 data record(s) used, 100 free
+ 
+file 644 node.dat
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000840  0000 0000 0000 0000 00                   .........
+file 644 node.idx
+ 000000  fe53 0202 0404 01ff 0002 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0c00 0000  ................
+ 000020  0b00 0000 6400 0000 0c00 0002 1700 0000  ....d...........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0002 0000 0000 0000 0000 5500 0000 0000  ..........U.....
+ 000410  0000 0000 0000 0000 0000 0000 0000 7f00  ................
+ 000420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000a10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000c10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000e10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001000  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 001010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001200  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 001210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001400  001e 0000 0000 0000 000a 0000 0005 0000  ................
+ 001410  0009 0000 0007 0000 0008 0000 0006 0000  ................
+ 001420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0015f0  0000 0000 0000 0000 0000 0000 00fe 7f00  ................
+ 001600  0196 0000 0000 0000 0003 0000 0006 0000  ................
+ 001610  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 001620  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 001630  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 001640  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 001650  0039 0000 003c 0000 003f 0000 0042 0000  .9...<...?...B..
+ 001660  0045 0000 0048 0000 004b 0000 004e 0000  .E...H...K...N..
+ 001670  0051 0000 0054 0000 0057 0000 005a 0000  .Q...T...W...Z..
+ 001680  005d 0000 0060 0000 0063 0000 0001 0000  .]...`...c......
+ 001690  0004 0000 0007 0000 000a 0000 000d 0000  ................
+ 0016a0  0010 0000 0013 0000 0016 0000 0019 0000  ................
+ 0016b0  001c 0000 001f 0000 0022 0000 0025 0000  ........."...%..
+ 0016c0  0028 0000 002b 0000 002e 0000 0031 0000  .(...+.......1..
+ 0016d0  0034 0000 0037 0000 003a 0000 003d 0000  .4...7...:...=..
+ 0016e0  0040 0000 0043 0000 0046 0000 0049 0000  .@...C...F...I..
+ 0016f0  004c 0000 004f 0000 0052 0000 0055 0000  .L...O...R...U..
+ 001700  0058 0000 005b 0000 005e 0000 0061 0000  .X...[...^...a..
+ 001710  0064 0000 0002 0000 0005 0000 0008 0000  .d..............
+ 001720  000b 0000 000e 0000 0011 0000 0014 0000  ................
+ 001730  0017 0000 001a 0000 001d 0000 0020 0000  ............. ..
+ 001740  0023 0000 0026 0000 0029 0000 002c 0000  .#...&...)...,..
+ 001750  002f 0000 0032 0000 0035 0000 0038 0000  ./...2...5...8..
+ 001760  003b 0000 003e 0000 0041 0000 0044 0000  .;...>...A...D..
+ 001770  0047 0000 004a 0000 004d 0000 0050 0000  .G...J...M...P..
+ 001780  0053 0000 0056 0000 0059 0000 005c 0000  .S...V...Y...\..
+ 001790  005f 0000 0062 0000 0000 0000 0000 0000  ._...b..........
+ 0017a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0017f0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== record
+host 0: exit=0
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: rec
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ 
+ ERROR: 1 bad data record(s)
+ Delete index ? 
+ Answer yes or no ? 
+ Remake index ? 
+ **   Index 2 = duplicates  (4,10,0) 
+ 
+ ERROR: 1 bad data record(s)
+ Delete index ? 
+ Remake index ? ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 missing data record(s)
+ Fix data record free list ? 
+ ERROR: 4 missing index node(s)
+ Fix index node free list ? ** Delete Index 2
+ ** Recreate Index 1
+ 
+ ERROR: cannot find key for index
+ 4 index node(s) used, 4 free -- 39 data record(s) used, 20 free
+ 
+step 2 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: rec
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ 
+ ERROR: 1 bad data record(s)
+ Delete index ? no
+ 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: 1 missing data record(s)
+ Fix data record free list ? no
+ 
+ 
+ ERROR: 4 missing index node(s)
+ Fix index node free list ? no
+ 
+ 4 index node(s) used, 4 free -- 39 data record(s) used, 20 free
+ 
+file 644 in as given
+file 644 rec.dat
+ 000000  0000 0007 6e61 6d65 3030 3030 3100 2020  ....name00001.  
+ 000010  2020 3100 0000 0000 0e6e 616d 6530 3030    1......name000
+ 000020  3032 0020 2020 2032 000a 0000 0000 0000  02.    2........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 1c6e 616d 6530 3030 3034 0020 2020  ...name00004.   
+ 000050  2034 000a 0000 0023 6e61 6d65 3030 3030   4.....#name0000
+ 000060  3500 2020 2020 3500 0a00 0000 0000 0000  5.    5.........
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0031 6e61 6d65 3030 3030 3700 2020 2020  .1name00007.    
+ 000090  3700 0a00 0000 386e 616d 6530 3030 3038  7.....8name00008
+ 0000a0  0020 2020 2038 000a 0000 0000 0000 0000  .    8..........
+ 0000b0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000c0  466e 616d 6530 3030 3130 0020 2020 3130  Fname00010.   10
+ 0000d0  000a 0000 004d 6e61 6d65 3030 3031 3100  .....Mname00011.
+ 0000e0  2020 2031 3100 0a00 0000 0000 0000 0000     11...........
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 005b  ...............[
+ 000100  6e61 6d65 3030 3030 3000 2020 2031 3300  name00000.   13.
+ 000110  0a00 0000 626e 616d 6530 3030 3031 0020  ....bname00001. 
+ 000120  2020 3134 000a 0000 0000 0000 0000 0000    14............
+ 000130  0000 0000 0000 0000 0000 0000 0000 0b6e  ...............n
+ 000140  616d 6530 3030 3033 0020 2020 3136 000a  ame00003.   16..
+ 000150  0000 0012 6e61 6d65 3030 3030 3400 2020  ....name00004.  
+ 000160  2031 3700 0a00 0000 0000 0000 0000 0000   17.............
+ 000170  0000 0000 0000 0000 0000 0000 0020 6e61  ............. na
+ 000180  6d65 3030 3030 3600 2020 2031 3900 0a00  me00006.   19...
+ 000190  0000 276e 616d 6530 3030 3037 0020 2020  ..'name00007.   
+ 0001a0  3230 000a 0000 0000 0000 0000 0000 0000  20..............
+ 0001b0  0000 0000 0000 0000 0000 0000 356e 616d  ............5nam
+ 0001c0  6530 3030 3039 0020 2020 3232 000a 0000  e00009.   22....
+ 0001d0  003c 6e61 6d65 3030 3031 3000 2020 2032  .<name00010.   2
+ 0001e0  3300 0a00 0000 0000 0000 0000 0000 0000  3...............
+ 0001f0  0000 0000 0000 0000 0000 004a 6e61 6d65  ...........Jname
+ 000200  3030 3031 3200 2020 2032 3500 0a00 0000  00012.   25.....
+ 000210  516e 616d 6530 3030 3030 0020 2020 3236  Qname00000.   26
+ 000220  000a 0000 0000 0000 0000 0000 0000 0000  ................
+ 000230  0000 0000 0000 0000 0000 5f6e 616d 6530  .........._name0
+ 000240  3030 3032 0020 2020 3238 000a 0000 0001  0002.   28......
+ 000250  6e61 6d65 3030 3030 3300 2020 2032 3900  name00003.   29.
+ 000260  0a00 0000 0000 0000 0000 0000 0000 0000  ................
+ 000270  0000 0000 0000 0000 000f 6e61 6d65 3030  ..........name00
+ 000280  3030 3500 2020 2033 3100 0a00 0000 166e  005.   31......n
+ 000290  616d 6530 3030 3036 0020 2020 3332 000a  ame00006.   32..
+ 0002a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002b0  0000 0000 0000 0000 246e 616d 6530 3030  ........$name000
+ 0002c0  3038 0020 2020 3334 000a 0000 002b 6e61  08.   34.....+na
+ 0002d0  6d65 3030 3030 3900 2020 2033 3500 0a00  me00009.   35...
+ 0002e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0002f0  0000 0000 0000 0039 6e61 6d65 3030 3031  .......9name0001
+ 000300  3100 2020 2033 3700 0a00 0000 406e 616d  1.   37.....@nam
+ 000310  6530 3030 3132 0020 2020 3338 000a 0000  e00012.   38....
+ 000320  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000330  0000 0000 0000 4e6e 616d 6530 3030 3031  ......Nname00001
+ 000340  0020 2020 3430 000a 0000 0055 6e61 6d65  .   40.....Uname
+ 000350  3030 3030 3200 2020 2034 3100 0a00 0000  00002.   41.....
+ 000360  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000370  0000 0000 0063 6e61 6d65 3030 3030 3400  .....cname00004.
+ 000380  2020 2034 3300 0a00 0000 056e 616d 6530     43......name0
+ 000390  3030 3035 0020 2020 3434 000a 0000 0000  0005.   44......
+ 0003a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003b0  0000 0000 136e 616d 6530 3030 3037 0020  .....name00007. 
+ 0003c0  2020 3436 000a 0000 001a 6e61 6d65 3030    46......name00
+ 0003d0  3030 3800 2020 2034 3700 0a00 0000 0000  008.   47.......
+ 0003e0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0003f0  0000 0028 6e61 6d65 3030 3031 3000 2020  ...(name00010.  
+ 000400  2034 3900 0a00 0000 2f6e 616d 6530 3030   49...../name000
+ 000410  3131 0020 2020 3530 000a 0000 0000 0000  11.   50........
+ 000420  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000430  0000 3d6e 616d 6530 3030 3030 0020 2020  ..=name00000.   
+ 000440  3532 000a 0000 0044 6e61 6d65 3030 3030  52.....Dname0000
+ 000450  3100 2020 2035 3300 0a00 0000 0000 0000  1.   53.........
+ 000460  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000470  0052 6e61 6d65 3030 3030 3300 2020 2035  .Rname00003.   5
+ 000480  3500 0a00 0000 596e 616d 6530 3030 3034  5.....Yname00004
+ 000490  0020 2020 3536 000a 0000 0000 0000 0000  .   56..........
+ 0004a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0004b0  026e 616d 6530 3030 3036 0020 2020 3538  .name00006.   58
+ 0004c0  000a 0000 0009 6e61 6d65 3030 3030 3700  ......name00007.
+ 0004d0  2020 2035 3900 0a00 0000 0000 0000 0000     59...........
+ 0004e0  0000 0000 0000 0000 0000 0000            ............
+file 644 rec.idx
+ 000000  fe53 0202 0404 01ff 0001 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0800 0000  ................
+ 000020  0000 0000 3b00 0000 0800 0000 0100 0000  ....;...........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  0012 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0142 0000 0001 0000 001d 0000 0002 0000  .B..............
+ 000410  003a 0000 0005 0000 002c 0000 0007 0000  .:.......,......
+ 000420  0001 0000 0009 0000 003b 0000 000b 0000  .........;......
+ 000430  0010 0000 000e 0000 0002 0000 000f 0000  ................
+ 000440  001f 0000 0012 0000 0011 0000 0013 0000  ................
+ 000450  002e 0000 0016 0000 0020 0000 001a 0000  ......... ......
+ 000460  002f 0000 001c 0000 0004 0000 0020 0000  ./........... ..
+ 000470  0013 0000 0023 0000 0005 0000 0024 0000  .....#.......$..
+ 000480  0022 0000 0027 0000 0014 0000 0028 0000  ."...'.......(..
+ 000490  0031 0000 002b 0000 0023 0000 002f 0000  .1...+...#.../..
+ 0004a0  0032 0000 0031 0000 0007 0000 0035 0000  .2...1.......5..
+ 0004b0  0016 0000 0038 0000 0008 0000 0039 0000  .....8.......9..
+ 0004c0  0025 0000 003c 0000 0017 0000 003d 0000  .%...<.......=..
+ 0004d0  0034 0000 0040 0000 0026 0000 0044 0000  .4...@...&...D..
+ 0004e0  0035 0000 0046 0000 000a 0000 004a 0000  .5...F.......J..
+ 0004f0  0019 0000 004d 0000 000b 0000 004e 0000  .....M.......N..
+ 000500  0028 0000 0051 0000 001a 0000 0052 0000  .(...Q.......R..
+ 000510  0037 0000 0055 0000 0029 0000 0059 0000  .7...U...)...Y..
+ 000520  0038 0000 005b 0000 000d 0000 005f 0000  .8...[......._..
+ 000530  001c 0000 0062 0000 000e 0000 0063 0000  .....b.......c..
+ 000540  002b 0000 0000 0000 0000 0000 0000 0000  .+..............
+ 000550  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0032 6e61 6d65 3030 3030 3500 0001 0000  .2name00005.....
+ 000610  0005 6e61 6d65 3030 3030 3800 0003 0000  ..name00008.....
+ 000620  0007 6e61 6d65 3030 3030 3800 0001 0000  ..name00008.....
+ 000630  0006 0000 0000 0000 0000 0000 0000 0000  ................
+ 000640  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0007f0  0000 0000 0000 0000 0000 0000 0000 0100  ................
+ 000800  0122 6e61 6d65 3030 3030 3000 0000 0000  ."name00000.....
+ 000810  000d 6e61 6d65 3030 3030 3000 0001 0000  ..name00000.....
+ 000820  001a 6e61 6d65 3030 3030 3000 0003 0000  ..name00000.....
+ 000830  0034 6e61 6d65 3030 3030 3100 0000 0000  .4name00001.....
+ 000840  0001 6e61 6d65 3030 3030 3100 0001 0000  ..name00001.....
+ 000850  000e 6e61 6d65 3030 3030 3100 0003 0000  ..name00001.....
+ 000860  0028 6e61 6d65 3030 3030 3100 0004 0000  .(name00001.....
+ 000870  0035 6e61 6d65 3030 3030 3200 0000 0000  .5name00002.....
+ 000880  0002 6e61 6d65 3030 3030 3200 0002 0000  ..name00002.....
+ 000890  001c 6e61 6d65 3030 3030 3200 0003 0000  ..name00002.....
+ 0008a0  0029 6e61 6d65 3030 3030 3300 0001 0000  .)name00003.....
+ 0008b0  0010 6e61 6d65 3030 3030 3300 0002 0000  ..name00003.....
+ 0008c0  001d 6e61 6d65 3030 3030 3300 0004 0000  ..name00003.....
+ 0008d0  0037 6e61 6d65 3030 3030 3400 0000 0000  .7name00004.....
+ 0008e0  0004 6e61 6d65 3030 3030 3400 0001 0000  ..name00004.....
+ 0008f0  0011 6e61 6d65 3030 3030 3400 0003 0000  ..name00004.....
+ 000900  002b 6e61 6d65 3030 3030 3400 0004 0000  .+name00004.....
+ 000910  0038 6e61 6d65 3030 3030 3500 0000 0000  .8name00005.....
+ 000920  0005 0000 0000 0000 0000 0000 0000 0000  ................
+ 000930  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000a00  00a2 6e61 6d65 3030 3030 3900 0001 0000  ..name00009.....
+ 000a10  0016 6e61 6d65 3030 3030 3900 0002 0000  ..name00009.....
+ 000a20  0023 6e61 6d65 3030 3031 3000 0000 0000  .#name00010.....
+ 000a30  000a 6e61 6d65 3030 3031 3000 0001 0000  ..name00010.....
+ 000a40  0017 6e61 6d65 3030 3031 3000 0003 0000  ..name00010.....
+ 000a50  0031 6e61 6d65 3030 3031 3100 0000 0000  .1name00011.....
+ 000a60  000b 6e61 6d65 3030 3031 3100 0002 0000  ..name00011.....
+ 000a70  0025 6e61 6d65 3030 3031 3100 0003 0000  .%name00011.....
+ 000a80  0032 6e61 6d65 3030 3031 3200 0001 0000  .2name00012.....
+ 000a90  0019 6e61 6d65 3030 3031 3200 0002 0000  ..name00012.....
+ 000aa0  0026 0000 0000 0000 0000 0000 0000 0000  .&..............
+ 000ab0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  00c2 6e61 6d65 3030 3030 3500 0002 0000  ..name00005.....
+ 000c10  001f 6e61 6d65 3030 3030 3500 0003 0000  ..name00005.....
+ 000c20  002c 6e61 6d65 3030 3030 3600 0001 0000  .,name00006.....
+ 000c30  0013 6e61 6d65 3030 3030 3600 0002 0000  ..name00006.....
+ 000c40  0020 6e61 6d65 3030 3030 3600 0004 0000  . name00006.....
+ 000c50  003a 6e61 6d65 3030 3030 3700 0000 0000  .:name00007.....
+ 000c60  0007 6e61 6d65 3030 3030 3700 0001 0000  ..name00007.....
+ 000c70  0014 6e61 6d65 3030 3030 3700 0003 0000  ..name00007.....
+ 000c80  002e 6e61 6d65 3030 3030 3700 0004 0000  ..name00007.....
+ 000c90  003b 6e61 6d65 3030 3030 3800 0000 0000  .;name00008.....
+ 000ca0  0008 6e61 6d65 3030 3030 3800 0002 0000  ..name00008.....
+ 000cb0  0022 6e61 6d65 3030 3030 3800 0003 0000  ."name00008.....
+ 000cc0  002f 0000 0000 0000 0000 0000 0000 0000  ./..............
+ 000cd0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0052 0000 0000 0000 0003 0000 0006 0000  .R..............
+ 000e10  0009 0000 000c 0000 000f 0000 0012 0000  ................
+ 000e20  0015 0000 0018 0000 001b 0000 001e 0000  ................
+ 000e30  0021 0000 0024 0000 0027 0000 002a 0000  .!...$...'...*..
+ 000e40  002d 0000 0030 0000 0033 0000 0036 0000  .-...0...3...6..
+ 000e50  0039 0000 0000 0000 0000 0000 0000 0000  .9..............
+ 000e60  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000ff0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+== short
+host 0: exit=0
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: short
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad index file size
+ Fix size ? no
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? no
+ 
+ 
+ ERROR: 1 bad index node(s)
+ 
+ ERROR: 6 missing index node(s)
+ Fix index node free list ? no
+ 
+ 4 index node(s) used, 6 free -- 0 data record(s) used, 100 free
+ 
+step 2 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: short
+ 
+ ** Check Dictionary and File Sizes
+ 
+ ERROR: warning: bad index file size
+ Fix size ? yes
+ 
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 
+ ERROR: bad index node
+ 
+ ERROR: 100 missing data record(s)
+ Fix data record free list ? yes
+ 
+ 
+ ERROR: 1 bad index node(s)
+ 
+ ERROR: 6 missing index node(s)
+ Fix index node free list ? yes
+ 
+ ** Recreate Index Node Free List
+ ** Recreate Data Record Free List
+ 4 index node(s) used, 6 free -- 0 data record(s) used, 100 free
+ 
+step 3 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ 
+ C-ISAM File: short
+ 
+ ** Check Dictionary and File Sizes
+ ** Check Data File Records
+ ** Check Indexes and Key Descriptions
+ **   Index 1 = unique key  (0,4,2) 
+ **   Index 2 = duplicates  (4,10,0) 
+ ** Check Data Record and Index Node Free Lists
+ 9 index node(s) used, 0 free -- 0 data record(s) used, 99 free
+ 
+file 644 short.dat
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000840  0000 0000 0000 0000 00                   .........
+file 644 short.idx
+ 000000  fe53 0202 0404 01ff 0002 0702 0000 1400  .S..............
+ 000010  0000 0200 0000 0000 0000 0000 0900 0000  ................
+ 000020  0500 0000 6300 0000 0900 0000 0100 0000  ....c...........
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000200  001e 0000 0000 000c 0000 0003 0000 0400  ................
+ 000210  0002 000c 0000 0004 0080 0a00 0400 0000  ................
+ 000220  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0003f0  0000 0000 0000 0000 0000 0000 00ff 7e00  ..............~.
+ 000400  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000410  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  0012 0000 0000 0000 0006 0000 0007 0000  ................
+ 000810  0008 0000 0009 0000 0000 0000 0000 0000  ................
+ 000820  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0009f0  0000 0000 0000 0000 0000 0000 00fe 7f00  ................
+ 000a00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000a10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000c00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000c10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000e00  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 000e10  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001000  0192 0000 0000 0000 0001 0000 0002 0000  ................
+ 001010  0003 0000 0004 0000 0005 0000 0006 0000  ................
+ 001020  0007 0000 0008 0000 0009 0000 000a 0000  ................
+ 001030  000b 0000 000c 0000 000d 0000 000e 0000  ................
+ 001040  000f 0000 0010 0000 0011 0000 0012 0000  ................
+ 001050  0013 0000 0014 0000 0015 0000 0016 0000  ................
+ 001060  0017 0000 0018 0000 0019 0000 001a 0000  ................
+ 001070  001b 0000 001c 0000 001d 0000 001e 0000  ................
+ 001080  001f 0000 0020 0000 0021 0000 0022 0000  ..... ...!..."..
+ 001090  0023 0000 0024 0000 0025 0000 0026 0000  .#...$...%...&..
+ 0010a0  0027 0000 0028 0000 0029 0000 002a 0000  .'...(...)...*..
+ 0010b0  002b 0000 002c 0000 002d 0000 002e 0000  .+...,...-......
+ 0010c0  002f 0000 0030 0000 0031 0000 0032 0000  ./...0...1...2..
+ 0010d0  0033 0000 0034 0000 0035 0000 0036 0000  .3...4...5...6..
+ 0010e0  0037 0000 0038 0000 0039 0000 003a 0000  .7...8...9...:..
+ 0010f0  003b 0000 003c 0000 003d 0000 003e 0000  .;...<...=...>..
+ 001100  003f 0000 0040 0000 0041 0000 0042 0000  .?...@...A...B..
+ 001110  0043 0000 0044 0000 0045 0000 0046 0000  .C...D...E...F..
+ 001120  0047 0000 0048 0000 0049 0000 004a 0000  .G...H...I...J..
+ 001130  004b 0000 004c 0000 004d 0000 004e 0000  .K...L...M...N..
+ 001140  004f 0000 0050 0000 0051 0000 0052 0000  .O...P...Q...R..
+ 001150  0053 0000 0054 0000 0055 0000 0056 0000  .S...T...U...V..
+ 001160  0057 0000 0058 0000 0059 0000 005a 0000  .W...X...Y...Z..
+ 001170  005b 0000 005c 0000 005d 0000 005e 0000  .[...\...]...^..
+ 001180  005f 0000 0060 0000 0061 0000 0062 0000  ._...`...a...b..
+ 001190  0063 0000 0000 0000 0000 0000 0000 0000  .c..............
+ 0011a0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0011f0  0000 0000 0000 0000 0000 0000 00ff 7f00  ................
+ 001200  0002 0000 0000 0000 0000 0000 0000 0000  ................
+ 001210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0013f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== usage
+step 0 bcheck: exit=1
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ usage: bcheck -ilny cisamfiles ...
+       -i   check index file only
+       -l   list entries in b-trees
+       -n   answer no to all questions
+       -y   answer yes to all questions
+ 
+step 1 bcheck: exit=0
+ 
+ BCHECK  C-ISAM B-tree Checker version 1.00
+ Copyright (C) 1982, Relational Database Systems, Inc.
+ Software Serial Number 1
+ 
+ ERROR: illegal option -z
+ 

@@ -279,8 +279,9 @@ struct vd_size *layout;
 {
 	register struct buf *bp;
 	register struct b0_info *bi;
-	int maj, min;
+	int maj, min, ret;
 
+	ret = 0;
 	dvi();
 	if (b0busy++) {
 		sleep((caddr_t)&b0busy, PRIBIO+1);
@@ -310,7 +311,7 @@ struct vd_size *layout;
 			printf("Can not read BLK0 (configuration) ");
 			printf("on device (%d/%d)\n", maj, min);
 			brelse(bp);
-			return(-1);
+			ret = -1;
 		}
 	} else {
 		bi = (struct b0_info *)bp->b_un.b_addr;
@@ -338,7 +339,7 @@ struct vd_size *layout;
 	if (--b0busy)
 		wakeup((caddr_t)&b0busy);
 	evi();
-	return(0);
+	return(ret);
 }
 #endif
 
@@ -384,7 +385,7 @@ getsw()
 #ifdef ZEUS
 	c.c_spare1 = 0;
 #else
-	c.c_spare1 = hwopt;	/* 1: clock module, 2: card of the second CPU */
+	c.c_spare1 = hwopt;	/* 1: clock module, 2: card of the second CPU, 4: the time came from the clock module */
 #endif
 	c.c_spare2 = 0;
 	if (copyout((caddr_t)&c, uap->cp, sizeof(c)) < 0)

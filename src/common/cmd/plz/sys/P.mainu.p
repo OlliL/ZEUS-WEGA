@@ -32,10 +32,8 @@ EXTERNAL
   subptr PROCEDURE (PB PB) RETURNS (WORD)
   PUTSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   OPEN PROCEDURE (BYTE PB BYTE) RETURNS (BYTE)
-  SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
   DELETE PROCEDURE (BYTE PB) RETURNS (BYTE)
   CLOSE PROCEDURE (BYTE) RETURNS (BYTE)
-  TRUNC PROCEDURE (BYTE) RETURNS (BYTE)
   Exit PROCEDURE (WORD)
   compmod PROCEDURE
   nerrors WORD
@@ -75,7 +73,9 @@ GLOBAL
   iocnt WORD
 
 INTERNAL
-  errname ARRAY [64 BYTE]
+  errname ARRAY [256 BYTE]
+  zkeep ARRAY [256 BYTE]
+  zopen BYTE := 0  ! 1: the Z code file is open !
 
 GLOBAL
   codesize WORD
@@ -87,7 +87,7 @@ INTERNAL
   zname PB := #codebuf[0]  ! the name of the Z code file: -o, else the source with .z !
   pnam2 PB := #codebuf[0]
   srcname PB := #codebuf[0]
-  nameend PB  ! the p of .p at the end of the name !
+  nameend PB := NIL  ! the p of .p at the end of the name !
   txend ARRAY [114 BYTE] := [%65 %6E %64 %20 %6F %66 %20 %63 %6F %6D %70 %69 %6C %61 %74 %69 %6F %6E %3A %20 %20 %20
       %30 %20 %65 %72 %72 %6F %72 %28 %73 %29 %20 %20 %20 %20 %20 %20 %30 %20 %77 %61 %72 %6E %69 %6E %67 %28 %73 %29
       %0D %20 %20 %20 %20 %30 %20 %64 %61 %74 %61 %20 %62 %79 %74 %65 %73 %20 %20 %20 %20 %20 %20 %30 %20 %7A %2D %63
@@ -101,6 +101,7 @@ INTERNAL
   txoption ARRAY [* BYTE] := 'plzsys: illegal option: '
   txnofile ARRAY [* BYTE] := 'plzsys: file not found: '
   txnoname ARRAY [* BYTE] := 'plzsys: no file name%R'
+  txlong ARRAY [* BYTE] := 'plzsys: file name too long%R'
   txabort ARRAY [* BYTE] := 'plzsys: abort%R'
   txu8000 ARRAY [* BYTE] := 'U8000'
   txsm4 ARRAY [* BYTE] := '-SM-4'
@@ -115,11 +116,11 @@ INTERNAL
   ENTRY
     iorc := CLOSE(lusrc)
     iorc := CLOSE(lulst)
-    IF nerrors <> 0 ANDIF dumping = 0 ANDIF tracing = 0 THEN
-      iorc := SEEK(luz, 0, 0, 0)
-      iorc := TRUNC(luz)
-    FI
     iorc := CLOSE(luz)
+    IF nerrors <> 0 ANDIF dumping = 0 ANDIF tracing = 0 ANDIF zopen = 1 THEN
+      iorc := OPEN(luz, #zkeep[0], 1)
+      iorc := CLOSE(luz)
+    FI
     deltmp
     IF tracing = 1 THEN iorc := CLOSE(lutrace) FI
     IF erropt = 1 THEN
@@ -185,16 +186,21 @@ INTERNAL
     argptr := DEC argptr
   END outoption
 
-  ! The name of the error file is kept for its deletion. !
-  keepname PROCEDURE (p PB)
+  ! The names of the error file and of the Z code file are kept: codebuf, where they stand, takes the code. !
+  keepname PROCEDURE (p PB, q PB)
   LOCAL
-    q PB
+    n WORD
   ENTRY
-    q := #errname[0]
+    n := 0
     DO
       q^ := p^
       IF q^
       CASE %20 9 %0D THEN
+        EXIT
+      FI
+      n += 1
+      IF n = %0100 THEN
+        q^ := %0D
         EXIT
       FI
       p := INC p
@@ -255,6 +261,13 @@ INTERNAL
     FI
   END targetopt
 
+  ! A name of the source that is too long. !
+  toolong PROCEDURE
+  ENTRY
+    put(lumsg, #txlong[0], %1B)
+    giveup
+  END toolong
+
   ! The name of the source (.p or .P is added) and its opening. !
   source PROCEDURE
   LOCAL
@@ -283,6 +296,7 @@ INTERNAL
       CASE %20 %0D 9 %3B THEN
         EXIT
       FI
+      IF n = %FF THEN toolong FI
       p^ := argptr^
       p := INC p
       argptr := INC argptr
@@ -309,6 +323,7 @@ INTERNAL
       p := DEC p
       n += 2
     FI
+    IF n > %0100 THEN toolong FI  ! OPEN takes 255 characters (NAMELEN of PLZ.IO.N.p) !
     nameend := p
     empty1
     iorc := OPEN(lusrc, #codebuf[0], 0)
@@ -327,6 +342,10 @@ INTERNAL
     p PB
   ENTRY
     p := nameend
+    IF p = NIL THEN
+      put(lumsg, #txnoname[0], %15)
+      giveup
+    FI
     p^ -= %50 - %4C
     empty1
     IF listopt = 1 THEN
@@ -337,13 +356,15 @@ INTERNAL
     chkio(lulst)
     p^ += %5A - %4C
     empty1
+    keepname(zname, #zkeep[0])
     iorc := OPEN(luz, zname, 1)
     chkio(luz)
+    zopen := 1
     IF erropt = 1 THEN
       p^ += %45 - %5A
       empty1
       iorc := OPEN(luerr, srcname, 1)
-      keepname(srcname)
+      keepname(srcname, #errname[0])
       chkio(luerr)
     FI
     IF tracing = 1 THEN

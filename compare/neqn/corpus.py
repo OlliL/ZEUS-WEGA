@@ -1,5 +1,5 @@
-"""Corpus of neqn (host/recon/corpusrun.py): the original /usr/bin/neqn against the build (src/common/cmd/text/neqn.d: System III
-neqn with the WEGA sccsids; ccv0, libc-v1), on the cases of compare/neqn/tests.txt (host/recon/casefile.py): the man page
+"""Corpus of neqn (host/recon/corpusrun.py): /usr/bin/neqn (src/common/cmd/text/neqn.d: System III
+neqn with the WEGA sccsids), on the cases of compare/neqn/tests.txt (host/recon/casefile.py): the man page
 (eqn.1), every rule of the grammar and every message of the source."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'neqn'
 ORIG = 'usr/bin/neqn'
 PROG = 'neqn'
-CANDIDATES = {'wega': 'src/common/cmd/text/neqn.d/neqn'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

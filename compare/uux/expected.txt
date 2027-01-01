@@ -1,0 +1,1396 @@
+== denied (wega)
+host 0: exit=0
+step 1 sh: exit=1
+ -- stderr
+ permission denied /etc/passwd
+ uux failed. code 1
+step 2 sh: exit=1
+ -- stderr
+ permission denied /usr/work/../../etc/passwd
+ uux failed. code 1
+step 3 sh: exit=1
+ -- stderr
+ permission denied /usr/work/f
+ uux failed. code 1
+step 4 sh: exit=1
+ -- stderr
+ can't copy /usr/work/none to D.otherA0012
+ uux failed. code 1
+step 5 sh: exit=1
+ -- stderr
+ permission denied /usr/work/f
+ uux failed. code 1
+step 6 sh: exit=1
+ -- stderr
+ can't copy /usr/work/none to D.otherA0019
+ uux failed. code 1
+step 7 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0019
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 600 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== denied (zeus)
+host 0: exit=0
+step 1 sh: exit=1
+ -- stderr
+ permission denied /etc/passwd
+ uux failed. code 1
+step 2 sh: exit=1
+ -- stderr
+ permission denied /usr/work/../../etc/passwd
+ uux failed. code 1
+step 3 sh: exit=1
+ -- stderr
+ permission denied /usr/work/f
+ uux failed. code 1
+step 4 sh: exit=1
+ -- stderr
+ can't copy /usr/work/none to D.otherA0012
+ uux failed. code 1
+step 5 sh: exit=1
+ -- stderr
+ permission denied /usr/work/f
+ uux failed. code 1
+step 6 sh: exit=1
+ -- stderr
+ can't copy /usr/work/none to D.otherA0019
+ uux failed. code 1
+step 7 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0019
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 600 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== flags (wega)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 
+ 
+ ** START **
+ arg -  other!cat !f
+ file - D.WEGAX0001
+ file - D.WEGAT0002
+ xsys other
+ VERSYS - other
+ prm - other!cat
+ syspart - other, rest - cat, ret - HASSYSPART
+ prm - !f
+ syspart - , rest - f, ret - HASSYSPART
+ file s- WEGA, local - WEGA
+ file - D.otherA0003
+ rest /usr/work/f
+ CHECK PATH:
+  logname=(root)
+  mchname=()
+  path=(/usr/work/f)
+ rdpth
+ full D.otherA0003
+ file - C.otherA0004
+ exit code 0
+step 2 sh: exit=0
+ -- stderr
+ unknown flag -z
+ exit code 0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0007
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S /usr/work/f D.otherA0003 root - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0007
+ S D.WEGAX0005 X.WEGAX0005 root - D.WEGAX0005 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ F D.otherA0003 f
+ C cat f 
+file 644 /usr/spool/uucp/D.WEGAX0005
+ U root WEGA
+ C date 
+file 644 /usr/spool/uucp/D.otherA0003 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (cat f )
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== flags (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+ -- stderr
+ 
+ 
+ ** START **
+ arg -  other!cat !f
+ file - D.WEGAX0001
+ file - D.WEGAT0002
+ xsys other
+ VERSYS - other
+ prm - other!cat
+ syspart - other, rest - cat, ret - HASSYSPART
+ prm - !f
+ syspart - , rest - f, ret - HASSYSPART
+ file s- WEGA, local - WEGA
+ file - D.otherA0003
+ rest /usr/work/f
+ CHECK PATH:
+  logname=(root)
+  mchname=()
+  path=(/usr/work/f)
+ rdpth
+ full D.otherA0003
+ file - C.otherA0004
+ exit code 0
+step 2 sh: exit=0
+ -- stderr
+ unknown flag -z
+ exit code 0
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0007
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S /usr/work/f D.otherA0003 root - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0007
+ S D.WEGAX0005 X.WEGAX0005 root - D.WEGAX0005 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ F D.otherA0003 f
+ C cat f 
+file 644 /usr/spool/uucp/D.WEGAX0005
+ U root WEGA
+ C date 
+file 644 /usr/spool/uucp/D.otherA0003 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (cat f )
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== local (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 cat: exit=0
+ eins
+ zwei
+step 3 sh: exit=0
+step 4 cat: exit=0
+ drei
+step 5 sh: exit=0
+step 6 sh: exit=0
+step 7 sh: exit=0
+ C.otherR0009
+ C.otherR0010
+ C.otherR0011
+ C.otherR0014
+ LOGFILE
+ X.WEGAX0007
+ X.WEGAX0012
+ remotelines
+ uucppublic
+ == C.otherR0009
+ R /etc/x D.otherR0009 root - 
+ == C.otherR0010
+ R /usr/spool/uucppublic/y D.otherR0010 root - 
+ == C.otherR0011
+ R /usr/work/z D.otherR0011 root - 
+ == C.otherR0014
+ R /etc/x D.otherR0014 root - 
+ == LOGFILE
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat /usr/work/f )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat /usr/work/f )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x y )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+ == X.WEGAX0007
+ U root WEGA
+ F D.otherR0009 x
+ F D.otherR0010 y
+ F D.otherR0011
+ I D.otherR0011
+ C cat x y 
+ == X.WEGAX0012
+ U root WEGA
+ F D.otherR0014 x
+ C cat x 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/lib/uucp/SEQF
+ 0014
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherR0009
+ R /etc/x D.otherR0009 root - 
+file 644 /usr/spool/uucp/C.otherR0010
+ R /usr/spool/uucppublic/y D.otherR0010 root - 
+file 644 /usr/spool/uucp/C.otherR0011
+ R /usr/work/z D.otherR0011 root - 
+file 644 /usr/spool/uucp/C.otherR0014
+ R /etc/x D.otherR0014 root - 
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat /usr/work/f )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat /usr/work/f )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x y )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+file 644 /usr/spool/uucp/X.WEGAX0007
+ U root WEGA
+ F D.otherR0009 x
+ F D.otherR0010 y
+ F D.otherR0011
+ I D.otherR0011
+ C cat x y 
+file 644 /usr/spool/uucp/X.WEGAX0012
+ U root WEGA
+ F D.otherR0014 x
+ C cat x 
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+file 644 /usr/work/out2 as L/usr/work/g given
+== local (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 cat: exit=0
+ eins
+ zwei
+step 3 sh: exit=0
+step 4 cat: exit=0
+ drei
+step 5 sh: exit=0
+step 6 sh: exit=0
+step 7 sh: exit=0
+ C.otherR0009
+ C.otherR0010
+ C.otherR0011
+ C.otherR0014
+ LOGFILE
+ X.WEGAX0007
+ X.WEGAX0012
+ remotelines
+ uucppublic
+ == C.otherR0009
+ R /etc/x D.otherR0009 root - 
+ == C.otherR0010
+ R /usr/spool/uucppublic/y D.otherR0010 root - 
+ == C.otherR0011
+ R /usr/work/z D.otherR0011 root - 
+ == C.otherR0014
+ R /etc/x D.otherR0014 root - 
+ == LOGFILE
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat /usr/work/f )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat /usr/work/f )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x y )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+ == X.WEGAX0007
+ U root WEGA
+ F D.otherR0009 x
+ F D.otherR0010 y
+ F D.otherR0011
+ I D.otherR0011
+ C cat x y 
+ == X.WEGAX0012
+ U root WEGA
+ F D.otherR0014 x
+ C cat x 
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/lib/uucp/SEQF
+ 0014
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherR0009
+ R /etc/x D.otherR0009 root - 
+file 644 /usr/spool/uucp/C.otherR0010
+ R /usr/spool/uucppublic/y D.otherR0010 root - 
+file 644 /usr/spool/uucp/C.otherR0011
+ R /usr/work/z D.otherR0011 root - 
+file 644 /usr/spool/uucp/C.otherR0014
+ R /etc/x D.otherR0014 root - 
+file 666 /usr/spool/uucp/LOGFILE
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat /usr/work/f )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat /usr/work/f )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-6560) root XQT (PATH=/bin:/usr/bin;cat )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x y )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat x )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+file 644 /usr/spool/uucp/X.WEGAX0007
+ U root WEGA
+ F D.otherR0009 x
+ F D.otherR0010 y
+ F D.otherR0011
+ I D.otherR0011
+ C cat x y 
+file 644 /usr/spool/uucp/X.WEGAX0012
+ U root WEGA
+ F D.otherR0014 x
+ C cat x 
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+file 644 /usr/work/out2 as L/usr/work/g given
+== no-directory (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/rm: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+ C.otherA0004
+ C.otherA0008
+ D.WEGAX0001
+ D.WEGAX0005
+ D.otherA0003
+ D.otherA0007
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0004
+ S /usr/work/f D.otherA0003  - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001  - D.WEGAX0001 0666
+ == C.otherA0008
+ S /usr/work/f D.otherA0007  - D.otherA0007 0666
+ S D.WEGAX0005 X.WEGAX0005  - D.WEGAX0005 0666
+ == D.WEGAX0001
+ U  WEGA
+ F D.otherA0003 f
+ C cat f 
+ == D.WEGAX0005
+ U  WEGA
+ F D.otherA0007 f
+ C cat f 
+ == D.otherA0003
+ eins
+ zwei
+ == D.otherA0007
+ eins
+ zwei
+ == LOGFILE
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 666 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0008
+\ no newline
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S /usr/work/f D.otherA0003  - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001  - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0008
+ S /usr/work/f D.otherA0007  - D.otherA0007 0666
+ S D.WEGAX0005 X.WEGAX0005  - D.WEGAX0005 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U  WEGA
+ F D.otherA0003 f
+ C cat f 
+file 644 /usr/spool/uucp/D.WEGAX0005
+ U  WEGA
+ F D.otherA0007 f
+ C cat f 
+file 644 /usr/spool/uucp/D.otherA0003 as L/usr/work/f given
+file 644 /usr/spool/uucp/D.otherA0007 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== no-directory (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 /bin/rm: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+ C.otherA0004
+ C.otherA0008
+ D.WEGAX0001
+ D.WEGAX0005
+ D.otherA0003
+ D.otherA0007
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0004
+ S /usr/work/f D.otherA0003  - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001  - D.WEGAX0001 0666
+ == C.otherA0008
+ S /usr/work/f D.otherA0007  - D.otherA0007 0666
+ S D.WEGAX0005 X.WEGAX0005  - D.WEGAX0005 0666
+ == D.WEGAX0001
+ U  WEGA
+ F D.otherA0003 f
+ C cat f 
+ == D.WEGAX0005
+ U  WEGA
+ F D.otherA0007 f
+ C cat f 
+ == D.otherA0003
+ eins
+ zwei
+ == D.otherA0007
+ eins
+ zwei
+ == LOGFILE
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 666 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 666 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0008
+\ no newline
+file 666 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S /usr/work/f D.otherA0003  - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001  - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0008
+ S /usr/work/f D.otherA0007  - D.otherA0007 0666
+ S D.WEGAX0005 X.WEGAX0005  - D.WEGAX0005 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U  WEGA
+ F D.otherA0003 f
+ C cat f 
+file 644 /usr/spool/uucp/D.WEGAX0005
+ U  WEGA
+ F D.otherA0007 f
+ C cat f 
+file 644 /usr/spool/uucp/D.otherA0003 as L/usr/work/f given
+file 644 /usr/spool/uucp/D.otherA0007 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+  other (1/5-11:40-24051) XQT QUE'D (cat f )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== no-spool-inode (wega)
+host 0: exit=0
+step 1 sh: exit=255
+ -- stderr
+ uux failed. code -1
+step 2 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== no-spool-inode (zeus)
+host 0: exit=0
+step 1 sh: exit=255
+ -- stderr
+ uux failed. code -1
+step 2 sh: exit=0
+ LOGFILE
+ remotelines
+ uucppublic
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== none (wega)
+step 0 uux: exit=0
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 666 /usr/spool/uucp/LOGFILE
+  WEGA (1/5-11:40-100) XQT QUE'D ()
+   (1/5-11:40-24209) WEGA XQT (PATH=/bin:/usr/bin;)
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== none (zeus)
+step 0 uux: exit=0
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 666 /usr/spool/uucp/LOGFILE
+  WEGA (1/5-11:40-100) XQT QUE'D ()
+   (1/5-11:40-24209) WEGA XQT (PATH=/bin:/usr/bin;)
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+== pipe-in (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 /usr/lib/uucp/uuxqt: exit=0
+step 4 cat: exit=0
+ eins
+ zwei
+step 5 sh: exit=0
+ C.otherA0004
+ D.WEGAX0001
+ D.otherB0003
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0004
+ S D.otherB0003 D.otherB0003 root - D.otherB0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == D.WEGAX0001
+ U root WEGA
+ F D.otherB0003
+ I D.otherB0003
+ C rmail hans 
+ == D.otherB0003
+ eins
+ zwei
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (rmail hans )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;cat )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0008
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S D.otherB0003 D.otherB0003 root - D.otherB0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ F D.otherB0003
+ I D.otherB0003
+ C rmail hans 
+file 644 /usr/spool/uucp/D.otherB0003 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (rmail hans )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;cat )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== pipe-in (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 /usr/lib/uucp/uuxqt: exit=0
+step 4 cat: exit=0
+ eins
+ zwei
+step 5 sh: exit=0
+ C.otherA0004
+ D.WEGAX0001
+ D.otherB0003
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0004
+ S D.otherB0003 D.otherB0003 root - D.otherB0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == D.WEGAX0001
+ U root WEGA
+ F D.otherB0003
+ I D.otherB0003
+ C rmail hans 
+ == D.otherB0003
+ eins
+ zwei
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (rmail hans )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;cat )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0008
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S D.otherB0003 D.otherB0003 root - D.otherB0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ F D.otherB0003
+ I D.otherB0003
+ C rmail hans 
+file 644 /usr/spool/uucp/D.otherB0003 as L/usr/work/f given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (rmail hans )
+ root WEGA (1/5-11:40-24051) XQT QUE'D (cat )
+ root WEGA (1/5-11:40-100) root XQT (PATH=/bin:/usr/bin;cat )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+file 644 /usr/work/out as L/usr/work/f given
+== redirect (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+ C.otherA0004
+ C.otherA0007
+ C.otherA0012
+ C.otherA0017
+ C.otherA0020
+ D.WEGAX0001
+ D.WEGAX0005
+ D.WEGAX0008
+ D.WEGAX0013
+ D.WEGAX0018
+ D.otherA0003
+ D.thirdR0010
+ D.thirdR0015
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0004
+ S /usr/work/f D.otherA0003 root - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == C.otherA0007
+ S D.WEGAX0005 X.WEGAX0005 root - D.WEGAX0005 0666
+ == C.otherA0012
+ S D.thirdR0010 C.thirdR0010 root - D.thirdR0010 0666
+ S D.WEGAX0008 X.WEGAX0008 root - D.WEGAX0008 0666
+ == C.otherA0017
+ S D.thirdR0015 C.thirdR0015 root - D.thirdR0015 0666
+ S D.WEGAX0013 X.WEGAX0013 root - D.WEGAX0013 0666
+ == C.otherA0020
+ S D.WEGAX0018 X.WEGAX0018 root - D.WEGAX0018 0666
+ == D.WEGAX0001
+ U root WEGA
+ I D.otherA0003
+ F D.otherA0003
+ O /tmp/out WEGA
+ C cat 
+ == D.WEGAX0005
+ U root WEGA
+ I /usr/work/in
+ O ~/out other
+ C cat 
+ == D.WEGAX0008
+ U root WEGA
+ F D.otherT0011
+ I D.otherT0011
+ O /usr/work/y third
+ C cat 
+ == D.WEGAX0013
+ U root WEGA
+ F D.otherT0016 x
+ C pr x | lpr ; /usr/work/echo a b ; ls 
+ == D.WEGAX0018
+ U root WEGA
+ C pr !not a file ^ lpr 
+ == D.otherA0003
+ eins
+ zwei
+ == D.thirdR0010
+ R /etc/x D.otherT0011 root - 
+ == D.thirdR0015
+ R /etc/x D.otherT0016 root - 
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (pr x | lpr ; /usr/work/echo a b ; ls )
+ root other (1/5-11:40-24051) XQT QUE'D (pr !not a file ^ lpr )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0020
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S /usr/work/f D.otherA0003 root - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0007
+ S D.WEGAX0005 X.WEGAX0005 root - D.WEGAX0005 0666
+file 644 /usr/spool/uucp/C.otherA0012
+ S D.thirdR0010 C.thirdR0010 root - D.thirdR0010 0666
+ S D.WEGAX0008 X.WEGAX0008 root - D.WEGAX0008 0666
+file 644 /usr/spool/uucp/C.otherA0017
+ S D.thirdR0015 C.thirdR0015 root - D.thirdR0015 0666
+ S D.WEGAX0013 X.WEGAX0013 root - D.WEGAX0013 0666
+file 644 /usr/spool/uucp/C.otherA0020
+ S D.WEGAX0018 X.WEGAX0018 root - D.WEGAX0018 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ I D.otherA0003
+ F D.otherA0003
+ O /tmp/out WEGA
+ C cat 
+file 644 /usr/spool/uucp/D.WEGAX0005
+ U root WEGA
+ I /usr/work/in
+ O ~/out other
+ C cat 
+file 644 /usr/spool/uucp/D.WEGAX0008
+ U root WEGA
+ F D.otherT0011
+ I D.otherT0011
+ O /usr/work/y third
+ C cat 
+file 644 /usr/spool/uucp/D.WEGAX0013
+ U root WEGA
+ F D.otherT0016 x
+ C pr x | lpr ; /usr/work/echo a b ; ls 
+file 644 /usr/spool/uucp/D.WEGAX0018
+ U root WEGA
+ C pr !not a file ^ lpr 
+file 644 /usr/spool/uucp/D.otherA0003 as L/usr/work/f given
+file 644 /usr/spool/uucp/D.thirdR0010
+ R /etc/x D.otherT0011 root - 
+file 644 /usr/spool/uucp/D.thirdR0015
+ R /etc/x D.otherT0016 root - 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (pr x | lpr ; /usr/work/echo a b ; ls )
+ root other (1/5-11:40-24051) XQT QUE'D (pr !not a file ^ lpr )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== redirect (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+step 5 sh: exit=0
+step 6 sh: exit=0
+ C.otherA0004
+ C.otherA0007
+ C.otherA0012
+ C.otherA0017
+ C.otherA0020
+ D.WEGAX0001
+ D.WEGAX0005
+ D.WEGAX0008
+ D.WEGAX0013
+ D.WEGAX0018
+ D.otherA0003
+ D.thirdR0010
+ D.thirdR0015
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0004
+ S /usr/work/f D.otherA0003 root - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == C.otherA0007
+ S D.WEGAX0005 X.WEGAX0005 root - D.WEGAX0005 0666
+ == C.otherA0012
+ S D.thirdR0010 C.thirdR0010 root - D.thirdR0010 0666
+ S D.WEGAX0008 X.WEGAX0008 root - D.WEGAX0008 0666
+ == C.otherA0017
+ S D.thirdR0015 C.thirdR0015 root - D.thirdR0015 0666
+ S D.WEGAX0013 X.WEGAX0013 root - D.WEGAX0013 0666
+ == C.otherA0020
+ S D.WEGAX0018 X.WEGAX0018 root - D.WEGAX0018 0666
+ == D.WEGAX0001
+ U root WEGA
+ I D.otherA0003
+ F D.otherA0003
+ O /tmp/out WEGA
+ C cat 
+ == D.WEGAX0005
+ U root WEGA
+ I /usr/work/in
+ O ~/out other
+ C cat 
+ == D.WEGAX0008
+ U root WEGA
+ F D.otherT0011
+ I D.otherT0011
+ O /usr/work/y third
+ C cat 
+ == D.WEGAX0013
+ U root WEGA
+ F D.otherT0016 x
+ C pr x | lpr ; /usr/work/echo a b ; ls 
+ == D.WEGAX0018
+ U root WEGA
+ C pr !not a file ^ lpr 
+ == D.otherA0003
+ eins
+ zwei
+ == D.thirdR0010
+ R /etc/x D.otherT0011 root - 
+ == D.thirdR0015
+ R /etc/x D.otherT0016 root - 
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (pr x | lpr ; /usr/work/echo a b ; ls )
+ root other (1/5-11:40-24051) XQT QUE'D (pr !not a file ^ lpr )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0020
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0004
+ S /usr/work/f D.otherA0003 root - D.otherA0003 0666
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0007
+ S D.WEGAX0005 X.WEGAX0005 root - D.WEGAX0005 0666
+file 644 /usr/spool/uucp/C.otherA0012
+ S D.thirdR0010 C.thirdR0010 root - D.thirdR0010 0666
+ S D.WEGAX0008 X.WEGAX0008 root - D.WEGAX0008 0666
+file 644 /usr/spool/uucp/C.otherA0017
+ S D.thirdR0015 C.thirdR0015 root - D.thirdR0015 0666
+ S D.WEGAX0013 X.WEGAX0013 root - D.WEGAX0013 0666
+file 644 /usr/spool/uucp/C.otherA0020
+ S D.WEGAX0018 X.WEGAX0018 root - D.WEGAX0018 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ I D.otherA0003
+ F D.otherA0003
+ O /tmp/out WEGA
+ C cat 
+file 644 /usr/spool/uucp/D.WEGAX0005
+ U root WEGA
+ I /usr/work/in
+ O ~/out other
+ C cat 
+file 644 /usr/spool/uucp/D.WEGAX0008
+ U root WEGA
+ F D.otherT0011
+ I D.otherT0011
+ O /usr/work/y third
+ C cat 
+file 644 /usr/spool/uucp/D.WEGAX0013
+ U root WEGA
+ F D.otherT0016 x
+ C pr x | lpr ; /usr/work/echo a b ; ls 
+file 644 /usr/spool/uucp/D.WEGAX0018
+ U root WEGA
+ C pr !not a file ^ lpr 
+file 644 /usr/spool/uucp/D.otherA0003 as L/usr/work/f given
+file 644 /usr/spool/uucp/D.thirdR0010
+ R /etc/x D.otherT0011 root - 
+file 644 /usr/spool/uucp/D.thirdR0015
+ R /etc/x D.otherT0016 root - 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (cat )
+ root other (1/5-11:40-24051) XQT QUE'D (pr x | lpr ; /usr/work/echo a b ; ls )
+ root other (1/5-11:40-24051) XQT QUE'D (pr !not a file ^ lpr )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== remote (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+ C.otherA0003
+ C.otherA0008
+ D.WEGAX0001
+ D.WEGAX0004
+ D.otherA0006
+ D.otherA0007
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == C.otherA0008
+ S /usr/work/f D.otherA0006 root - D.otherA0006 0666
+ S /usr/work/g D.otherA0007 root - D.otherA0007 0666
+ S D.WEGAX0004 X.WEGAX0004 root - D.WEGAX0004 0666
+ == D.WEGAX0001
+ U root WEGA
+ C date 
+ == D.WEGAX0004
+ U root WEGA
+ F D.otherA0006 f
+ F D.otherA0007 g
+ C cat f g /etc/motd ~/x -n 
+ == D.otherA0006
+ eins
+ zwei
+ == D.otherA0007
+ drei
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-24051) XQT QUE'D (cat f g /etc/motd ~/x -n )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0008
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0008
+ S /usr/work/f D.otherA0006 root - D.otherA0006 0666
+ S /usr/work/g D.otherA0007 root - D.otherA0007 0666
+ S D.WEGAX0004 X.WEGAX0004 root - D.WEGAX0004 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ C date 
+file 644 /usr/spool/uucp/D.WEGAX0004
+ U root WEGA
+ F D.otherA0006 f
+ F D.otherA0007 g
+ C cat f g /etc/motd ~/x -n 
+file 644 /usr/spool/uucp/D.otherA0006 as L/usr/work/f given
+file 644 /usr/spool/uucp/D.otherA0007 as L/usr/work/g given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-24051) XQT QUE'D (cat f g /etc/motd ~/x -n )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== remote (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+step 3 sh: exit=0
+ C.otherA0003
+ C.otherA0008
+ D.WEGAX0001
+ D.WEGAX0004
+ D.otherA0006
+ D.otherA0007
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == C.otherA0008
+ S /usr/work/f D.otherA0006 root - D.otherA0006 0666
+ S /usr/work/g D.otherA0007 root - D.otherA0007 0666
+ S D.WEGAX0004 X.WEGAX0004 root - D.WEGAX0004 0666
+ == D.WEGAX0001
+ U root WEGA
+ C date 
+ == D.WEGAX0004
+ U root WEGA
+ F D.otherA0006 f
+ F D.otherA0007 g
+ C cat f g /etc/motd ~/x -n 
+ == D.otherA0006
+ eins
+ zwei
+ == D.otherA0007
+ drei
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-24051) XQT QUE'D (cat f g /etc/motd ~/x -n )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0008
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/C.otherA0008
+ S /usr/work/f D.otherA0006 root - D.otherA0006 0666
+ S /usr/work/g D.otherA0007 root - D.otherA0007 0666
+ S D.WEGAX0004 X.WEGAX0004 root - D.WEGAX0004 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ C date 
+file 644 /usr/spool/uucp/D.WEGAX0004
+ U root WEGA
+ F D.otherA0006 f
+ F D.otherA0007 g
+ C cat f g /etc/motd ~/x -n 
+file 644 /usr/spool/uucp/D.otherA0006 as L/usr/work/f given
+file 644 /usr/spool/uucp/D.otherA0007 as L/usr/work/g given
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-24051) XQT QUE'D (cat f g /etc/motd ~/x -n )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== sequence (wega)
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+step 4 cat: exit=0
+ 0001
+\ no newline
+step 5 sh: exit=0
+ C.otherA0001
+ C.otherA0003
+ D.WEGAX0001
+ D.WEGAX9999
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0001
+ S D.WEGAX9999 X.WEGAX9999 root - D.WEGAX9999 0666
+ == C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == D.WEGAX0001
+ U root WEGA
+ C date 
+ == D.WEGAX9999
+ U root WEGA
+ C date 
+ == LOGFILE
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0001
+ S D.WEGAX9999 X.WEGAX9999 root - D.WEGAX9999 0666
+file 644 /usr/spool/uucp/C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ C date 
+file 644 /usr/spool/uucp/D.WEGAX9999 as /usr/spool/uucp/D.WEGAX0001
+file 666 /usr/spool/uucp/LOGFILE
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== sequence (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+step 4 cat: exit=0
+ 0001
+\ no newline
+step 5 sh: exit=0
+ C.otherA0001
+ C.otherA0003
+ D.WEGAX0001
+ D.WEGAX9999
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0001
+ S D.WEGAX9999 X.WEGAX9999 root - D.WEGAX9999 0666
+ == C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == D.WEGAX0001
+ U root WEGA
+ C date 
+ == D.WEGAX9999
+ U root WEGA
+ C date 
+ == LOGFILE
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0001
+ S D.WEGAX9999 X.WEGAX9999 root - D.WEGAX9999 0666
+file 644 /usr/spool/uucp/C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ C date 
+file 644 /usr/spool/uucp/D.WEGAX9999 as /usr/spool/uucp/D.WEGAX0001
+file 666 /usr/spool/uucp/LOGFILE
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+ root other (7/18-15:20-24051) XQT QUE'D (date )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== sequence-locked (wega)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=255
+ -- stderr
+ uux failed. code -1
+step 3 sh: exit=0
+ ERRLOG
+ LCK.SEQL
+ LOGFILE
+ remotelines
+ uucppublic
+ == ERRLOG
+ ASSERT ERROR (uux)  pid: 24051  (1/5-11:40) CAN NOT GET LCK.SEQL (0)
+ == LCK.SEQL
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (uux)  pid: 24051  (1/5-11:40) CAN NOT GET LCK.SEQL (0)
+file 644 /usr/spool/uucp/LCK.SEQL empty
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== sequence-locked (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 sh: exit=255
+ -- stderr
+ uux failed. code -1
+step 3 sh: exit=0
+ ERRLOG
+ LCK.SEQL
+ LOGFILE
+ remotelines
+ uucppublic
+ == ERRLOG
+ ASSERT ERROR (uux)  pid: 24051  (1/5-11:40) CAN NOT GET LCK.SEQL (0)
+ == LCK.SEQL
+ == LOGFILE
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/ERRLOG
+ ASSERT ERROR (uux)  pid: 24051  (1/5-11:40) CAN NOT GET LCK.SEQL (0)
+file 644 /usr/spool/uucp/LCK.SEQL empty
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== start (wega)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ C.otherA0003
+ D.WEGAX0001
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == D.WEGAX0001
+ U root WEGA
+ C date 
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/lib/uucp/SEQF
+ 0003
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ C date 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== start (zeus)
+host 0: exit=0
+step 1 sh: exit=0
+step 2 sh: exit=0
+ C.otherA0003
+ D.WEGAX0001
+ LOGFILE
+ remotelines
+ uucppublic
+ == C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+ == D.WEGAX0001
+ U root WEGA
+ C date 
+ == LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+--- the tree (layer) ---
+file 644 /etc/passwd as L/etc/passwd given
+file 644 /usr/hans/h as L/usr/hans/h given
+file 644 /usr/lib/uucp/L-cmds as L/usr/lib/uucp/L-cmds given
+file 600 /usr/lib/uucp/L.sys as L/usr/lib/uucp/L.sys given
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 666 /usr/lib/uucp/SEQF
+ 0003
+\ no newline
+file 644 /usr/lib/uucp/USERFILE as L/usr/lib/uucp/USERFILE given
+file 644 /usr/spool/uucp/C.otherA0003
+ S D.WEGAX0001 X.WEGAX0001 root - D.WEGAX0001 0666
+file 644 /usr/spool/uucp/D.WEGAX0001
+ U root WEGA
+ C date 
+file 666 /usr/spool/uucp/LOGFILE
+ root other (1/5-11:40-24051) XQT QUE'D (date )
+ root other (1/5-11:40-6560) WRONG TIME TO CALL (other)
+ root other (1/5-11:40-6560) FAILED (call to other )
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200
+file 644 /usr/work/f as L/usr/work/f given
+file 644 /usr/work/g as L/usr/work/g given
+== unknown-system (wega)
+step 0 uux: exit=101
+ -- stderr
+ bad system name: nosys
+ uux failed. code 101
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 664 /usr/spool/uucp/remotelines
+ WEGA_A /dev/tty0 9600
+== unknown-system (zeus)
+step 0 uux: exit=101
+ -- stderr
+ bad system name: nosys
+ uux failed. code 101
+--- the tree (layer) ---
+file 600 /usr/lib/uucp/L.sys as /usr/lib/uucp/L.sys
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 664 /usr/spool/uucp/remotelines
+ pdp11 /dev/tty3 1200

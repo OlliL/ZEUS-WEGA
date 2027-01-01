@@ -1,4 +1,4 @@
-"""Corpus of line (host/recon/corpusrun.py): the original /usr/bin/line against the build (src/common/cmd/line), on the cases of
+"""Corpus of line (host/recon/corpusrun.py): /usr/bin/line (src/common/cmd/line), on the cases of
 compare/line/tests.txt (host/recon/casefile.py): the man page (line.1) and the source: a line, EOF, long lines, binary bytes."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'line'
 ORIG = 'usr/bin/line'
 PROG = 'line'
-CANDIDATES = {'wega': 'src/common/cmd/line'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

@@ -182,14 +182,12 @@ GLOBAL
         copy(#save1[0], #opbuffer[0], 128)
         copy(#save2[0], #oprbuf[0], 5)
       FI
-#ifdef SHIPPED
       ! the original: without CASE in front (IF rr4, then a line) lelse and lend stay 0, the jumps go to no label and take
         their address from unset memory (host/increments/170-plz.md 3.5.14); here the labels as for a CASE !
       IF lend = 0 THEN
         lelse := makelabel
         lend := makelabel
       FI
-#endif
       r := oper
       iputeols
       IF r = 0 THEN
@@ -270,8 +268,6 @@ GLOBAL
   ifstart PROCEDURE
   LOCAL
     n WORD
-    u1 WORD
-    u2 BYTE
     r BYTE
   ENTRY
     advance

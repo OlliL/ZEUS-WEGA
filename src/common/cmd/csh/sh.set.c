@@ -531,30 +531,25 @@ shift(v)
 	lshift(argv->vec, 1);
 }
 
-deletev(cp)
-	register char *cp;
-{
-
-	if (adrof(cp))
-		unsetv(cp);
-}
-
 #ifndef V6
 exportpath(val)
 char **val;
 {
-	char exppath[128];
-	register char *p, *dir;
-
+	char exppath[512];
+	register char *dir;
+	char **first = val;
 	exppath[0] = 0;
-	for(;;) {
-		dir = *val;
-		if (!eq(dir, "."))
-			strcat(exppath, dir);
-		strcat(exppath, ":");
-		if (!(dir = *++val) || eq(dir, ")"))
+	for (; (dir = *val) && !eq(dir, ")"); val++) {
+		if (eq(dir, "."))
+			dir = "";
+		if (strlen(exppath) + strlen(dir) + 2 > sizeof exppath)
 			break;
+		if (val != first)
+			strcat(exppath, ":");
+		strcat(exppath, dir);
 	}
+	if (exppath[0] == 0 && val != first)	/* the current directory alone */
+		strcpy(exppath, ":");
 	setenv("PATH", exppath);
 }
 #endif

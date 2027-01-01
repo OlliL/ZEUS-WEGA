@@ -1,0 +1,46 @@
+== 11 (zeus)
+step 0 model: exit=3
+ 11
+== 11-15 (zeus)
+step 0 model: exit=3
+ 11
+== 11P (zeus)
+step 0 model: exit=4
+ 11P
+== 21 (zeus)
+step 0 model: exit=3
+ 21
+== 21P (zeus)
+step 0 model: exit=4
+ 21P
+== 22 (zeus)
+step 0 model: exit=3
+ 22
+== 31 (zeus)
+step 0 /bin/ln: exit=0
+step 1 model: exit=3
+ 31
+== 31P (zeus)
+step 0 /bin/ln: exit=0
+step 1 model: exit=4
+ 31P
+== 32 (zeus)
+step 0 /bin/ln: exit=0
+step 1 model: exit=3
+ 32
+== md-other (zeus)
+step 0 model: exit=1
+ cannot determine this type of 'md' drive
+== no-node (zeus)
+step 0 model: exit=3
+ 31
+== no-switch (zeus)
+step 0 model: exit=1
+ cannot determine boot device from cpu switch
+== other-bits (zeus)
+step 0 model: exit=1
+ cannot determine boot device from cpu switch
+== smd-other (zeus)
+step 0 /bin/ln: exit=0
+step 1 model: exit=1
+ cannot determine this type of 'smd' drive

@@ -1,0 +1,49 @@
+== bad-number (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ `x' Invalid icp number
+== file-device (zeus)
+host 0: exit=0
+step 1 icpcntrl: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+step 2 icpcntrl: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+--- the tree (layer) ---
+file 644 /dev/icp0
+ 000000  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 011160  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== long-number (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Cannot open icp 1 (error 2)
+== negative (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ `-1' Invalid icp number
+== no-device (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+== no-device-start (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Cannot open icp 0 (error 2)
+== none (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Usage: icpcntrl icp# [-start [proto:ports] -stop [proto:ports] ]
+== number-3 (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Invalid icp number: `3'
+== number-4 (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Invalid icp number: `4'
+== number-9 (zeus)
+step 0 icpcntrl: exit=1
+ -- stderr
+ Invalid icp number: `9'

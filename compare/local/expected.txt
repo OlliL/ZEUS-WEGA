@@ -1,0 +1,93 @@
+== end-of-input
+host 0: exit=0
+step 1 local: exit=0
+~\x01\x1bK\xff
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  0000 0000                                ....
+== logout
+host 0: exit=0
+step 1 local: exit=0
+~\x01\x1bKA
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  0000 0000                                ....
+== logout-joined
+host 0: exit=0
+step 1 local: exit=0
+~\x01\x1bKA
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  0000 0000                                ....
+== no-login-shell
+host 0: exit=0
+step 1 local: exit=0
+~Not login shell\x0d
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 726f 6f74 0000 0000  console.root....
+ 000010  0000 0000                                ....
+== on-terminal
+host 0: exit=0
+step 1 local: exit=0
+~\x01\x1bQ
+\ no newline
+step 2 stty: exit=0
+~speed 9600 baud; -parity cstopb hupcl clocal \x0d
+~ignbrk -inpck icrnl -ixany onlcr tab3 \x0d
+~echo echoe echok echonl \x0d
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  0000 0000                                ....
+== other-argument
+host 0: exit=0
+step 1 local: exit=0
+~\x01\x1bQ
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  0000 0000                                ....
+== quit
+host 0: exit=0
+step 1 local: exit=0
+~\x01\x1bQ
+\ no newline
+file 644 t.in as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:0::/:/bin/sh
+ hans::50:7::/:/bin/sh
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6861 6e73 0000 0000  console.hans....
+ 000010  0000 0000                                ....

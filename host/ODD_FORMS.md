@@ -68,16 +68,6 @@ Known:
 - The other direction, the popt without switches (shipped, v0p, v1j) against the popt of v1, `OLD_D20` alone, `OLD_D52` alone (2026-12-08, `OLDCC_LOG.md`): man manual (13
   plain forms) and str chktype (while, for) do not change with any. The original of str keeps `jpr eq,out; jpr body` at the bottom.
 
-## G-MEMBER-OFFSET  a member of an element of a global array, by its byte offset
-
-Symptom: S-EXPR-ORDER (remedy 2: gopt initlive). Where: 2. Status: open; one program only.
-Problem: the order of the address arithmetic for a member of an element of a global array of structures.
-Our form (gopt beta2.c, lpinv2.c, reg2.c, live2.c; vc): `BBIT(j, n)` as `*(int *)((char *)betatbl + ((j) * 10 + 8))`, `PY(i)` as
-`*(int *)((char *)edges + ((i) * 4 + 2))`, `GF(i, o, t)` as `*(t *)((char *)gnodes + ((i) * 10 + (o)))`, the stores
-`*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096` (lpinv2). Plain: `betatbl[j].f`, `edges[i].y`, `gnodes[i].f`.
-Known: `OLD_D5S` has the v0 form "(index*size + member + index) + address". Solved neighbours: arrays of arrays in banner, cb
-and join (`OLD_D5G`, `OLD_D5GR`, `OLD_D2M`).
-
 ## What is left of step 1
 
 Tried for every one (2026-12-16): the form of the base with the 15 nonsegmented or 6 segmented drivers, then source forms; for the frame words 0 .. 74 declarations in front.

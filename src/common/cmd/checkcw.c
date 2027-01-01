@@ -93,7 +93,7 @@ char **argv;
 			if(strncmp(buf,CD,3) == 0)
 				getdelim(buf);
 
-			comflag= (strcmp(left,right) == 0) ? 1 : 0;
+			comflag= left != 0 && right != 0 && strcmp(left,right) == 0;
 
 			for(cp=buf; *cp != '\0'; cp++){
 				lmatch = 0;
@@ -131,6 +131,7 @@ char **argv;
 	}
 	if(cwno != 0)
 		printf("Missing CN at EOF, CW in %s :%d\n",cwname,cwno);
+	exit(0);
 }
 
 error(s1,s2)

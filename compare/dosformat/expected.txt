@@ -1,0 +1,536 @@
+== device-answer-no (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 dosformat: exit=1
+ Format /dev/rfd1, ready ? 
+\ no newline
+host 5: exit=0
+ first= e5 e5
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 n as given
+file 644 y
+ y
+== device-default (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+~Format /dev/rfd196ds9, ready ? \x07
+\ no newline
+host 4: exit=0
+ boot= eb 34 90 57 45 47 41 2d 44 4f 53 00 02 02 01 00 fat= f9 ff ff
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== device-name-48ds9 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+~Format /dev/rfd148ds9, ready ? \x07
+\ no newline
+host 4: exit=0
+ media= fd total= d0 02
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00d0 02fd 0200 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  fdff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  fdff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001800  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 059ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== device-name-48ss9 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+~Format /dev/rfd148ss9, ready ? \x07
+\ no newline
+host 4: exit=0
+ media= fc total= 68 01 dir= 40 00
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0240 0068 01fc 0200 0900 0100 0000 0000  .@.h............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  fcff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  fcff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001200  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 02cff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== device-name-96ds15 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== device-name-96ss9 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+step 4 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+host 5: exit=0
+ first= e5 e5
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== device-option-ignored (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+host 4: exit=0
+ media= e5
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== device-path-colon (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+~Format /dev/rfd1, ready ? \x07
+\ no newline
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== directory (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 dosformat: exit=1
+ -- stderr
+ dosformat: kann dir nicht oeffnen
+d 755 dir
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== drive-letter (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+~Format /dev/fd196ds9, ready ? \x07
+\ no newline
+file 644 d1
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001c00  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== drive-undefined (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ Laufwerk Q: nicht definiert
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== image-48ds9 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+host 4: exit=0
+ size=6144 boot= eb 34 90 57 45 47 41 2d 44 4f 53 00 02 02 01 00 02 70 00 d0 02 fd 02 00 09 00 02 00 00 00 00 00 sig= 55 aa fat= fd ff ff
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 img
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00d0 02fd 0200 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  fdff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  fdff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0017f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 y
+ y
+== image-48ss9 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== image-96ds15 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+host 4: exit=0
+ size=14848 boot= eb 34 90 57 45 47 41 2d 44 4f 53 00 02 01 01 00 02 e0 00 60 09 f9 07 00 0f 00 02 00 00 00 00 00 fat= f9 ff ff
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 img
+ 000000  eb34 9057 4547 412d 444f 5300 0201 0100  .4.WEGA-DOS.....
+ 000010  02e0 0060 09f9 0700 0f00 0200 0000 0000  ...`............
+ 000020  0000 0000 0000 0000 0000 0000 0000 000f  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001000  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 001010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0039f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 y
+ y
+== image-96ds9 (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+host 4: exit=0
+ size=7168 boot= eb 34 90 57 45 47 41 2d 44 4f 53 00 02 02 01 00 02 70 00 a0 05 f9 03 00 09 00 02 00 00 00 00 00 fat= f9 ff ff
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 img
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001bf0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 y
+ y
+== image-default (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+host 4: exit=0
+step 5 dosformat: exit=0
+host 6: exit=0
+ same size=7168
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 img
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001bf0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 img2 as img
+file 644 y
+ y
+== image-new-mode (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=0
+host 4: exit=0
+ mode=644
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 img
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001bf0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 y
+ y
+== image-option-substring (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+host 4: exit=0
+ size= media=
+ -- stderr
+ stat: cannot statx 'img': No such file or directory
+ od: img: No such file or directory
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== image-truncated (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 dosformat: exit=0
+host 5: exit=0
+ size=6144 mode=644
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 img
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00d0 02fd 0200 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  fdff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000600  fdff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000610  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0017f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 y
+ y
+== image-wrong-format (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+step 4 dosformat: exit=1
+ -- stderr
+ dosformat: falsches DCP-Format
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== open-fails (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ dosformat: kann nodir/img nicht oeffnen
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== usage-dash-name (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== usage-dev-path (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+step 5 dosformat: exit=1
+ -- stderr
+ dosformat: kann x/dev/img nicht oeffnen
+step 6 dosformat: exit=0
+d 755 dev
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+file 644 dev/img
+ 000000  eb34 9057 4547 412d 444f 5300 0202 0100  .4.WEGA-DOS.....
+ 000010  0270 00a0 05f9 0300 0900 0200 0000 0000  .p..............
+ 000020  0000 0000 0000 0000 0000 0000 0000 0009  ................
+ 000030  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 0001f0  0000 0000 0000 0000 0000 0000 0000 55aa  ..............U.
+ 000200  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000210  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 000800  f9ff ff00 0000 0000 0000 0000 0000 0000  ................
+ 000810  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ *
+ 001bf0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+== usage-dev-path-error (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== usage-no-dash (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+step 4 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y
+== usage-three (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 dosformat: exit=1
+ -- stderr
+ usage: dosformat [[-96ds15|-96ds9|-48ds9] dosdev]
+file 644 d1
+ 000000  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+ *
+ 0b3ff0  e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5 e5e5  ................
+file 644 y
+ y

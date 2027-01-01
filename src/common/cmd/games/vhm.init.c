@@ -4,11 +4,10 @@ char sccsinit[] = "@[$]vhm.init.c	1.3 07/27/82 14:12:28 - Zilog, Inc";
 #include "vhm.h"
 
 int badinit = 0;
-long unused;			/* 4 bytes nothing uses, the name is a guess */
 
 border()
 {
-	register unsigned i, j;
+	register unsigned i;
 
 	box(stdscr, '|', '-');
 	for (i = 1; i < LINES - 1; i++) {
@@ -77,9 +76,9 @@ help()
 	}
 	wrefresh(win2);
 	noecho();
-	c = wgetch(win2);
+	c = readch(win2);
 	while (c != '\n' && c != '\r')
-		c = wgetch(win2);
+		c = readch(win2);
 	echo();
 	werase(win2);
 	wrefresh(win2);
@@ -88,7 +87,6 @@ help()
 /* the list of words: the capitals come first */
 init()
 {
-	register int a;
 	register long t;
 	register long end;
 	long time(), ftell(), search();
@@ -118,7 +116,6 @@ long
 search(end)
 long end;
 {
-	register int a;
 	register long low, mid, high;
 	int done;
 
@@ -195,7 +192,7 @@ params()
 
 getparams()
 {
-	register unsigned n, j, i;
+	register unsigned n, i;
 	int col;
 
 	do {
@@ -209,8 +206,7 @@ getparams()
 		col = strlen(sizetext[1]) + 1;
 		n = getreply(win2, 2, col);
 		if (n)
-			for (j = 0, wordlen = 0; j < n; j++)
-				wordlen = wordlen * 10 + (ans[j] - '0');
+			wordlen = number(n);
 	} while (wordlen < 3 || wordlen > 15);
 	toguess = wordlen;
 	do {
@@ -224,8 +220,7 @@ getparams()
 		col = strlen(maxtext[1]) + 1;
 		n = getreply(win2, 2, col);
 		if (n)
-			for (j = 0, maxwrong = 0; j < n; j++)
-				maxwrong = maxwrong * 10 + (ans[j] - '0');
+			maxwrong = number(n);
 	} while (maxwrong < 1 || maxwrong > 11);
 	werase(win2);
 	wrefresh(win2);

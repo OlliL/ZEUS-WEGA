@@ -46,12 +46,10 @@ extern STRING	corfil, memfil, kmemfil, signals[], kernfil, symfil;
 
 /* init.c: the rest */
 extern BKPTR	bkpthead;
-extern INT	callpc;
 extern CHAR	*digitptr, printbuf[], line[];
-extern INT	argcount, lastframe, eof, exitflg, infile, savpc, magic, maxpos;
-extern L_INT	localval;
+extern INT	argcount, eof, exitflg, infile, magic, maxpos;
 extern INT	nsegs, signo, nsyms;
-extern L_INT	datbas, datsiz, entrypt, symcnt, loopcnt, maxfile, savframe, txtsiz;
+extern L_INT	datbas, datsiz, entrypt, loopcnt, maxfile, txtsiz;
 extern struct segtab	*segtab;
 extern SYMPTR	symend, symnxt;
 extern SYMTAB	symbuf[SYMSIZ];

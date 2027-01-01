@@ -20,7 +20,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "Written from the binary. strncmp(argv[1], \"on\") and \"off\" without a length (the length is what r5 holds: a quirk); every failure after the open calls perror(kmem) (the device name as prefix). The validity check of the flag before the write is `else switch` of `if (argc == 1)`.",
+   "note": "Written from the binary. strncmp(argv[1], \"on\") and \"off\" without a length (the length is what r5 holds: a quirk); every failure after the open calls perror(kmem) (the device name as prefix). The validity check of the flag before the write is `else switch` of `if (argc == 1)`. Mended in 3.3.",
    "symptoms": [
     "S-QUIRK"
    ]

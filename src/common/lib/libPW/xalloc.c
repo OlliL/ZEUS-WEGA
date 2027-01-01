@@ -131,7 +131,7 @@ unsigned asize;
 			while(((cp = (struct fb *)ssgbrk(seg, SIZINCRO)) != (struct fb *)-1) &&
 				(xcp != (char *)-1)) {
 				tot += SIZINCRO;
-				lastbrkl = Lastbrk = (long)(cp + SIZINCRO);
+				lastbrkl = Lastbrk = (long)cp + SIZINCRO;
 				if((u.l = lastbrkl + SIZINCRO, u.s.off) > MAX_PAGE) {
 					break;
 				}
@@ -148,7 +148,7 @@ unsigned asize;
 #ifndef SEG
 			Lastbrk = ((int)cp) + asize;
 #else
-			Lastbrk = (long)(cp + asize);
+			Lastbrk = (long)cp + asize;
 #endif
 			cp->f_size = asize;
 		}
@@ -178,11 +178,7 @@ char *aptr;
 	/*
 		Try to coalesce with the following block.
 	*/
-#ifndef SEG
-		if(((int)ptr) + ptr->f_size == ((int)np)) {
-#else
-		if(ptr + ptr->f_size == np) {
-#endif
+		if((char *)ptr + ptr->f_size == (char *)np) {
 			ptr->f_size += np->f_size;
 			ptr->f_next = np->f_next;
 			np = ptr;
@@ -191,11 +187,7 @@ char *aptr;
 	/*
 		Try to coalesce with the preceding block.
 	*/
-#ifndef SEG
-		if(((int)ptr) + ptr->f_size == ((int)np)) {
-#else
-		if(cp + cp->f_size == ptr) {
-#endif
+		if((char *)cp + cp->f_size == (char *)ptr) {
 			cp->f_size += ptr->f_size;
 			cp->f_next = ptr->f_next;
 		} else

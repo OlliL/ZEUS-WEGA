@@ -18,12 +18,12 @@ char *msg;
 	switch (n) {
 	case 1:
 		fprintf(stderr, "Warning: line %d: ", curline);
-		fprintf(stderr, msg);
+		fputs(msg, stderr);
 		return (0);
 	case 2:
 		if (curline != lasterr) {
 			fprintf(stderr, "Fatal error: line %d: ", curline);
-			fprintf(stderr, msg);
+			fputs(msg, stderr);
 			semerr++;
 		}
 		nfreed = nalloc;
@@ -31,12 +31,12 @@ char *msg;
 		return (0);
 	case 3:
 		fprintf(stderr, "Syntax error: line %d: ", curline);
-		fprintf(stderr, msg);
+		fputs(msg, stderr);
 		lasterr = curline;
 		return (0);
 	case 4:
 		fprintf(stderr, "Immediately fatal error: line %d: ", curline);
-		fprintf(stderr, msg);
+		fputs(msg, stderr);
 		done(-1);
 	}
 }

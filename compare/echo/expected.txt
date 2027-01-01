@@ -1,0 +1,80 @@
+== dash
+step 0 echo: exit=0
+ - x
+== empty-arg
+step 0 echo: exit=0
+  x 
+== esc-b
+step 0 echo: exit=0
+~a\x08b
+== esc-backslash
+step 0 echo: exit=0
+ a\b
+== esc-c
+step 0 echo: exit=0
+ abc
+\ no newline
+== esc-c-n
+step 0 echo: exit=0
+ x
+\ no newline
+== esc-end
+step 0 echo: exit=0
+ ab\ c
+== esc-f
+step 0 echo: exit=0
+~a\x0cb
+== esc-n
+step 0 echo: exit=0
+ a
+ b
+== esc-octal
+step 0 echo: exit=0
+ ABC
+== esc-octal-8
+step 0 echo: exit=0
+~\x008\x009
+== esc-octal-long
+step 0 echo: exit=0
+ A1
+== esc-octal-short
+step 0 echo: exit=0
+~\x01x\x07y
+== esc-octal-zero
+step 0 echo: exit=0
+~a\x00b
+== esc-r
+step 0 echo: exit=0
+~a\x0db
+== esc-t
+step 0 echo: exit=0
+ a	b
+== esc-unknown
+step 0 echo: exit=0
+ a\qb
+== many-args
+step 0 echo: exit=0
+ 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+== n-later
+step 0 echo: exit=0
+ x -n
+== n-long
+step 0 echo: exit=0
+ y
+\ no newline
+== n-only
+step 0 echo: exit=0
+== n-twice
+step 0 echo: exit=0
+ -n x
+\ no newline
+== n-words
+step 0 echo: exit=0
+ a b c
+\ no newline
+== no-args
+step 0 echo: exit=0
+ 
+== words
+step 0 echo: exit=0
+ hello world

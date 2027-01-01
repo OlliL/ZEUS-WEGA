@@ -1,4 +1,4 @@
-"""Corpus of adduser (host/recon/corpusrun.py): the original csh script /etc/adduser against src/common/cmd/adduser.sh, at its place in the tree
+"""Corpus of adduser (host/recon/corpusrun.py): /etc/adduser (src/common/cmd/adduser.sh), at its place in the tree
 (INSTALLED), on the cases of compare/adduser/tests.txt. /etc/whois is empty (ZEUS 3.21 has none), /etc/passwd and /etc/group are copies of the tree's files in the layer
 (ROOT_COPY), the home directories and the mail files are made in the layer (usr/...); the console is the terminal (passwd asks twice for
 the password on it): the answers of the operator, the password at the end, are the standard input. The process numbers of the guest are
@@ -14,7 +14,6 @@ NAME = 'adduser'
 VERSION = '3.21'
 ORIG = 'etc/adduser'
 PROG = 'adduser'
-CANDIDATES = {'wega': 'src/common/cmd/adduser.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True
 ROOT_COPY = ['etc/passwd', 'etc/group']

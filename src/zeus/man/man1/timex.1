@@ -27,6 +27,22 @@ system switching and swapping, and file system access.
 system activity is reported, not just that due to
 .IR command .
 .PP
+For each of the disk drives 0 to 3 the report has the lines
+.PP
+.nf
+disk0 I/O	commands given to the drive
+disk0 blocks	blocks of 512 bytes transferred
+disk0 busy	share of the time the drive was at work
+.fi
+.PP
+Transfers past the buffers (raw devices, swapping) are counted here,
+but not in
+.I block reads
+and
+.IR "block writes" .
+Drives with the same number on two kinds of controllers are counted together.
+The lines are left out when the kernel does not count.
+.PP
 The output of
 .B timex
 is written on standard error.

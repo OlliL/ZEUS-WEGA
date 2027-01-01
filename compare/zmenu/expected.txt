@@ -1,0 +1,526 @@
+== ampm
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== args
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [other         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+step 1 zmenu: exit=1
+ -- stderr
+ zmenu: argument list too long.
+step 2 zmenu: exit=1
+ -- stderr
+ zmenu: can't open ./fehlt.
+file 644 in as given
+file 644 other as given
+== byname
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+ Zweites                    Menue                      Day Mon dd.     (hh:mm)Z                          Z                          [zwei          ] Port: ??.
+                         0. Zwei
+ 
+                         1. Raus
+ 
+ 
+                            Please make a selection: Zwei
+ 
+ zwei
+ 
+ 
+ Depress RETURN to continue: 
+ Zweites                    Menue                      Day Mon dd.     (hh:mm)Z                          Z                          [zwei          ] Port: ??.
+                         0. Zwei
+ 
+                         1. Raus
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+file 644 zwei as given
+== csh
+step 0 zmenu: exit=0
+ 
+ Kopf                       Zwei                       Day Mon dd.     (hh:mm)Zeile                      Drei                       [.menu         ] Port: ??.
+                         0. Mit csh
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: Mit csh
+ 
+ /bin/csh
+ 
+ 
+ Depress RETURN to continue: 
+ Kopf                       Zwei                       Day Mon dd.     (hh:mm)Zeile                      Drei                       [.menu         ] Port: ??.
+                         0. Mit csh
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== help
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: Help for .menu. User = . Directory = ./
+ 
+ Zeile 1
+ Zeile 2
+ Zeile 3
+ Zeile 4
+ Zeile 5
+ Zeile 6
+ Zeile 7
+ Zeile 8
+ Zeile 9
+ Zeile 10
+ Zeile 11
+ Zeile 12
+ Zeile 13
+ Zeile 14
+ Zeile 15
+ Zeile 16
+ Zeile 17
+ 
+ 
+ Depress RETURN for more ('b' to restart; 'x' to exit) : Help for .menu. User = . Directory = ./
+ 
+ Zeile 1
+ Zeile 2
+ Zeile 3
+ Zeile 4
+ Zeile 5
+ Zeile 6
+ Zeile 7
+ Zeile 8
+ Zeile 9
+ Zeile 10
+ Zeile 11
+ Zeile 12
+ Zeile 13
+ Zeile 14
+ Zeile 15
+ Zeile 16
+ Zeile 17
+ 
+ 
+ Depress RETURN for more ('b' to restart; 'x' to exit) : 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: Help for .menu. User = . Directory = ./
+ 
+ Zeile 1
+ Zeile 2
+ Zeile 3
+ Zeile 4
+ Zeile 5
+ Zeile 6
+ Zeile 7
+ Zeile 8
+ Zeile 9
+ Zeile 10
+ Zeile 11
+ Zeile 12
+ Zeile 13
+ Zeile 14
+ Zeile 15
+ Zeile 16
+ Zeile 17
+ 
+ 
+ Depress RETURN for more ('b' to restart; 'x' to exit) : Help for .menu. User = . Directory = ./
+ 
+ Zeile 18
+ Zeile 19
+ Zeile 20
+ 
+\ 15 lines more, as the 1 above over and over
+ Depress RETURN to continue ('b' to restart) : Help for .menu. User = . Directory = ./
+ 
+ Zeile 1
+ Zeile 2
+ Zeile 3
+ Zeile 4
+ Zeile 5
+ Zeile 6
+ Zeile 7
+ Zeile 8
+ Zeile 9
+ Zeile 10
+ Zeile 11
+ Zeile 12
+ Zeile 13
+ Zeile 14
+ Zeile 15
+ Zeile 16
+ Zeile 17
+ 
+ 
+ Depress RETURN for more ('b' to restart; 'x' to exit) : Help for .menu. User = . Directory = ./
+ 
+ Zeile 18
+ Zeile 19
+ Zeile 20
+ 
+\ 15 lines more, as the 1 above over and over
+ Depress RETURN to continue ('b' to restart) : 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 .menu.hlp as given
+file 644 in as given
+== input-ends
+step 0 sh: exit=0
+ 
+ Left                       Centre                     Day Mon dd.     (hh:mm)Row                        Two                        [.menu         ] Port: ??.
+                         0. Exit
+ 
+ 
+                            Please make a selection:  status 0
+file 644 .menu as given
+== invalid
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+ 
+\ 15 lines more, as the 1 above over and over
+ Invalid option, try again.                                                     
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08
+\ 51 lines more, as the 23 above over and over
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== many
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+  0. Null                                11. Elf
+  1. Eins                                12. Zwoelf
+  2. Zwei                                13. Dreizehn
+  3. Drei                                14. Vierzehn
+  4. Vier                                15. Fuenfzehn
+  5. Fuenf                               16. Sechzehn
+  6. Sechs                               17. Ende
+  7. Sieben
+  8. Acht                                    Please make a selection:
+  9. Neun
+ 10. Zehn                                                             
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== menupath
+step 0 zmenu: exit=0
+ 
+ Aus                        Menupath                   Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+d 755 m
+file 644 .menupath as given
+file 644 in as given
+file 644 m/.menu as given
+== menupathenv
+step 0 zmenu: exit=0
+ 
+ Aus                        MENUPATH                   Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+step 1 zmenu: exit=0
+ 
+ Aus                        MENUPATH                   Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+d 755 m
+file 644 in as given
+file 644 m/.menu as given
+== nohelp
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+ 
+\ 15 lines more, as the 1 above over and over
+ Help not available for this menu.                                              
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== shell
+step 0 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: echo hallo
+ 
+ hallo
+ 
+ 
+ Depress RETURN to continue: 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+step 1 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: echo $shell
+ 
+ /bin/csh
+ 
+ 
+ Depress RETURN to continue: 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+step 2 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+ 
+\ 15 lines more, as the 1 above over and over
+ Invalid option, try again.                                                     
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 incsh as given
+file 644 innone as given
+file 644 insh as given
+== simple
+step 0 zmenu: exit=0
+ 
+ Firma                      System                     Day Mon dd.     (hh:mm)Abteilung                  Titel                      [.menu         ] Port: ??.
+                         0. Eins
+ 
+                         1. Zwei
+ 
+                         2. Ende
+ 
+ 
+                            Please make a selection: Eins
+ 
+ eins
+ 
+ 
+ Depress RETURN to continue: 
+ Firma                      System                     Day Mon dd.     (hh:mm)Abteilung                  Titel                      [.menu         ] Port: ??.
+                         0. Eins
+ 
+                         1. Zwei
+ 
+                         2. Ende
+ 
+ 
+                            Please make a selection: Zwei
+ 
+ zwei
+ 
+ 
+ Depress RETURN to continue: 
+ Firma                      System                     Day Mon dd.     (hh:mm)Abteilung                  Titel                      [.menu         ] Port: ??.
+                         0. Eins
+ 
+                         1. Zwei
+ 
+                         2. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== submenu
+step 0 zmenu: exit=0
+ 
+ Haupt                      Menue                      Day Mon dd.     (hh:mm)Zeile                      Zwei                       [.menu         ] Port: ??.
+                         0. Untermenue
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: 
+ Unter                      Menue                      Day Mon dd.     (hh:mm)Zeile                      Zwei                       [sub           ] Port: ??.
+                         0. Echo
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: Echo
+ 
+ im untermenue
+ 
+ 
+ Depress RETURN to continue: 
+ Unter                      Menue                      Day Mon dd.     (hh:mm)Zeile                      Zwei                       [sub           ] Port: ??.
+                         0. Echo
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+file 644 sub as given
+== submissing
+step 0 zmenu: exit=0
+ 
+ Haupt                      Menue                      Day Mon dd.     (hh:mm)Zeile                      Zwei                       [.menu         ] Port: ??.
+                         0. Fehlt
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: 
+ 
+\ 13 lines more, as the 1 above over and over
+ Option not implemented, try again.                                             
+~\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08\x08
+ Haupt                      Menue                      Day Mon dd.     (hh:mm)Zeile                      Zwei                       [.menu         ] Port: ??.
+                         0. Fehlt
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== variables
+step 0 zmenu: exit=0
+ 
+ Links                                Mitte            Day Mon dd.     (hh:mm)Unten                              Zentriert          [.menu         ] Tty: ??.
+ 
+  0. Eins                                 5. Ende
+  1. Zwei
+  2. Drei                                    Wahl:
+  3. Vier
+  4. Fuenf                                        
+ 
+\ 15 lines more, as the 1 above over and over
+~\x07Falsch
+ 
+                                                  
+ Links                                Mitte            Day Mon dd.     (hh:mm)Unten                              Zentriert          [.menu         ] Tty: ??.
+ 
+  0. Eins                                 5. Ende
+  1. Zwei
+  2. Drei                                    Wahl:
+  3. Vier
+  4. Fuenf                                        
+ 
+\ 15 lines more, as the 1 above over and over
+~\x07Keine Hilfe
+ 
+                                                  
+ Links                                Mitte            Day Mon dd.     (hh:mm)Unten                              Zentriert          [.menu         ] Tty: ??.
+ 
+  0. Eins                                 5. Ende
+  1. Zwei
+  2. Drei                                    Wahl:
+  3. Vier
+  4. Fuenf                                        Eins
+ 
+ a
+ 
+ 
+ Weiter mit RETURN: 
+ Links                                Mitte            Day Mon dd.     (hh:mm)Unten                              Zentriert          [.menu         ] Tty: ??.
+ 
+  0. Eins                                 5. Ende
+  1. Zwei
+  2. Drei                                    Wahl:
+  3. Vier
+  4. Fuenf                                        
+\ no newline
+file 644 .menu as given
+file 644 in as given
+== workdir
+host 0: exit=0
+step 1 zmenu: exit=0
+ 
+ A                          B                          Day Mon dd.     (hh:mm)C                          D                          [.menu         ] Port: ??.
+                         0. Wo
+ 
+                         1. Ende
+ 
+ 
+                            Please make a selection: 
+\ no newline
+step 2 zmenu: exit=1
+ -- stderr
+ zmenu: can't access menu home directory fehlt.
+d 755 d
+file 644 .menu as given
+file 644 in as given
+file 644 m2 as given

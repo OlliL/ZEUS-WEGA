@@ -49,7 +49,7 @@ expect: output is 'yes no\n'
 ifdef(`wega', on wega, not wega) ifdef(`unix', UNIX, no UNIX)
 -- case
 step: m4 t.in
-expect-wega: output is 'on  no UNIX\n'
+expect-wega: output is 'on  UNIX\n'
 expect-zeus: output is 'not wega UNIX\n'
 
 == ifelse
@@ -212,11 +212,16 @@ dumpdef(`a', `b')dnl
 step: m4 t.in
 
 == shift
-# src: shift is not implemented in this m4
+# man: all arguments but the first, quoted, with commas in between (issue #391)
 shift(a, b)
+shift(a, b, c, d)
+<shift(a)> <shift>
+define(x, z)define(count, `ifelse($1, , 0, `eval(1 + count(shift($1, $2, $3, $4)))')')dnl
+count(p, q, r)
+shift(1, `x')
 -- case
 step: m4 t.in
-expect: output contains 'm4: shift not yet implemented'
+expect: output contains 'b,c,d'
 
 == recursive
 # src: a name defined as itself

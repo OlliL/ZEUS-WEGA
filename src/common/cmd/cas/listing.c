@@ -138,7 +138,7 @@ lstline()
 		lcol++;
 	}
 	fprintf(listf, "%5d ", lline);
-	while ((c = getc(stdin)) != '\n')
+	while ((c = getc(stdin)) != '\n' && c != EOF)
 		putc(c, listf);
 	putc('\n', listf);
 	lcol = 1;

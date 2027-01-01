@@ -40,13 +40,16 @@ step: /bin/cp /etc/mnttab mt
 expect: exit 0
 
 == long-names
-# src: the names are copied with strncpy into 32 bytes; the line buffer holds 25 characters (24 and the newline)
+# src: the names are copied with strncpy into 32 bytes; a line may be longer than both (issue #277)
 /dev/abcdefghij /klmnopqrst
+/dev/a_name_of_more_than_twenty_four /a_directory_of_thirty_two_chars_and_more_than_the_line_holds
+/dev/md1 /b
 -- case
 step: setmnt
 stdin: t.in
 step: /bin/cp /etc/mnttab mt
 expect: exit 0
+expect: file mt contains '/dev/md1'
 
 == no-newline
 # src: the last line without a newline is not entered (read returns 0 before the newline)

@@ -10,6 +10,7 @@ static char sccsid[] = "@[$]man.c\t1.11  05/28/84 21:19:29 - Zilog Inc";
  * troff -man, behind neqn or eqn with -e) and shown by more -d (cat with -h,
  * view with -v).  The formatted page is kept in /tmp/man/name.S and shown again
  * while it is newer than the entry.  -w prints the path of the entry only.
+ * An entry packed by pack (name.S.z) is unpacked by pcat on the way.
  * Other options go to the formatter.
  */
 
@@ -27,6 +28,7 @@ char	*eqn = "eqn";
 char	*more = "more";
 char	*cat = "cat";
 char	*view = "view";
+char	*pcat = "pcat";
 char	*nman = "-man";
 char	*tman = "-man";
 char	*dopt = "-d";
@@ -38,18 +40,16 @@ int	eflag = 0;
 int	wflag = 0;
 int	hflag = 0;
 int	vflag = 0;
-
+int	missing = 0;		/* the exit status: 1 when an entry was not found */
 char	mandir[33];		/* the directory of the manual */
 int	pfd[10][2];
 int	ncmd;
 int	lastcmd;
-char	*args[20];		/* not used (40 bytes of the bss of the original) */
 char	*cmd[10][20];
-char	path[20];
+char	path[40];
 char	tmp[40];
-char	*opt[8];
+char	*opt[9];		/* a null pointer ends them */
 char	optbuf[8][20];
-char	buf[40];		/* not used (40 bytes of the bss of the original) */
 
 char	*rindex();
 int	cleanup();
@@ -108,6 +108,7 @@ char **argv;
 			break;
 		}
 	}
+	exit(missing);
 }
 
 setsig()
@@ -234,10 +235,11 @@ char *name;
 		switch (findpage(c, name)) {
 		case -1:
 			printf("%s%s%s%c\n", "Manual entry for ", name, " doesn't exist in section ", c);
+			missing = 1;
 			break;
 		default:
 			if (wflag) {
-				printf("%s", mandir);
+				printf("%s/", mandir);
 				printf("%s\n", path);
 				break;
 			}
@@ -259,7 +261,7 @@ char *name;
 				continue;
 			default:
 				if (wflag) {
-					printf("%s", mandir);
+					printf("%s/", mandir);
 					printf("%s\n", path);
 					found = 1;
 					break;
@@ -279,8 +281,10 @@ char *name;
 				found = 1;
 			}
 		}
-		if (!found)
+		if (!found) {
 			printf("Manual entry for %s doesn't exist\n", name);
+			missing = 1;
+		}
 	}
 }
 
@@ -293,6 +297,8 @@ char *name;
 	int r;
 	int found;
 
+	if (strlen(name) > 24)		/* no room in path and tmp */
+		return (-1);
 	found = 0;
 	r = 1;
 	strcpy(path, "man");
@@ -305,10 +311,20 @@ char *name;
 	if (stat(path, &st1) < 0) {
 		strncat(path, "C", 1);
 		strcat(path, "");
-		if (stat(path, &st1) < 0)
-			r = -1;
-		else
+		if (stat(path, &st1) >= 0)
 			found = 1;
+		else {
+			strcat(path, ".z");		/* name.SC.z */
+			if (stat(path, &st1) >= 0)
+				found = 1;
+			else {
+				strcpy(&path[strlen(path) - 3], ".z");	/* name.S.z */
+				if (stat(path, &st1) >= 0)
+					found = 1;
+				else
+					r = -1;
+			}
+		}
 	} else
 		found = 1;
 	if (found && !nocat) {
@@ -349,7 +365,7 @@ char *file;
 
 	ignsig();
 	if (wflag) {
-		printf("%s", mandir);
+		printf("%s/", mandir);
 		printf("%s\n", path);
 	} else {
 		switch (fork()) {
@@ -382,9 +398,17 @@ char *file;
 {
 	int i, j;
 
+	for (i = 0; i < 10; i++)
+		for (j = 0; j < 20; j++)
+			cmd[i][j] = 0;
 	i = 0;
 	j = 2;
 	ncmd = 0;
+	if (strcmp(&file[strlen(file) - 2], ".z") == 0) {
+		cmd[0][0] = pcat;
+		cmd[0][1] = file;
+		ncmd++;
+	}
 	if (eflag) {
 		if (nflag) {
 			cmd[ncmd][0] = neqn;
@@ -443,7 +467,6 @@ runcmd(k)
 int k;
 {
 	int i;
-	int pid;
 	int status;
 
 	switch (fork()) {

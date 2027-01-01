@@ -238,19 +238,10 @@
    "uerror": {
     "reached": "16/18"
    },
-   "uerror2": {
-    "reached": "0/18"
-   },
    "cerror": {
     "reached": "24/37"
    },
-   "cerror2": {
-    "reached": "0/37"
-   },
    "werror": {
-    "reached": "0/17"
-   },
-   "werror2": {
     "reached": "0/17"
    },
    "talloc": {
@@ -357,7 +348,7 @@
    "orig": "0x002a",
    "size_orig": 404,
    "status": "exact",
-   "note": "",
+   "note": "ZEUS 3.21: rr4 of a long remainder is taken without a symbol. Ours (issue #809): rr0 when rr2 is not free for a long factor or divisor; a remainder that zzzcode() moved to rr6 stays there.",
    "symptoms": []
   },
   "init": {
@@ -1371,14 +1362,6 @@
    "note": "",
    "symptoms": []
   },
-  "uerror2": {
-   "file": "comm3.c",
-   "orig": "0x8370",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "",
-   "symptoms": []
-  },
   "cerror": {
    "file": "comm3.c",
    "orig": "0x83ac",
@@ -1387,25 +1370,9 @@
    "note": "",
    "symptoms": []
   },
-  "cerror2": {
-   "file": "comm3.c",
-   "orig": "0x842a",
-   "size_orig": 126,
-   "status": "exact",
-   "note": "",
-   "symptoms": []
-  },
   "werror": {
    "file": "comm3.c",
    "orig": "0x84a8",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "",
-   "symptoms": []
-  },
-  "werror2": {
-   "file": "comm3.c",
-   "orig": "0x84e4",
    "size_orig": 60,
    "status": "exact",
    "note": "",
@@ -1747,7 +1714,7 @@
    "orig": "0x97e8",
    "size_orig": 42,
    "status": "exact",
-   "note": "",
+   "note": "No longer called for the store of a structure: it cleared the registers of the operands too (issue #760).",
    "symptoms": []
   },
   "rnnulll": {
@@ -1795,7 +1762,7 @@
    "orig": "0xa0f4",
    "size_orig": 140,
    "status": "exact",
-   "note": "",
+   "note": "never a register for a whole structure (issue #785)",
    "symptoms": []
   },
   "fixname": {
@@ -1972,6 +1939,12 @@
    "size_orig": 34,
    "status": "exact",
    "note": "",
+   "symptoms": []
+  },
+  "rnforget": {
+   "file": "regs3.c",
+   "status": "exact",
+   "note": "Ours (issue #760): behind the store of a structure what is known of the registers is forgotten; what is in use stays in use.",
    "symptoms": []
   }
  }

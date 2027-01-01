@@ -1,0 +1,359 @@
+== bad-number
+step 0 ct: exit=1
+ -- stderr
+ ct: bad phone number
+== bad-option
+step 0 ct: exit=1
+ -- stderr
+ ct: illegal option -- x
+ Usage:  ct [-h] [-v] [-wn] [-s speed] [-V] telno
+== busy-no
+host 0: exit=0
+step 1 ct: exit=1
+ -- stderr
+ 1 busy dialer at 300 baud
+ Wait for dialer? 
+\ no newline
+step 2 ct: exit=1
+ -- stderr
+ 1 busy dialer at 300 baud
+ Wait for dialer? 
+\ no newline
+step 3 ct: exit=1
+ -- stderr
+ 1 busy dialer at 300 baud
+ Wait for dialer? Time, in minutes? 
+\ no newline
+host 4: exit=0
+file 644 acu as given
+file 644 no as given
+file 644 peer as given
+file 644 zero as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+file 644 /usr/spool/uucp/LCK..tty2
+ x
+\ no newline
+== busy-terminal
+host 0: exit=0
+step 1 ct: exit=1
+~1 busy dialer at 300 baud\x0d
+~Waiting for dialer\x0d
+~Confirm hang-up? n\x0d
+host 2: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+file 644 /usr/spool/uucp/LCK..tty2
+ x
+\ no newline
+== busy-two
+host 0: exit=0
+step 1 ct: exit=1
+ -- stderr
+ 2 busy dialers at 300 baud
+host 2: exit=0
+file 644 acu as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+ ACU tty5 tty6 300
+ DIR tty7 0 300
+ ACU tty8 tty9 1200
+file 644 /usr/spool/uucp/LCK..tty2
+ x
+\ no newline
+file 644 /usr/spool/uucp/LCK..tty5 as /usr/spool/uucp/LCK..tty2
+== busy-wait
+host 0: exit=0
+step 1 ct: exit=1
+ Dialer is busy (1 minute)
+ *** TIMEOUT ***
+ -- stderr
+ 1 busy dialer at 300 baud
+ Wait for dialer? Time, in minutes? 
+\ no newline
+host 2: exit=0
+file 644 acu as given
+file 644 one as given
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+file 644 /usr/spool/uucp/LCK..tty2
+ x
+\ no newline
+== hang-up
+host 0: exit=0
+step 1 ct: exit=0
+~Allocated dialer at 300 baud\x0d
+~Confirm hang-up? y\x0d
+host 2: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== hang-up-no
+host 0: exit=0
+step 1 ct: exit=1
+~Allocated dialer at 300 baud\x0d
+~Confirm hang-up? n\x0d
+host 2: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ not seen: 4711
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== hayes-characters
+step 0 ct: exit=1
+ -- stderr
+ No 300 baud dialers on this system
+== log (wega)
+host 0: exit=0
+step 1 ct: exit=0
+ Dialing 4711-
+ Connected
+ Disconnected
+ -- stderr
+ Allocated dialer at 1200 baud
+step 2 /usr/bin/sed: exit=0
+~wega     (1200)  Wed Oct 26 HH:06:40  Wed Oct 26 HH:06:40  4711\x0d
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 1200
+== log (zeus)
+host 0: exit=0
+step 1 ct: exit=0
+ Dialing 4711-
+ Connected
+ Disconnected
+ -- stderr
+ Allocated dialer at 1200 baud
+step 2 /usr/bin/sed: exit=0
+~zeus     (1200)  Wed Oct 26 HH:06:40  Wed Oct 26 HH:06:40  4711\x0d
+host 3: exit=0
+host 4: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 1200
+== login (wega)
+host 0: exit=0
+step 1 ct: exit=0
+ Dialing 4711-
+ Connected
+ Disconnected
+ -- stderr
+ Allocated dialer at 300 baud
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ 50\033\252\036\n
+ \215\327\305GA\240lo\347i\356:\240\356o\342o\344\371\r\n
+ Password:\r\n
+ Login incorrect\r\n
+ WEGA login: 
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== login (zeus)
+host 0: exit=0
+step 1 ct: exit=0
+ Dialing 4711-
+ Connected
+ Disconnected
+ -- stderr
+ Allocated dialer at 300 baud
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+file 644 peer.log
+ == call 1
+ 50\033\333H\033\333\262\312\n
+ \215\327\305GA\240lo\347i\356:\240\356o\342o\344\371\r\n
+ Password:\r\n
+ Login incorrect\r\n
+ WEGA login: 
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== no-dialer
+step 0 ct: exit=1
+ -- stderr
+ No 300 baud dialers on this system
+== no-hang-up
+host 0: exit=0
+step 1 ct: exit=0
+~Allocated dialer at 300 baud\x0d
+~Dialing 4711-\x0d
+~Connected\x0d
+~Disconnected\x0d
+host 2: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711-\r
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== no-line
+host 0: exit=0
+step 1 ct: exit=1
+ ct: can't open /dev/ttyxx
+ -- stderr
+ Allocated dialer at 300 baud
+host 2: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ not seen: 4711
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /usr/lib/uucp/L-devices
+ ACU ttyxx tty3 300
+== no-list
+step 0 rm: exit=0
+step 1 ct: exit=1
+ -- stderr
+ ct: can't open /usr/lib/uucp/L-devices
+--- the tree (layer) ---
+w /usr/lib/uucp/L-devices
+== not-root
+host 0: exit=0
+step 1 ct: exit=0
+ Dialing 4711-
+ Connected
+ Disconnected
+ -- stderr
+ Allocated dialer at 300 baud
+host 2: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== options
+step 0 ct: exit=1
+ -- stderr
+ No 300 baud dialers on this system
+== speed
+step 0 ct: exit=1
+ -- stderr
+ No 1200 baud dialers on this system
+== terminated
+host 0: exit=0
+step 1 ct: exit=0
+ Dialing 4711-
+ Connected
+ Disconnected
+ -- stderr
+ Allocated dialer at 300 baud
+host 2: exit=0
+file 644 acu as given
+file 644 acu.log
+ == call 1
+ 4711\r
+file 644 peer as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500                                ....
+file 664 /usr/adm/wtmp
+ 000000  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000010  19fc d500 7474 7932 0000 0000 0000 0000  ....tty2........
+ 000020  0000 0000 19fc d500                      ........
+file 644 /usr/lib/uucp/L-devices
+ ACU tty2 tty3 300
+== too-long
+step 0 ct: exit=1
+ -- stderr
+ ct: phone number too long
+== usage
+step 0 ct: exit=1
+ -- stderr
+ Usage:  ct [-h] [-v] [-wn] [-s speed] [-V] telno
+== usage-two
+step 0 ct: exit=1
+ -- stderr
+ Usage:  ct [-h] [-v] [-wn] [-s speed] [-V] telno

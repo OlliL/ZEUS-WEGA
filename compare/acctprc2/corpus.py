@@ -1,5 +1,5 @@
-"""Corpus of acctprc2 (host/recon/corpusrun.py): the original /usr/lib/acct/acctprc2 against the build (src/common/cmd/acct/acctprc2.c:
-System III's with the WEGA sccsid, ccv1r, libc-v10, lib/a.a; not byte-identical yet), on the cases of compare/acctprc2/tests.txt (host/recon/casefile.py):
+"""Corpus of acctprc2 (host/recon/corpusrun.py): /usr/lib/acct/acctprc2 (src/common/cmd/acct/acctprc2.c:
+System III's with the WEGA sccsid, lib/a.a; not byte-identical yet), on the cases of compare/acctprc2/tests.txt (host/recon/casefile.py):
 acctprc2: ptmp lines on stdin become tacct records (binary) per uid on stdout."""
 import os
 import sys
@@ -11,10 +11,8 @@ import casefile  # noqa: E402
 NAME = 'acctprc2'
 ORIG = 'usr/lib/acct/acctprc2'
 PROG = 'acctprc2'
-CANDIDATES = {'wega': 'src/common/cmd/acct/acctprc2'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-RC_UNDEFINED = True
 TIMEOUT = 30
 
 

@@ -1,5 +1,5 @@
-"""Corpus of setmnt (host/recon/corpusrun.py): the original /etc/setmnt against the build (src/common/cmd/setmnt.c: System III
-setmnt.c as WEGA changed it, ccv1, libc-v9.a), on the cases of compare/setmnt/tests.txt (host/recon/casefile.py): the
+"""Corpus of setmnt (host/recon/corpusrun.py): /etc/setmnt (src/common/cmd/setmnt.c: System III
+setmnt.c as WEGA changed it), on the cases of compare/setmnt/tests.txt (host/recon/casefile.py): the
 man page (setmnt.M) and every message, exit status and path of the source; the table /etc/mnttab it writes."""
 import os
 import sys
@@ -11,20 +11,11 @@ import casefile  # noqa: E402
 NAME = 'setmnt'
 ORIG = 'etc/setmnt'
 PROG = 'setmnt'
-CANDIDATES = {'wega': 'src/common/cmd/setmnt'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
 ROOT_COPY = ['etc/mnttab']	# setmnt writes it anew
 NMOUNT, ENTRY = 64, 70	# src/common/cmd/setmnt.c, struct mnttab
-
-
-def fixed(name, data):
-    """the table as the setmnt of the shipped build writes it (-DSHIPPED): at most NMOUNT entries, where the original writes
-    one more entry per line beyond them, from the bss behind the table (issue #551)"""
-    if name in ('mt', '/etc/mnttab'):	# the copy of the case, the table in the layer over the tree
-        return data[:NMOUNT * ENTRY]
-    return data
 
 
 def generate(g):

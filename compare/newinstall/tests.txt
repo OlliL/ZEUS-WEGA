@@ -15,8 +15,8 @@ stdin: a
 host: for f in usr root tmp z; do python3 $WEGA_HOST/tools/wegafs.py info $f.img | grep "fname" | tr '\n' ' '; echo; done; head -c 464 usr.img | cmp - $WEGA_ROOT/pb.image && echo boot-same
 expect: exit 0
 expect: output contains 'Benennen der Dateisysteme'
-expect: output contains 'NEW fsname = root, NEW volname = 1 -- DEL if wrong!!'
-expect: output contains 'NEW fsname = /usr, NEW volname = 1 -- DEL if wrong!!'
+expect: output contains 'NEW fsname = root, NEW volname = 1, NEW ff inode =  -- DEL if wrong!!'
+expect: output contains 'NEW fsname = /usr, NEW volname = 1, NEW ff inode =  -- DEL if wrong!!'
 expect: output contains 'dd if=/pb.image of=/dev/rmd0 conv=sync count=1'
 expect: output contains 'make lost+found runs about 3 minutes for /usr'
 expect: output contains 'fname  /usr'
@@ -45,8 +45,8 @@ stdin: a
 host: for f in tmp z; do python3 $WEGA_HOST/tools/wegafs.py info $f.img | grep "fsize\|fname" | tr '\n' ' '; done; wc -c < tmp.img; wc -c < z.img
 expect: output contains '/etc/mkfs /dev/rtmp 300'
 expect: output contains '/etc/mkfs /dev/rz 500'
-expect: output contains 'NEW fsname = /tmp, NEW volname = 1 -- DEL if wrong!!'
-expect: output contains 'NEW fsname = /z, NEW volname = 1 -- DEL if wrong!!'
+expect: output contains 'NEW fsname = /tmp, NEW volname = 1, NEW ff inode =  -- DEL if wrong!!'
+expect: output contains 'NEW fsname = /z, NEW volname = 1, NEW ff inode =  -- DEL if wrong!!'
 expect: output contains 'make lost+found runs about 3 minutes for /tmp'
 expect: output contains 'make lost+found runs about 3 minutes for /z'
 expect: output contains 'fsize  300'
@@ -68,6 +68,7 @@ expect: output contains '/etc/mkfs /dev/rz 60732'
 expect: output contains 'isize = 19448'
 expect: output contains 'fsize  4000'
 expect: output contains 'fsize  60732'
+host: rm -f z.img tmp.img
 
 == other-answer
 # src: any answer but j is taken as n (the test is $i != "j")
@@ -100,20 +101,19 @@ expect: output contains '/etc/mkfs /dev/rtmp 3'
 expect: output contains 'Schreiben des Boot-Blocks'
 
 == packed-pages
-# src: the manual pages are unpacked (/usr/bin/unpack) at the end. After /etc/mfs /usr is the mounted image: the page packed by the
-# original pack is put into the image of /usr (man/man0/INTRO.0.z, and bin/unpack: the mounted /usr has nothing else) and unpack finds it (it is unpacked in the mounted file system, which
-# is not kept: only the message shows it); the other directories of the pages are not there, unpack says so on the diagnostic output
+# src: the manual pages stay packed (3.21 unpacked them at the end); after /etc/mfs /usr is the mounted image, with a page packed by pack in it
 -- a
 n
 -- case
-host: cp $WEGA_ROOT/usr/man/man0/INTRO.0 INTRO.0
+host: for i in 1 2 3 4 5; do cat $CORPUS_OBJECTS/manpages/man1/* $CORPUS_OBJECTS/man/an; done > INTRO.0
 step: /usr/bin/pack INTRO.0
-host: python3 $WEGA_HOST/tools/wegafs.py mkdir usr.img /bin 755 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py put usr.img /bin/unpack $WEGA_ROOT/usr/bin/unpack 755 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py mkdir usr.img /man 755 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py mkdir usr.img /man/man0 755 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py put usr.img /man/man0/INTRO.0.z INTRO.0.z 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir usr.img /man 755 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py mkdir usr.img /man/man0 755 0 0 500000000; python3 $WEGA_HOST/tools/wegafs.py put usr.img /man/man0/INTRO.0.z INTRO.0.z 644 0 0 500000000
 step: /etc/new.install
 stdin: a
-expect: output contains 'Expandieren der Handbucheintraege in man0'
-host: find $Z8K_MOUNTS* -name 'INTRO*' | sed 's#.*/man/#man/#'
-expect: output contains 'man/man0/INTRO.0'
+expect: exit 0
+host: python3 $WEGA_HOST/tools/wegafs.py ls usr.img /man/man0 > pages; rm -f usr.img
+expect: output contains 'Damit ist das System vollstaendig eingerichtet'
+expect: file pages contains 'INTRO.0.z'
 
 == user
 # src: /etc/new.install has the mode 700: a user cannot run it (csh: Permission denied)

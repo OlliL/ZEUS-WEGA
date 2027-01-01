@@ -1,5 +1,5 @@
-"""Corpus of cu (host/recon/corpusrun.py): the original /usr/bin/cu against the build (src/common/cmd/cu), on the cases of
-compare/cu/tests.txt (host/recon/casefile.py): the man page (cu.1) and every message and option of the source (Plexus cu.c with the changes of WEGA (3.6), -Dddt, the shipped cc, libc-v15)."""
+"""Corpus of cu (host/recon/corpusrun.py): /usr/bin/cu (src/common/cmd/cu), on the cases of
+compare/cu/tests.txt (host/recon/casefile.py): the man page (cu.1) and every message and option of the source (Plexus cu.c with the changes of WEGA (3.6), -Dddt, the shipped cc)."""
 import os
 import re
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'cu'
 ORIG = 'usr/bin/cu'
 PROG = 'cu'
-CANDIDATES = {'wega': 'src/common/cmd/cu'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 90

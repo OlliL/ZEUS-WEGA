@@ -246,7 +246,9 @@ char **argv;
 
 
 	getsort();
-	onintr();
+	if(*sortfile)
+		unlink(sortfile);
+	exit(0);
 }
 
 msg(s,arg)

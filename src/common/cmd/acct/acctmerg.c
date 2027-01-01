@@ -93,6 +93,7 @@ char **argv;
 		sumcurr(tp);			/* sum all entries for that uid, */
 	if (totalonly)				/* and write the 'summed' record */
 		output(&tt);
+	exit(0);
 }
 
 /*
@@ -200,26 +201,22 @@ register i;
 	return(0);
 }
 
-char fmt[] = "%u\t%.9s\t%.0f\t%.0f\t%.0f\t%.0f\t%.0f\t%.0f\t%.0f\t%lu\t%u\t%u\t%u\n";
-char fmtv[] = "%u\t%.9s\t%e %e %e %e %e %e %e %u %lu\t%u\t%u\n";
-
 prtacct(tp)
 register struct tacct *tp;
 {
 
-#ifdef SHIPPED
-	/* the printf of the shipped cc and libc prints a sixth and seventh double wrong: two calls */
+	/* printf prints a sixth and seventh double wrong: two calls */
 	printf(verbose ? "%u\t%.9s\t%e %e %e %e " : "%u\t%.9s\t%.0f\t%.0f\t%.0f\t%.0f\t",
 		tp->ta_uid,
 		tp->ta_name,
 		tp->ta_cpu[0], tp->ta_cpu[1],
 		tp->ta_kcore[0], tp->ta_kcore[1]);
-	if (verbose)	/* fmtv has %u %lu for the long and the short: the original prints the high word of ta_pc, then its low word with ta_sc as one long */
-		printf("%e %e %e %u %lu\t%u\t%u\n",
+	if (verbose)
+		printf("%e %e %e %lu %u\t%u\t%u\n",
 			tp->ta_con[0], tp->ta_con[1],
 			tp->ta_du,
-			(unsigned)(tp->ta_pc >> 16),
-			(tp->ta_pc << 16) | tp->ta_sc,
+			tp->ta_pc,
+			tp->ta_sc,
 			tp->ta_dc,
 			tp->ta_fee);
 	else
@@ -230,17 +227,4 @@ register struct tacct *tp;
 			tp->ta_sc,
 			tp->ta_dc,
 			tp->ta_fee);
-#else
-	printf(verbose ? fmtv : fmt,
-		tp->ta_uid,
-		tp->ta_name,
-		tp->ta_cpu[0], tp->ta_cpu[1],
-		tp->ta_kcore[0], tp->ta_kcore[1],
-		tp->ta_con[0], tp->ta_con[1],
-		tp->ta_du,
-		tp->ta_pc,
-		tp->ta_sc,
-		tp->ta_dc,
-		tp->ta_fee);
-#endif
 }

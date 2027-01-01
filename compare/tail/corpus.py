@@ -1,5 +1,5 @@
-"""Corpus of tail (host/recon/corpusrun.py): the original /bin/tail against the build (src/common/cmd/tail, tail.c of System III
-with the WEGA sccsid and the order of its globals, ccv0, libc-v1.a), on the cases of compare/tail/tests.txt
+"""Corpus of tail (host/recon/corpusrun.py): /bin/tail (src/common/cmd/tail, tail.c of System III
+with the WEGA sccsid and the order of its globals), on the cases of compare/tail/tests.txt
 (host/recon/casefile.py): -n and +n with l, b and c, a file and the standard input (a pipe: piped), the messages. Not
 in the corpus: -f (loops for ever)."""
 import os
@@ -13,7 +13,6 @@ NAME = 'tail'
 ORIG = 'bin/tail'
 PROG = 'tail'
 INSTALLED = True	# the steps through sh -c must find the candidate
-CANDIDATES = {'wega': 'src/common/cmd/tail'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

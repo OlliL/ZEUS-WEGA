@@ -74,14 +74,13 @@ expect: output contains 'rmdir: .. not empty'
 expect: exit 2
 
 == slash-dot
-# src, a bug of the original: the test for "." and ".." looks at strrchr(name, '/'), which points at the slash, not after
-# it: "d/." is not refused; rmdir unlinks d/./.., d/./. and d/. (on WEGA as root: d loses its entries . and ..; the
-# emulator takes the unlink of a name ending in . or .. as done): no message, exit status 0, d stays
+# src: . and .. behind a directory are refused too (issue #225)
 -- case
 host: mkdir d
 step: rmdir d/.
-expect: exit 0
-expect: output is ''
+step: rmdir d/./
+expect: exit 2
+expect: output contains 'cannot remove . or ..'
 
 == no-permission
 # src: the parent directory without write permission: "rmdir: NAME: no permission"

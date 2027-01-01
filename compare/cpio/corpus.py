@@ -12,7 +12,6 @@ NAME = 'cpio'
 ORIG = 'usr/bin/cpio'
 PROG = 'cpio'
 INSTALLED = True	# the steps through sh -c must find the candidate
-CANDIDATES = {'wega': 'src/common/cmd/cpio'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
@@ -25,6 +24,6 @@ def generate(g):
 def normalize(what, data):
     """the device and inode numbers in the headers of an archive on the output are those of the host's files"""
     if what == 'output' and isinstance(data, str):
-        data = re.sub(r'( 70707).{12}', r'\g<1>' + '0' * 12, data, flags=re.S)
+        data = re.sub(r'(070707).{12}', r'\g<1>' + '0' * 12, data, flags=re.S)
         data = re.sub('\x71\xc7..(..)'.replace('(..)', '..'), '\x71\xc7\0\0\0\0', data, flags=re.S)
     return data

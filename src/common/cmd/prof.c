@@ -35,8 +35,6 @@ struct cnt {
 FILE	*pfile, *nfile;
 unsigned highpc;
 unsigned lowpc;
-double	ransca;
-double	ranoff;
 unsigned pcl;
 unsigned pch;
 unsigned bufs;
@@ -44,14 +42,10 @@ int	nname;
 double	ftime;
 double	actime;
 double	totime;
-double	maxtime;
 double	scale;
-double	lastx;
-double	lasty;
 struct nl *np;
 struct nl *npe;
 int	aflg;
-int	vflg;
 int	lflg;
 long	symoff;
 
@@ -61,15 +55,10 @@ char **argv;
 	char *namfil;
 	int timcmp(), valcmp();
 	int i, overlap;
-	long pfpos;
-	double lastsx;
 	struct cnt *cp;
-	double tx, ty;
 	struct s_exec xbuf;
 	struct hdr h;
 
-	lowpc = -1;
-	highpc = -1;
 	argv++;
 	namfil = "a.out";
 	while (argc>1) {
@@ -78,26 +67,11 @@ char **argv;
 				lflg++;
 			if (**argv == 'a')
 				aflg = 040;
-			if(**argv == 'v')
-				vflg++;
-			if(**argv >= '0' && **argv <= '9') {
-				i = atoi(*argv);
-				if(lowpc == -1)
-					lowpc = i;
-				else
-					highpc = i;
-			}
 		} else
 			namfil = *argv;
 		argc--;
 		argv++;
 	}
-	if (lowpc >= 100)
-		lowpc = 0;
-	if(highpc <= lowpc || highpc > 100)
-		highpc = 100;
-	ransca = 100./(highpc-lowpc);
-	ranoff = 2040. + 40.8*lowpc*ransca;
 	if((nfile=fopen(namfil,"r"))==NULL) {
 		fprintf(stderr, "%s: not found\n", namfil);
 		done();
@@ -121,11 +95,12 @@ char **argv;
 	highpc = (unsigned)h.highpc;
 	bufs = stbuf.st_size - sizeof(struct hdr) - h.ncount*sizeof(struct cnt);
 	fread((char *)cbuf, sizeof(struct cnt), h.ncount, pfile);
-	pfpos = ftell(pfile);
 	npe = nl;
 	for (nname = 0; xbuf.s_syms > 0; xbuf.s_syms -= sizeof(struct s_nlist)) {
 		struct s_nlist nbuf;
 		fread((char *)&nbuf, sizeof(nbuf), 1, nfile);
+		if (nbuf.sn_name[0] & 0200)
+			xbuf.s_syms -= longname(&nbuf);
 		if (nbuf.sn_type!=N_CODE && nbuf.sn_type!=N_CODE+N_EXT)
 			continue;
 		if (aflg==0 && nbuf.sn_type!=N_CODE+N_EXT)
@@ -163,8 +138,6 @@ char **argv;
 		pch = lowpc + scale*(i+1);
 		ftime = ccnt;
 		totime += ftime;
-		if(ftime > maxtime)
-			maxtime = ftime;
 		for (j=0; j<nname; j++) {
 			if (pch < nl[j].value)
 				break;
@@ -178,74 +151,6 @@ char **argv;
 		fprintf(stderr, "No time accumulated\n");
 		done();
 	}
-#ifdef plot
-	if(!vflg)
-		goto print;
-	openpl();
-	erase();
-	space(-2048, -2048, 2048, 2048);
-	line(-2040, -2040, -2040, 2040);
-	line(0, 2040, 0, -2040);
-	for(i=0; i<11; i++)
-		line(-2040, 2040-i*408, 0, 2040-i*408);
-	lastx = 0.;
-	lasty = ranoff;
-	scale = (4080.*ransca)/(bufs/sizeof(UNIT));
-	fclose(pfile);	/*to turn off eof*/
-	pfile = fopen("mon.out", "r");
-	fseek(pfile, pfpos, 0);
-	lastsx = 0.0;
-	for(;;) {
-		unsigned UNIT ccnt;
-		fread((char *)&ccnt, sizeof(ccnt), 1, pfile);
-		if(feof(pfile))
-			break;
-		ftime = ccnt;
-		tx = lastsx;
-		ty = lasty;
-		lastsx -= 2000.*ftime/totime;
-		lasty -= scale;
-		if(lasty >= -2040. && ty <= 2040.) {
-			line((int)tx, (int)ty, (int)lastsx, (int)lasty);
-			if (ccnt!=0 || lastx!=0.0) {
-				tx = lastx;
-				lastx = -ftime*2000./maxtime;
-				ty += scale/2;
-				line(0, (int)ty, (int)tx, (int)ty);
-			}
-		}
-	}
-	scale = (4080.*ransca)/(highpc-lowpc);
-	lastx = 50.;
-	for(np = nl; np<npe;  np++) {
-		if(np->value < lowpc)
-			continue;
-		if(np->value >= highpc)
-			continue;
-		ftime = np->time/totime;
-		lasty = ranoff - (np->value - lowpc)*scale;
-		if(lasty >= -2040. && lasty <= 2040.) {
-			char bufl[8+3], *namp;
-			register j;
-			line(0, (int)lasty, 50, (int)lasty);
-			line((int)(lastx-50),(int)lasty,(int)lastx,(int)lasty);
-			point((int)(lastx+30), (int)(lasty+10));
-			namp = bufl;
-			for(j=0; j<8; j++)
-				if(np->name[j] != '_')
-					*namp++ = np->name[j];
-			*namp++ = '\n';
-			*namp++ = 0;
-			label(bufl);
-		}
-		lastx += 500.;
-		if(lastx > 2000.)
-			lastx = 50.;
-	}
-	done();
-
-print:
-#endif
 	actime = 0;
 	printf("    name %%time  cumsecs  #call  ms/call\n");
 	if (!lflg)
@@ -302,14 +207,26 @@ struct nl *p1, *p2;
 	return(0);
 }
 
+/* a name of more than 8 characters: its length is the first byte, the rest stands in the entries behind; the first 8
+   characters go into the entry; the size of what was read is returned */
+longname(p)
+register struct s_nlist *p;
+{
+	struct s_nlist more[9];
+	register int i, n;
+
+	n = ((p->sn_name[0] & 0177) + 5) / 14;
+	if (n < 1 || n > 9)
+		return(0);
+	for (i = 0; i < 7; i++)
+		p->sn_name[i] = p->sn_name[i+1];
+	fread((char *)more, sizeof(more[0]), n, nfile);
+	p->sn_name[7] = more[0].sn_name[0];
+	return(n * sizeof(more[0]));
+}
+
 done()
 {
 
-#ifdef plot
-	if(vflg) {
-		point(0, -2040);
-		closepl();
-	}
-#endif
 	exit(0);
 }

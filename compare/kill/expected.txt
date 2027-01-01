@@ -1,0 +1,38 @@
+== bad-signal
+step 0 kill: exit=2
+ -- stderr
+ kill: 12345: no such process
+== no-process
+step 0 kill: exit=0
+== no-process-sig
+step 0 kill: exit=0
+== no-process-sig0
+step 0 kill: exit=0
+== pid-after-bad
+step 0 kill: exit=2
+ -- stderr
+ usage: kill [ -signo ] pid ...
+== pid-big
+step 0 kill: exit=2
+ -- stderr
+ usage: kill [ -signo ] pid ...
+== pid-letters
+step 0 kill: exit=2
+ -- stderr
+ usage: kill [ -signo ] pid ...
+== pid-limit
+step 0 kill: exit=0
+== pid-zero-text
+step 0 kill: exit=2
+ -- stderr
+ usage: kill [ -signo ] pid ...
+== several
+step 0 kill: exit=0
+== signal-letters
+step 0 kill: exit=0
+== signal-only
+step 0 kill: exit=0
+== usage
+step 0 kill: exit=2
+ -- stderr
+ usage: kill [ -signo ] pid ...

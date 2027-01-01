@@ -1,7 +1,6 @@
 # The cases of the corpus of look (compare/look/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
 # from: man = src/wega/man/man1/look.1, src = src/common/cmd/look.c (V7 with the changes of WEGA: the binary search with -f alone,
-# the last loop with the options of the command line and an end by the first letter). The exit status is not compared
-# (RC_UNDEFINED: main ends with return).
+# the last loop with the options of the command line and an end by the first letter).
 
 == dict
 # man: one word: the lines of /usr/dict/words that begin with it, -d and -f taken
@@ -32,7 +31,7 @@ step: look ban f
 expect: output is 'banana\nband\nbandit\n'
 
 == file-case
-# src: with a file no -f: the case counts in the last loop
+# man: with a file no -f: the case counts
 -- f
 Band
 band
@@ -40,6 +39,7 @@ bandit
 can
 -- case
 step: look band f
+expect: output is 'band\nbandit\n'
 
 == file-fold
 # man: -f folds the case
@@ -97,10 +97,11 @@ step: look a nosuch
 expect: output contains "look: can't open nosuch"
 
 == no-word
-# src: no word: nothing
+# src: no word: the usage
 -- case
 step: look
-expect: output is ''
+expect: output is '-- stderr\nusage: look [-df] string [file]\n'
+expect: exit 1
 
 == options-only
 # src: unknown option letters are ignored

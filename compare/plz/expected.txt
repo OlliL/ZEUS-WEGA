@@ -1,0 +1,578 @@
+== asm (wega)
+step 0 plz: exit=0
+ plzasm    1.6                                  
+ Pass 1 complete
+ 
+    0 errors
+ Assembly complete
+ /bin/as -v x.s -o x.o
+ plz: done
+file 644 x.o
+ 000000  e711 0000 0002 0000 0000 0010 002a 0000  .............*..
+ 000010  0000 0000 0000 0000 0000 0000 0002 0000  ................
+ 000020  0000 0007 0000 0000 9e08 0000 0000 0000  ................
+ 000030  1e00 7878 5f70 0000 0000 0000 0000 1e00  ..xx_p..........
+ 000040  7878 5f64 0000 0000 0000 0000 2200 7100  xx_d........".q.
+ 000050  0000 0000 0000                           ......
+file 644 x.s as given
+== asm-error (wega)
+step 0 plz: exit=2
+    2   nonsense
+              **** ERROR      62
+    2   nonsense
+              **** ERROR       5
+ 
+    2 errors
+ -- stderr
+ plz abort
+file 644 m.o
+ 000000  e711 0000 0000 0000 0000 0010 001c 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  0000 0007 0000 0000 0000 0000 1e00 6d5f  ..............m_
+ 000030  7000 0000 0000 0000 0000 1e00 6d5f 6400  p...........m_d.
+ 000040  0000 0000                                ....
+file 644 m.s as given
+== badsuffix (wega)
+step 0 plz: exit=1
+ -- stderr
+ plz: illegal or missing suffix: foo.q
+ plz abort
+== compile (wega)
+step 0 plz: exit=0
+file 755 m.o
+ 000000  e707 0000 002e 0000 0000 0010 001c 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 002c 0002  .............,..
+ 000020  0000 0007 0000 0000 93fe a1fe abfb 5ce9  ..............\.
+ 000030  0805 fff4 93f7 abf1 61ed fff2 410d 002c  ........a...A..,
+ 000040  6fed fff0 61e2 fff0 5ce1 0805 fff4 a1ef  o...a...\.......
+ 000050  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000060  0000 0000 0000 0000 0000 0000 0004 0000  ................
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  0000 0000 0000 002c 2301 5f63 6e74 0000  .......,#._cnt..
+ 000090  0000 0000 0000 2200 5f66 0000 0000 0000  ......"._f......
+file 644 m.p as given
+== cpp-E (wega)
+step 0 plz: exit=0
+file 644 m.i.p
+ # 1 "m.p"
+ 
+ m MODULE
+ CONSTANT
+   K := 5
+ GLOBAL
+   f PROCEDURE
+   ENTRY
+   END f
+ END m
+file 644 m.p as given
+== cpp-P (wega)
+step 0 plz: exit=0
+ /lib/cpp -Ifoo -UY -P m.p m.i.p
+ plz: done
+file 644 m.i.p as m.p given
+file 644 m.p as given
+== library (wega)
+step 0 plz: exit=0
+ plzsys 4.2  U8000NS                      
+ end of compilation:   0 error(s)      0 warning(s)
+     0 data bytes      8 z-code bytes    symbol table  0% full
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ ++++
+ Outputting procedure 0
+ 28 code bytes produced	0 data bytes produced
+ uimage 3.2	hello.t -> hello.o
+ module hello: size = 28 (nonsegmented)
+  image size:     28
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ /lib/cpp -P hello.p hello.i.p
+ /usr/bin/plzsys -v hello.i.p -o hello.z
+ rm hello.i.p
+ /usr/bin/plzcg -v hello.z -o hello.t
+ rm hello.z
+ /usr/bin/uimage -v hello.t -o hello.o
+ rm hello.t
+ /bin/ld -e start /lib/crt0.o -x -e start -o h2 hello.o /lib/libm.a /usr/lib/libp.a /lib/libc.a 
+ rm hello.o
+ plz: done
+file 755 h2
+ 000000  e707 0000 005a 0000 0002 0010 0062 0000  .....Z.......b..
+ 000010  0000 0001 0000 0000 0000 0000 0058 0002  .............X..
+ 000020  0002 0007 0000 0000 21f7 76f6 0002 2162  ........!.v...!b
+ 000030  4d28 fffe a165 9200 bb54 0106 8b25 e701  M(...e...T...%..
+ 000040  ab51 6f05 005a 5f00 002a a127 5f00 0046  .Qo..Z_..*.'_..F
+ 000050  7f01 93fe a1fe abfb 93f6 93f7 abf1 4de5  ..............M.
+ 000060  ffee 0000 61e2 ffee a1ef 97fe 9e08 5f00  ....a........._.
+ 000070  004c 9e08 a178 5f00 0056 a180 7f01 9e08  .L...x_..V......
+ 000080  0000 0000 0000 2200 7374 6172 7400 0000  ......".start...
+ 000090  0000 0046 2200 5f5f 6361 6c6c 6578 0000  ...F".__callex..
+ 0000a0  004c 2200 5f65 7869 7400 0000 0000 005a  .L"._exit......Z
+ 0000b0  2400 5f65 6e76 6972 6f6e 0000 002a 2200  $._environ...*".
+ 0000c0  5f6d 6169 6e00 0000 0000 0056 2200 8a5f  _main......V".._
+ 0000d0  5f63 6c65 616e 7570 0000 0000 0000 0000  _cleanup........
+ 0000e0  0000 0000                                ....
+file 644 hello.p as given
+== link (wega)
+step 0 plz: exit=0
+ plzsys 4.2  U8000NS                      
+ end of compilation:   0 error(s)      0 warning(s)
+     0 data bytes      8 z-code bytes    symbol table  0% full
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ +++
+ Outputting procedure 0
+ 28 code bytes produced	0 data bytes produced
+ uimage 3.2	hello.t -> hello.o
+ module hello: size = 28 (nonsegmented)
+  image size:     28
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ /lib/cpp -P hello.p hello.i.p
+ /usr/bin/plzsys -v hello.i.p -o hello.z
+ rm hello.i.p
+ /usr/bin/plzcg -v hello.z -o hello.t
+ rm hello.z
+ /usr/bin/uimage -v hello.t -o hello.o
+ rm hello.t
+ /bin/ld -e start /lib/crt0.o -x -o hello hello.o /usr/lib/libp.a /lib/libc.a 
+ rm hello.o
+ plz: done
+file 755 hello
+ 000000  e707 0000 005a 0000 0002 0010 0062 0000  .....Z.......b..
+ 000010  0000 0001 0000 0000 0000 0000 0058 0002  .............X..
+ 000020  0002 0007 0000 0000 21f7 76f6 0002 2162  ........!.v...!b
+ 000030  4d28 fffe a165 9200 bb54 0106 8b25 e701  M(...e...T...%..
+ 000040  ab51 6f05 005a 5f00 002a a127 5f00 0046  .Qo..Z_..*.'_..F
+ 000050  7f01 93fe a1fe abfb 93f6 93f7 abf1 4de5  ..............M.
+ 000060  ffee 0003 61e2 ffee a1ef 97fe 9e08 5f00  ....a........._.
+ 000070  004c 9e08 a178 5f00 0056 a180 7f01 9e08  .L...x_..V......
+ 000080  0000 0000 0000 2200 7374 6172 7400 0000  ......".start...
+ 000090  0000 0046 2200 5f5f 6361 6c6c 6578 0000  ...F".__callex..
+ 0000a0  004c 2200 5f65 7869 7400 0000 0000 005a  .L"._exit......Z
+ 0000b0  2400 5f65 6e76 6972 6f6e 0000 002a 2200  $._environ...*".
+ 0000c0  5f6d 6169 6e00 0000 0000 0056 2200 8a5f  _main......V".._
+ 0000d0  5f63 6c65 616e 7570 0000 0000 0000 0000  _cleanup........
+ 0000e0  0000 0000                                ....
+file 644 hello.p as given
+== listing (wega)
+step 0 plz: exit=0
+file 644 m.l
+ U8000 PLZ Code Generator 2.3
+ Symbolic Listing of file m.t
+ Generated on Fri Mar 10 09:57:01 1989
+ 
+ 
+ Procedure 0
+ 
+        0  2       PUSH   @R15,R14
+        2  2       LD     R14,R15
+        4  2       DEC    R15,#12
+        6  2       LD     R15,R14
+        8  2       POP    R14,@R15
+        A  2       RET    TRUE
+ 
+ End of Listing
+file 755 m.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f66 0000 0000 0000       ...."._f......
+file 644 m.p as given
+== longname (wega)
+step 0 plz: exit=1
+ -- stderr
+ plz: plz/sys filename length not <= 12 chars: abcdefghijkl.p
+ plz abort
+== many-options (wega)
+step 0 plz: exit=1
+    3          K := A14
+                      ^
+ ***error(S)    50
+ -- stderr
+ plz abort
+step 1 plz: exit=0
+ /lib/cpp -DA1 -DA2 -DA3 -DA4 -DA5 -DA6 -DA7 -DA8 -DA9 -DA10 -DA11 -DA12 -DA13 -DA14 -P m.p m.i.p
+ plz: done
+step 2 plz: exit=1
+ -- stderr
+ plz: too many arguments or files
+ plz abort
+file 644 m.i.p
+ m MODULE
+ CONSTANT
+   K := 1
+ GLOBAL
+   f PROCEDURE
+   ENTRY
+   END f
+ END m
+file 644 m.p as given
+file 644 m.z empty
+== missing (wega)
+step 0 plz: exit=8
+ -- stderr
+ 0: No source file none.p
+ plz abort
+== names-zt (wega)
+step 0 plz: exit=0
+step 1 plz: exit=0
+host 2: exit=0
+step 3 plz: exit=0
+ m.z:
+ n.t:
+file 755 m.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f66 0000 0000 0000       ...."._f......
+file 644 m.p as given
+file 644 m.z
+ 000000  0203 0004 6d0c 078f 0100 0201 0a01 0406  ....m...........
+ 000010  0000 006d 5f64 0406 0000 046d 5f70 0d00  ...m_d.....m_p..
+ 000020  0f00 0a08 0000 0000 0000 2f6d 0509 0001  ........../m....
+ 000030  0001 00c0 005f 660a 0900 0100 0062 0001  ....._f......b..
+ 000040  0000 0f01 4101 2100 000c 0200 0041 0220  ....A.!......A. 
+ 000050  3334 03                                  34.
+file 755 n.o as m.o
+file 644 n.t
+ 000000  0203 000c 6d0c 0700 0100 0201 0a01 0406  ....m...........
+ 000010  0000 006d 5f64 0406 0000 0c6d 5f70 0d00  ...m_d.....m_p..
+ 000020  0f00 0a08 0000 0000 0000 2e6d 0509 0001  ...........m....
+ 000030  0000 0080 005f 660a 0900 0100 0062 0001  ....._f......b..
+ 000040  0000 0f01 4106 2193 fea1 feab fba1 ef97  ....A.!.........
+ 000050  fe9e 080f 000f 0103                      ........
+== nooutput (wega)
+step 0 plz: exit=1
+ -- stderr
+ plz: -o option: no output file specified
+ plz abort
+== object-kept (wega)
+step 0 plz: exit=0
+step 1 plz: exit=0
+step 2 plz: exit=0
+host 3: exit=0
+ h2
+ h3
+ hello.o
+ hello.p
+file 755 h2
+ 000000  e707 0000 005a 0000 0002 0010 0062 0000  .....Z.......b..
+ 000010  0000 0001 0000 0000 0000 0000 0058 0002  .............X..
+ 000020  0002 0007 0000 0000 21f7 76f6 0002 2162  ........!.v...!b
+ 000030  4d28 fffe a165 9200 bb54 0106 8b25 e701  M(...e...T...%..
+ 000040  ab51 6f05 005a 5f00 002a a127 5f00 0046  .Qo..Z_..*.'_..F
+ 000050  7f01 93fe a1fe abfb 93f6 93f7 abf1 4de5  ..............M.
+ 000060  ffee 0003 61e2 ffee a1ef 97fe 9e08 5f00  ....a........._.
+ 000070  004c 9e08 a178 5f00 0056 a180 7f01 9e08  .L...x_..V......
+ 000080  0000 0000 0000 2200 7374 6172 7400 0000  ......".start...
+ 000090  0000 0046 2200 5f5f 6361 6c6c 6578 0000  ...F".__callex..
+ 0000a0  004c 2200 5f65 7869 7400 0000 0000 005a  .L"._exit......Z
+ 0000b0  2400 5f65 6e76 6972 6f6e 0000 002a 2200  $._environ...*".
+ 0000c0  5f6d 6169 6e00 0000 0000 0056 2200 8a5f  _main......V".._
+ 0000d0  5f63 6c65 616e 7570 0000 0000 0000 0000  _cleanup........
+ 0000e0  0000 0000                                ....
+file 755 h3 as h2
+file 755 hello.o
+ 000000  e707 0000 001c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 001c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb 93f6  ................
+ 000030  93f7 abf1 4de5 ffee 0003 61e2 ffee a1ef  ....M.....a.....
+ 000040  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000060  0000 0000 2200 5f6d 6169 6e00 0000       ...."._main...
+file 644 hello.p as given
+== object-link-fails (wega)
+step 0 plz: exit=1
+ -- stderr
+ Undefined:
+ _nowhere
+ plz abort
+host 1: exit=0
+ m.o
+ m.p
+file 644 m.o
+ 000000  e707 0000 0010 0000 0000 0010 001c 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 0010 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb 5f00  .............._.
+ 000030  0000 a1ef 97fe 9e08 0000 0000 0000 0000  ................
+ 000040  0018 0000 0000 0000 0000 0000 2200 5f6d  ............"._m
+ 000050  6169 6e00 0000 0000 0000 2000 5f6e 6f77  ain....... ._now
+ 000060  6865 7265                                here
+file 644 m.p as given
+== object-removed (wega)
+step 0 plz: exit=0
+file 755 h1
+ 000000  e707 0000 005a 0000 0002 0010 0062 0000  .....Z.......b..
+ 000010  0000 0001 0000 0000 0000 0000 0058 0002  .............X..
+ 000020  0002 0007 0000 0000 21f7 76f6 0002 2162  ........!.v...!b
+ 000030  4d28 fffe a165 9200 bb54 0106 8b25 e701  M(...e...T...%..
+ 000040  ab51 6f05 005a 5f00 002a a127 5f00 0046  .Qo..Z_..*.'_..F
+ 000050  7f01 93fe a1fe abfb 93f6 93f7 abf1 4de5  ..............M.
+ 000060  ffee 0003 61e2 ffee a1ef 97fe 9e08 5f00  ....a........._.
+ 000070  004c 9e08 a178 5f00 0056 a180 7f01 9e08  .L...x_..V......
+ 000080  0000 0000 0000 2200 7374 6172 7400 0000  ......".start...
+ 000090  0000 0046 2200 5f5f 6361 6c6c 6578 0000  ...F".__callex..
+ 0000a0  004c 2200 5f65 7869 7400 0000 0000 005a  .L"._exit......Z
+ 0000b0  2400 5f65 6e76 6972 6f6e 0000 002a 2200  $._environ...*".
+ 0000c0  5f6d 6169 6e00 0000 0000 0056 2200 8a5f  _main......V".._
+ 0000d0  5f63 6c65 616e 7570 0000 0000 0000 0000  _cleanup........
+ 0000e0  0000 0000                                ....
+file 644 hello.p as given
+== overwrite (wega)
+step 0 plz: exit=1
+ -- stderr
+ plz: -o option: would overwrite m.p
+ plz abort
+file 644 m.p as given
+== stop-t (wega)
+step 0 plz: exit=0
+file 644 m.p as given
+file 644 m.t
+ 000000  0203 000c 6d0c 0700 0100 0201 0a01 0406  ....m...........
+ 000010  0000 006d 5f64 0406 0000 0c6d 5f70 0d00  ...m_d.....m_p..
+ 000020  0f00 0a08 0000 0000 0000 2e6d 0509 0001  ...........m....
+ 000030  0000 0080 005f 660a 0900 0100 0062 0001  ....._f......b..
+ 000040  0000 0f01 4106 2193 fea1 feab fba1 ef97  ....A.!.........
+ 000050  fe9e 080f 000f 0103                      ........
+== stop-z (wega)
+step 0 plz: exit=0
+file 644 m.p as given
+file 644 m.z
+ 000000  0203 0004 6d0c 078f 0100 0201 0a01 0406  ....m...........
+ 000010  0000 006d 5f64 0406 0000 046d 5f70 0d00  ...m_d.....m_p..
+ 000020  0f00 0a08 0000 0000 0000 2f6d 0509 0001  ........../m....
+ 000030  0001 00c0 005f 660a 0900 0100 0062 0001  ....._f......b..
+ 000040  0000 0f01 4101 2100 000c 0200 0041 0220  ....A.!......A. 
+ 000050  3334 03                                  34.
+== syntax (wega)
+step 0 plz: exit=1
+    5   1        x := 1
+                 ^
+ ***error(S)    50
+ -- stderr
+ plz abort
+file 644 m.p as given
+file 644 m.z empty
+== tfile (wega)
+step 0 plz: exit=0
+step 1 plz: exit=0
+ uimage 3.2	m.t -> m.o
+ module m: size = 12 (nonsegmented)
+  image size:     12
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ /usr/bin/uimage -v m.t -o m.o
+ plz: done
+file 755 m.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f66 0000 0000 0000       ...."._f......
+file 644 m.p as given
+file 644 m.t
+ 000000  0203 000c 6d0c 0700 0100 0201 0a01 0406  ....m...........
+ 000010  0000 006d 5f64 0406 0000 0c6d 5f70 0d00  ...m_d.....m_p..
+ 000020  0f00 0a08 0000 0000 0000 2e6d 0509 0001  ...........m....
+ 000030  0000 0080 005f 660a 0900 0100 0062 0001  ....._f......b..
+ 000040  0000 0f01 4106 2193 fea1 feab fba1 ef97  ....A.!.........
+ 000050  fe9e 080f 000f 0103                      ........
+== two (wega)
+step 0 plz: exit=0
+ plzsys 4.2  U8000NS                      
+ end of compilation:   0 error(s)      0 warning(s)
+     0 data bytes     10 z-code bytes    symbol table  0% full
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ +++++
+ Outputting procedure 0
+ 32 code bytes produced	0 data bytes produced
+ uimage 3.2	a.t -> a.o
+ module a: size = 32 (nonsegmented)
+  image size:     32
+    bss size:      0
+ segtbl size:     16
+   syms size:     28
+ entry point:      0
+ plzsys 4.2  U8000NS                      
+ end of compilation:   0 error(s)      0 warning(s)
+     0 data bytes      4 z-code bytes    symbol table  0% full
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ ++
+ Outputting procedure 0
+ 12 code bytes produced	0 data bytes produced
+ uimage 3.2	b.t -> b.o
+ module b: size = 12 (nonsegmented)
+  image size:     12
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ a.p:
+ /lib/cpp -P a.p a.i.p
+ /usr/bin/plzsys -v a.i.p -o a.z
+ rm a.i.p
+ /usr/bin/plzcg -v a.z -o a.t
+ rm a.z
+ /usr/bin/uimage -v a.t -o a.o
+ rm a.t
+ b.p:
+ /lib/cpp -P b.p b.i.p
+ /usr/bin/plzsys -v b.i.p -o b.z
+ rm b.i.p
+ /usr/bin/plzcg -v b.z -o b.t
+ rm b.z
+ /usr/bin/uimage -v b.t -o b.o
+ rm b.t
+ /bin/ld -e start /lib/crt0.o -x -o ab a.o b.o /usr/lib/libp.a /lib/libc.a 
+ plz: done
+file 644 a.o
+ 000000  e707 0000 0020 0000 0000 0010 001c 0000  ..... ..........
+ 000010  0000 0000 0000 0000 0000 0000 0020 0000  ............. ..
+ 000020  0000 0007 0000 0000 93fe a1fe abfb 93f6  ................
+ 000030  93f7 abf1 5f00 0000 4de5 ffee 0000 61e2  ...._...M.....a.
+ 000040  ffee a1ef 97fe 9e08 0000 0000 0000 0000  ................
+ 000050  0000 0000 0000 0018 0000 0000 0000 0000  ................
+ 000060  0000 0000 0000 0000 0000 0000 2200 5f6d  ............"._m
+ 000070  6169 6e00 0000 0000 0000 2000 5f67 0000  ain....... ._g..
+ 000080  0000 0000                                ....
+file 644 a.p as given
+file 755 ab
+ 000000  e707 0000 006a 0000 0002 0010 0070 0000  .....j.......p..
+ 000010  0000 0001 0000 0000 0000 0000 0068 0002  .............h..
+ 000020  0002 0007 0000 0000 21f7 76f6 0002 2162  ........!.v...!b
+ 000030  4d28 fffe a165 9200 bb54 0106 8b25 e701  M(...e...T...%..
+ 000040  ab51 6f05 006a 5f00 002a a127 5f00 0056  .Qo..j_..*.'_..V
+ 000050  7f01 93fe a1fe abfb 93f6 93f7 abf1 5f00  .............._.
+ 000060  004a 4de5 ffee 0000 61e2 ffee a1ef 97fe  .JM.....a.......
+ 000070  9e08 93fe a1fe abfb a1ef 97fe 9e08 5f00  .............._.
+ 000080  005c 9e08 a178 5f00 0066 a180 7f01 9e08  .\...x_..f......
+ 000090  0000 0000 0000 2200 7374 6172 7400 0000  ......".start...
+ 0000a0  0000 0056 2200 5f5f 6361 6c6c 6578 0000  ...V".__callex..
+ 0000b0  005c 2200 5f65 7869 7400 0000 0000 006a  .\"._exit......j
+ 0000c0  2400 5f65 6e76 6972 6f6e 0000 002a 2200  $._environ...*".
+ 0000d0  5f6d 6169 6e00 0000 0000 004a 2200 5f67  _main......J"._g
+ 0000e0  0000 0000 0000 0000 0066 2200 8a5f 5f63  .........f"..__c
+ 0000f0  6c65 616e 7570 0000 0000 0000 0000 0000  leanup..........
+ 000100  0000                                     ..
+file 755 b.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f67 0000 0000 0000       ...."._g......
+file 644 b.p as given
+== upper (wega)
+step 0 plz: exit=0
+ plzsys 4.2  U8000NS                      
+ end of compilation:   0 error(s)      0 warning(s)
+     0 data bytes      4 z-code bytes    symbol table  0% full
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ ++
+ Outputting procedure 0
+ 12 code bytes produced	0 data bytes produced
+ uimage 3.2	U.t -> U.o
+ module u: size = 12 (nonsegmented)
+  image size:     12
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ /lib/cpp -P U.P U.i.P
+ /usr/bin/plzsys -v U.i.P -o U.Z
+ rm U.i.P
+ /usr/bin/plzcg -v U.Z -o U.t
+ rm U.Z
+ /usr/bin/uimage -v U.t -o U.o
+ rm U.t
+ plz: done
+file 644 U.P as given
+file 755 U.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f67 0000 0000 0000       ...."._g......
+== verbose (wega)
+step 0 plz: exit=0
+ plzsys 4.2  U8000NS                      
+ end of compilation:   0 error(s)      0 warning(s)
+     0 data bytes      4 z-code bytes    symbol table  0% full
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ ++
+ Outputting procedure 0
+ 12 code bytes produced	0 data bytes produced
+ uimage 3.2	m.t -> m.o
+ module m: size = 12 (nonsegmented)
+  image size:     12
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ /lib/cpp -P m.p m.i.p
+ /usr/bin/plzsys -v m.i.p -o m.z
+ rm m.i.p
+ /usr/bin/plzcg -v m.z -o m.t
+ rm m.z
+ /usr/bin/uimage -v m.t -o m.o
+ rm m.t
+ plz: done
+file 755 m.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f66 0000 0000 0000       ...."._f......
+file 644 m.p as given
+== zfile (wega)
+step 0 plz: exit=0
+step 1 plz: exit=0
+ U8000 PLZ Code Generator 2.3
+ Copying Data Section
+ Reading Program Section
+ ++
+ Outputting procedure 0
+ 12 code bytes produced	0 data bytes produced
+ uimage 3.2	m.t -> m.o
+ module m: size = 12 (nonsegmented)
+  image size:     12
+    bss size:      0
+ segtbl size:     16
+   syms size:     14
+ entry point:      0
+ /usr/bin/plzcg -v m.z -o m.t
+ /usr/bin/uimage -v m.t -o m.o
+ rm m.t
+ plz: done
+file 755 m.o
+ 000000  e707 0000 000c 0000 0000 0010 000e 0000  ................
+ 000010  0000 0000 0000 0000 0000 0000 000c 0000  ................
+ 000020  0000 0007 0000 0000 93fe a1fe abfb a1ef  ................
+ 000030  97fe 9e08 0000 0000 0000 0000 0000 0000  ................
+ 000040  0000 0000 2200 5f66 0000 0000 0000       ...."._f......
+file 644 m.p as given
+file 644 m.z
+ 000000  0203 0004 6d0c 078f 0100 0201 0a01 0406  ....m...........
+ 000010  0000 006d 5f64 0406 0000 046d 5f70 0d00  ...m_d.....m_p..
+ 000020  0f00 0a08 0000 0000 0000 2f6d 0509 0001  ........../m....
+ 000030  0001 00c0 005f 660a 0900 0100 0062 0001  ....._f......b..
+ 000040  0000 0f01 4101 2100 000c 0200 0041 0220  ....A.!......A. 
+ 000050  3334 03                                  34.

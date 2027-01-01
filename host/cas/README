@@ -51,4 +51,4 @@ Check
 -----
 The corpus `compare/cas` (host/tools/corpus.sh cas): the original /bin/cas, the build of src/common/cmd/cas and this program on the same inputs
 (all opcodes of the three address modes, operand patterns, jumps at many distances, the fixed sources of jpr and callr, the options, the
-230 compiler outputs); `compare/casold` for casold against the old cas of src/common/cmd/cas/old. See ../KNOWLEDGE.md, section "cas on the host".
+230 compiler outputs). See ../KNOWLEDGE.md, section "cas on the host".

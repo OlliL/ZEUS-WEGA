@@ -10,7 +10,6 @@ char revbr[] = { JNE, JEQ, JGT, JLT, JGE, JLE, JHIS, JLOS, JHI, JLO, JFNE, JFEQ,
 
 int isn = 20000;	/* next generated label number */
 int lastseg = -1;
-FILE *errfp = stderr;	/* name guessed: the original has a word initialized to stderr here that nothing uses */
 
 /*
  * Mnemonic table.  Entry order matters: it determines the hash chains
@@ -55,6 +54,7 @@ int nchange;
 char debug;
 char flag136a;
 char regs[NREGS][32];
+char opnd[2][LSIZE];
 
 int nrevbr, nskip, nrlab, nxjump, ncomj, ncmot, loopiv, nsob;
 int iaftbr, njp1, redunm, nredunj, nsaddr, nshft, nrtst, nclr;

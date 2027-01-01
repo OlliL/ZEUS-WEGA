@@ -1,0 +1,58 @@
+== man-one-file
+step 0 chkwhat: exit=0
+ prog.c	1.4  02/10/83 - 87wega3.2
+ other.c 2.1
+file 644 a as given
+== man-two-files
+step 0 chkwhat: exit=0
+ a: a.c 1.1
+ b: b.c 1.2
+file 644 a as given
+file 644 b as given
+== man-usage
+step 0 chkwhat: exit=1
+ -- stderr
+ Usage: chkwhat [-w] file ...
+file 644 a as given
+== man-w
+step 0 chkwhat: exit=0
+ @[$] a.c 1.1
+file 644 a as given
+== src-cannot-open
+step 0 chkwhat: exit=2
+ a: a.c 1.1
+ -- stderr
+ chkwhat: cannot open nofile
+ chkwhat: cannot open nofile2
+file 644 a as given
+== src-dash-file
+step 0 chkwhat: exit=1
+ -- stderr
+ Usage: chkwhat [-w] file ...
+file 644 a as given
+== src-no-arguments
+step 0 chkwhat: exit=1
+ -- stderr
+ Usage: chkwhat [-w] file ...
+file 644 a as given
+== src-no-end
+host 0: exit=0
+step 1 chkwhat: exit=0
+ last
+file 644 a
+ @[$]last
+\ no newline
+== src-no-match
+step 0 chkwhat: exit=0
+file 644 a as given
+== src-restart
+step 0 chkwhat: exit=0
+ lost
+ found
+file 644 a as given
+== src-terminators
+step 0 chkwhat: exit=0
+ one
+ in 
+ it
+file 644 a as given

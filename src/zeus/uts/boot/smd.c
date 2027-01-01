@@ -14,7 +14,7 @@ char	smdwstr[] = "@[$]smd.c	Rev : 4.3	06/28/84 17:48:00";
 #define	SMDDONE	4
 #define	SMDCODE	0x3f00
 #define	NSMD	4
-#define	SMDTIME	0x3ffffL	/* no int reaches it: there is no time limit (issue #721) */
+#define	SMDTIME	0x3ffffL	/* turns of a loop that waits for the controller */
 
 /* commands of a packet */
 #define	SMDSTAT	3
@@ -59,8 +59,12 @@ register struct iob *io;
 	static int first = 0;
 	int i, stat;
 	int cmd[3];
-	long pa;
+	long pa, t;
 
+	if (io->i_unit >= NSMD) {
+		printf("smd: no unit %d\n", io->i_unit);
+		return(-1);
+	}
 	if (first == 0) {
 		out(SMDIO, 0x80);
 		for (i = 0; i < NSMD; i++) {
@@ -72,12 +76,12 @@ register struct iob *io;
 			cmd[i] = (pa & 0xff) << 8 | i + 4;
 			pa >>= 8;
 		}
-		for (i = 0; i < SMDTIME; i++) {
+		for (t = 0; t < SMDTIME; t++) {
 			stat = in(SMDIO);
 			if ((stat & SMDBUSY) == 0)
 				break;
 		}
-		if (i == SMDTIME) {
+		if (t == SMDTIME) {
 			printf("controller initialization timeout : ");
 			switch ((stat & SMDCODE) >> 8) {
 			case 8:
@@ -135,14 +139,18 @@ sizing(unit)
 sendit(n)
 {
 	int stat;
-	register int i;
+	long t;
 
 	dt.i_stat[n] = 1;
 	out(SMDIO, 8);
-	for (i = 0; i < SMDTIME; i++) {
+	for (t = 0; t < SMDTIME; t++) {
 		stat = in(SMDIO);
 		if (stat & SMDDONE)
 			break;
+	}
+	if (t == SMDTIME) {
+		printf(" smd: no answer of the controller.");
+		return(-1);
 	}
 	if ((stat & SMDCODE) == 0x300) {
 		dt.i_stat[n] = 0;
@@ -186,9 +194,9 @@ register func;
 		packets[1].p_cmd = func == WRITE ? SMDWRIT : SMDREAD;
 		err = sendit(1);
 		if (err) {
-			/* the restore is never started: the next turn overwrites the packet (issue #721) */
 			packets[1].p_un = io->i_unit;
 			packets[1].p_cmd = SMDREST;
+			sendit(1);
 			if (retry++ < 10)
 				continue;
 			printf("smd fatal error\n");

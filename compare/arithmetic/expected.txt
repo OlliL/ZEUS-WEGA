@@ -1,0 +1,74 @@
+== add (zeus)
+step 0 arithmetic: exit=0
+ 7 + 9 =   What?
+ What?
+\ 14 lines more, as the 1 above over and over
+ Right!
+ 7 + 9 =   What?
+ What?
+ What?
+file 644 t.in as given
+== all (zeus)
+step 0 arithmetic: exit=0
+ 7 x 19 =   What?
+ What?
+\ 58 lines more, as the 1 above over and over
+file 644 t.in as given
+== input-ends (zeus)
+step 0 arithmetic: exit=0
+ 7 + 9 =   What?
+file 644 t.in as given
+== interrupt (zeus)
+step 0 arithmetic: exit=0
+~4 + 4 =   \x0d
+step 1 arithmetic: exit=0
+~4 + 4 =   99\x0d
+~What?\x0d
+~\x0d
+~\x0d
+~Rights 0; Wrongs 1; Score 0%\x0d
+== large (zeus)
+step 0 arithmetic: exit=0
+ Range is too large.
+step 1 arithmetic: exit=0
+ 7 x 9 =   What?
+file 644 t.in as given
+== mul (zeus)
+step 0 arithmetic: exit=0
+ 4 x 4 =   What?
+ What?
+ What?
+ What?
+ What?
+file 644 t.in as given
+== range (zeus)
+step 0 arithmetic: exit=0
+ Range is too large.
+file 644 t.in as given
+== score-no-time (zeus)
+step 0 arithmetic: exit=0
+ 0 + 0 =   Right!
+ 0 + 0 =   Right!
+ 0 + 0 =   Right!
+ 0 + 0 =   Right!
+ 0 - 0 =   Right!
+ 0 + 0 =   Right!
+ 0 + 0 =   Right!
+\ 5 lines more, as the 3 above over and over
+ 0 - 0 =   Right!
+ 0 - 0 =   Right!
+ 0 + 0 =   Right!
+ 0 + 0 =   Right!
+ 0 - 0 =   Right!
+ 0 - 0 =   Right!
+ 0 - 0 =   Right!
+ 0 + 0 =   Right!
+ 
+ 
+ Rights 20; Wrongs 0; Score 100%
+ Total time 0 seconds; 0.0 seconds per problem
+ 
+ 
+ 0 + 0 =   
+\ no newline
+file 644 t.in as given

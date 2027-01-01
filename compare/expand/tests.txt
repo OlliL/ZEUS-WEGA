@@ -1,5 +1,5 @@
 # The cases of the corpus of expand (compare/expand/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = expand(1) of Berkeley (WEGA has no page), src = src/common/cmd/expand.c (2BSD). The exit status is not compared.
+# comes from: man = expand(1) of Berkeley (WEGA has no page), src = src/common/cmd/expand.c (2BSD).
 
 == default
 # man: tabs to spaces, stops every 8 columns
@@ -29,11 +29,12 @@ ab\010c	d
 expect: output contains 'd'
 
 == not-ascending
-# src: 2BSD compares with tabstops[nstops], not the stop before: a list that does not ascend is taken
+# src: a list that does not ascend is refused (issue #453)
 a	b	c
 -- case
 step: expand -6,3 t.in
-expect: output contains 'a'
+expect: output contains 'Bad tab stop spec'
+expect: exit 1
 
 == bad-zero
 # src: a stop 0

@@ -104,7 +104,7 @@ char **argv;
 	char *malloc();
 	unsigned size;
 
-	getstr = "lfeadn:s:c:t:p:g:u:k:";
+	getstr = "lfeadn:t:p:g:u:k:";
 #ifdef ZEUS
 	system = "/zeus";
 #else
@@ -371,11 +371,7 @@ long	round(a,b)
 	return(w);
 }
 
-#ifdef pdp11
-#endif
 
-
-typedef unsigned pos;
 struct map {
 	long	b1, e1; long f1;
 	long	b2, e2; long f2;
@@ -518,10 +514,10 @@ gotu:
 	septxt = u.u_sep;
 	datmap.b1 = (septxt ? 0 : round(txtsiz,TXTRNDSIZ));
 	datmap.e1=datmap.b1+datsiz;
-	datmap.f1 = ctob((long)(char *)USIZE)+addr;
+	datmap.f1 = ctob(USIZE)+addr;
 	datmap.b2 = stackbas(stksiz);
 	datmap.e2 = stacktop(stksiz);
-	datmap.f2 = ctob((long)(char *)USIZE)+(datmap.e1-datmap.b1)+addr;
+	datmap.f2 = ctob(USIZE)+(datmap.e1-datmap.b1)+addr;
 	/* the arguments: the user stack holds a pointer to them in its last word */
 	addr += ctob((long)mproc.p_size) - BSIZE;
 	if (kflg)
@@ -627,7 +623,6 @@ long aadr;
 int size;
 char *buf;
 {
-	int *word = 0;
 	register struct map *amap = &datmap;
 	long adr = aadr;
 
@@ -647,8 +642,7 @@ char *buf;
 }
 
 within(adr,lbd,ubd)
-	long	adr;
-	pos	lbd, ubd;
+	long	adr, lbd, ubd;
 {
 	return(adr>=lbd && adr<ubd);
 }
@@ -902,11 +896,4 @@ int puid;
 	tm %= 60;
 	printf(tm<10?"0%ld":"%ld", tm);
 	printf(" <defunct>");
-	return;
-}
-
-/* an empty function (a ret in the original) */
-nothing()
-{
-	;
 }

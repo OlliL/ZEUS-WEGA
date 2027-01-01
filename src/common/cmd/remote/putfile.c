@@ -183,7 +183,7 @@ char **argv;
               }
               if (acknak != ACK)	/* send local sys the abort message */
               {
-                printf ("%c%s ... transfer aborted\r\n%c", ESC, fname, ETX);
+                printf ("%c%s ... transfer aborted%c\r\n", ESC, fname, ETX);
                 break;			/* abort this file, go to next */
               }
             }
@@ -211,6 +211,8 @@ char **argv;
 
   if (chmod(tty, 0622) == -1)		/* un-write protect */
     printf ("\nputfile: unable to un-write protect the terminal\n");
+
+  exit(0);
 }
 
 time_out()

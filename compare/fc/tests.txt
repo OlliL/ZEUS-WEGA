@@ -2,11 +2,11 @@
 # from: src = src/wega/cmd/fse/fc.c (the function named).
 
 == usage
-# main: no file name, exit 4
+# main: no file name, exit 4; fc names itself (issue #16)
 -- case
 step: fc
 expect: exit 4
-expect: output is 'usage:  fsc [options] filename\n'
+expect: output is 'usage:  fc [options] filename\n'
 
 == ok
 # compute: /bin/cc runs with the arguments of fc; exit status 0, errlist and errmsg removed (main)

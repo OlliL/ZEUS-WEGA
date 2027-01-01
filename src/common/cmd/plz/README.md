@@ -23,7 +23,7 @@ common/      what asm, sys and cg share (PLZ.IO.N.p, io.asm.s, the overlay loade
   -nc of plzsys change the Z code and the zobj file, not the object.
 - A PLZ/ASM module `x.s` is assembled by `$(AS) $(ASFLAGS) -o x.o x.s` (AS=as, ASFLAGS=-u: the rule `.s.o` of WEGA's
   make).
-- Under the emulator the tools are the originals of the root (host/tools/wbin.sh: plz, plzsys, plzcg, uimage, as).
+- On the host the tools are those of host/plzdriver and host/PLZ (host/release/hbin.sh), in a native build those of the system.
 - The rule in a Makefile of this tree:
 
       PLZ = plz

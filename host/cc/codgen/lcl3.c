@@ -21,7 +21,7 @@ gswitch(NODE *p)
 	register long n;
 	register int dlab, tab;
 	register NODE *r, *l;
-	int reg, a6, save, t2, tlab, rb, ra, t, cnt;	/* ra: used by the nonsegmented version only */
+	int reg, a6, save, t2, tlab, rb, t, cnt;
 
 	l = p->in.left;
 	r = p->in.right;
@@ -197,12 +197,19 @@ chk(NODE *p)
 }
 #endif
 
+/* the operators whose code depends on the sign of their type */
+static int
+signop(int o)
+{
+	return o == DIV || o == MOD || o == RS || o == ASG DIV || o == ASG MOD || o == ASG RS;
+}
+
 /* the node p after the conversions: names to addresses of their class, conversions of constants */
 NODE *
 clocal(NODE *p)
 {
 	register int pf, lf;
-	register struct sym *s;
+	register struct sym *s = 0;
 	register NODE *r, *l, *q;
 	int x;
 
@@ -319,6 +326,8 @@ clocal(NODE *p)
 		} else if (l->in.op == MUL && szty(pf) - szty(lf) == 1)
 			l->in.type = pf;
 		else if (tbytes(pf) != tbytes(lf))
+			break;
+		else if (pf != lf && signop(l->in.op))	/* (long)(ul / 3) is still an unsigned division */
 			break;
 #ifdef SEG
 		else if (ISPTR(pf))

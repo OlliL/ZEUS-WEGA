@@ -1,6 +1,8 @@
 # The cases of the corpus of slink (compare/slink/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/slink.c, man = slink.1 of ZEUS.
 # ld makes a.out; the status of slink is always 2 (issue #702).
 
+== object libc.a < ns/libc.a
+
 == usage
 -- case
 step: slink
@@ -59,13 +61,13 @@ step: /bin/nm a.out
 # man: -v prints the command
 -- case
 step: slink -v -S 0x100 abs.o
-expect: exit 2
+expect: exit 0
 
 == preserve
 # man: -P keeps the files in /tmp
 -- case
 step: slink -P -S 0x100 abs.o
-expect: exit 2
+expect: exit 0
 
 == big-gap
 # src: a gap longer than a block
@@ -118,14 +120,16 @@ expect: exit 2
 
 == segmented
 # src: a segmented module
+-- crt0.o < seg/crt0.o
 -- case
-step: slink /lib/scrt0.o
+step: slink crt0.o
 expect: exit 2
 
 == stripped
 # src: a stripped program
+-- tiny < ns/tiny
 -- case
-step: slink /bin/sync
+step: slink tiny
 expect: exit 2
 
 == z8
@@ -213,10 +217,22 @@ step: slink abs.o
 expect: exit 2
 
 == long-name
-# src symbols: a name of more than 8 characters ends slink by a signal (issue #702)
+# src symbols: a name of more than 8 characters goes along whole (issue #702)
 -- l.c
 ein_langer_name() { return 1; }
 -- case
 step: /bin/cc -c l.c
 step: slink l.o
-expect: exit -11
+step: /bin/nm a.out
+expect: output contains '_ein_langer_name'
+
+== ld-fails
+# src: the exit status is that of ld: a name that is defined twice (issue #702)
+-- l.c
+twice() { return 1; }
+-- m.c
+twice() { return 2; }
+-- case
+step: /bin/cc -c l.c m.c
+step: slink l.o m.o
+expect: exit 1

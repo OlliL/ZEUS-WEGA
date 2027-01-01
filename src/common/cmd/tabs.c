@@ -120,8 +120,8 @@ char **argv;
 		else
 			tabspec = scan;		/* save tab specification */
 	}
-	if (*terminal == '\0')
-		terminal = getenv("TERM", "");
+	if (*terminal == '\0' && (terminal = getenv("TERM")) == 0)
+		terminal = "";
 	tt = termadj();
 	maxtab = tt->tmaxtab;
 	scantab(tabspec,tabvect,0);

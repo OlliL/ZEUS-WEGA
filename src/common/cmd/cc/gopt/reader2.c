@@ -19,6 +19,7 @@ extern struct quad *addquad();
 extern void aliasm(), betainit(), optimize(), writeil(), mapall();
 extern int dope[];
 
+extern NODE *mknode(), *mktemp2();
 void dotree(), dotree2(), cutree(), passes(), abortpass(), prtbl();
 
 main(argc, argv)
@@ -66,7 +67,7 @@ main(argc, argv)
 			ctmpoff = 0;
 			nctmp = 0;
 			nctmpuses = 0;
-			for (i = 0; i <= 1000; i++) {
+			for (i = 0; i <= MAXTEMP; i++) {
 				ctneg[i] = 0;
 				ctpos[i] = 0;
 			}
@@ -213,17 +214,35 @@ dotree2(p)
 	register NODE *p;
 {
 	register int i;
+	NODE *q, *r;
 
 	ntmp = 0;
 	if (eflag)
 		fwalk(p, pr, 0);
 	fwalk(p, mapnm);
 	cutree(p);
+	r = 0;
+	if (p->in.op == RET && ntmp && p->in.type != STRTY && p->in.type != UNIONTY) {
+		/* return *p++: the increment must not follow the value into its register */
+		q = mktemp2(p->in.left->in.type);
+		q->tn.lval = 2;
+		r = tcopy(q);
+		r->tn.lval = 1;
+		r = mknode(RET, r, 0L, p->in.type);
+		p->in.op = ASSIGN;
+		p->in.right = p->in.left;
+		p->in.left = q;
+		p->in.type = q->in.type;
+	}
 	genquads(p);
 	p->in.op = FREE;
 	for (i = 0; i < ntmp; i++) {
 		genquads(saved[i]);
 		saved[i]->in.op = FREE;
+	}
+	if (r) {
+		genquads(r);
+		r->in.op = FREE;
 	}
 }
 
@@ -305,21 +324,24 @@ passes()
 	if (aborted == 0) {
 		aliasm();
 		if (fdebug > 4) {
-			printf("// quads before aliasm");
+			printf("// quads after aliasm\n");
 			prquads();
 		}
-		if (aliasmat() && fdebug > 4)
+		if (!aliasmat())
+			goto write;	/* what a store changes is not known: the function stays as it is */
+		if (fdebug > 4)
 			prquads();
 		if (flow_graph()) {
 			betainit();
 			if (olevel > 1)
 				ebbopt();
 			if (olevel >= 3 && domloops() == 0)
-				;
+				goto write;	/* the registers need the loops */
 			if (olevel == 3 || olevel > 4)
 				optimize();
 		}
 	}
+write:
 	if (tflag == 0)
 		writeil();
 	if (sdebug)

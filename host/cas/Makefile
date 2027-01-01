@@ -8,7 +8,7 @@
 #                        tables of another yacc handle syntax errors differently.
 
 HOSTCC = cc
-CFLAGS = -O2 -g -Wall -Wno-unused -Wno-implicit-fallthrough -funsigned-char
+CFLAGS = -O2 -g -Wall -Wextra -funsigned-char
 # macOS: the binary holds the debug map with the mtimes of the objects: every build differs, the corpora (cache key: the
 # binary) then never hit; -Wl,-S leaves the debug map out
 ifeq ($(shell uname -s),Darwin)
@@ -36,8 +36,8 @@ cas: $(OBJS)
 # the skeleton of yacc sets its stack pointers to &yys[-1] (the first push increments them): no bounds check of the sanitizers
 # there (clang's -fsanitize=undefined of macOS stops at it)
 NOBOUNDS = -fno-sanitize=bounds
-parser.o: parser.c cas.h
-	$(HOSTCC) $(CFLAGS) $(NOBOUNDS) -c -o $@ parser.c
+parser.o: parser.c cas.h	# the text of yaccpar: a label, a case without break
+	$(HOSTCC) $(CFLAGS) -Wno-unused-label -Wno-implicit-fallthrough $(NOBOUNDS) -c -o $@ parser.c
 
 parser:
 	WEGA=$(abspath $(WEGA)) EMU=$(EMU) sh mkparser.sh

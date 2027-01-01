@@ -19,7 +19,7 @@
    "size_orig": 110,
    "status": "exact",
    "kind": "proven",
-   "note": "No end at the end of the input: issue #686.",
+   "note": "No end at the end of the input: issue #686. Mended in 3.3.",
    "symptoms": []
   },
   "getnum": {

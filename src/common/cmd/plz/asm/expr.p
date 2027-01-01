@@ -203,7 +203,6 @@ GLOBAL
   topisrel PROCEDURE
   LOCAL
     ok BYTE
-    unused WORD
   ENTRY
     IF inptr^ = %CB ORIF inptr^ = %AA THEN
       extype := 3
@@ -272,9 +271,6 @@ GLOBAL
   ! Applies the operator at inptr when the right operand is a constant (type 0): unary operators, constant op
     constant, symbol or relocatable plus or minus a constant (type 1). !
   topisnum PROCEDURE
-  LOCAL
-    unused1 WORD
-    unused2 WORD
   ENTRY
     IF inptr^ = %CB ORIF inptr^ = %AA THEN
       execop(inptr^, PLW (#exprstack[etop]), PLW (#exprstack[etop]), l1ptr)
@@ -322,7 +318,6 @@ GLOBAL
   topisnumx PROCEDURE
   LOCAL
     ok BYTE
-    unused WORD
   ENTRY
     IF inptr^ = %CB ORIF inptr^ = %AA THEN
       extype := 3
@@ -393,9 +388,6 @@ GLOBAL
   ! One step of evalexpr: TRUE at the end of the expression (%18 or opbufptr), else the reduction by the type of the top
     of exprstack. !
   reduce PROCEDURE RETURNS (done BYTE)
-  LOCAL
-    unused1 WORD
-    unused2 WORD
   ENTRY
     done := 0
     IF inptr^ = %18 ORIF inptr = opbufptr THEN

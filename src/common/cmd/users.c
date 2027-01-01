@@ -31,6 +31,7 @@ char **argv;
 		putline();
 	}
 	summary();
+	exit(0);
 }
 
 char	*names[128];
@@ -40,6 +41,8 @@ putline()
 	char temp[NMAX+1];
 	strncpy(temp, utmp.ut_name, NMAX);
 	temp[NMAX] = 0;
+	if (namp >= &names[128])
+		return;
 	*namp = malloc(strlen(temp) + 1);
 	strcpy(*namp++, temp);
 }

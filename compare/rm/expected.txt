@@ -1,0 +1,162 @@
+== directory
+step 0 rm: exit=1
+ rm: d directory
+d 755 d
+file 644 d/f as given
+== dotdot
+step 0 rm: exit=0
+ -- stderr
+ rm: cannot remove `..'
+== empty-answer
+step 0 rm: exit=0
+ a: b: 
+\ no newline
+file 644 a as given
+file 644 answers as given
+== exit-count
+step 0 rm: exit=2
+ rm: d1 directory
+ rm: d2 directory
+d 755 d1
+d 755 d2
+file 644 d1/f as given
+file 644 d2/f as given
+== files
+step 0 rm: exit=0
+file 644 c as given
+== force
+step 0 rm: exit=0
+== interact-all
+step 0 rm: exit=0
+ answers:  [removed]
+ a:  [untouched]
+ c:  [removed]
+ b: 
+\ no newline
+file 644 a as given
+file 644 b as given
+== interact-eof
+step 0 rm: exit=0
+ a: b: 
+\ no newline
+file 644 a as given
+file 644 b as given
+== interactive
+step 0 rm: exit=0
+ a: b: c: d: e: 
+\ no newline
+file 644 answers as given
+file 644 b as given
+file 644 e as given
+== interactive-recursive
+step 0 rm: exit=0
+ directory d/sub: d/sub/g: d/sub: d/f: d: 
+\ no newline
+d 755 d
+file 644 answers as given
+file 644 d/f as given
+== interactive-unlink-error
+host 0: exit=0
+step 1 rm: exit=1
+ d/f: -- stderr
+ rm: cannot remove d/f: Permission denied
+host 2: exit=0
+d 755 d
+file 644 answers as given
+file 644 d/f as given
+== last-link
+host 0: exit=0
+step 1 rm: exit=0
+file 644 b as a given
+== long-name
+step 0 rm: exit=0
+== no-arguments
+step 0 rm: exit=0
+ usage: rm [-fir] file ...
+ OR     rm -i
+== no-dir-permission
+host 0: exit=0
+step 1 rm: exit=0
+host 2: exit=0
+d 755 d
+file 644 d/f as given
+== no-write-permission
+host 0: exit=0
+step 1 rm: exit=0
+== options-only
+step 0 rm: exit=0
+ -f: a: 
+\ no newline
+file 644 a as given
+file 644 answers as given
+== recursive
+step 0 rm: exit=0
+file 644 keep as given
+== recursive-dot
+step 0 rm: exit=0
+== rmdir-status
+host 0: exit=0
+step 1 rm: exit=2
+ -- stderr
+ rmdir: d not empty
+host 2: exit=0
+d 755 d
+d 755 d/sub
+file 644 d/sub/f as given
+== rmdir-status-only
+host 0: exit=0
+step 1 rm: exit=1
+ -- stderr
+ rmdir: p/d: no permission
+host 2: exit=0
+d 755 p
+d 777 p/d
+== usage
+step 0 rm: exit=1
+ usage: rm [-fir] file ...
+ OR     rm -i
+== user-question
+host 0: exit=0
+step 1 rm: exit=0
+ rm: b 444 mode 
+\ no newline
+host 2: exit=0
+ b
+ n
+file 444 b as given
+file 644 n as given
+== user-question-yes
+host 0: exit=0
+step 1 rm: exit=0
+ rm: b 444 mode 
+\ no newline
+file 644 y as given
+== user-r-unwritable
+host 0: exit=0
+step 1 rm: exit=1
+ d not changed
+host 2: exit=0
+d 755 d
+file 644 d/a
+ x
+== user-root-no-question
+host 0: exit=0
+step 1 rm: exit=0
+== user-root-r-unwritable
+host 0: exit=0
+step 1 rm: exit=0
+== user-root-unwritable-dir
+host 0: exit=0
+step 1 rm: exit=0
+host 2: exit=0
+d 755 d
+== user-unwritable-dir
+host 0: exit=0
+step 1 rm: exit=1
+ -- stderr
+ rm: cannot remove d/a: Permission denied
+host 2: exit=0
+ a
+d 755 d
+file 644 d/a
+ x

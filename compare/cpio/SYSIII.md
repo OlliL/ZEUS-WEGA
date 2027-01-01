@@ -9,9 +9,9 @@ Measured 2026-11-17; built with the shipped cc and `/lib/libc.a`, byte-identical
 - Every `err(...)` of System III is `fprintf(stderr, ...)`; the function `err()` is gone (the original calls `fprintf`
   directly, and has no function between `missdir` and `pwd`).
 - The usage line of `-p` reads `cpio -p[adlmuv]` (System III: `-p[adlmruv]`).
-- The ASCII header (`-c`): `bintochar` writes `"%6o%6o%6o%6o%6o%6o%6o%6o%11lo%6o%11lo%s"` (System III:
-  `"%.6o%.6ho..."`, zero-padded), and `chartobin` reads with the same text, `%s` at the end included (System III:
-  `"%6o%6ho...%11lo"`, no `%s`). The header is padded with blanks: ` 70707` instead of `070707`.
+- The ASCII header (`-c`): `bintochar` writes `%06o` and `%011lo` (System III: `%.6ho`, `%.11lo`; a precision has no effect on a number in this libc), `chartobin`
+  takes the fields by their width, with zeros or, from an older cpio, blanks in front (issues #217, #218).
+- `-s` swaps the names only together with `-h` (issue #219); `fill` reads a block up to the end of the archive (issue #220); zeros for what cannot be read (issue #845).
 
 ## Forms that follow the bytes, not the System III text
 

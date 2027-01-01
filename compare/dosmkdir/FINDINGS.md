@@ -6,7 +6,7 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1645 of 2662 instructions of the own code (62 %). dosin, dosdel, fatdel, putde of the shared DOS modules, never called (96 % without them); write errors of a floppy (B2c).
+Measured 2026-12-21, on version 1.1 of doscopy; built since 3.3: 1.3, mended (`host/tools/corpuscov.py`, the original): 1645 of 2662 instructions of the own code (62 %). dosin, dosdel, fatdel, putde of the shared DOS modules, never called (96 % without them); write errors of a floppy (B2c).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

@@ -1,5 +1,5 @@
-"""Corpus of delta (host/recon/corpusrun.py): the original /usr/bin/delta against src/common/cmd/sccs/delta, at its place in the tree
-(INSTALLED), on the cases of compare/delta/tests.txt (System III sccs/src/delta.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
+"""Corpus of delta (host/recon/corpusrun.py): /usr/bin/delta (src/common/cmd/sccs/delta), at its place in the tree
+(INSTALLED), on the cases of compare/delta/tests.txt (System III sccs/src/delta.c). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
 import sys
@@ -11,10 +11,8 @@ import casefile  # noqa: E402
 NAME = 'delta'
 ORIG = 'usr/bin/delta'
 PROG = 'delta'
-CANDIDATES = {'wega': 'src/common/cmd/sccs/delta'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-INPUT_FILES = ['usr/bin/bdiff', 'bin/cmp']	# what the cases work on: the original's on both sides
 ROOT_WRITES = ['usr/bin/']	# the case without bdiff
 INSTALLED = True
 TIMEOUT = 120

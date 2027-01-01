@@ -10,7 +10,6 @@ static char sccsid[] = "@[$]at.c\t1.4  05/28/84 12:55:16 - Zilog Inc";
 #include <time.h>
 #include <signal.h>
 
-extern int	errno;
 
 #define HOUR 100
 #define HALFDAY	(12*HOUR)
@@ -64,7 +63,7 @@ char **argv;
 	extern onintr();
 	register c;
 	int i;
-	char pwbuf[100];
+	char pwbuf[512];
 	FILE *pwfil;
 	int larg;
 	int csh = 0;
@@ -105,21 +104,27 @@ char **argv;
 	if ((c = getc(ifile)) == '#') {
 		csh = 1;
 		putc(c, file);
-		while ((c = getc(ifile)) != '\n')
+		while ((c = getc(ifile)) != '\n' && c != EOF)
 			putc(c, file);
-		putc(c, file);
+		putc('\n', file);
 	} else
 		ungetc(c, ifile);
 	if ((pwfil = popen("pwd", "r")) == NULL) {
 		fprintf(stderr, "at: can't execute pwd\n");
 		exit(1);
 	}
-	fgets(pwbuf, 100, pwfil);
+	fgets(pwbuf, sizeof pwbuf, pwfil);
 	pclose(pwfil);
 	fprintf(file, "cd %s", pwbuf);
 	if (environ) {
 		char **ep = environ;
 		while(*ep) {
+			for (i = 0; (*ep)[i] && (*ep)[i] != '='; i++)
+				;
+			if ((*ep)[i] == 0) {	/* no variable */
+				ep++;
+				continue;
+			}
 			i = 0;
 			if (csh)
 				fprintf(file, "setenv ");
@@ -130,8 +135,13 @@ char **argv;
 			else
 				putc('=', file);
 			putc('\'', file);
-			while ((c = (*ep)[i++]) != 0)
+			while ((c = (*ep)[i++]) != 0) {
+				if (c == '\'')
+					fprintf(file, "'\\'");
+				else if (csh && (c == '!' || c == '\n'))
+					putc('\\', file);
 				putc(c, file);
+			}
 			fprintf(file, "'\n");
 			if (!csh) {
 				fprintf(file, "export ");
@@ -242,6 +252,7 @@ char **argv;
 	/* first of all, what's today */
 	long tm;
 	int found = -1;
+	int c;
 	char **ps;
 	struct tm *detail, *localtime();
 	struct monstr *pt;
@@ -268,14 +279,17 @@ char **argv;
 		if (argc<=3)
 			return(2);
 		uday = atoi(argv[3]) - 1;
-		if (uday<0) {
+		c = months[found].mlen;
+		if (found==1 && uyear%4==0)
+			c++;
+		if (uday<0 || uday>=c) {
 			fprintf(stderr, "at: illegal day\n");
 			exit(1);
 		}
+		if (uyear%4==0 && found>1)
+			uday += 1;
 		while(--found>=0)
 			uday += months[found].mlen;
-		if (detail->tm_year%4==0 && uday>59)
-			uday += 1;
 		return(3);
 	}
 	/* not a month, try day of week */

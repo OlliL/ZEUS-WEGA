@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """installtest.py - the installation of WEGA in MAME from the start disk and the 14 installation floppies, as the
-manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega321.csv afterwards.
+manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega.csv afterwards.
 
   installtest.py IMAGES WORK [TREE]
 
@@ -36,7 +36,7 @@ from mamerun import Session  # noqa: E402
 import mkdisk  # noqa: E402
 
 GEO = (1024, 5, 18)
-DATE = '01/05/89'
+DATE = time.strftime('%m/%d/%y', time.gmtime(mkdisk.reldate.seconds()))
 RUNTIME = ('/etc/mnttab', '/etc/utmp')	# written by mount (/etc/mfs of new.install) and by init (3.21 delivers an empty utmp)
 
 
@@ -158,10 +158,11 @@ def main():
     pkg = tuple('/' + r['source'] for r in csv.DictReader(open(os.path.join(paths.REPO, 'host', 'floppies', 'packages.csv'))))
     rows = [r for r in csv.DictReader(open(mkdisk.LIST))	# the packages are installed by hand, from floppies of their own
             if not r['path'].startswith('/z/') and not any(r['path'] == p or r['path'].startswith(p + '/') for p in pkg)]
+    rows, pages = mkdisk.packed(rows, tree, os.path.join(paths.REPO, 'build', 'wega', 'tree', 'host', 'pack', 'pack'))
     kernel = os.path.join(tree, 'wega')
     parts = mkdisk.md_sizes(kernel)
     try:
-        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree)
+        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree, pages)
     except SystemExit as e:
         print(e)
         return 1

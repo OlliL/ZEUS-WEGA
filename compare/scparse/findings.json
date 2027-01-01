@@ -493,22 +493,6 @@
     }
    ]
   },
-  "argdebug": {
-   "file": "pftn1.c",
-   "orig": "0x4a1e",
-   "size_orig": 22,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
-    }
-   ],
-   "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
-  },
   "buildtree": {
    "file": "trees1.c",
    "orig": "0x4a34",
@@ -527,7 +511,7 @@
      "group": "G-FRAME-OTHER"
     }
    ],
-   "note": "Odd form: case QUEST: { int a1, a2, a3; ... }, the three words are not used; the names are guesses.",
+   "note": "Odd form: case QUEST: { int a1, a2, a3; ... }, the three words are not used; the names are guesses. 3.3 (306): the three words and the statement without effect are gone.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM"
@@ -832,7 +816,7 @@
    ]
   },
   "fortarg": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x6d06",
    "size_orig": 92,
    "status": "exact",
@@ -844,7 +828,7 @@
    ]
   },
   "optim": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x6d62",
    "size_orig": 1852,
    "status": "exact",
@@ -854,7 +838,7 @@
      "reason": "rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, \"Step 2\""
     }
    ],
-   "note": "One variable of the function, t1, in two places instead of one local per block (the define b, only for cparse); the MINUS loop is a goto loop with its test inside the if, the constant folding a while with a goto into its body.",
+   "note": "One variable of the function, t1, in two places instead of one local per block (the define b, only for cparse); the MINUS loop is a goto loop with its test inside the if, the constant folding a while with a goto into its body. 3.3 (306): t1, t2, t3 are locals of their block again and b a register variable of its own, as System III and Plexus.",
    "symptoms": [
     "S-FRAME-ORDER",
     "S-LOOP-LAYOUT",
@@ -862,7 +846,7 @@
    ]
   },
   "conval": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x749e",
    "size_orig": 810,
    "status": "exact",
@@ -878,7 +862,7 @@
    ]
   },
   "treeeq": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x77c8",
    "size_orig": 142,
    "status": "exact",
@@ -890,7 +874,7 @@
    ]
   },
   "rmconv": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x7856",
    "size_orig": 344,
    "status": "exact",
@@ -902,7 +886,7 @@
    ]
   },
   "notflt": {
-   "file": "optim.2.5",
+   "file": "optim.c",
    "orig": "0x79ae",
    "size_orig": 38,
    "status": "exact",
@@ -1366,7 +1350,7 @@
    ]
   },
   "uerror": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9e02",
    "size_orig": 80,
    "status": "exact",
@@ -1378,7 +1362,7 @@
    ]
   },
   "uerror2": {
-   "file": "common.2.5",
+   "file": "comm1.c",
    "orig": "0x9e52",
    "size_orig": 80,
    "status": "exact",
@@ -1386,7 +1370,7 @@
    "symptoms": []
   },
   "cerror": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9ea2",
    "size_orig": 164,
    "status": "exact",
@@ -1397,16 +1381,8 @@
     }
    ]
   },
-  "cerror2": {
-   "file": "common.2.5",
-   "orig": "0x9f46",
-   "size_orig": 168,
-   "status": "exact",
-   "note": "A second copy of cerror, not called; the name is a guess.",
-   "symptoms": []
-  },
   "werror": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0x9fee",
    "size_orig": 78,
    "status": "exact",
@@ -1418,7 +1394,7 @@
    ]
   },
   "werror2": {
-   "file": "common.2.5",
+   "file": "comm1.c",
    "orig": "0xa03c",
    "size_orig": 82,
    "status": "exact",
@@ -1426,7 +1402,7 @@
    "symptoms": []
   },
   "tinit": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa08e",
    "size_orig": 54,
    "status": "exact",
@@ -1438,7 +1414,7 @@
    ]
   },
   "talloc": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa0c4",
    "size_orig": 96,
    "status": "exact",
@@ -1450,7 +1426,7 @@
    ]
   },
   "tcheck": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa124",
    "size_orig": 70,
    "status": "exact",
@@ -1462,37 +1438,37 @@
    ]
   },
   "tfree": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa16a",
    "size_orig": 28,
    "status": "exact"
   },
   "tfree1": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa186",
    "size_orig": 32,
    "status": "exact"
   },
   "fwalk": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa1a6",
    "size_orig": 168,
    "status": "exact"
   },
   "walkf": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa24e",
    "size_orig": 96,
    "status": "exact"
   },
   "mkdope": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa2ae",
    "size_orig": 76,
    "status": "exact"
   },
   "bsize": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa2fa",
    "size_orig": 84,
    "status": "exact",
@@ -1504,7 +1480,7 @@
    ]
   },
   "szty": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa34e",
    "size_orig": 54,
    "status": "exact",
@@ -1516,7 +1492,7 @@
    ]
   },
   "argsize": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa384",
    "size_orig": 108,
    "status": "exact",
@@ -1528,7 +1504,7 @@
    ]
   },
   "where": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa3f0",
    "size_orig": 44,
    "status": "exact",
@@ -1540,7 +1516,7 @@
    ]
   },
   "tbytes": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa41c",
    "size_orig": 54,
    "status": "exact",
@@ -1552,7 +1528,7 @@
    ]
   },
   "dexit": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa452",
    "size_orig": 22,
    "status": "exact",
@@ -1564,19 +1540,19 @@
    ]
   },
   "branch": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa468",
    "size_orig": 40,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "the record B of the intermediate file; jpr in common.2.4"
+     "reason": "the record B of the intermediate file; jpr in common"
     }
    ]
   },
   "ncopy": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa490",
    "size_orig": 36,
    "status": "exact",
@@ -1588,7 +1564,7 @@
    ]
   },
   "tcopy": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa4b4",
    "size_orig": 106,
    "status": "exact",
@@ -1604,7 +1580,7 @@
    ]
   },
   "ispow2": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa51e",
    "size_orig": 76,
    "status": "exact",
@@ -1616,7 +1592,7 @@
    ]
   },
   "nncon": {
-   "file": "common.2.5",
+   "file": "common",
    "orig": "0xa56a",
    "size_orig": 28,
    "status": "exact",
@@ -1777,7 +1753,7 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "the parameters in registers (sfldc 1, 2), register variables get no place; BACKAUTO, RTOLBYTES gone"
+     "reason": "the parameters in registers (sparpos 1, 2), register variables get no place; BACKAUTO, RTOLBYTES gone"
     }
    ]
   },
@@ -2329,9 +2305,6 @@
    },
    "cerror": {
     "reached": "31/38"
-   },
-   "cerror2": {
-    "reached": "0/39"
    },
    "talloc": {
     "reached": "26/28"

@@ -4,12 +4,11 @@ static char sccsid[] = "@[$]flow.c\t2.4  05/27/84 09:25:36 - Zilog Inc";
  * flow - the call graph of C programs (CALLS, CALLEDBY, RESIDES).
  * No source known: written from the binary (/usr/bin/flow of WEGA, a program of Zilog).
  * The names are guessed. <sys/param.h> is not used: its entries in the symbol table of the compiler place the unused
- * frame words of the register locals (old/OLDCC_REGSLOTS.md), as does the static of mktrace behind its register locals.
+ * frame words of the register locals, as does the static of mktrace behind its register locals.
  */
 
 #include <stdio.h>
 #include <signal.h>
-#include <sys/param.h>
 
 #define MAXF	100
 #define LSIZE	512
@@ -100,9 +99,9 @@ int ninc = 0;
 addinc(p)
 char *p;
 {
-	incv[ninc++] = p;
-	if (ninc > MAXI)
+	if (ninc >= MAXI)
 		fatal(" Too many -I options ");
+	incv[ninc++] = p;
 }
 
 getargs(argc, argv)
@@ -115,7 +114,7 @@ char **argv;
 
 	argc--;
 	argv++;
-	if (**argv == '-') {
+	while (argc > 0 && **argv == '-') {
 		for (p = *argv + 1; *p; p++) {
 			switch (*p) {
 			case 'c':
@@ -139,15 +138,15 @@ char **argv;
 				argc--;
 				break;
 			case 'I':
-				addinc(*argv);
+				p[-1] = '-';		/* the rest of the word is the directory */
+				addinc(p - 1);
+				p += strlen(p) - 1;
 				break;
 			default:
 				fprintf(stderr, "-%c: Invalid option\n", *p);
 				fatal("Usage: flow [-cbrso ] [ output prefix ] files");
 				break;
 			}
-			if (ninc)
-				break;
 		}
 		argc--;
 		argv++;
@@ -156,16 +155,16 @@ char **argv;
 		p = argv[i];
 		c = suffix(p);
 		if (c == 'c') {
-			csrc[ncsrc++] = p;
-			if (ncsrc > MAXF)
+			if (ncsrc >= MAXF)
 				fatal("Too many C source files.  Limit is %d", MAXF);
+			csrc[ncsrc++] = p;
 			p = newname(p, 't');
 			c = 't';
 		}
 		if (c == 't') {
-			tsrc[ntsrc++] = p;
-			if (ntsrc > MAXF)
+			if (ntsrc >= MAXF)
 				fatal("Too many trace files.  Limit is %d", MAXF);
+			tsrc[ntsrc++] = p;
 		} else if (argv[i][0] == '-' && argv[i][1] == 'I')
 			addinc(argv[i]);
 		else
@@ -180,7 +179,6 @@ char **argv;
 readtrace(name)
 char *name;
 {
-	register char *p;
 	register int n;
 	char line[LSIZE];
 	char file[LSIZE];
@@ -188,6 +186,7 @@ char *name;
 	FILE *fp;
 
 	n = 0;
+	file[0] = func[0] = '\0';
 	if (!sflag)
 		tmpadd(name, &thead, &ttail, 1);
 	if ((fp = fopen(name, "r")) == NULL)
@@ -222,7 +221,7 @@ char *name;
 	}
 	if (n == 1)
 		fprintf(tf[0].fp, "%s *nobody\n", func);
-	if (n == 0)
+	if (n == 0 && rflag)
 		fprintf(tf[2].fp, "%s *nobody\n", file);
 	fclose(fp);
 	if (!sflag)
@@ -304,6 +303,7 @@ char *name;
 		fatal("Cannot create temporary file");
 	if ((in = fopen(name, "r")) == NULL)
 		fatal("Cannot open intermediate file");
+	last[0] = '\0';
 	header(out, "FILE CONTAINS FUNCTION", "file name\tfunction");
 	while (fgets(line, LSIZE, in)) {
 		sscanf(line, "%s %s", a, b);
@@ -316,6 +316,7 @@ char *name;
 	}
 	fprintf(out, "\n.sp\n.TE\n.bp");
 	cnt = 0;
+	last[0] = '\0';
 	header(out, "FUNCTION RESIDES IN FILE", "function\tfile name");
 	fclose(in);
 	sprintf(line, "sort -bu +1 %s -o %s", name, name);
@@ -444,8 +445,8 @@ char *src;
 		tmpadd(ifile, &thead, &ttail, 1);
 	if ((o2 = fopen(ifile, "a")) == NULL)
 		fatal("Cannot open temporary file");
-	fgets(line, LSIZE, in);
-	fputs(line, o2);
+	if (fgets(line, LSIZE, in) != NULL)
+		fprintf(o2, "+%s\n", src);	/* cparse names its input, which is a temporary file */
 	while (fgets(line, LSIZE, in)) {
 		if (line[0] == '-') {
 			if (!first) {
@@ -539,6 +540,8 @@ char *out;
 	int pid;
 	int status;
 
+	fflush(stdout);
+
 	if ((pid = fork()) == -1)
 		fatal("Cannot fork, try a spoon");
 	else if (pid) {
@@ -551,16 +554,25 @@ char *out;
 	if (mode == 1 || mode == 3) {
 		fclose(stdin);
 		if (open(in, 0) == -1)
-			fatal("'%s':  Cannot open for input");
+			lost("'%s':  Cannot open for input", in);
 	}
 	if (mode == 2 || mode == 3) {
-		fflush(stdout);
 		fclose(stdout);
 		if (open(out, 1) == -1)
-			fatal("'%s': Cannot open for output");
+			lost("'%s': Cannot open for output", out);
 	}
 	execv(av[0], av);
-	fatal("'%s': Cannot find program", av[0]);
+	lost("'%s': Cannot find program", av[0]);
+}
+
+/* an error of the child: the temporary files are those of the parent */
+lost(fmt, a)
+char *fmt;
+{
+	fprintf(stderr, "flow: ");
+	fprintf(stderr, fmt, a);
+	fprintf(stderr, "\n");
+	_exit(1);
 }
 
 char *
@@ -596,24 +608,27 @@ struct tlist **tail;
 {
 	register struct tlist *p, *q;
 	register int all;
-	struct tlist *t;
+	struct tlist *next;
 
 	all = strcmp("all", name) == 0;
-	for (q = p = *head; p; p = p->next) {
-		t = p;
-		if (all || strcmp(name, p->name) == 0) {
-			if (p->next == NULL)
-				*tail = q;
-			if (p == *head)
-				*head = p->next;
-			q->next = p->next;
-			unlink(p->name);
-			free(p->name);
-			free(p);
-			if (!all)
-				break;
+	q = NULL;
+	for (p = *head; p; p = next) {
+		next = p->next;
+		if (!all && strcmp(name, p->name)) {
+			q = p;
+			continue;
 		}
-		q = t;
+		if (q)
+			q->next = next;
+		else
+			*head = next;
+		if (next == NULL)
+			*tail = q;
+		unlink(p->name);
+		free(p->name);
+		free(p);
+		if (!all)
+			break;
 	}
 }
 
@@ -657,6 +672,7 @@ char *suf;
 		fatal("Cannot open intermediate input file");
 	if ((out = fopen(tmp, "w")) == NULL)
 		fatal("Cannot open intermediate output file");
+	last[0] = '\0';
 	header(out, title, hdr);
 	while (fgets(line, LSIZE, in)) {
 		sscanf(line, "%s %s", a, b);

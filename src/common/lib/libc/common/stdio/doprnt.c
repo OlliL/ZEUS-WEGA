@@ -1,4 +1,4 @@
-/* doprnt.c of ZEUS 3.21 (increment 210; WEGA 3.1's in old/lib/libc): the putc of stdio.h, no _pfile (ferror of the file),
+/* doprnt.c of ZEUS 3.21 (increment 210): the putc of stdio.h, no _pfile (ferror of the file),
  * base and val cleared, the arguments on the stack when nreg is 5, %ld of 0x80000000 by itself, the float arguments only
  * while nreg <= 5, the base of a negative number left at -10 */
 #ifndef SEG
@@ -91,11 +91,9 @@ FILE *file;
 		fmtlen--;
 		c = *fmt++;
 		width = 0;
-#ifdef SHIPPED
 		/* the sign at fin: below tests base and val, which only the number conversions set: without this a %s or %c
 		 * behind a stale -10 and a negative value prints a '-' and drops a character (issue #543) */
 		base = 0;
-#endif
 		prec = -1;
 		fill = ' ';
 		n = 0;
@@ -215,7 +213,7 @@ FILE *file;
 #endif
 		case 'l':
 			if (fmtlen == 0)
-				goto fin;
+				continue;
 			fmtlen--;
 			if ((c = *fmt++) == 'o') {
 #ifndef SEG
@@ -254,7 +252,7 @@ FILE *file;
 				putc('l', file);
 				putc(c, file);
 				count += 2;
-				goto fin;
+				continue;
 #else
 				goto lng;
 #endif
@@ -263,7 +261,7 @@ FILE *file;
 			putc('l', file);
 			putc(c, file);
 			count += 2;
-			goto fin;
+			continue;
 #endif
 		lng:
 			if (nreg < 5)
@@ -439,17 +437,25 @@ FILE *file;
 			pad = width - len;
 		else
 			pad = 0;
-		if (!left)
+		if (base == -10 && val.l < 0)
+			*str = '-';
+		if (!left) {
+			/* the sign and 0x stand in front of the zeros */
+			if (fill == '0' && pad) {
+				n = 0;
+				if (*str == '-' || *str == '+' || *str == ' ')
+					n = 1;
+				else if (base == 16 && alt && val.l != 0)
+					n = 2;
+				for (len -= n; n > 0; n--) {
+					putc((int)*str++, file);
+					count++;
+				}
+			}
 			while (pad--) {
 				putc(fill, file);
 				count++;
 			}
-		if (base == -10 && val.l < 0) {
-			val.l *= -1;
-			putc('-', file);
-			count++;
-			str++;
-			len--;
 		}
 		while (len--) {
 			putc((int)*str++, file);
@@ -478,7 +484,7 @@ int *result;
 	neg = 0;
 	left = len;
 	if (len && *str == '-') {
-		len--;
+		left--;
 		str++;
 		neg = 1;
 	}

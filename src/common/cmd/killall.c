@@ -60,7 +60,7 @@ char *argv[];
 	NPROC.nl_value = 0;
 	nlist(KERNEL, nl);
 
-	if(PROC.nl_value == 0) {
+	if(PROC.nl_value == 0 || NPROC.nl_value == 0) {
 		fprintf(stderr, "%s: can't find process table\n", argv[0]);
 		exit(1);
 	}
@@ -78,7 +78,10 @@ char *argv[];
 		perror("lseek on Nproc");
 		exit(1);
 	}
-	read(fd, &nproc, sizeof(nproc));
+	if(read(fd, &nproc, sizeof(nproc)) != sizeof(nproc)) {
+		perror("read err on Nproc");
+		exit(1);
+	}
 
 	if(lseek(fd, Proc, 0) == ERR) {
 		perror("lseek on process table");
@@ -91,8 +94,10 @@ char *argv[];
 		exit(1);
 	}
 	sleep(1);
-	if(read(fd, p, size) == ERR)
+	if(read(fd, p, size) != size) {
+		perror("read err on proc table");
 		exit(1);
+	}
 	sleep(1);
 
 	for(i=FIRSTPROC; i < nproc; ++i) {

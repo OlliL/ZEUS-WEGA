@@ -28,7 +28,7 @@ step: vnews -x
 step: vnews -h -h
 
 == hx
-# src: only the first two characters of the option are looked at: -hx is -h
+# man: -hx is no option: the usage, exit status 1 (issue #429)
 -- in
 :q\015
 -- case
@@ -188,3 +188,11 @@ host: mkdir -p $Z8K_OVERLAY/usr/lib/news && echo secret > $Z8K_OVERLAY/usr/lib/n
 step: vnews
 stdin: in
 expect: output contains 'Cannot open .a1'
+
+== input-ends
+# src: no key will come after the end of the input: vnews ends (issue #429)
+-- case
+machine: console
+step: vnews
+stdin: /dev/null
+expect: exit 0

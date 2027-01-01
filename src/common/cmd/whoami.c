@@ -11,7 +11,7 @@ main()
 
 	pp = getpwuid(getuid());
 	if (pp == 0) {
-		printf("/etc/passwd file is corrupt\n");
+		printf("no name for the user id %u in /etc/passwd\n", getuid());
 		exit(1);
 	}
 	printf("%s\n", pp->pw_name);

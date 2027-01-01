@@ -125,7 +125,6 @@ ctdwait()
 {
 	register stat;
 	register i;
-	int unused;		/* guess: 2 bytes of the frame */
 
 	i = 300;
 	while (--i > 0)

@@ -8,10 +8,6 @@ static char sccsid[] __attribute__((unused)) = "@[$]strip.c\t1.2  11/19/82 14:08
  * host/HANDOFF_wega_disasm.md. The file structures are byte arrays in the Z8000 layout
  * (see sobj.h); the swab and longswap calls are those of the original, applied to the
  * raw bytes, so objects with swapped bytes are handled the same way.
- *
- * Not ported: rcopy (8-bit objects, magic E507, E511, E505, when the relocation is
- * dropped). Its result depends on uninitialised variables of the original (the low byte of
- * c and x), and no such file exists in the system; the host version refuses the file.
  */
 
 #include <stdio.h>
@@ -22,13 +18,14 @@ static char sccsid[] __attribute__((unused)) = "@[$]strip.c\t1.2  11/19/82 14:08
 #include "sobj.h"
 
 unsigned char head[SEXEC_SIZE];
-static unsigned char segt[65536 + SEGT_SIZE];		/* 4095 entries at most; the original has 256 */
+static unsigned char segt[256 * SEGT_SIZE];
 FILE *tf;
 uint32_t imsize;
 unsigned segtsz;
 
 static int strip(char *name, int hflag);
 static int copy(char *name, FILE *fr, FILE *to, uint32_t size);
+static int rcopy(char *name, FILE *fr, FILE *to, uint32_t size);
 
 #define IS8BIT(m)	((m) == X_MAGIC1 || (m) == X_MAGIC3 || (m) == X_MAGIC4)
 
@@ -36,8 +33,8 @@ int
 main(int argc, char **argv)
 {
 	int status = 0;
-	int hflag = 0;		/* uninitialised in the original when no option is given */
-	int i;
+	int hflag = 0;
+	int i, s;
 
 	if(argc < (argc > 1 && *argv[1] == '-' ? 3 : 2)) {
 		fprintf(stderr, "Usage: strip [-h] file-name ... \n");
@@ -55,8 +52,10 @@ main(int argc, char **argv)
 		exit(2);
 	}
 	for(i = (*argv[1] == '-' ? 2 : 1); i < argc; i++) {
-		status = strip(argv[i], hflag);
-		if(status > 1)
+		s = strip(argv[i], hflag);
+		if(s > status)
+			status = s;
+		if(s > 1)
 			break;
 	}
 	fclose(tf);
@@ -72,29 +71,22 @@ strip(char *name, int hflag)
 	unsigned flag;
 	uint32_t size;
 	unsigned char ib[4], sb[2];
-	size_t got;		/* the results of fread are not used by the original; gcc insists on it */
+	int pad;	/* 1: an 8 bit object, its pad bytes go */
 
 	f = fopen(name, "r");
 	if(f == NULL) {
 		fprintf(stderr, "strip: unable to open %s\n", name);
 		return(1);
 	}
-	magb[0] = magb[1] = 0;
-	got = fread(magb, 1, 2, f);
-	(void)got;
-	mag = sobj_be16(magb);
-	fseek(f, 0L, 0);
-	if(!sobj_goodmagic(mag)) {
+	if(fread(head, SEXEC_SIZE, 1, f) != 1 || !sobj_goodmagic(sobj_be16(head))) {
 		fprintf(stderr, "strip: %s not in correct object format\n", name);
 		fclose(f);
 		return(1);
 	}
+	memcpy(magb, head, 2);
 	if(sobj_swap_flg)
 		sobj_swab(magb, 2);
 	mag = sobj_be16(magb);
-	memset(head, 0, sizeof head);
-	got = fread(head, 1, SEXEC_SIZE, f);
-	(void)got;
 	flag = 1;
 	if(sobj_swap_flg)
 		flag = 0x0100;			/* swab of the word 1, as the head is still as in the file */
@@ -114,45 +106,51 @@ strip(char *name, int hflag)
 		sobj_swab(sb, 2);
 		segtsz = sobj_be16(sb);
 	}
-	memset(segt, 0, sizeof segt);
-	got = fread(segt, SEGT_SIZE, segtsz >> 4, f);
-	(void)got;
+	if(segtsz > sizeof segt || fread(segt, 1, segtsz, f) != segtsz) {
+		fprintf(stderr, "strip: %s: bad segment table\n", name);
+		fclose(f);
+		return(1);
+	}
 	if(sobj_swap_flg)
 		sobj_swab(segt, segtsz);
+	pad = hflag == 0 && (sobj_be16(head + 18) & flag) == 0 && IS8BIT(mag);
 	if(hflag == 0) {
 		uint32_t code = sobj_be16(segt + 4), data = sobj_be16(segt + 6);
 
 		sobj_put16(head + 12, 0);					/* s_syms */
 		sobj_put16(head + 18, sobj_be16(head + 18) | flag);		/* s_flag */
-		if(IS8BIT(mag)) {
+		if(pad) {
 			unsigned char l[4];
 
 			sobj_put32(l, code + data);
 			sobj_put16(head + 20, code);				/* s_codesz */
-			if(sobj_swap_flg)
+			if(sobj_swap_flg) {
 				sobj_longswap(l);
+				sobj_swab(head + 20, 2);
+			}
 			memcpy(head + 2, l, 4);					/* s_imsize */
 		}
 		if(fwrite(head, 1, SEXEC_SIZE, tf) != SEXEC_SIZE) {
 			fprintf(stderr, "strip: write error\n");
 			return(2);
 		}
-		if(IS8BIT(mag))
-			size = (uint32_t)((code + data) & 0xFFFF) + (uint32_t)segtsz + 24L;
+		if(pad)
+			size = code + data + (uint32_t)segtsz + 24L;
 		else
 			size = (uint32_t)segtsz + imsize + 24L;
 		if(sobj_swap_flg)
 			sobj_swab(segt, segtsz);
-		if(fwrite(segt, SEGT_SIZE, segtsz >> 4, tf) != segtsz >> 4) {
+		if(fwrite(segt, 1, segtsz, tf) != segtsz) {
 			fprintf(stderr, "strip: write error\n");
 			return(2);
 		}
 	} else
 		size = imsize;
-	if(IS8BIT(mag) && hflag == 0) {
-		fprintf(stderr, "strip: %s: 8-bit objects are not supported by the host version\n", name);
-		fclose(f);
-		return(2);
+	if(pad) {
+		if((pad = rcopy(name, f, tf, size - segtsz - 24L)) != 0) {
+			fclose(f);
+			return(pad);
+		}
 	} else if(copy(name, f, tf, imsize)) {
 		fclose(f);
 		return(2);
@@ -168,7 +166,10 @@ strip(char *name, int hflag)
 		fclose(f);
 		return(2);
 	}
-	fclose(f);		/* the original leaves it open: the data is there at once for a second use of the file */
+	if(fclose(f) == EOF) {
+		fprintf(stderr, "strip: write error on %s\n", name);
+		return(2);
+	}
 	return(0);
 }
 
@@ -197,5 +198,55 @@ copy(char *name, FILE *fr, FILE *to, uint32_t size)
 	signal(1, SIG_DFL);
 	signal(2, SIG_DFL);
 	signal(3, SIG_DFL);
+	return(0);
+}
+
+/*
+ * the image of an 8 bit object without its pad bytes (a.out(5)): each word has a relocation word; a byte value and the low byte of a word value
+ * stand in the lower byte of their word, of the high byte of a word value the upper byte counts. size: what must come out
+ */
+static int
+rcopy(char *name, FILE *fr, FILE *to, uint32_t size)
+{
+	FILE *rf;
+	unsigned char c[2], x[2];
+	int from, n;
+	int r;
+	uint32_t left;
+
+	rf = fopen(name, "r");
+	if(rf == NULL) {
+		fprintf(stderr, "strip: unable to open %s\n", name);
+		return(1);
+	}
+	fseek(rf, (long)segtsz + 24L + imsize, 0);
+	for(left = imsize; left != 0; left = left > 2 ? left - 2 : 0) {
+		if(fread(c, 1, 2, fr) != 2 || fread(x, 1, 2, rf) != 2) {
+			fprintf(stderr, "strip: unexpected eof on %s\n", name);
+			fclose(rf);
+			return(1);
+		}
+		if(sobj_swap_flg) {
+			sobj_swab(c, 2);
+			sobj_swab(x, 2);
+		}
+		r = x[1];
+		r = r & 010 ? r & 07 : (r >> 4) & 07;
+		from = r == 1 || r == 3;
+		n = r >= 1 && r <= 3 ? 1 : 2;
+		if(n == 2 && sobj_swap_flg)
+			sobj_swab(c, 2);
+		if((int)fwrite(c + from, 1, n, to) != n) {
+			fprintf(stderr, "strip: write error\n");
+			fclose(rf);
+			return(2);
+		}
+		size -= n;
+	}
+	fclose(rf);
+	if(size != 0) {
+		fprintf(stderr, "strip: %s: the relocation does not fit the segment table\n", name);
+		return(1);
+	}
 	return(0);
 }

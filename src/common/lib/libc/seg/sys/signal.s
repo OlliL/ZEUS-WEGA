@@ -18,9 +18,10 @@ $SDEFAULT
   global
     _signal procedure
       entry
+	ld	r2,#22
 	ld	r0,r7
 	cp	r0,#%0014
-	jp	ge,cerror
+	jp	uge,cerror
 	ld	r1,r4
 	ld	r2,r5
 	ld	r3,r0
@@ -40,14 +41,17 @@ $SDEFAULT
 	ld	r2,r5
 L2:
 	sc	#48
-	bit	r5,#0
-	jr	z,L3
-	ldl	rr2,rr4
-	jr	L4
-L3:
+	jr	c,L4
 	ldl	rr2,rr6
+	testl	rr4
+	jr	z,L3
+	bit	r5,#0
+	ret	z
+L3:
+	ldl	rr2,rr4
+	ret
 L4:
-	ret	nc
+	ld	r2,r4
 	jp	cerror
 L5:
 	calr	L7

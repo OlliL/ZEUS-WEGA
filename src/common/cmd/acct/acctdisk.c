@@ -26,4 +26,5 @@ char **argv;
 		CPYN(tb.ta_name, ntmp);
 		fwrite(&tb, sizeof(tb), 1, stdout);
 	}
+	exit(0);
 }

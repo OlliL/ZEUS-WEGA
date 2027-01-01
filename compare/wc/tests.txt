@@ -60,16 +60,17 @@ step: wc k.in
 step: wc k.in
 
 == cannot-open
-# src: "wc: can't open NAME", the others are counted; exit 0 (quirk)
+# src: "wc: can't open NAME", the others are counted; exit 1 (issue #366)
 a
 -- case
 step: wc nofile t.in
-expect: exit 0
+expect: exit 1
 step: wc nofile
 
 == unknown-option
-# src: an unknown letter is ignored, - alone prints nothing but the name
+# src: an unknown letter: the usage (issue #366)
 a
 -- case
 step: wc -x t.in
-step: wc - t.in
+expect: output contains 'usage: wc'
+step: wc -l t.in

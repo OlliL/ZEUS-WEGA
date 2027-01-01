@@ -4,17 +4,23 @@
 #   make install PREFIX=dir    install below dir/usr/lib/learn
 SHELL = /bin/sh
 
+# the headers of src, never those of the system that builds (increment 210)
+VARIANT = zeus
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CC = cc
+
 PREFIX = /
 COURSES = C editor files morefiles
 
 all: getline.o getnum.o
 
-# the objects of the course C are those of a PDP-11 in ZEUS 3.21 (issue #681)
-getline.o: pdp11/getline
-	cp pdp11/getline $@
+# the objects lessons of the course C link with
+getline.o: lessons/C/getline.c
+	$(CC) -c $(INC) lessons/C/getline.c
 
-getnum.o: pdp11/getnum
-	cp pdp11/getnum $@
+getnum.o: lessons/C/getnum.c
+	$(CC) -c $(INC) lessons/C/getnum.c
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn

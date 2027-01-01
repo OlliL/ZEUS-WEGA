@@ -1,0 +1,20 @@
+== all (wega)
+step 0 printenv: exit=0
+ PATH=/bin:/usr/bin
+ HOME=/
+ TZ=EST5EDT
+ FOO=bar HOME=/usr/x
+== all (zeus)
+step 0 printenv: exit=0
+ PATH=/bin:/usr/bin
+ HOME=/
+ TZ=PST8PDT
+ FOO=bar HOME=/usr/x
+== missing
+step 0 printenv: exit=1
+== one
+step 0 printenv: exit=0
+ bar
+== prefix
+step 0 printenv: exit=0
+ 1 FOO=2

@@ -1,4 +1,4 @@
-"""Corpus of the arithmetic of ZEUS 3.21 (host/recon/corpusrun.py): the original /usr/games/arithmetic against the shipped build of src/common/cmd/games, on the
+"""Corpus of the arithmetic of ZEUS 3.21 (host/recon/corpusrun.py): /usr/games/arithmetic (src/common/cmd/games), on the
 cases of compare/arithmetic/tests.txt (host/recon/casefile.py). The clock of the emulated machine stands (machine: time), so the dice are the same in
 both runs."""
 import os
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'arithmetic'
 ORIG = 'usr/games/arithmetic'
 PROG = 'arithmetic'
-CANDIDATES = {'wega': 'src/common/cmd/games/arithmetic'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no games, it gets these
 VERSION = '3.21'
 TIMEOUT = 60

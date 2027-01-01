@@ -12,8 +12,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| getstr | 0x0262 | No end at the end of the input: issue #688. |
-| srand | 0x176c | The seed comes from address 0 of the program: issue #687. |
+| getstr | 0x0262 | No end at the end of the input: issue #688. Mended in 3.3. |
+| srand | 0x176c | The seed comes from address 0 of the program: issue #687. Mended in 3.3. |
 
 ## Not reached by the corpus
 

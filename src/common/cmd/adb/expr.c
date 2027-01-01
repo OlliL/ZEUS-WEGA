@@ -238,8 +238,8 @@ readsym()
 	p = isymbol;
 	REP IF p < &isymbol[127]
 	    THEN *p++ = lastc;
-		 readchar();
 	    FI
+	    readchar();
 	PER symchar(1) DONE
 	*p = 0;
 }
@@ -293,11 +293,6 @@ CHAR	name;
 		return((name&037)-1+10);
 	FI
 	return(-1);
-}
-
-chkloc()
-{
-	error("in chkloc");
 }
 
 eqsym(s1, s2, c)

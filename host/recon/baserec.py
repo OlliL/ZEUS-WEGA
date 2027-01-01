@@ -57,7 +57,7 @@ def findings():
 def programs(find, f, own):
     """the programs whose findings.json has the functions of the file"""
     name, res = os.path.basename(f), []
-    if '/cc/mip/' in f:                    # common.2.5, rdr.2.5 ...: included by the modules of these passes
+    if '/cc/mip/' in f:                    # common, rdr, optim.c: included by the modules of these passes
         return [p for p in (('gopt',) if f.endswith('.2.4') else ('cparse', 'scparse', 'codgen', 'scodgen')) if p in find and any(k in find[p]['functions'] for k in own)]
     for p, d in find.items():
         if p.startswith('lib'):         # a library: only by its directory
@@ -249,7 +249,7 @@ def main():
         if area and area not in find and rep.get('base'):
             j = os.path.join(COMP, area, 'findings.json')
             d = json.load(open(j)) if os.path.exists(j) else {'schema': 'functions: name -> file, status; only those that differ from the base (increment 171).',
-                                                              'compiler': {'libc': 'ccvl, sccvl', 'uts': 'scc'}.get(area, '?'), 'binary': area}
+                                                              'compiler': '?', 'binary': area}
             d['functions'] = {}
             find[area] = d
         progs = programs(find, f, own)

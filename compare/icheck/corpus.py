@@ -1,5 +1,5 @@
-"""Corpus of icheck (host/recon/corpusrun.py): the original /etc/icheck against the build (src/common/cmd/icheck.c: V7 icheck.c
-as WEGA changed it, ccv1, libc-v6), on the cases of compare/icheck/tests.txt (host/recon/casefile.py): file system images
+"""Corpus of icheck (host/recon/corpusrun.py): /etc/icheck (src/common/cmd/icheck.c: V7 icheck.c
+as WEGA changed it), on the cases of compare/icheck/tests.txt (host/recon/casefile.py): file system images
 of host/tools/wegafs.py, compared after the run (-s writes the free list)."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'icheck'
 ORIG = 'etc/icheck'
 PROG = 'icheck'
-CANDIDATES = {'wega': 'src/common/cmd/icheck'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

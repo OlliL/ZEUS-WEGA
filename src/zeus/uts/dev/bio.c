@@ -512,7 +512,6 @@ register segflg;
 		    addr.right < ctob(256 - u.u_ssize))
 			goto bad;
 	}
-ok:
 	return(0);
 bad:
 	u.u_error = EFAULT;
@@ -533,7 +532,6 @@ long sbase;
 	fl1 = (btoc(addr.right+1)-1) & 0xff;
 	if (u.u_segmented) {
 		register seg;
-		int x1;		/* not used: only the frame shows it */
 		char cseg;
 
 		seg = STAK;

@@ -1,5 +1,5 @@
 """Corpus of nq (host/recon/corpusrun.py): the original /usr/bin/nq (lpr is a hard link of it) against the build
-(src/common/cmd/queuer: nq.c written from the binary, the modules of dqueuer; ccvq),
+(src/common/cmd/queuer: nq.c written from the binary, the modules of dqueuer),
 on the cases of compare/nq/tests.txt (host/recon/casefile.py): the man page (nq.1) and the messages of the source. A case
 that needs the active configuration file starts the original /etc/dqueuer first (its child stays behind, the runner ends
 it after the last step; between the steps the runner waits until it sleeps); the requests are shown by the original /usr/bin/xq and by the request
@@ -16,11 +16,9 @@ import spoolfiles  # noqa: E402
 NAME = 'nq'
 ORIG = 'usr/bin/nq'
 PROG = 'nq'
-CANDIDATES = {'wega': 'src/common/cmd/queuer/nq'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
-RC_UNDEFINED = True	# main ends without return or exit: the exit status is what r2 holds (KNOWLEDGE.md)
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 'tmp/']
 # The printers: /dev/lp and /dev/tty6 are there (what is printed goes to /dev/null), but the configuration has both devices down, so that
 # the requests stay in their queues; a case that prints takes a device up (xq -Ud) or brings its own configuration.

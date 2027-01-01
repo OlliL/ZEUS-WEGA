@@ -104,7 +104,6 @@ char *s;
 {
 	register char **tp;
 	register int i;
-	int unused;
 
 	for (tp = sevtab, i = 0; *tp; tp++, i++)
 		if (strncmp(s, *tp, sevlen[i]) == 0)

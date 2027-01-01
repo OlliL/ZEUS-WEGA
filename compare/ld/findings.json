@@ -3,42 +3,6 @@
  "compiler": "ccvm",
  "binary": "/bin/ld (ZEUS 3.21)",
  "functions": {
-  "f0000": {
-   "file": "crt0",
-   "orig": "0x0000",
-   "size_orig": 16,
-   "status": "crt0"
-  },
-  "f0010": {
-   "file": "crt0",
-   "orig": "0x0010",
-   "size_orig": 8,
-   "status": "crt0"
-  },
-  "f0018": {
-   "file": "crt0",
-   "orig": "0x0018",
-   "size_orig": 42,
-   "status": "crt0"
-  },
-  "record": {
-   "file": "ld.c",
-   "orig": "0x0508",
-   "size_orig": 112,
-   "status": "exact"
-  },
-  "restore": {
-   "file": "ld.c",
-   "orig": "0x0578",
-   "size_orig": 140,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
-    }
-   ]
-  },
   "putw": {
    "file": "ld.c",
    "orig": "0x221c",
@@ -151,18 +115,6 @@
    "file": "ld.c",
    "orig": "0x1f20",
    "size_orig": 66,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
-    }
-   ]
-  },
-  "eq": {
-   "file": "ld.c",
-   "orig": "0x21f0",
-   "size_orig": 44,
    "status": "exact",
    "deviations": [
     {
@@ -394,7 +346,8 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
-   ]
+   ],
+   "note": "3.3 (306): libpath holds 30 bytes; the 20 of 3.21 were too few for /z/bin/lib/libNAME.a, the unused variable behind it took the rest."
   },
   "ensure_buf": {
    "file": "symbols.c",
@@ -559,7 +512,8 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
-   ]
+   ],
+   "note": "3.3 (306): areas has a fifth element that stays zero, read for the kind 4; in 3.21 an unused variable stood there."
   },
   "main": {
    "file": "ld.c",
@@ -628,7 +582,7 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+     "reason": "s.out, segments, long names, both byte orders, swapped output; rewritten from the V7 ld"
     }
    ]
   }

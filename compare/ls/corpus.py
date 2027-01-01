@@ -1,4 +1,4 @@
-"""Corpus of ls (host/recon/corpusrun.py): the original /bin/ls against the build. The cases are the blocks of
+"""Corpus of ls (host/recon/corpusrun.py): /bin/ls. The cases are the blocks of
 compare/ls/tests.txt (host/recon/casefile.py: the format; the default step is ls): the options of the usage line
 (-1ACDFRacdfgilmnqrstux), the names of the program (a name ending in l, x, f picks the format on a terminal), the long
 listing and its columns, the sorting, -R, the diagnostics. Every case has an expectation on the original, written from
@@ -15,7 +15,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'ls'
 ORIG = 'bin/ls'
 PROG = 'ls'
-CANDIDATES = {'wega': 'src/common/cmd/ls'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ENV = {'TZ': 'EST5EDT'}	# the times of the cases

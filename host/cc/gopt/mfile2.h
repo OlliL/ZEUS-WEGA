@@ -11,7 +11,12 @@
 #include <unistd.h>
 #include "../z8000/macdefs"
 #include "../mip/manifest"
-#define MAXASCII	0x1194	/* the ascii table (the names of the symbols); codgen of ZEUS 3.21 has 0x1964 */
+#define PASS2		/* what mip/common and mip/rdr have for gopt only */
+#define RDFILE	infile	/* mip/rdr */
+#define RDSYMS	1
+#define RDNAMES	"GLOBAL"
+#define RDNLEN	7
+#define SYMMEM(n)	tabzalloc((n) * (int)sizeof(struct sym), (n) * SYMSZ, 0)
 #include "../mip/rdr.h"
 
 union ndu {
@@ -50,6 +55,8 @@ union ndu {
 };
 
 struct qa { unsigned w0; char b2; unsigned fl:1; int w4; };	/* an operand of a quad: 6 bytes (names guessed) */
+#define MAXTEMP	3000	/* the temporaries of a function: ctpos, ctneg (quads2), place (wrtil2) */
+#define MAXAL	225	/* the aliased variables of a function (alias2) */
 /* the kind of an operand (b2; the names are guessed, the meaning from propnd, which prints "badatt" for another) */
 #define OANONE	0	/* no operand */
 #define OAICON	1	/* an int constant, w4 */
@@ -125,6 +132,10 @@ struct pos { char *name; int line; };
 #define QBBLOCK	59
 #define QCOPY	60
 
+/* operators of the trees that manifest does not have */
+#define LDPLACE	126	/* the load of a place (QLOAD) */
+#define STLOAD	128	/* LDPLACE of the place of a store (fold2) */
+
 struct quad {
 	struct quad *next;	/* 0 */
 	unsigned op:8;		/* 4 */
@@ -145,19 +156,19 @@ struct bl { struct bl *next; int blk; };			/* a list of blocks: 6 */
 struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt;
 	unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };	/* a loop: 20 */
 struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree: 10 */
-struct brec { unsigned *f0, *f4, *f8, *fc, *f10, *f14, *f18; int w12; int callfnd; };
-	/* the record of a block that the BBLOCK quad points to (28 bytes): the bit vectors of live2.c (lrec), seen by
-	   lpinv2.c and reg2.c as hrec with two words at 12 (w12, callfnd) where lrec has fc, which nobody uses */
-#define lrec brec
-#define hrec brec
-struct bt {	/* betatbl: 10 */
-	int	x0;
-	int	x1;
-	union { int x[2]; struct { int x4; int x6; } s; } v;
-	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; } b; } f;	/* host: no word view (the bits
-									   are not in the places of the Z8000): bbit() */
+struct brec {	/* the record of a block, at c of its BBLOCK quad: 28 (the order: the offsets of the Z8000) */
+	unsigned *liveout, *livein, *reachout;
+	int	loopno, callfnd;
+	unsigned *kill, *gen, *reachin;
 };
-int bbit(int j, int n);						/* host: bit n of the flag word of betatbl[j] (15 = f15) */
+#define BREC(q)	((q)->rec)
+struct bt {	/* betatbl: 10 */
+	int	alias;		/* the position of the alias class; struct aln begins with it */
+	int	sym;		/* the symbol, symtab[sym] */
+	int	tempno;		/* the temporary */
+	int	offset;		/* the place of an OASTEMP in the frame, < 0: none yet */
+	unsigned bopt:1, lpopt:1, isaddr:1, ptrcopy:1, fld:1, rest:11;
+};
 struct aln { int x0; struct aln *next; struct aln *link; };	/* the alias lists: 10 */
 struct rn { struct rn *next; int idx; } __attribute__((packed, aligned(4)));	/* the reach map: 6; the numbers of the
 					   definitions follow idx in memory (*++pi), so no padding behind idx (host) */
@@ -167,9 +178,6 @@ struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14
 	unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* definitions of the loops: 28 */
 struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* htab: 18 */
 struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };	/* value numbers: 16 */
-struct gedge { int k; struct gedge *next; };			/* the edges of the interference graph (reg2.c: edge): 6 */
-struct gn { int row; struct gn *link; struct gedge *edges; int cnt; int x12; int x14; int cost; unsigned f15:1; };	/* 20 */
-struct gnn { int x0; struct quad *q; int blk; int kind; };	/* the table gnodes: 10 */
 
 /* host: the tables that the modules declare with an anonymous structure (the same layout in every module) */
 struct ctent { int a, b; };
@@ -182,13 +190,10 @@ int rd16(FILE *f);
 long rd32(FILE *f);
 int rdsyms22(struct sym *tab, int n, FILE *f);
 FILE *fopenrw(char *name);
-struct nument { int tag; int x; };	/* numtab: the tags of the members (4 bytes) */
+extern int numtab[];	/* the members of the structures: the numbers of their symbols, 0 behind the last one */
 #define L32(x)	((long)(int32_t)(uint32_t)(x))	/* host: a long of the Z8000 (32 bits, wraps) */
-#define zl(v)	((long)(v) == -2147483648L ? 0L : (long)(v))	/* host: %ld of the libc of gopt prints the
-							   most negative long as 0 (measured; doprnt/0_3) */
 extern unsigned zseg0[];
 void brecinit(struct brec *r);
-#define BLKUNSET	(-32768)	/* host: an argument the original does not pass */
 #include "goptproto.h"
 
 /* what more than one module uses, in the same form (a module declares what only it uses, or what it sees in a
@@ -212,8 +217,8 @@ extern int blkno;
 extern struct quad **blks;
 extern long constbl[];
 extern int ctmpoff;
-extern char ctneg[];
-extern char ctpos[];
+extern int ctneg[];
+extern int ctpos[];
 extern struct pos curpos;
 extern NODE *curproc;
 extern struct quad **defs;
@@ -247,7 +252,6 @@ extern int nfconst;
 extern NODE node[];
 extern int nptr;
 extern int ntl;
-extern struct nument numtab[];
 extern int qflag;
 extern struct quad *qfree;
 extern struct quad *qhead;

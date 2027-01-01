@@ -1,4 +1,4 @@
-"""Corpus of uusub (host/recon/corpusrun.py): the original /usr/lib/uucp/uusub of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+"""Corpus of uusub (host/recon/corpusrun.py): /usr/lib/uucp/uusub (src/common/cmd/uucp: the sources of
 System III with the changes of ZEUS, the shipped cc), on the cases of compare/uusub/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'uusub'
 ORIG = 'usr/lib/uucp/uusub'
 PROG = 'uusub'
-CANDIDATES = {'wega': 'src/common/cmd/uucp/uusub'}
 SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program
 VERSION = '3.21'
 ROOT_COPY = ['usr/spool/uucp/remotelines']	# its directory in the layer: the lock and log files of uusub go there, not into the tree

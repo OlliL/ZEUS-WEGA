@@ -36,8 +36,6 @@ char	line[NCHAR] = 0;
 int	bootfd = 0;
 int	fppfd = 0;
 char	buffer[CLICK] = 0;
-int	x1 = 1;				/* not used, nor the next; the names are guessed */
-int	x2 = 0;
 int	nplus = 0;			/* a part of the program is loaded: the next one with a '+' */
 char	*disks[] = { "INVALID", "smd", "md", "zd" };	/* by two switches */
 char	b0name[50] = 0;
@@ -84,7 +82,7 @@ main()
 		printf(": ");
 		nplus = 0;
 		if (manboot)
-			gets(line);
+			gets(line, NCHAR);
 		nospace(line);
 		name = fpp = line;
 		if (line[0] == 0) {
@@ -184,7 +182,7 @@ loadit()
 			sp->sg_atr & SG_DATA ? sp->sg_data : 0, sp->sg_atr & SG_BSS ? sp->sg_bss : 0);
 		sp++;
 	}
-	if (isseg)
+	if (isseg == 0)
 		entry.e_int[0] = hisseg << 8;
 }
 
@@ -271,8 +269,10 @@ register unsigned clk, size;
 			*p++ = getc(bootfd);
 		if (n < CLICK)
 			zero(&buffer[n], CLICK - n);
-		if ((long)((off >> 8) + clk) << 8 >= bsbase)
-			printf("\nNot enough memory to boot");
+		if ((long)((off >> 8) + clk) << 8 >= bsbase) {
+			printf("\nNot enough memory to boot\n");
+			exit(1);
+		}
 		scopy(srcseg, off, myseg, buffer, CLICK);
 		off += CLICK;
 	}
@@ -335,7 +335,6 @@ char *s;
 /* read block zero of the default disk: where the root is */
 getb0()
 {
-	int x1;				/* not used */
 	register fd;
 
 	{

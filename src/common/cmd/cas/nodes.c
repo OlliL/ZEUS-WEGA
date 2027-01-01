@@ -12,13 +12,41 @@ unsigned nfreed = 0;
 unsigned nalloc = 0;
 NODE nodes[NNODES];
 
+/* a new node; every statement has room for NNODES of them */
+static NODE *
+newnode(type)
+char type;
+{
+	register NODE *np;
+
+	if (nalloc >= NNODES)
+		error(4, "Out of nodes\n");
+	np = &nodes[nalloc++];
+	np->n_type = type;
+	np->n_next = 0;
+	return(np);
+}
+
 /* end of a statement: all nodes must have been written */
 chknodes()
 {
-	if (nalloc == nfreed)
-		nfreed = nalloc = 0;
-	else
+	if (nalloc != nfreed)
 		error(2, "Nodes allocated at end of statement\n");
+	nfreed = nalloc = 0;
+	plist = 0;
+}
+
+/*
+ * The value of a rule that ended in a syntax error: an expression of the invalid type 6, with
+ * which nothing is folded or defined.
+ */
+NODE *
+synnode()
+{
+	register NODE *np;
+
+	np = mknode25(6, 0x1A, (long)mknode1(3, 0L), (long)mknode1(3, 0L));
+	return(np);
 }
 
 /* a node with one long value */
@@ -29,11 +57,7 @@ long val;
 {
 	register NODE *np;
 
-	if (nalloc >= NNODES)
-		error(2, "Out of nodes\n");
-	np = &nodes[nalloc++];
-	np->n_type = type;
-	np->n_next = 0;
+	np = newnode(type);
 	np->n_u.l = val;
 	return(np);
 }
@@ -46,11 +70,7 @@ long l;
 {
 	register NODE *np;
 
-	if (nalloc >= NNODES)
-		error(2, "Out of nodes\n");
-	np = &nodes[nalloc++];
-	np->n_type = 6;
-	np->n_next = 0;
+	np = newnode(6);
 	np->n_u.wl.w = w;
 	np->n_u.wl.l = l;
 	return(np);
@@ -63,11 +83,7 @@ int w;
 {
 	register NODE *np;
 
-	if (nalloc >= NNODES)
-		error(2, "Out of nodes\n");
-	np = &nodes[nalloc++];
-	np->n_type = 7;
-	np->n_next = 0;
+	np = newnode(7);
 	np->n_u.pw.w = w;
 	return(np);
 }
@@ -80,24 +96,25 @@ long l1, l2;
 {
 	register NODE *np;
 
-	if (nalloc >= NNODES)
-		error(2, "Out of nodes\n");
-	np = &nodes[nalloc++];
-	np->n_type = type;
-	np->n_next = 0;
+	np = newnode(type);
 	np->n_u.ll.l1 = l1;
 	np->n_u.ll.l2 = l2;
 	return(np);
 }
 
-/* the character after a backslash in a string */
+static char *strend;			/* the closing delimiter of the string that is made into nodes */
+
+/* the character after a backslash in a string; *sp is left behind it */
 static char
 escape(sp)
 char **sp;
 {
+	register int i;
 	char buf[3];
 
-	switch (**sp) {
+	if (*sp >= strend)		/* a backslash at the end */
+		return('\\');
+	switch (*(*sp)++) {
 	case '0':
 		return(0);
 	case 'l':
@@ -112,51 +129,36 @@ char **sp;
 	case 'f':
 		return(12);
 	case '%':
-		(*sp)++;
-		buf[0] = **sp;
-		(*sp)++;
-		buf[1] = **sp;
-		buf[2] = '\0';
+		for (i = 0; i < 2 && *sp < strend; i++)
+			buf[i] = *(*sp)++;
+		buf[i] = '\0';
 		return(xtol(buf, 16));
 	default:
-		return(**sp);
+		return((*sp)[-1]);
 	}
 }
 
-/* a string constant: a list of one character nodes, closed by the delimiter */
+/* a string constant (the last token): a list of one character nodes, empty for "" */
 NODE *
 mkstring(s)
 char *s;
 {
 	register NODE *tail;
 	register NODE *np;
-	char c, delim;
+	char c;
 
-	if (nalloc >= NNODES)
-		error(2, "Out of nodes\n");
-	np = &nodes[nalloc++];
-	np->n_type = 0x16;
-	delim = *s;
-	s++;
-	c = *s;
-	if (c == '\\') {
-		s++;
-		c = escape(&s);
-	}
-	tail = mknode1(1, (long)c);
-	locadv(1);
-	np->n_next = tail;
-	for (s++; *s != delim; s++) {
-		c = *s;
-		if (c == '\\') {
-			s++;
+	np = newnode(0x16);
+	strend = s + toklen - 1;
+	tail = np;
+	for (s++; s < strend; ) {
+		c = *s++;
+		if (c == '\\')
 			c = escape(&s);
-		}
 		tail->n_next = mknode1(1, (long)c);
 		tail = tail->n_next;
 		locadv(1);
 	}
-	np->n_u.l = (long)tail;
+	np->n_u.p = tail;
 	return(np);
 }
 
@@ -168,11 +170,7 @@ long l1, l2;
 {
 	register NODE *np;
 
-	if (nalloc >= NNODES)
-		error(2, "Out of nodes\n");
-	np = &nodes[nalloc++];
-	np->n_type = 0x19;
-	np->n_next = 0;
+	np = newnode(0x19);
 	np->n_u.cc.c1 = c1;
 	np->n_u.cc.c2 = c2;
 	np->n_u.cc.l2 = l2;

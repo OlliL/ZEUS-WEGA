@@ -37,12 +37,14 @@ EXTERNAL
   nerrors WORD
   codeptr PB
   codebuf ARRAY [1000 BYTE]
+  codeend BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GENP3.p%T1.1 11/05/81 10:23:29 - Zilog, Inc.%00'
 
 GLOBAL
-  pjqp PW  ! the chain that the last jump was added to !
+  nochain WORD  ! pjqp without a chain !
+  pjqp PW := #nochain  ! the chain that the last jump was added to !
 
 INTERNAL
   caseop ARRAY [6 BYTE] := [0 3 2 0 %0E 0]  ! the code of a CASE by size !
@@ -80,7 +82,7 @@ GLOBAL
   ! The next jump of a chain and the place of the link. !
   chainnext PROCEDURE (ref WORD) RETURNS (next WORD, pos WORD)
   ENTRY
-    IF ref = 0 THEN
+    IF ref = 0 ORIF ref = %FFFF THEN  ! %FFFF: codeoff, behind an error !
       next := 0
       pos := 0
     ELSE
@@ -131,18 +133,24 @@ GLOBAL
   ! The offset of a jump code in codebuf (behind its prefix). !
   codeoff PROCEDURE (p PB) RETURNS (r WORD)
   ENTRY
-    r := subptr(p, #codebuf[0])
-    IF p^ = %3E THEN r += 1 FI
+    IF p < #codebuf[0] ORIF p >= #codeend THEN
+      r := %FFFF  ! the code is in lhsbuf, or there is none !
+    ELSE
+      r := subptr(p, #codebuf[0])
+      IF p^ = %3E THEN r += 1 FI
+    FI
   END codeoff
 
   ! The jump over the statements of a CASE to its table. !
   casejump PROCEDURE (size WORD) RETURNS (ref WORD, at WORD)
   ENTRY
+    at := 0
     trace(%E2)
     empty3
     IF prev_jp = 1 THEN
       ref := 0
     ELSE
+      IF size >= 6 THEN size := 0 FI  ! not a simple type: reported !
       store_ext(%3A, caseop[size], caseop[size], 0)
       putzw(0)
       ref := codeoff(DEC DEC codeptr)
@@ -191,7 +199,7 @@ GLOBAL
       FI
       IF op = %F8 THEN
         prev_jp := 1
-        pjqp := NIL
+        pjqp := #nochain
       FI
     FI
   END jumpback
@@ -202,6 +210,7 @@ GLOBAL
     n WORD
     pos WORD
   ENTRY
+    r := 0
     empty3
     IF nerrors = 0 THEN
       IF a = 0 THEN
@@ -268,6 +277,7 @@ GLOBAL
     op BYTE
     unsop BYTE
   ENTRY
+    op := 0
     trace(%E4)
     empty3
     IF signed = 0 THEN
@@ -302,6 +312,7 @@ GLOBAL
   LOCAL
     op BYTE
   ENTRY
+    op := 0
     trace(%DB)
     empty3
     IF dir = 1 THEN
@@ -328,7 +339,7 @@ GLOBAL
   ENTRY
     trace(%DE)
     empty3
-    IF ref <> 0 ANDIF nerrors = 0 THEN
+    IF ref <> 0 ANDIF ref <> %FFFF ANDIF nerrors = 0 THEN
       op := WORD codebuf[ref] AND %F8
       IF op <= %F0 THEN
         IF op >= %D8 THEN

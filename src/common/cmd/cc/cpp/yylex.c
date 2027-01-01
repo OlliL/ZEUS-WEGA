@@ -15,7 +15,7 @@ yylex() {
 	static char *opc="b\bt\tn\nf\fr\r\\\\";
 	extern char fastab[];
 	extern char *outp,*inp,*newp; extern int flslvl;
-	register char savc, *s; char *skipbl(); int val;
+	register char savc, *s; char *skipbl(); int val; long tobinary();
 	register char **p2;
 	struct symtab {
 		char *name;
@@ -61,8 +61,10 @@ ret:
 }
 }
 
+long
 tobinary(st, b) char *st; {
-	int n, c, t;
+	long n;
+	int c, t;
 	char *s;
 	n=0;
 	s=st;

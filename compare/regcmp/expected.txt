@@ -1,0 +1,97 @@
+== continued
+step 0 regcmp: exit=1
+ -- stderr
+ unexpected eof
+file 644 t.in as given
+file 644 t.in.c
+ /* "abc" */
+ char long[] = {
+ 024,0141,024,0142,024,0143,064,
+ 0};
+== eof
+step 0 regcmp: exit=1
+ -- stderr
+ unexpected eof
+file 644 t.in as given
+file 644 t.in.i empty
+== fail
+step 0 regcmp: exit=0
+ -- stderr
+ fail: bad
+file 644 t.in as given
+file 644 t.in.i empty
+== missing
+step 0 regcmp: exit=0
+ -- stderr
+ can not open nofile
+== no-quote
+step 0 regcmp: exit=0
+ -- stderr
+ missing initial quote for bad : remainder of line ignored
+file 644 t.in as given
+file 644 t.in.i empty
+== none
+step 0 regcmp: exit=0
+== octal
+step 0 regcmp: exit=0
+file 644 t.in as given
+file 644 t.in.c
+~/* "a\x07b" */
+ char o1[] = {
+ 024,0141,024,07,024,0142,064,
+ 0};
+ /* "a
+ b" */
+ char o2[] = {
+ 024,0141,024,012,024,0142,064,
+ 0};
+ /* "aAb" */
+ char o3[] = {
+ 024,0141,024,0101,024,0142,064,
+ 0};
+ /* "aA4" */
+ char o4[] = {
+ 024,0141,024,0101,024,064,064,
+ 0};
+ /* "8x" */
+ char o5[] = {
+ 024,070,024,0170,064,
+ 0};
+== several
+step 0 regcmp: exit=0
+file 644 f2 as given
+file 644 f2.i
+ /* "x" */
+ char a[] = {
+ 024,0170,064,
+ 0};
+ /* "y{2,3}" */
+ char b[] = {
+ 027,0171,02,03,064,
+ 0};
+file 644 t.in as given
+file 644 t.in.i empty
+== simple
+step 0 regcmp: exit=0
+file 644 t.in as given
+file 644 t.in.i
+ /* "abc" */
+ char name[] = {
+ 024,0141,024,0142,024,0143,064,
+ 0};
+ /* "[0-9]+" */
+ char num[] = {
+ 032,04,020,060,071,064,
+ 0};
+== stdout
+step 0 regcmp: exit=0
+file 644 t.in as given
+file 644 t.in.c
+ /* "a.*b" */
+ char name[] = {
+ 024,0141,0101,024,0142,064,
+ 0};
+ /* "([a-z]+)$0" */
+ char id[] = {
+ 074,00,032,04,020,0141,0172,014,00,00,064,
+ 0};

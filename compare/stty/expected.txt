@@ -1,0 +1,1016 @@
+== all
+step 0 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = #; kill = @; eof = ^d; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 1 stty: exit=0
+step 2 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = #; kill = @; eof = ^a; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr -icrnl -iuclc 
+ -ixon -ixany -ixoff 
+ -isig -icanon -xcase echo echoe echok -echonl -noflsh 
+ -opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 3 stty: exit=0
+step 4 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = ^h; kill = ^x; eof = ^d; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo -echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel tab3 
+step 5 stty: exit=0
+step 6 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = ^h; kill = ^x; eof = ^d; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo -echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel tab3 
+== chars
+step 0 stty: exit=0
+step 1 stty: exit=0
+ speed 9600 baud; line = 0; intr = ^c; quit = ^|; erase = ^h; kill = ^u; eof = ^d; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 2 stty: exit=0
+step 3 stty: exit=0
+ speed 9600 baud; line = 0; intr = ^c; quit = ^|; erase = ^h; kill = ^u; eof = 1; eol = 2
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 4 stty: exit=0
+step 5 stty: exit=0
+ speed 9600 baud; line = 0; intr = ^c; quit = ^|; erase = -; kill = -; eof = 1; eol = 2
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 6 stty: exit=0
+step 7 stty: exit=0
+ speed 9600 baud; line = 1; intr = ^c; quit = ^|; erase = -; kill = -; eof = 1; eol = 2
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 8 stty: exit=0
+step 9 stty: exit=0
+ speed 9600 baud; line = 1; intr = ^c; quit = ^|; erase = ^h; kill = ^x; eof = 1; eol = 2
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 10 stty: exit=0
+step 11 stty: exit=0
+ speed 9600 baud; line = 1; intr = ^c; quit = ^|; erase = ^h; kill = ^x; eof = 1; eol = 2
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+== cmodes
+step 0 stty: exit=0
+step 1 stty: exit=0
+step 2 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 3 stty: exit=0
+step 4 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 5 stty: exit=0
+step 6 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 7 stty: exit=0
+step 8 stty: exit=0
+ 526:1805:1ad:2b:7f:1c:8:18:4:0:0:0
+step 9 stty: exit=0
+step 10 stty: exit=0
+ 526:1805:1ad:2b:7f:1c:8:18:4:0:0:0
+step 11 stty: exit=0
+step 12 stty: exit=0
+ 526:1805:3ad:2b:7f:1c:8:18:4:0:0:0
+step 13 stty: exit=0
+step 14 stty: exit=0
+ 526:1805:3ad:2b:7f:1c:8:18:4:0:0:0
+step 15 stty: exit=0
+step 16 stty: exit=0
+ 526:1805:2ad:2b:7f:1c:8:18:4:0:0:0
+step 17 stty: exit=0
+step 18 stty: exit=0
+ 526:1805:2ad:2b:7f:1c:8:18:4:0:0:0
+step 19 stty: exit=0
+step 20 stty: exit=0
+ 526:1805:ad:2b:7f:1c:8:18:4:0:0:0
+step 21 stty: exit=0
+step 22 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 23 stty: exit=0
+step 24 stty: exit=0
+ 526:1805:ad:2b:7f:1c:8:18:4:0:0:0
+step 25 stty: exit=0
+step 26 stty: exit=0
+ 526:1805:9d:2b:7f:1c:8:18:4:0:0:0
+step 27 stty: exit=0
+step 28 stty: exit=0
+ 526:1805:8d:2b:7f:1c:8:18:4:0:0:0
+step 29 stty: exit=0
+step 30 stty: exit=0
+ 526:1805:cd:2b:7f:1c:8:18:4:0:0:0
+step 31 stty: exit=0
+step 32 stty: exit=0
+ 526:1805:8d:2b:7f:1c:8:18:4:0:0:0
+step 33 stty: exit=0
+step 34 stty: exit=0
+ 526:1805:48d:2b:7f:1c:8:18:4:0:0:0
+step 35 stty: exit=0
+step 36 stty: exit=0
+ 526:1805:48d:2b:7f:1c:8:18:4:0:0:0
+step 37 stty: exit=0
+step 38 stty: exit=0
+ 526:1805:8d:2b:7f:1c:8:18:4:0:0:0
+step 39 stty: exit=0
+step 40 stty: exit=0
+ 526:1805:8d:2b:7f:1c:8:18:4:0:0:0
+step 41 stty: exit=0
+step 42 stty: exit=0
+ 526:1805:88d:2b:7f:1c:8:18:4:0:0:0
+step 43 stty: exit=0
+step 44 stty: exit=0
+ 526:1805:8d:2b:7f:1c:8:18:4:0:0:0
+step 45 stty: exit=0
+step 46 stty: exit=0
+ 526:1805:8d:2b:7f:1c:8:18:4:0:0:0
+step 47 stty: exit=0
+step 48 stty: exit=0
+ 526:1805:d:2b:7f:1c:8:18:4:0:0:0
+step 49 stty: exit=0
+step 50 stty: exit=0
+ 0:1804:3d:28:7f:1c:8:18:1:0:0:0
+step 51 stty: exit=0
+step 52 stty: exit=0
+ 526:1805:3d:2b:7f:1c:8:18:4:0:0:0
+step 53 stty: exit=0
+step 54 stty: exit=0
+ 526:1805:3d:2b:7f:1c:8:18:4:0:0:0
+step 55 stty: exit=0
+step 56 stty: exit=0
+ 526:1805:3d:2b:7f:1c:8:18:4:0:0:0
+step 57 stty: exit=0
+step 58 stty: exit=0
+step 59 stty: exit=0
+ 0:1804:3d:28:7f:1c:8:18:1:0:0:0
+step 60 stty: exit=0
+step 61 stty: exit=0
+ 0:1804:3d:28:7f:1c:8:18:1:0:0:0
+step 62 stty: exit=0
+step 63 stty: exit=0
+ 0:1804:3d:28:7f:1c:8:18:1:0:0:0
+step 64 stty: exit=0
+step 65 stty: exit=0
+ 0:1804:12d:28:7f:1c:8:18:1:0:0:0
+step 66 stty: exit=0
+step 67 stty: exit=0
+ 0:1804:12d:28:7f:1c:8:18:1:0:0:0
+step 68 stty: exit=0
+step 69 stty: exit=0
+ 0:1804:32d:28:7f:1c:8:18:1:0:0:0
+step 70 stty: exit=0
+step 71 stty: exit=0
+ 0:1804:32d:28:7f:1c:8:18:1:0:0:0
+step 72 stty: exit=0
+step 73 stty: exit=0
+ 0:1804:22d:28:7f:1c:8:18:1:0:0:0
+step 74 stty: exit=0
+step 75 stty: exit=0
+ 0:1804:22d:28:7f:1c:8:18:1:0:0:0
+step 76 stty: exit=0
+step 77 stty: exit=0
+ 0:1804:2d:28:7f:1c:8:18:1:0:0:0
+step 78 stty: exit=0
+step 79 stty: exit=0
+ 0:1804:3d:28:7f:1c:8:18:1:0:0:0
+step 80 stty: exit=0
+step 81 stty: exit=0
+ 0:1804:2d:28:7f:1c:8:18:1:0:0:0
+step 82 stty: exit=0
+step 83 stty: exit=0
+ 0:1804:1d:28:7f:1c:8:18:1:0:0:0
+step 84 stty: exit=0
+step 85 stty: exit=0
+ 0:1804:d:28:7f:1c:8:18:1:0:0:0
+step 86 stty: exit=0
+step 87 stty: exit=0
+ 0:1804:4d:28:7f:1c:8:18:1:0:0:0
+step 88 stty: exit=0
+step 89 stty: exit=0
+ 0:1804:d:28:7f:1c:8:18:1:0:0:0
+step 90 stty: exit=0
+step 91 stty: exit=0
+ 0:1804:40d:28:7f:1c:8:18:1:0:0:0
+step 92 stty: exit=0
+step 93 stty: exit=0
+ 0:1804:40d:28:7f:1c:8:18:1:0:0:0
+step 94 stty: exit=0
+step 95 stty: exit=0
+ 0:1804:d:28:7f:1c:8:18:1:0:0:0
+step 96 stty: exit=0
+step 97 stty: exit=0
+ 0:1804:d:28:7f:1c:8:18:1:0:0:0
+step 98 stty: exit=0
+step 99 stty: exit=0
+ 0:1804:80d:28:7f:1c:8:18:1:0:0:0
+step 100 stty: exit=0
+step 101 stty: exit=0
+ 0:1804:d:28:7f:1c:8:18:1:0:0:0
+step 102 stty: exit=0
+step 103 stty: exit=0
+ 0:1804:8d:28:7f:1c:8:18:1:0:0:0
+step 104 stty: exit=0
+step 105 stty: exit=0
+ 0:1804:d:28:7f:1c:8:18:1:0:0:0
+step 106 stty: exit=0
+step 107 stty: exit=0
+ 0:1804:3d:28:7f:1c:8:18:1:0:0:0
+step 108 stty: exit=0
+step 109 stty: exit=0
+ 526:1805:3d:2b:7f:1c:8:18:4:0:0:0
+step 110 stty: exit=0
+step 111 stty: exit=0
+ 526:1805:3d:2b:7f:1c:8:18:4:0:0:0
+step 112 stty: exit=0
+step 113 stty: exit=0
+ 526:1805:3d:2b:7f:1c:8:18:4:0:0:0
+== encoded
+step 0 stty: exit=0
+ 526:5:bd:3b:7f:1c:23:40:4:0:0:0
+== imodes
+step 0 stty: exit=0
+step 1 stty: exit=0
+step 2 stty: exit=0
+ 527:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 3 stty: exit=0
+step 4 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 5 stty: exit=0
+step 6 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 7 stty: exit=0
+step 8 stty: exit=0
+ 524:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 9 stty: exit=0
+step 10 stty: exit=0
+ 524:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 11 stty: exit=0
+step 12 stty: exit=0
+ 520:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 13 stty: exit=0
+step 14 stty: exit=0
+ 528:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 15 stty: exit=0
+step 16 stty: exit=0
+ 520:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 17 stty: exit=0
+step 18 stty: exit=0
+ 530:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 19 stty: exit=0
+step 20 stty: exit=0
+ 520:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 21 stty: exit=0
+step 22 stty: exit=0
+ 520:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 23 stty: exit=0
+step 24 stty: exit=0
+ 500:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 25 stty: exit=0
+step 26 stty: exit=0
+ 540:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 27 stty: exit=0
+step 28 stty: exit=0
+ 500:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 29 stty: exit=0
+step 30 stty: exit=0
+ 580:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 31 stty: exit=0
+step 32 stty: exit=0
+ 500:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 33 stty: exit=0
+step 34 stty: exit=0
+ 500:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 35 stty: exit=0
+step 36 stty: exit=0
+ 400:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 37 stty: exit=0
+step 38 stty: exit=0
+ 500:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 39 stty: exit=0
+step 40 stty: exit=0
+ 400:1801:bd:2b:7f:1c:8:18:4:0:0:0
+step 41 stty: exit=0
+step 42 stty: exit=0
+ 600:1801:bd:2b:7f:1c:8:18:4:0:0:0
+step 43 stty: exit=0
+step 44 stty: exit=0
+ 400:1801:bd:2b:7f:1c:8:18:4:0:0:0
+step 45 stty: exit=0
+step 46 stty: exit=0
+ 600:1803:bd:2f:7f:1c:8:18:4:0:0:0
+step 47 stty: exit=0
+step 48 stty: exit=0
+ 400:1801:bd:2b:7f:1c:8:18:4:0:0:0
+step 49 stty: exit=0
+step 50 stty: exit=0
+ 600:1803:bd:2f:7f:1c:8:18:4:0:0:0
+step 51 stty: exit=0
+step 52 stty: exit=0
+ 400:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 53 stty: exit=0
+step 54 stty: exit=0
+ 400:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 55 stty: exit=0
+step 56 stty: exit=0
+ 0:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 57 stty: exit=0
+step 58 stty: exit=0
+ 800:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 59 stty: exit=0
+step 60 stty: exit=0
+ 0:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 61 stty: exit=0
+step 62 stty: exit=0
+ 1000:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 63 stty: exit=0
+step 64 stty: exit=0
+ 0:1801:bd:2f:7f:1c:8:18:4:0:0:0
+step 65 stty: exit=0
+step 66 stty: exit=0
+step 67 stty: exit=0
+ 1:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 68 stty: exit=0
+step 69 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 70 stty: exit=0
+step 71 stty: exit=0
+ 2:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 72 stty: exit=0
+step 73 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 74 stty: exit=0
+step 75 stty: exit=0
+ 4:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 76 stty: exit=0
+step 77 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 78 stty: exit=0
+step 79 stty: exit=0
+ 8:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 80 stty: exit=0
+step 81 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 82 stty: exit=0
+step 83 stty: exit=0
+ 10:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 84 stty: exit=0
+step 85 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 86 stty: exit=0
+step 87 stty: exit=0
+ 20:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 88 stty: exit=0
+step 89 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 90 stty: exit=0
+step 91 stty: exit=0
+ 40:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 92 stty: exit=0
+step 93 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 94 stty: exit=0
+step 95 stty: exit=0
+ 80:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 96 stty: exit=0
+step 97 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 98 stty: exit=0
+step 99 stty: exit=0
+ 100:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 100 stty: exit=0
+step 101 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 102 stty: exit=0
+step 103 stty: exit=0
+ 100:1804:bd:28:7f:1c:8:18:1:0:0:0
+step 104 stty: exit=0
+step 105 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 106 stty: exit=0
+step 107 stty: exit=0
+ 200:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 108 stty: exit=0
+step 109 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 110 stty: exit=0
+step 111 stty: exit=0
+ 200:1802:bd:2c:7f:1c:8:18:1:0:0:0
+step 112 stty: exit=0
+step 113 stty: exit=0
+ 0:1800:bd:28:7f:1c:8:18:1:0:0:0
+step 114 stty: exit=0
+step 115 stty: exit=0
+ 200:1802:bd:2c:7f:1c:8:18:1:0:0:0
+step 116 stty: exit=0
+step 117 stty: exit=0
+ 0:1800:bd:2c:7f:1c:8:18:1:0:0:0
+step 118 stty: exit=0
+step 119 stty: exit=0
+ 400:1800:bd:2c:7f:1c:8:18:1:0:0:0
+step 120 stty: exit=0
+step 121 stty: exit=0
+ 0:1800:bd:2c:7f:1c:8:18:1:0:0:0
+step 122 stty: exit=0
+step 123 stty: exit=0
+ 800:1800:bd:2c:7f:1c:8:18:1:0:0:0
+step 124 stty: exit=0
+step 125 stty: exit=0
+ 0:1800:bd:2c:7f:1c:8:18:1:0:0:0
+step 126 stty: exit=0
+step 127 stty: exit=0
+ 1000:1800:bd:2c:7f:1c:8:18:1:0:0:0
+step 128 stty: exit=0
+step 129 stty: exit=0
+ 0:1800:bd:2c:7f:1c:8:18:1:0:0:0
+== lmodes
+step 0 stty: exit=0
+step 1 stty: exit=0
+step 2 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 3 stty: exit=0
+step 4 stty: exit=0
+ 526:1805:bd:2a:7f:1c:8:18:4:0:0:0
+step 5 stty: exit=0
+step 6 stty: exit=0
+ 526:1805:bd:2a:7f:1c:8:18:4:0:0:0
+step 7 stty: exit=0
+step 8 stty: exit=0
+ 526:1805:bd:28:7f:1c:8:18:4:0:0:0
+step 9 stty: exit=0
+step 10 stty: exit=0
+ 526:1805:bd:2c:7f:1c:8:18:4:0:0:0
+step 11 stty: exit=0
+step 12 stty: exit=0
+ 526:1805:bd:28:7f:1c:8:18:4:0:0:0
+step 13 stty: exit=0
+step 14 stty: exit=0
+ 526:1805:bd:28:7f:1c:8:18:4:0:0:0
+step 15 stty: exit=0
+step 16 stty: exit=0
+ 526:1805:bd:20:7f:1c:8:18:4:0:0:0
+step 17 stty: exit=0
+step 18 stty: exit=0
+ 526:1805:bd:30:7f:1c:8:18:4:0:0:0
+step 19 stty: exit=0
+step 20 stty: exit=0
+ 526:1805:bd:20:7f:1c:8:18:4:0:0:0
+step 21 stty: exit=0
+step 22 stty: exit=0
+ 526:1805:bd:20:7f:1c:8:18:4:0:0:0
+step 23 stty: exit=0
+step 24 stty: exit=0
+ 526:1805:bd:0:7f:1c:8:18:4:0:0:0
+step 25 stty: exit=0
+step 26 stty: exit=0
+ 526:1805:bd:20:7f:1c:8:18:4:0:0:0
+step 27 stty: exit=0
+step 28 stty: exit=0
+ 526:1805:bd:0:7f:1c:8:18:4:0:0:0
+step 29 stty: exit=0
+step 30 stty: exit=0
+ 526:1805:bd:40:7f:1c:8:18:4:0:0:0
+step 31 stty: exit=0
+step 32 stty: exit=0
+ 526:1805:bd:0:7f:1c:8:18:4:0:0:0
+step 33 stty: exit=0
+step 34 stty: exit=0
+ 526:1805:bd:80:7f:1c:8:18:4:0:0:0
+step 35 stty: exit=0
+step 36 stty: exit=0
+ 526:1805:bd:0:7f:1c:8:18:4:0:0:0
+step 37 stty: exit=0
+step 38 stty: exit=0
+step 39 stty: exit=0
+ 0:1804:bd:1:7f:1c:8:18:1:0:0:0
+step 40 stty: exit=0
+step 41 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 42 stty: exit=0
+step 43 stty: exit=0
+ 0:1804:bd:2:7f:1c:8:18:1:0:0:0
+step 44 stty: exit=0
+step 45 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 46 stty: exit=0
+step 47 stty: exit=0
+ 0:1804:bd:4:7f:1c:8:18:1:0:0:0
+step 48 stty: exit=0
+step 49 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 50 stty: exit=0
+step 51 stty: exit=0
+ 0:1804:bd:8:7f:1c:8:18:1:0:0:0
+step 52 stty: exit=0
+step 53 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 54 stty: exit=0
+step 55 stty: exit=0
+ 0:1804:bd:10:7f:1c:8:18:1:0:0:0
+step 56 stty: exit=0
+step 57 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 58 stty: exit=0
+step 59 stty: exit=0
+ 0:1804:bd:20:7f:1c:8:18:1:0:0:0
+step 60 stty: exit=0
+step 61 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 62 stty: exit=0
+step 63 stty: exit=0
+ 0:1804:bd:20:7f:1c:8:18:1:0:0:0
+step 64 stty: exit=0
+step 65 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 66 stty: exit=0
+step 67 stty: exit=0
+ 0:1804:bd:40:7f:1c:8:18:1:0:0:0
+step 68 stty: exit=0
+step 69 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+step 70 stty: exit=0
+step 71 stty: exit=0
+ 0:1804:bd:80:7f:1c:8:18:1:0:0:0
+step 72 stty: exit=0
+step 73 stty: exit=0
+ 0:1804:bd:0:7f:1c:8:18:1:0:0:0
+== omodes
+step 0 stty: exit=0
+step 1 stty: exit=0
+step 2 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 3 stty: exit=0
+step 4 stty: exit=0
+ 526:1804:bd:2b:7f:1c:8:18:4:0:0:0
+step 5 stty: exit=0
+step 6 stty: exit=0
+ 526:1806:bd:2b:7f:1c:8:18:4:0:0:0
+step 7 stty: exit=0
+step 8 stty: exit=0
+ 526:1804:bd:2b:7f:1c:8:18:4:0:0:0
+step 9 stty: exit=0
+step 10 stty: exit=0
+ 526:1804:bd:2b:7f:1c:8:18:4:0:0:0
+step 11 stty: exit=0
+step 12 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 13 stty: exit=0
+step 14 stty: exit=0
+ 526:1808:bd:2b:7f:1c:8:18:4:0:0:0
+step 15 stty: exit=0
+step 16 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 17 stty: exit=0
+step 18 stty: exit=0
+ 526:1810:bd:2b:7f:1c:8:18:4:0:0:0
+step 19 stty: exit=0
+step 20 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 21 stty: exit=0
+step 22 stty: exit=0
+ 526:1820:bd:2b:7f:1c:8:18:4:0:0:0
+step 23 stty: exit=0
+step 24 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 25 stty: exit=0
+step 26 stty: exit=0
+ 526:1840:bd:2b:7f:1c:8:18:4:0:0:0
+step 27 stty: exit=0
+step 28 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 29 stty: exit=0
+step 30 stty: exit=0
+ 526:1840:bd:2b:7f:1c:8:18:4:0:0:0
+step 31 stty: exit=0
+step 32 stty: exit=0
+ 526:18c0:bd:2b:7f:1c:8:18:4:0:0:0
+step 33 stty: exit=0
+step 34 stty: exit=0
+ 526:18c0:bd:2b:7f:1c:8:18:4:0:0:0
+step 35 stty: exit=0
+step 36 stty: exit=0
+ 526:1880:bd:2b:7f:1c:8:18:4:0:0:0
+step 37 stty: exit=0
+step 38 stty: exit=0
+ 526:1880:bd:2b:7f:1c:8:18:4:0:0:0
+step 39 stty: exit=0
+step 40 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 41 stty: exit=0
+step 42 stty: exit=0
+ 526:1800:bd:2b:7f:1c:8:18:4:0:0:0
+step 43 stty: exit=0
+step 44 stty: exit=0
+ 526:1a00:bd:2b:7f:1c:8:18:4:0:0:0
+step 45 stty: exit=0
+step 46 stty: exit=0
+ 526:1c00:bd:2b:7f:1c:8:18:4:0:0:0
+step 47 stty: exit=0
+step 48 stty: exit=0
+ 526:1e00:bd:2b:7f:1c:8:18:4:0:0:0
+step 49 stty: exit=0
+step 50 stty: exit=0
+ 526:600:bd:2b:7f:1c:8:18:4:0:0:0
+step 51 stty: exit=0
+step 52 stty: exit=0
+ 526:600:bd:2b:7f:1c:8:18:4:0:0:0
+step 53 stty: exit=0
+step 54 stty: exit=0
+ 526:e00:bd:2b:7f:1c:8:18:4:0:0:0
+step 55 stty: exit=0
+step 56 stty: exit=0
+ 526:1600:bd:2b:7f:1c:8:18:4:0:0:0
+step 57 stty: exit=0
+step 58 stty: exit=0
+ 526:1e00:bd:2b:7f:1c:8:18:4:0:0:0
+step 59 stty: exit=0
+step 60 stty: exit=0
+ 526:1e00:bd:2b:7f:1c:8:18:4:0:0:0
+step 61 stty: exit=0
+step 62 stty: exit=0
+ 526:1e00:bd:2b:7f:1c:8:18:4:0:0:0
+step 63 stty: exit=0
+step 64 stty: exit=0
+ 526:1f00:bd:2b:7f:1c:8:18:4:0:0:0
+step 65 stty: exit=0
+step 66 stty: exit=0
+ 526:1f00:bd:2b:7f:1c:8:18:4:0:0:0
+step 67 stty: exit=0
+step 68 stty: exit=0
+ 526:9f00:bd:2b:7f:1c:8:18:4:0:0:0
+step 69 stty: exit=0
+step 70 stty: exit=0
+ 526:9f00:bd:2b:7f:1c:8:18:4:0:0:0
+step 71 stty: exit=0
+step 72 stty: exit=0
+ 526:df00:bd:2b:7f:1c:8:18:4:0:0:0
+step 73 stty: exit=0
+step 74 stty: exit=0
+ 526:df00:bd:2b:7f:1c:8:18:4:0:0:0
+step 75 stty: exit=0
+step 76 stty: exit=0
+ 526:ff00:bd:2b:7f:1c:8:18:4:0:0:0
+step 77 stty: exit=0
+step 78 stty: exit=0
+ 526:200:bd:2b:7f:1c:8:18:4:0:0:0
+step 79 stty: exit=0
+step 80 stty: exit=0
+ 526:200:bd:2b:7f:1c:8:18:4:0:0:0
+step 81 stty: exit=0
+step 82 stty: exit=0
+ 526:400:bd:2b:7f:1c:8:18:4:0:0:0
+step 83 stty: exit=0
+step 84 stty: exit=0
+ 526:100:bd:2b:7f:1c:8:18:4:0:0:0
+step 85 stty: exit=0
+step 86 stty: exit=0
+ 526:8000:bd:2b:7f:1c:8:18:4:0:0:0
+step 87 stty: exit=0
+step 88 stty: exit=0
+ 526:cd00:bd:2b:7f:1c:8:18:4:0:0:0
+step 89 stty: exit=0
+step 90 stty: exit=0
+step 91 stty: exit=0
+ 0:cd01:bd:28:7f:1c:8:18:1:0:0:0
+step 92 stty: exit=0
+step 93 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 94 stty: exit=0
+step 95 stty: exit=0
+ 0:cd02:bd:28:7f:1c:8:18:1:0:0:0
+step 96 stty: exit=0
+step 97 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 98 stty: exit=0
+step 99 stty: exit=0
+ 0:cd04:bd:28:7f:1c:8:18:1:0:0:0
+step 100 stty: exit=0
+step 101 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 102 stty: exit=0
+step 103 stty: exit=0
+ 0:cd08:bd:28:7f:1c:8:18:1:0:0:0
+step 104 stty: exit=0
+step 105 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 106 stty: exit=0
+step 107 stty: exit=0
+ 0:cd10:bd:28:7f:1c:8:18:1:0:0:0
+step 108 stty: exit=0
+step 109 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 110 stty: exit=0
+step 111 stty: exit=0
+ 0:cd20:bd:28:7f:1c:8:18:1:0:0:0
+step 112 stty: exit=0
+step 113 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 114 stty: exit=0
+step 115 stty: exit=0
+ 0:cd40:bd:28:7f:1c:8:18:1:0:0:0
+step 116 stty: exit=0
+step 117 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 118 stty: exit=0
+step 119 stty: exit=0
+ 0:cd40:bd:28:7f:1c:8:18:1:0:0:0
+step 120 stty: exit=0
+step 121 stty: exit=0
+ 0:cdc0:bd:28:7f:1c:8:18:1:0:0:0
+step 122 stty: exit=0
+step 123 stty: exit=0
+ 0:cdc0:bd:28:7f:1c:8:18:1:0:0:0
+step 124 stty: exit=0
+step 125 stty: exit=0
+ 0:cd80:bd:28:7f:1c:8:18:1:0:0:0
+step 126 stty: exit=0
+step 127 stty: exit=0
+ 0:cd80:bd:28:7f:1c:8:18:1:0:0:0
+step 128 stty: exit=0
+step 129 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 130 stty: exit=0
+step 131 stty: exit=0
+ 0:c900:bd:28:7f:1c:8:18:1:0:0:0
+step 132 stty: exit=0
+step 133 stty: exit=0
+ 0:cb00:bd:28:7f:1c:8:18:1:0:0:0
+step 134 stty: exit=0
+step 135 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+step 136 stty: exit=0
+step 137 stty: exit=0
+ 0:cf00:bd:28:7f:1c:8:18:1:0:0:0
+step 138 stty: exit=0
+step 139 stty: exit=0
+ 0:c700:bd:28:7f:1c:8:18:1:0:0:0
+step 140 stty: exit=0
+step 141 stty: exit=0
+ 0:c700:bd:28:7f:1c:8:18:1:0:0:0
+step 142 stty: exit=0
+step 143 stty: exit=0
+ 0:cf00:bd:28:7f:1c:8:18:1:0:0:0
+step 144 stty: exit=0
+step 145 stty: exit=0
+ 0:d700:bd:28:7f:1c:8:18:1:0:0:0
+step 146 stty: exit=0
+step 147 stty: exit=0
+ 0:df00:bd:28:7f:1c:8:18:1:0:0:0
+step 148 stty: exit=0
+step 149 stty: exit=0
+ 0:df00:bd:28:7f:1c:8:18:1:0:0:0
+step 150 stty: exit=0
+step 151 stty: exit=0
+ 0:de00:bd:28:7f:1c:8:18:1:0:0:0
+step 152 stty: exit=0
+step 153 stty: exit=0
+ 0:df00:bd:28:7f:1c:8:18:1:0:0:0
+step 154 stty: exit=0
+step 155 stty: exit=0
+ 0:5f00:bd:28:7f:1c:8:18:1:0:0:0
+step 156 stty: exit=0
+step 157 stty: exit=0
+ 0:df00:bd:28:7f:1c:8:18:1:0:0:0
+step 158 stty: exit=0
+step 159 stty: exit=0
+ 0:9f00:bd:28:7f:1c:8:18:1:0:0:0
+step 160 stty: exit=0
+step 161 stty: exit=0
+ 0:df00:bd:28:7f:1c:8:18:1:0:0:0
+step 162 stty: exit=0
+step 163 stty: exit=0
+ 0:df00:bd:28:7f:1c:8:18:1:0:0:0
+step 164 stty: exit=0
+step 165 stty: exit=0
+ 0:ff00:bd:28:7f:1c:8:18:1:0:0:0
+step 166 stty: exit=0
+step 167 stty: exit=0
+ 0:200:bd:28:7f:1c:8:18:1:0:0:0
+step 168 stty: exit=0
+step 169 stty: exit=0
+ 0:200:bd:28:7f:1c:8:18:1:0:0:0
+step 170 stty: exit=0
+step 171 stty: exit=0
+ 0:400:bd:28:7f:1c:8:18:1:0:0:0
+step 172 stty: exit=0
+step 173 stty: exit=0
+ 0:100:bd:28:7f:1c:8:18:1:0:0:0
+step 174 stty: exit=0
+step 175 stty: exit=0
+ 0:8000:bd:28:7f:1c:8:18:1:0:0:0
+step 176 stty: exit=0
+step 177 stty: exit=0
+ 0:cd00:bd:28:7f:1c:8:18:1:0:0:0
+== options
+step 0 stty: exit=2
+ -- stderr
+ usage: stty [-ag] [modes]
+step 1 stty: exit=2
+ -- stderr
+ unknown mode: -ag
+step 2 stty: exit=2
+ -- stderr
+ unknown mode: -a
+== print
+step 0 stty: exit=0
+ speed 9600 baud; -parity 
+ erase = #; kill = @; 
+ brkint -inpck icrnl -ixany onlcr 
+ echo echoe echok 
+step 1 stty: exit=0
+step 2 stty: exit=0
+ speed 9600 baud; -parity 
+ erase = #; kill = @; eof = ^a; 
+ -inpck -istrip -ixon -opost 
+ -isig -icanon echo echoe echok 
+step 3 stty: exit=0
+step 4 stty: exit=0
+ speed 9600 baud; -parity 
+ brkint -inpck icrnl -ixany onlcr tab3 
+ echo -echoe echok 
+== several
+step 0 stty: exit=0
+step 1 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = #; kill = @; eof = ^a; eol = ^`
+ parenb -parodd cs7 -cstopb -hupcl cread -clocal 
+ -ignbrk -brkint -ignpar -parmrk -inpck -istrip -inlcr -igncr -icrnl -iuclc 
+ -ixon -ixany -ixoff 
+ -isig -icanon -xcase -echo echoe echok -echonl -noflsh 
+ -opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+step 2 stty: exit=0
+step 3 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = ^h; kill = ^x; eof = ^d; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo -echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel tab3 
+step 4 stty: exit=0
+step 5 stty: exit=0
+ speed 9600 baud; line = 0; intr = DEL; quit = ^|; erase = ^h; kill = ^x; eof = ^d; eol = ^`
+ -parenb -parodd cs8 -cstopb -hupcl cread -clocal 
+ -ignbrk brkint ignpar -parmrk -inpck istrip -inlcr -igncr icrnl -iuclc 
+ ixon -ixany -ixoff 
+ isig icanon -xcase echo -echoe echok -echonl -noflsh 
+ opost -olcuc onlcr -ocrnl -onocr -onlret -ofill -ofdel 
+== shell
+step 0 sh: exit=0
+ 0:4:bd:38:7f:1c:23:40:1:0:0:0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+== speeds
+step 0 stty: exit=0
+step 1 stty: exit=0
+step 2 stty: exit=0
+ 526:1805:b0:2b:7f:1c:8:18:4:0:0:0
+step 3 stty: exit=0
+step 4 stty: exit=0
+ 526:1805:b2:2b:7f:1c:8:18:4:0:0:0
+step 5 stty: exit=0
+step 6 stty: exit=0
+ 526:1805:b3:2b:7f:1c:8:18:4:0:0:0
+step 7 stty: exit=0
+step 8 stty: exit=0
+ 526:1805:b4:2b:7f:1c:8:18:4:0:0:0
+step 9 stty: exit=0
+step 10 stty: exit=0
+ 526:1805:b4:2b:7f:1c:8:18:4:0:0:0
+step 11 stty: exit=0
+step 12 stty: exit=0
+ 526:1805:b5:2b:7f:1c:8:18:4:0:0:0
+step 13 stty: exit=0
+step 14 stty: exit=0
+ 526:1805:b6:2b:7f:1c:8:18:4:0:0:0
+step 15 stty: exit=0
+step 16 stty: exit=0
+ 526:1805:b7:2b:7f:1c:8:18:4:0:0:0
+step 17 stty: exit=0
+step 18 stty: exit=0
+ 526:1805:b8:2b:7f:1c:8:18:4:0:0:0
+step 19 stty: exit=0
+step 20 stty: exit=0
+ 526:1805:b9:2b:7f:1c:8:18:4:0:0:0
+step 21 stty: exit=0
+step 22 stty: exit=0
+ 526:1805:bb:2b:7f:1c:8:18:4:0:0:0
+step 23 stty: exit=0
+step 24 stty: exit=0
+ 526:1805:bc:2b:7f:1c:8:18:4:0:0:0
+step 25 stty: exit=0
+step 26 stty: exit=0
+ 526:1805:bd:2b:7f:1c:8:18:4:0:0:0
+step 27 stty: exit=0
+step 28 stty: exit=0
+ 526:1805:be:2b:7f:1c:8:18:4:0:0:0
+step 29 stty: exit=0
+step 30 stty: exit=0
+ 526:1805:be:2b:7f:1c:8:18:4:0:0:0
+step 31 stty: exit=2
+ -- stderr
+ unknown mode: 50
+step 32 stty: exit=0
+ 526:1805:be:2b:7f:1c:8:18:4:0:0:0
+step 33 stty: exit=2
+ -- stderr
+ unknown mode: 1800
+step 34 stty: exit=0
+ 526:1805:be:2b:7f:1c:8:18:4:0:0:0
+step 35 stty: exit=2
+ -- stderr
+ unknown mode: extb
+step 36 stty: exit=0
+ 526:1805:be:2b:7f:1c:8:18:4:0:0:0
+step 37 stty: exit=0
+step 38 stty: exit=0
+step 39 stty: exit=0
+ 0:1804:b0:28:7f:1c:8:18:1:0:0:0
+step 40 stty: exit=0
+step 41 stty: exit=0
+ 0:1804:b2:28:7f:1c:8:18:1:0:0:0
+step 42 stty: exit=0
+step 43 stty: exit=0
+ 0:1804:b3:28:7f:1c:8:18:1:0:0:0
+step 44 stty: exit=0
+step 45 stty: exit=0
+ 0:1804:b4:28:7f:1c:8:18:1:0:0:0
+step 46 stty: exit=0
+step 47 stty: exit=0
+ 0:1804:b4:28:7f:1c:8:18:1:0:0:0
+step 48 stty: exit=0
+step 49 stty: exit=0
+ 0:1804:b5:28:7f:1c:8:18:1:0:0:0
+step 50 stty: exit=0
+step 51 stty: exit=0
+ 0:1804:b6:28:7f:1c:8:18:1:0:0:0
+step 52 stty: exit=0
+step 53 stty: exit=0
+ 0:1804:b7:28:7f:1c:8:18:1:0:0:0
+step 54 stty: exit=0
+step 55 stty: exit=0
+ 0:1804:b8:28:7f:1c:8:18:1:0:0:0
+step 56 stty: exit=0
+step 57 stty: exit=0
+ 0:1804:b9:28:7f:1c:8:18:1:0:0:0
+step 58 stty: exit=0
+step 59 stty: exit=0
+ 0:1804:bb:28:7f:1c:8:18:1:0:0:0
+step 60 stty: exit=0
+step 61 stty: exit=0
+ 0:1804:bc:28:7f:1c:8:18:1:0:0:0
+step 62 stty: exit=0
+step 63 stty: exit=0
+ 0:1804:bd:28:7f:1c:8:18:1:0:0:0
+step 64 stty: exit=0
+step 65 stty: exit=0
+ 0:1804:be:28:7f:1c:8:18:1:0:0:0
+step 66 stty: exit=0
+step 67 stty: exit=0
+ 0:1804:be:28:7f:1c:8:18:1:0:0:0
+step 68 stty: exit=2
+ -- stderr
+ unknown mode: 50
+step 69 stty: exit=0
+ 0:1804:be:28:7f:1c:8:18:1:0:0:0
+step 70 stty: exit=2
+ -- stderr
+ unknown mode: 1800
+step 71 stty: exit=0
+ 0:1804:be:28:7f:1c:8:18:1:0:0:0
+step 72 stty: exit=2
+ -- stderr
+ unknown mode: extb
+step 73 stty: exit=0
+ 0:1804:be:28:7f:1c:8:18:1:0:0:0
+== unknown
+step 0 stty: exit=2
+ -- stderr
+ unknown mode: nosuchmode
+step 1 stty: exit=2
+ -- stderr
+ unknown mode: nosuchmode
+step 2 stty: exit=0
+ 526:5:bd:3b:7f:1c:23:40:4:0:0:0

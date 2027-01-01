@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| done | 0x0216 | static char name[14] without a value: the bss of ccvz; WEGA 3.1 had it with = "" in the data. |
+| done | 0x0216 | static char name[14] without a value: the bss of ccvz; WEGA 3.1 had it with = "" in the data. Ours (issue #869): /bin/csh for an empty shell field. |
 
 ## Differences from the base
 

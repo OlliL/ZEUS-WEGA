@@ -15,16 +15,14 @@ lastdate=${c}/lastdate
 errormsg="\n\n\n\n************ ACCT ERRORS --- RUN ABORTED : see  ${active}${d} ************\n\n\n\n"
 cd $a
 :		"make sure that 2 crons weren't started, or leftover problems"
-date  > $b/lock1
-chmod 400 $b/lock1
-ln $b/lock1 $b/lock
+:		"ln removes an existing name: look first; adm cannot write a lock1 that is there"
+test ! -f $b/lock && ( umask 0377 ; date > $b/lock1 ) && ln $b/lock1 $b/lock
 if test $? -ne 0; then
 	l="\n\n\n\n*************** 2 CRONS or ACCT PROBLEMS ***************\n\n\n\n"
 	(date ; echo "$l" ) >/dev/console
 @WEGA@	echo "$l" | mail adm wega
 @ZEUS@	echo "$l" | mail adm zeus
 	echo "ERROR: locks found, run aborted" >> ${active}
-	rm -f ${c}/lock*
 	exit 1
 fi
 

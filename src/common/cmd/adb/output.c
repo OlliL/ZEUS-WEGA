@@ -1,7 +1,5 @@
 static char sccsid[] = "@[$]output.c\t3.2  05/26/84 14:25:01 - Zilog Inc";
 
-#include <stdio.h>
-#include <ctype.h>	/* both not used; which headers stood here is a guess (the frames) */
 #include "defs.h"
 
 
@@ -422,17 +420,6 @@ flushbuf()
 	THEN printc2(EOR, 0);
 	FI
 }
-
-printdate(tvec)
-	L_INT		tvec;
-{
-	REG INT		i;
-	REG STRING	timeptr;
-
-	timeptr = ctime(&tvec);
-	FOR i=20; i<24; i++ DO *digitptr++ = *(timeptr+i); OD
-	FOR i=3; i<19; i++ DO *digitptr++ = *(timeptr+i); OD
-} /*printdate*/
 
 prints(s)
 char *s;

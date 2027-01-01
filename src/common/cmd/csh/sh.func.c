@@ -737,23 +737,21 @@ echo(sep, v)
 	register char *cp;
 	int nonl;
 	int n;
-	int x;
 	int val;
-	int esc;
 	int (*saveintr)();
 
 	nonl = 0;
 	if (setintr)
 		saveintr = signal(SIGINT, pintr);
 	v++;
-	if (**v == '-' && (*v)[1] == 'n') {
+	if (*v && **v == '-' && (*v)[1] == 'n') {
 		v++;
 		nonl++;
 	}
 	if (*v == 0) {
 		if (!nonl)
 			putchar('\n');
-		return;
+		goto out;
 	}
 	gflag = 0; rscan(v, tglob);
 	if (gflag) {
@@ -763,43 +761,34 @@ echo(sep, v)
 	} else
 		scan(v, trim);
 	while (*v) {
-		esc = 0;
 		for (cp = *v++; *cp; cp++) {
 			if (sep == ' ' && (*cp == '\\' || *cp == '\033')) {
 				switch (*++cp) {
 
 				case 'b':
 					putchar('\b');
-					esc++;
 					continue;
 
 				case 'c':
-					flush();
-					return;
-
+					goto out;
 				case 'f':
 					putchar('\f');
-					esc++;
 					continue;
 
 				case 'n':
 					putchar('\n');
-					esc++;
 					continue;
 
 				case 'r':
 					putchar('\r');
-					esc++;
 					continue;
 
 				case 't':
 					putchar('\t');
-					esc++;
 					continue;
 
 				case '\\':
 					putchar('\\');
-					esc++;
 					continue;
 
 				case '0':
@@ -810,7 +799,6 @@ echo(sep, v)
 						val |= *cp - '0';
 					}
 					putchar(val);
-					esc++;
 					cp--;
 					continue;
 
@@ -820,11 +808,12 @@ echo(sep, v)
 			}
 			putchar(*cp | QUOTE);
 		}
-		if (*v && !esc)
+		if (*v)
 			putchar(sep | QUOTE);
 	}
 	if (nonl == 0 && sep)
 		putchar('\n');
+out:
 	if (setintr)
 		signal(SIGINT, saveintr);
 	if (gargv)
@@ -833,7 +822,6 @@ echo(sep, v)
 }
 
 #ifndef	V6
-int	doumask(), dounsetenv();	/* two names in front of dosetenv (the frames) */
 char	**environ;
 
 dosetenv(v)
@@ -913,6 +901,8 @@ unsetenv(name)
 			continue;
 		if (*cp != 0 || *dp != '=')
 			continue;
+		if (envsz == 2)
+			envsize();
 		envsz -= strlen(*ep) + 3;
 		cp = *ep;
 		*ep = 0;

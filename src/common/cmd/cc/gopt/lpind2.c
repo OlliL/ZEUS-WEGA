@@ -29,7 +29,7 @@ struct qa a;
 int op;
 struct qa b;
 {
-	long x, y, l, m, r;
+	long x, y, l, m, r = 0;
 
 	x = b.b2 == OAICON ? (long)b.w4 : constbl[b.w4];
 	y = a.b2 == OAICON ? (long)a.w4 : constbl[a.w4];
@@ -63,9 +63,6 @@ struct quad *
 qmove(q)
 struct quad *q;
 {
-	struct qa u1, u2, u3;
-	struct quad *u4;
-
 	if (pdebug > 5)
 		prquad(q);
 	q = movequad(q, phquad);
@@ -122,8 +119,6 @@ struct quad *q;
 	return q;
 }
 
-struct nd { struct qa c0; unsigned f15:1, f14:15; long v; struct qa c12; struct nd *link; };	/* a node of the induction variable lists: 22 bytes (guessed) */
-struct dl { int x0; struct quad *q; struct nd *l6; struct dl *l10; struct qa e14; int x20; unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };
 
 /* the quad opqd gets a new stemp as its result operand; the stemp is entered into the definition (name from the debug output) */
 struct quad *
@@ -136,6 +131,19 @@ int kind;
 	if (pdebug > 2) {
 		printf("moveindquad(), opqd:\n");
 		prquad(opqd);
+	}
+	if (d->f13) {		/* the operand of the product, not of the conversion behind it */
+		if (kind == 2) {
+			denorm(&opqd->a);
+			opqd->a.b2 = OASTEMP;
+			opqd->a.w4 = d->x20;
+			normop(&opqd->a);
+		} else if (kind == 3) {
+			denorm(&opqd->b);
+			opqd->b.b2 = OASTEMP;
+			opqd->b.w4 = d->x20;
+			normop(&opqd->b);
+		}
 	}
 	if (opqd->op == QMULT && opqd->next->op == QCONV) {
 		opqd = qmove(opqd);
@@ -154,20 +162,7 @@ int kind;
 	normop(&opqd->c);
 	nstemps++;
 	*out = opqd->c;
-	if (d->f13) {
-		if (kind == 2) {
-			denorm(&opqd->a);
-			opqd->a.b2 = OASTEMP;
-			opqd->a.w4 = d->x20;
-			normop(&opqd->a);
-		} else if (kind == 3) {
-			denorm(&opqd->b);
-			opqd->b.b2 = OASTEMP;
-			opqd->b.w4 = d->x20;
-			normop(&opqd->b);
-		}
-	}
-	opqd = qmove(opqd);
+	return qmove(opqd);
 }
 
 /* the operand is set to the integer v (w0 as its first word); t == 1: v is used as it is, else it is negated (name guessed) */
@@ -215,12 +210,12 @@ struct quad *outq;
 	}
 	switch (opqd->op) {
 	case QADD:
-		op = 47;
+		op = QSTORE;
 		a = p->e14;
 		b = zero;
 		break;
 	case QSUB:
-		op = 48;
+		op = QSUB;
 		mkconstopnd(&a, 0L, 1, p->e14.w0);
 		b = p->e14;
 		break;
@@ -238,7 +233,7 @@ struct quad *outq;
 			printf("insrtopstmp(), returning FALSE\n");
 		return 0;
 	}
-	if (op == 34) {
+	if (op == QMULT) {
 		c.w0 = LONG;
 		c.b2 = OATEMP;
 		c.w4 = nexttmp++;
@@ -314,6 +309,7 @@ struct dl *p, *t;
 	if (freend != 0) {
 		n = freend;
 		freend = freend->link;
+		n->link = 0;	/* else freelist() below makes a ring of the free nodes */
 	} else
 		n = (struct nd *)taballoc(22, 7);
 	t->f11 = 0;
@@ -398,7 +394,6 @@ struct quad *opqd;
 int opcode;
 {
 	struct qa c;
-	struct qa unused;	/* the frame of the original has six more bytes */
 
 	if (pdebug > 2) {
 		printf("indupdate(), opcode=%d, ind->cnst=%d, ind->incsize=%d, q:\n", opcode, ind->f15, ind->v);
@@ -593,21 +588,21 @@ int op, x;
 lb:
 	if (0) {
 lt2:
-		if ((op == 2 ? q->a.b2 : q->b.b2) != 6)
+		if ((op == 2 ? q->a.b2 : q->b.b2) != OASTEMP)
 			goto ls;
 		goto so;
 	}
 	if (q->op == QADD || q->op == QSUB)
 		goto lt2;
 so:
-	if (!sameopnd(q, dp->q, op, 1))
+	if (!samevar(op == 2 ? &q->a : &q->b, &dp->q->c))
 		goto ls;
 	if (!dp->q->f2)
 		goto ls;
 	if (dp->f13 && dp->q->c.b2 != OATEMP)
 		return 0;
 	if (r == 0)
-		r = insrtlpdef(q);
+		r = insrtlpdef(q, x);
 	if (pdebug > 2) {
 		if (pdebug > 2)
 			printf("found fam. of bsc ind var, dfqd, p->dfquad:\n");
@@ -617,7 +612,7 @@ so:
 	for (t = lpdefs; t != 0; t = t->next)
 		if (t->q == r)
 			break;
-	if (t->q == r) {
+	if (t != 0) {
 		r->f2 = 1;
 		if (dp->f14 || dp->f13) {
 			res = fillindvar(r, q, op, dp, t);
@@ -630,7 +625,7 @@ so:
 			return res;
 		}
 	} else
-		cerror("chklpdef: quad not found\n");
+		return 0;	/* it stores to a computed place, not to a variable */
 ls:
 	dp = dp->next;
 	goto lt;

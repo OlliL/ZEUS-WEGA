@@ -728,3 +728,40 @@ operator: type '\x11nX\x15d'
 # man ^QN: the next line with an error
 expect: output contains 'second'
 expect: file t.in contains 'a\nb\nc\nXd\n'
+
+== eof-error
+# the end of the input at "Press <ET> to continue": fse ends (issue #265)
+-- t.in
+line one
+-- case
+host: : > .tty
+step: sh -c 'fse -cR nodir/x < /dev/null'
+operator: type '\x04'
+
+== eof-reject
+# the end of the input at "Save before quit ?": fse ends, the file stays (issue #265)
+-- t.in
+line one
+-- case
+step: fse -c t.in
+operator: type 'x\x15q'
+expect: file t.in contains 'line one'
+
+== term-unset
+# without TERM: the message of the terminal, no fault (issue #266)
+-- t.in
+line one
+-- case
+step: /bin/env - /bin/fse -c t.in
+expect: exit 1
+expect: output contains 'error in termcap'
+
+== option-negated
+# man: an option given again is the negation, an upper case one too: -Bb writes no backup (issue #267)
+-- t.in
+line one
+-- case
+step: fse -cBb t.in
+operator: type 'x\x15d'
+expect: file t.in contains 'xline one'
+expect: missing t.in~

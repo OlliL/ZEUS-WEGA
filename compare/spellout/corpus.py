@@ -1,5 +1,5 @@
-"""Corpus of spellout (host/recon/corpusrun.py): the original /usr/bin/spellout against the build (src/common/cmd/spell/spellout), on the cases of
-compare/spellout/tests.txt (host/recon/casefile.py): the man page (spellout.1) and every message, option and path of the source (System III spellout.c, ccv0)."""
+"""Corpus of spellout (host/recon/corpusrun.py): /usr/bin/spellout (src/common/cmd/spell/spellout), on the cases of
+compare/spellout/tests.txt (host/recon/casefile.py): the man page (spellout.1) and every message, option and path of the source (System III spellout.c)."""
 import os
 import sys
 
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'spellout'
 ORIG = 'usr/bin/spellout'
 PROG = 'spellout'
-CANDIDATES = {'wega': 'src/common/cmd/spell/spellout'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

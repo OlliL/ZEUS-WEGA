@@ -24,13 +24,11 @@ set finish = $#devices
 
 echo -n "Mount tape on 9trk tape drive.  Type 'y' when ready: "
 while ( 1 )
-	set answer = `gets`
-	if ( $answer != 'y' ) then
-		echo TYPE 'y' WHEN READY!!!!!!!
-		continue
-	else
-		break
-	endif
+	# the answer and the status of gets: not 0 at the end of the input
+	set answer = ( `gets ; echo $status` )
+	if ( "$answer[$#answer]" != "0" ) exit 1
+	if ( "$answer[1]" == "y" ) break
+	echo "Type 'y' when ready: "
 end
 
 @ i = 1

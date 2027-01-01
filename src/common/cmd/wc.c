@@ -6,7 +6,7 @@ static char sccsid[] = "@[$]wc.c\t1.1  07/24/82 03:48:45 - Zilog Inc";
 main(argc, argv)
 char **argv;
 {
-	int i, token;
+	int i, token, status = 0;
 	register FILE *fp;
 	long linect, wordct, charct;
 	long tlinect=0, twordct=0, tcharct=0;
@@ -18,13 +18,18 @@ char **argv;
 		wd = ++argv[1];
 		argc--;
 		argv++;
+		for(i=0; wd[i]; i++)
+			if(wd[i]!='l' && wd[i]!='w' && wd[i]!='c') {
+				fprintf(stderr, "usage: wc [-lwc] [name ...]\n");
+				exit(2);
+			}
 	}
-
 	i = 1;
 	fp = stdin;
 	do {
 		if(argc>1 && (fp=fopen(argv[i], "r")) == NULL) {
 			fprintf(stderr, "wc: can't open %s\n", argv[i]);
+			status = 1;
 			continue;
 		}
 		linect = 0;
@@ -64,7 +69,7 @@ char **argv;
 		wcp(wd, tcharct, twordct, tlinect);
 		printf(" total\n");
 	}
-	exit(0);
+	exit(status);
 }
 
 wcp(wd, charct, wordct, linect)

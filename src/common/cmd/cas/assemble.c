@@ -172,7 +172,7 @@ unsigned char code;
 	case 30:
 	case 31:
 		code -= 0x1D;
-		genwop(ops[code], 0);
+		genwop(ops[code]);
 		break;
 	case 32:
 	case 33:
@@ -200,6 +200,7 @@ unsigned char code;
 	unsigned char t0;
 	unsigned char t1;
 
+	c0 = c1 = 0;
 	if (ops[0] != 0) {
 		t0 = ops[0]->n_type;
 		if (t0 == 3 || t0 == 0x13)
@@ -375,6 +376,20 @@ unsigned char code;
 	}
 }
 
+/* a relative address must be in the section and subsection of the instruction */
+static
+relarea(idx)
+int idx;
+{
+	register struct sym *sp;
+
+	sp = stabp(idx);
+	if (sp == 0 || sp->s_type == 0)		/* undefined: symval has said so */
+		return;
+	if ((sp->s_7 & 6) == 0 || itabp(sp->s_8)->s_0 != AREA)
+		error(2, "Relative address outside of the section\n");
+}
+
 /* a relative address: operand i becomes the distance from pc (class 9: in words, 10: in bytes, 11: backwards in words) */
 asmrel(i, pc, cls)
 int i;
@@ -383,7 +398,6 @@ unsigned char cls;
 {
 	register NODE *np;
 	register int v;
-	register int x;		/* not used (its register r10 is saved in the original) */
 	register int idx;
 
 	np = ops[i];
@@ -393,11 +407,13 @@ unsigned char cls;
 		break;
 	case 7:
 	case 0x19:
-		if (np->n_type == 7) {
-			idx = np->n_u.pw.w;
+		idx = np->n_type == 7 ? np->n_u.pw.w : (np->n_u.cp.p1)->n_u.pw.w;
+		if (np->n_type == 7)
 			v = symval(idx);
-		} else
+		else
 			v = exprval(np);
+		if (np->n_type == 7 || np->n_u.cc.c1 == 1 || np->n_u.cc.c1 == 4)
+			relarea(idx);
 		nfreed++;
 		switch (cls) {
 		case 9:
@@ -424,6 +440,7 @@ int i;
 	register long v;
 	unsigned char tag;
 
+	v = 0;
 	np = ops[i];
 	tag = np->n_type;
 	switch (tag) {

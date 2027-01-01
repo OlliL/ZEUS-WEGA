@@ -15,7 +15,7 @@ char samkfs[] = "@[$]samkfs.c\t\tRev : 4.6\t07/27/84 20:05:39";
 #include <sys/fblk.h>
 #include <sys/dir.h>
 
-time_t	utime;		/* 0: nobody sets it */
+time_t	utime;		/* 0: there is no clock without the system */
 char mkfswst[] = "@[$]samkfs.c\tRev : 4.2\t12/01/83 12:10:39";
 int	syscon	= 0;
 #include "saio.h"
@@ -52,7 +52,7 @@ char *argv[];
 		static char protos[60];
 
 		printf("file sys size: ");
-		gets(protos);
+		gets(protos, sizeof protos);
 		proto = protos;
 	}
 	{
@@ -60,7 +60,7 @@ char *argv[];
 
 		do {
 			printf("file system: ");
-			gets(fsbuf);
+			gets(fsbuf, sizeof fsbuf);
 			fso = open(fsbuf, 1);
 			fsi = open(fsbuf, 0);
 		} while (fso < 0 || fsi < 0);
@@ -70,15 +70,13 @@ char *argv[];
 
 		do {
 			printf("interleaving factor (m n): ");
-			gets(fsbuf);
-			for(f=0; fsbuf[f]!=' '; f++)
-				string[f] = fsbuf[f];
-			f_m = atoi(string);
+			gets(fsbuf, sizeof fsbuf);
+			f_m = atoi(fsbuf);
+			for(f=0; fsbuf[f] && fsbuf[f]!=' '; f++)
+				;
 			while(fsbuf[f] == ' ')
 				f++;
-			for(c=0; fsbuf[f]; f++, c++)
-				string[c] = fsbuf[f];
-			f_n = atoi(string);
+			f_n = atoi(&fsbuf[f]);
 		} while (f_m <= 0 || f_n <= 0);
 	}
 	fin = 0;
@@ -117,7 +115,7 @@ f3:
 	filsys.s_n = f_n;
 	printf("m/n = %d %d\n", f_m, f_n);
 	if(filsys.s_isize >= filsys.s_fsize) {
-		printf("%D/%D: bad ratio\n", filsys.s_fsize, filsys.s_isize-2);
+		printf("%D/%D: bad ratio\n", filsys.s_fsize, (long)filsys.s_isize-2);
 		exit(1);
 	}
 	filsys.s_tfree = 0;

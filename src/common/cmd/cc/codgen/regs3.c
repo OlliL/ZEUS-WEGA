@@ -22,6 +22,8 @@ static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 		if ((r = getreg(RCPAIR, -1, RJAM, p->in.sname)) < 0) \
 			cerror(regerr, c, "rr4"); \
 		rmode++; \
+		if (nsave >= 2) \
+			cerror("too many registers to save"); \
 		savereg[nsave] = r; \
 		saveorig[nsave] = 4; \
 		savecls[nsave] = 3; \
@@ -42,6 +44,8 @@ static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 					cerror(regerr, c, "r4"); \
 				rfree(t, SHORT); \
 			} \
+			if (nsave >= 2) \
+				cerror("too many registers to save"); \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 4; \
 			savecls[nsave] = 2; \
@@ -62,6 +66,8 @@ static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 					cerror(regerr, c, "r5"); \
 				rfree(t, SHORT); \
 			} \
+			if (nsave >= 2) \
+				cerror("too many registers to save"); \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 5; \
 			savecls[nsave] = 2; \
@@ -82,6 +88,7 @@ static void rnnullall();
 static void rnnulll();
 static void rnnullw();
 static void rnnull();
+static void rnnullt();
 
 /* the table of the temporaries: tmptab[], an entry with a negative key ends the used part */
 void
@@ -99,7 +106,7 @@ tabfind(key)
 	for (i = 0; ; ) {
 		if (tmptab[i].off < 0 || key == tmptab[i].off)
 			break;
-		if (++i > 0x4f)
+		if (++i >= NTMPTAB)
 			break;
 	}
 	return i;
@@ -137,7 +144,7 @@ fixtemp(p)
 	}
 	i = tabfind(p->tn.rval);
 	if (tmptab[i].off != p->tn.rval) {
-		if (i == 0x50)
+		if (i == NTMPTAB)
 			cerror("TEMP table overflow\n");
 		tmptab[i].off = p->tn.rval;
 		if (p->tn.lval == -1) {
@@ -152,10 +159,10 @@ fixtemp(p)
 			tmptab[i].inreg = 0;
 			tmptab[i].reg = (int)((long)(unsigned)p->stn.stsize + frame0);
 		}
-		if (i + 1 != 0x50)
+		if (i + 1 != NTMPTAB)
 			tmptab[i + 1].off = -1;
 	}
-	tmptab[i].done = p->tn.lval;
+	tmptab[i].done = p->tn.lval != 0;
 	if (tmptab[i].inreg == 1) {
 		p->in.op = REG;
 		p->tn.lval = 0;
@@ -181,7 +188,7 @@ tmpcleanup()
 	int j;
 	struct rs *n;
 
-	for (i = 0; i <= 0x4f && tmptab[i].off >= 0; i++) {
+	for (i = 0; i < NTMPTAB && tmptab[i].off >= 0; i++) {
 		if (tmptab[i].done)
 			continue;
 		if (tmptab[i].inreg == 1) {
@@ -191,7 +198,7 @@ tmpcleanup()
 				n->busy = 0;
 			}
 		}
-		for (j = i + 1; j <= 0x4f; j++) {
+		for (j = i + 1; j < NTMPTAB; j++) {
 			if (tmptab[j].off < 0) {
 				if (i + 1 == j) {
 					tmptab[i].off = -1;
@@ -268,6 +275,8 @@ mapregs(p)
 			p->in.type = n->in.type;
 			p->in.op = n->in.op;
 			p->in.sname = n->in.sname;
+			p->in.left = n->in.left;
+			p->in.right = n->in.right;
 			p->tn.lval = n->tn.lval;
 			p->tn.rval = n->tn.rval;
 			n->in.op = FREE;
@@ -275,7 +284,10 @@ mapregs(p)
 		break;
 	case UNARY AND:
 		m = p->in.left;
-		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
+		/* a store through the pointer changes the parameter in the frame: the register it came in is no copy from here on */
+		if (m->in.op == NAME && m->in.sname && m->in.sname->sclass == PARAM)
+			symuse(m->in.sname);
+		if (m->in.op == NAME && m->in.sname && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
 		    m->in.op == OREG && m->tn.lval >= 0) {
 			m = clocal(m);
 			if (m->in.op == UNARY MUL) {
@@ -285,6 +297,8 @@ mapregs(p)
 				p->in.type = r->in.type;
 				p->in.op = r->in.op;
 				p->in.sname = r->in.sname;
+				p->in.left = r->in.left;
+				p->in.right = r->in.right;
 				p->tn.lval = r->tn.lval;
 				p->tn.rval = r->tn.rval;
 				r->in.op = FREE;
@@ -308,7 +322,8 @@ symuse(s)
 		if (s && s == n->sym) {
 			if ((s == fpsym1 || s == fpsym2) && n->off != s->soffset)
 				continue;
-			if (n->busy <= 0) {
+			/* a register in use has the old value: p = p->next (issue #824) */
+			if (n->busy <= 0 || (n->kind != RKTEMP && n->cls != RCVBYTE && n->cls != RCVWORD && n->cls != RCVPAIR && n->cls != RCVFLOAT)) {
 				n->off = 0;
 				n->sym = 0;
 			}
@@ -317,7 +332,7 @@ symuse(s)
 }
 
 
-/* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2; 6: v0 OLD_D3KQ) */
+/* idle registers go back to the free list (flag 0: only the ones that hold no symbol) */
 void
 rfreeall(flag)
 	int flag;
@@ -393,6 +408,8 @@ rnnullp(p)
 {
 	register struct rs *n;
 
+	if (p->in.op != REG)	/* the rval of a name is no register, that of an OREG is its base */
+		return;
 	n = rfind(p->tn.rval, rclass(p->in.type, p->tn.rval));
 	if (n) {
 		n->sym = 0;
@@ -424,6 +441,22 @@ rnnullall()
 		rnnull(i, 4);
 	for (i = R0; i <= R6; i += 2)
 		rnnull(i, 5);
+}
+
+/* a structure was stored, perhaps over a variable that a register still holds: forget what is known of the
+   registers (issue #760). Register variables and temporaries keep their names, what is in use stays in use */
+void
+rnforget()
+{
+	register struct rs *n;
+
+	for (n = rsuse; n; n = n->next) {
+		if (n->kind == RKTEMP || n->cls == RCVBYTE || n->cls == RCVWORD || n->cls == RCVPAIR || n->cls == RCVFLOAT)
+			continue;
+		n->sym = 0;
+		n->off = 0;
+		n->flags &= ~RSCONST;
+	}
 }
 
 static void
@@ -516,10 +549,10 @@ nxwork(p, nx)
 		rnnulll(getlr(p, '2')->tn.rval);
 		break;
 	case 24:
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 25:
-		rnnulll(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 5);
 		break;
 	case 26:
 		rnnullp(getlr(p, 'L'));
@@ -532,12 +565,12 @@ nxwork(p, nx)
 		rnnullp(getlr(p, 'R'));
 		break;
 	case 29:
-		rnnullw(getlr(p, 'R')->tn.rval);
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'R'), 4);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 30:
 		rnnullw(getlr(p, '1')->tn.rval);
-		rnnullw(getlr(p, 'L')->tn.rval);
+		rnnullt(getlr(p, 'L'), 4);
 		break;
 	case 31:
 		rnnullp(getlr(p, '1'));
@@ -569,6 +602,15 @@ nxwork(p, nx)
 		SAVEREGS("A4UL");
 		rnnullcall();
 		break;
+	case 36:		/* a bit field: the value was shifted in its own register */
+		rnnullw(getlr(p, '1')->tn.rval);
+		rnnullw(getlr(p, '2')->tn.rval);
+		rnnullp(getlr(p, 'R'));
+		break;
+	case 37:		/* a pointer in memory: the sum was made in the register of the right side */
+		rnnullt(getlr(p, 'L'), 5);
+		rnnullp(getlr(p, 'R'));
+		break;
 	default:
 		cerror("regfile: illegal register update case\n");
 	}
@@ -590,13 +632,13 @@ symreg(s, off)
 	for (n = rsuse; n; n = n->next) {
 		if (s == f1 || s == f2) {
 			if (n->off == off) {
-				n->busy = 1;
+				n->busy++;
 				return n->reg;
 			}
 		} else if (s == n->sym) {
 			if (s == 0)
 				;
-			n->busy = 1;
+			n->busy++;
 			return n->reg;
 		}
 	}
@@ -623,10 +665,10 @@ regforsym(reg, s, type, off)
 	}
 	if (s == fpsym1 || s == fpsym2)
 		return symreg(s, off);
-	if (type != s->stype)
+	if (type != s->stype || type == STRTY || type == UNIONTY)	/* a register holds a member, never the structure */
 		return -1;
 	if (reg != -1 && reg != s->sbyte5)
-		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
+		return -1;
 	return symreg(s, 0L);
 }
 
@@ -638,6 +680,8 @@ fixname(p)
 {
 	register int r;
 
+	if (p->in.sname == 0)	/* a label, or a fixed address */
+		return;
 	r = (p->in.rall & MUSTDO) ? p->in.rall & ~MUSTDO : -1;
 	r = regforsym(r, p->in.sname, p->in.type, p->in.sname->soffset / SZCHAR);
 	if (r >= 0) {
@@ -653,6 +697,8 @@ void
 oregfix(p)
 	register NODE *p;
 {
+	if (p->in.sname == 0)
+		return;
 	if ((SFISGLOBAL(p->in.sname->sflags)) == 1)
 		return;
 	if (p->in.op == NAME && p->in.sname->sclass == STATIC)
@@ -666,6 +712,16 @@ oregfix(p)
 	p->in.sname = p->in.sname->sclass == PARAM && ((SFISPMEM(p->in.sname->sflags)) == 1) ? fpsym2 : fpsym1;
 }
 
+/* the entry of regvar of the variable s, as rcmd() made it */
+static int
+regvarno(s)
+	register struct sym *s;
+{
+	if (s->stype == FLOAT || s->stype == DOUBLE)
+		return s->sbyte5 - 19 + NREGVW;
+	return s->sbyte5 - 7;
+}
+
 /* command F: a register variable or a temporary is released */
 void
 fcmd(n)
@@ -676,7 +732,7 @@ fcmd(n)
 
 	if (n > 0) {
 		s = mapn(n);
-		i = s->sbyte5;
+		i = regvarno(s);
 	} else {
 		i = findtemp(-n);
 		if (i == -1)
@@ -751,7 +807,7 @@ rcmd(a, b, type)
 		regvar[i].rreg = r = a + 19;
 		regvar[i].rtype = type;
 		saved = regvar[i].rcls;
-		regvar[i].rcls = s->sclass;
+		regvar[i].rcls = s ? s->sclass : 0;
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < maxreg)
@@ -763,7 +819,7 @@ rcmd(a, b, type)
 		regvar[a].rreg = r = a + 7;
 		regvar[a].rtype = type;
 		saved = regvar[a].rcls;
-		regvar[a].rcls = s->sclass;
+		regvar[a].rcls = s ? s->sclass : 0;
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < minreg)
@@ -796,7 +852,7 @@ scmd(n)
 		t = s->stype;
 		off = s->soffset;
 		reg = s->sbyte5;
-		i = reg - 7;
+		i = regvarno(s);
 		if (regvar[i].rcls != STATIC)
 			off = off / SZCHAR;
 		tmp = s->sclass;
@@ -817,6 +873,7 @@ scmd(n)
 #endif
 	switch (t) {
 	case LONG:
+	case ULONG:
 		printf("\tldl\t");
 		memname(s, off);
 		printf(",rr%d\n", reg);
@@ -872,6 +929,7 @@ tcmd(n)
 #endif
 	switch (t) {
 	case LONG:
+	case ULONG:
 		printf("\tldl\t");
 		printf("rr%d,", reg);
 		memname(s, off);
@@ -929,3 +987,12 @@ findtemp(tag)
 	return -1;
 }
 
+/* the same for the operand p, when it is a register */
+static void
+rnnullt(p, type)
+	register NODE *p;
+	int type;
+{
+	if (p->in.op == REG)
+		rnnull(p->tn.rval, type);
+}

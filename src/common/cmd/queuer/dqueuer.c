@@ -8,6 +8,8 @@ static char sccsid[] = "@[$]dqueuer.c\t2.6  05/26/84 16:03:17 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
+#include <setret.h>
+#include <errno.h>
 #include <sys/types.h>
 #include <sys/dir.h>
 #include "queuer.h"
@@ -35,7 +37,12 @@ int (*signal())();
 static catchsegv(), catchtrap(), catchiot(), catchfpe(), catchemt(), catchbus(), catchill(), catchsys(), catchpipe();
 FILE *fopen();
 struct acfhdr *digest(), *reparse();
-int term(), reparsesig(), emt();
+int term(), reparsesig(), emt(), tick();
+
+/* the wait for a signal: one that comes between the test of again and pause must not be lost, so the functions of the
+   signals leave the wait by longret */
+static ret_buf wenv;
+static int waiting;
 
 main(argc, argv)
 int argc;
@@ -100,7 +107,7 @@ char **argv;
 		}
 		cfp = fopen("/usr/spool/queuer/config", "r");
 		if (cfp == 0) {
-			fprintf(stderr, "%s: cannont open configuration file: %s\n", prog, "/usr/spool/queuer/config");
+			fprintf(stderr, "%s: cannot open configuration file: %s\n", prog, "/usr/spool/queuer/config");
 			exit(-1);
 		}
 		if (parse(cfp, prog, 0, 0, 1)) {
@@ -137,16 +144,14 @@ char **argv;
 	if (nflag == 0 || nflag == 5) {
 		if (rflag && h.h_pid) {
 			if (kill(h.h_pid, 10) == 0)
-				return;
+				exit(0);
 			fprintf(stderr, "%s: unable to signal dqueuer at pid %d\n", prog, h.h_pid);
 			exit(-1);
-			return;
 		}
 		if (h.h_pid)
-			return;
+			exit(0);
 		fprintf(stderr, "%s: cannot determine pid of active dqueuer\n", prog);
 		exit(-1);
-		return;
 	}
 	pid = fork();
 	if (pid) {
@@ -178,7 +183,7 @@ char **argv;
 	signal(11, catchsegv);
 	signal(12, catchsys);
 	signal(13, catchpipe);
-	signal(14, 1);
+	signal(14, tick);
 	if (rflag)
 		acf = reparse(acf);
 	else
@@ -207,13 +212,37 @@ char **argv;
 		sched();
 		if (again)
 			continue;
-		if (sleeptime) {
-			qsleep(sleeptime);
-			sleeptime = 0;
-			continue;
-		}
-		pause();
+		waitsig(sleeptime);
+		sleeptime = 0;
 	}
+}
+
+waitsig(n)		/* until a signal has come, or for n seconds */
+int n;
+{
+	if (setret(wenv) == 0) {
+		waiting = 1;
+		if (n)
+			alarm(n);
+		if (!again)
+			pause();
+	}
+	waiting = 0;
+	alarm(0);
+}
+
+wakeup()
+{
+	if (waiting) {
+		waiting = 0;
+		longret(wenv, 1);
+	}
+}
+
+tick()
+{
+	signal(14, tick);
+	wakeup();
 }
 
 sched()
@@ -316,6 +345,12 @@ struct Dstat *ds;
 			strcpy(path, "/usr/spool/queuer/requestdir/");
 			strcat(path, de.d_name);
 			reqfd = open(path, 2);
+			if (reqfd == -1 && errno == ENOENT) {	/* printed in the meantime */
+				n = read(dirfd, &de, sizeof(de));
+				if (n != sizeof(de) && n != 0)
+					qlog(34, "error reading the request directory", 0);
+				continue;
+			}
 			if (reqfd == -1) {
 				movebad(de.d_name, "/usr/spool/queuer/requestdir/");
 				qlog(33, "error while trying to open a req file", 1);
@@ -510,6 +545,8 @@ reparsesig()
 {
 	signal(10, reparsesig);
 	acf = reparse(acf);
+	again = 1;
+	wakeup();
 }
 
 static
@@ -570,4 +607,5 @@ emt()
 {
 	again = 1;
 	signal(7, emt);
+	wakeup();
 }

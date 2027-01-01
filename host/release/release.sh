@@ -1,27 +1,26 @@
 #!/bin/sh
-# release.sh: the release 3.21 update of WEGA and ZEUS from the files of git (increments 180, 270; make -C host release).
+# release.sh: the release 3.3 of WEGA and ZEUS from the files of git (increments 180, 270; make -C host release).
 #   1. the tools it needs, all missing ones named at once (MAME and its ROMs only warned: the boot test alone needs them)
-#   2. a copy of the files of git (src old host) in build/wega/tree: the working tree is not written
-#   3. host/tools/selfbuild.sh, the same as checkall: the C99 tools of host/ and the root of the build (build/wega/hbin, boot, oldroot), then make
-#      check stage1 lib stage2 cmds uts, make install PREFIX=build/wega/root; under the emulator only the old compilers and what a Makefile starts.
-#      Nothing of tmp/ is read.
-#   4. the install tree against host/release/expected-wega321.csv (mkexpected.py check): stops on a difference
+#   2. a copy of the files of git (src host) in build/wega/tree: the working tree is not written
+#   3. host/tools/selfbuild.sh, the same as checkall: the C99 tools of host/ (build/wega/hbin), the root of the build (build/wega/boot.SYSTEM), then make
+#      cmds uts, make install PREFIX=build/wega/root. Nothing of tmp/ is read.
+#   4. the install tree against host/release/expected-wega.csv (mkexpected.py check): stops on a difference
 #   5. the 14 installation floppies and the start disk (host/floppies: mkfloppies.py, mkstart.py) and those of the packages for /z (mkpkg.py), raw, .cqm, .td0; stops when a file is missing or does not fit
 #   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
-#      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)
-#   7. ZEUS: make install VARIANT=zeus PREFIX=build/wega/root.zeus in the same tree with the same tools, as checkall does; zeus-images.sh:
-#      the install tree against expected-zeus321.csv, the update tape (stops unless it has the checksum of the original), the
-#      installation tape with the update in it (its checksum: images-zeus321.sha256), the two disks (disk1 as released, disk2 with the sources on /z) in build/wega/images/zeus
-#   8. build/out/release: a ZIP per kind (wega321-update-floppies-raw.zip, -cqm, -td0; -packages and -start likewise; wega321-update-disk1-raw.zip,
-#      -chd; wega321-update-disk2-raw.zip, -chd; zeus321-update-tape.zip: the installation tape with the update in it; zeus321-upgrade-tape.zip: the update
-#      tape of Zilog alone; zeus321-update-disk1-raw.zip, -chd, zeus321-update-disk2-raw.zip, -chd; the names without "update" are those of the release 3.21), the times of the
-#      files fixed (SOURCE_DATE_EPOCH, default 600000000), so that two runs give the same ZIP; SHA256SUMS of them
+#      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src on /z), raw and .chd (chdman createhd); the files are
+#      wega-3.3 and wega-3.3-src, as zeus-3.3 and zeus-3.3-src
+#   7. ZEUS: the same in a tree of its own (tree.zeus), PREFIX=build/wega/root.zeus; zeus-images.sh:
+#      the install tree against expected-zeus.csv, the
+#      installation tape, the two disks (disk1 as released, disk2 with the sources on /z) in build/wega/images/zeus
+#   8. build/out/release: a ZIP per kind (wega33-floppies-raw.zip, -cqm, -td0; -packages and -start likewise; wega33-disk1-raw.zip,
+#      -chd; wega33-disk2-raw.zip, -chd; zeus33-tape.zip, zeus33-disk1-raw.zip, -chd, zeus33-disk2-raw.zip, -chd), the times of the
+#      files that of the release (host/tools/reldate.py), so that two runs give the same ZIP; SHA256SUMS of them
 # The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
-# The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
+# The logs: build/wega/make.SYSTEM.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
 # Environment: as paths.sh; MAKEJOBS (default -jNPROC).
 HERE=`cd "\`dirname "$0"\`" && pwd`
 REPO=`cd $HERE/../.. && pwd`
-WEGA_ROOT=$REPO/build/wega/boot	# made below (3.): nothing of tmp/ is read
+WEGA_ROOT=$REPO/build/wega/boot.wega	# made below (3.): nothing of tmp/ is read
 export WEGA_ROOT
 . $REPO/host/tools/paths.sh
 NPROC=`nproc 2>/dev/null || sysctl -n hw.ncpu`
@@ -64,12 +63,12 @@ rm -f $c.a $c.A && : > $c.a && if [ -e $c.A ]; then
 	exit 1
 fi
 rm -f $c.a
-WEGA_ROOT=$B/boot	# the physical path of what 1. named
+WEGA_ROOT=$B/boot.wega	# the physical path of what 1. named
 export WEGA_ROOT
-rm -rf $B/tree $B/root $B/root.zeus $B/bin $B/hbin $B/boot $B/boottree $B/oldroot
+rm -rf $B/tree $B/tree.zeus $B/root $B/root.zeus $B/hbin $B/boot.*
 mkdir -p $B/tree $B/root
-(cd $REPO && git ls-files -co --exclude-standard -- src old host | tar cf - -T - 2>/dev/null) | (cd $B/tree && tar xf -) || exit 1
-# the submodule PLZ from the commit the repository pins (tag v3.1-wega of PLZ), not its working tree (objects of a host build)
+(cd $REPO && git ls-files -co --exclude-standard -- src host | tar cf - -T - 2>/dev/null) | (cd $B/tree && tar xf -) || exit 1
+# the submodule PLZ from the commit the repository pins, not its working tree (objects of a host build)
 PLZC=`cd $REPO && git ls-tree HEAD host/PLZ | awk '{print $3}'`
 rm -rf $B/tree/host/PLZ && mkdir -p $B/tree/host/PLZ || exit 1
 (cd $REPO/host/PLZ && git archive --format=tar $PLZC) | (cd $B/tree/host/PLZ && tar xf -)
@@ -78,20 +77,17 @@ echo "release: the files of git in $B/tree, PLZ $PLZC `cd $REPO/host/PLZ && git 
 
 # 3. build and install
 SB=$REPO/host/tools/selfbuild.sh
-sh $SB tools $B $B/tree "$EMU" > $B/boot.log 2>&1 || { echo "release: the tools and the root of the build, see $B/boot.log" >&2; exit 1; }
-echo "release: the tools and the root of the build in $B/hbin, $B/boot"
-P=$B/hbin:$B/bin
+cp -a $B/tree $B/tree.zeus || exit 1
+sh $SB tools $B $B/tree "$EMU" > $B/tools.log 2>&1 || { echo "release: the tools, see $B/tools.log" >&2; exit 1; }
+echo "release: the tools in $B/hbin"
+P=$B/hbin
 RUN=hrun
 export RUN
-if { sh $SB run $B make -C $B/tree/src check stage1 OLDROOT=$B/oldroot MAKEARGS="$J" && sh $SB lib $B $B/tree &&
-     sh $SB run $B make -C $B/tree/src stage2 cmds uts OLDROOT=$B/oldroot MAKEARGS="$J"; } > $B/make.log 2>&1; then :; else
-	echo "release: make failed, see $B/make.log" >&2
-	exit 1
-fi
-if sh $SB run $B make -C $B/tree/src install PREFIX=$B/root MAKEARGS="$J" > $B/install.log 2>&1; then :; else
-	echo "release: make install failed, see $B/install.log" >&2
-	exit 1
-fi
+buildsys() {	# buildsys SYSTEM TREE ROOT
+	{ sh $SB boot $B $1 $2 && sh $SB make $B $1 $2 check && sh $SB make $B $1 $2 cmds && sh $SB make $B $1 $2 uts &&
+	  sh $SB make $B $1 $2 install PREFIX=$3 ; } > $B/make.$1.log 2>&1 || { echo "release: the build of $1 failed, see $B/make.$1.log" >&2; exit 1; }
+}
+buildsys wega $B/tree $B/root
 
 # 4. the expected list
 python3 $HERE/mkexpected.py check $B/root || exit 1
@@ -117,41 +113,37 @@ if (cd $B/tree/src/wega/uts/conf && PATH=$P:$PATH make disk2/wega) > $B/disks.lo
 	exit 1
 fi
 mkdir -p $B/images/disk1 $B/images/disk2
-python3 $HERE/mkdisk.py --tree $B/root --drive K5504 --out $B/images/disk1/disk1.raw >> $B/disks.log 2>&1 &&
-python3 $HERE/mkdisk.py --tree $B/root --drive MAME151 --kernel $B/tree/src/wega/uts/conf/disk2/wega --zgit \
-	--out $B/images/disk2/disk2.raw >> $B/disks.log 2>&1 || { echo "release: the disks, see $B/disks.log" >&2; exit 1; }
-for d in disk1:1024,5,18 disk2:1024,16,18; do
-	"$CHDMAN" createhd -i $B/images/${d%%:*}/${d%%:*}.raw -o $B/images/${d%%:*}/${d%%:*}.chd -chs ${d#*:} -ss 512 -c none -f >> $B/disks.log 2>&1 ||
+python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive K5504 --out $B/images/disk1/wega-3.3.raw >> $B/disks.log 2>&1 &&
+python3 $HERE/mkdisk.py --tree $B/root --pack $B/tree/host/pack/pack --drive MAME151 --kernel $B/tree/src/wega/uts/conf/disk2/wega --zgit \
+	--out $B/images/disk2/wega-3.3-src.raw >> $B/disks.log 2>&1 || { echo "release: the disks, see $B/disks.log" >&2; exit 1; }
+for d in disk1/wega-3.3:1024,5,18 disk2/wega-3.3-src:1024,16,18; do
+	"$CHDMAN" createhd -i $B/images/${d%%:*}.raw -o $B/images/${d%%:*}.chd -chs ${d#*:} -ss 512 -c none -f >> $B/disks.log 2>&1 ||
 		{ echo "release: chdman, see $B/disks.log" >&2; exit 1; }
 done
 echo "release: `grep -c '^check:' $B/disks.log` disks, every entry of the list on them"
 
 # 7. ZEUS
-if (cd $B/tree/src && PATH=$P:$PATH make install VARIANT=zeus VDEF=-DZEUS PREFIX=$B/root.zeus MAKEARGS="$J") > $B/install.zeus.log 2>&1; then :; else
-	echo "release: make install VARIANT=zeus failed, see $B/install.zeus.log" >&2
-	exit 1
-fi
+buildsys zeus $B/tree.zeus $B/root.zeus
 Z=$B/images/zeus
-ZEUS_OUT=$Z ZEUS_SRC=$B/tree/src ZEUS_PATH=$P sh $HERE/zeus-images.sh $B/root.zeus > $B/zeus-images.log 2>&1 ||
+ZEUS_OUT=$Z WEGA_ROOT=$B/boot.zeus ZEUS_SRC=$B/tree.zeus/src ZEUS_PATH=$P sh $HERE/zeus-images.sh $B/root.zeus > $B/zeus-images.log 2>&1 ||
 	{ echo "release: the tape and the disks of ZEUS, see $B/zeus-images.log" >&2; exit 1; }
-mkdir -p $Z/zeus-tape $Z/zeus-update-tape $Z/zeus-disk1 $Z/zeus-disk2
-mv $Z/zeus-3.21-update-install.tap $Z/zeus-tape && mv $Z/zeus-3.21-upgrade.tap $Z/zeus-update-tape && mv $Z/zeus-3.21.img $Z/zeus-disk1/zeus-3.21.raw && mv $Z/zeus-3.21.chd $Z/zeus-disk1 &&
-mv $Z/zeus-3.21-src.img $Z/zeus-disk2/zeus-3.21-src.raw && mv $Z/zeus-3.21-src.chd $Z/zeus-disk2 || exit 1
+mkdir -p $Z/zeus-tape $Z/zeus-disk1 $Z/zeus-disk2
+mv $Z/zeus-3.3-install.tap $Z/zeus-tape && mv $Z/zeus-3.3.img $Z/zeus-disk1/zeus-3.3.raw && mv $Z/zeus-3.3.chd $Z/zeus-disk1 &&
+mv $Z/zeus-3.3-src.img $Z/zeus-disk2/zeus-3.3-src.raw && mv $Z/zeus-3.3-src.chd $Z/zeus-disk2 || exit 1
 echo "release: `grep 'as expected' $B/zeus-images.log | tr '\n' ';'` 2 disks of ZEUS"
 
 # 8. the ZIPs
 O=$REPO/build/out/release
 rm -rf $O
 mkdir -p $O
-T=`python3 -c "import time; print(time.strftime('%Y%m%d%H%M.%S', time.gmtime(${SOURCE_DATE_EPOCH:-600000000})))"`
+T=`python3 $REPO/host/tools/reldate.py touch`
 for k in floppies:raw floppies:cqm floppies:td0 packages:raw packages:cqm packages:td0 start:raw start:cqm start:td0 disk1:raw disk1:chd disk2:raw disk2:chd; do
 	e=${k#*:} k=${k%%:*}
-	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega321-update-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host
+	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega33-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host
 done
-for k in tape:tap: update-tape:tap: disk1:raw:-raw disk1:chd:-chd disk2:raw:-raw disk2:chd:-chd; do
+for k in tape:tap: disk1:raw:-raw disk1:chd:-chd disk2:raw:-raw disk2:chd:-chd; do
 	n=${k##*:} k=${k%:*} e=${k#*:} k=${k%%:*}
-	case $k in update-tape) z=upgrade-tape ;; *) z=update-$k ;; esac	# the tape of Zilog; what has the update in it
-	(cd $Z/zeus-$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/zeus321-$z$n.zip *.$e) || exit 1
+	(cd $Z/zeus-$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/zeus33-$k$n.zip *.$e) || exit 1
 done
 echo "release: `ls $O | wc -l | tr -d ' '` ZIPs in $O"
 # the checksums of the ZIPs (for the release on GitHub)

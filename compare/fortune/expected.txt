@@ -1,0 +1,18 @@
+== saying0 (zeus)
+step 0 fortune: exit=0
+ C for yourself.
+== saying1 (zeus)
+step 0 fortune: exit=0
+ When the wind is great, bow before it; when the wind is heavy, yield to it.
+== saying2 (zeus)
+step 0 fortune: exit=0
+ Many are cold, but few are frozen.
+== saying3 (zeus)
+step 0 fortune: exit=0
+ Some men are discovered; others are found out.
+== saying4 (zeus)
+step 0 fortune: exit=0
+ Do not underestimate the power of the Force.
+== saying5 (zeus)
+step 0 fortune: exit=0
+ Man year: 730 people working feverishly until noon.

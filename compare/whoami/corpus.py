@@ -1,4 +1,4 @@
-"""Corpus of whoami (host/recon/corpusrun.py): the original /usr/bin/whoami against the build (src/common/cmd/whoami.c: 4BSD whoami.c with the WEGA sccsid, ccvm, libc), on the cases of
+"""Corpus of whoami (host/recon/corpusrun.py): /usr/bin/whoami (src/common/cmd/whoami.c: 4BSD whoami.c with the WEGA sccsid, libc), on the cases of
 compare/whoami/tests.txt (host/recon/casefile.py): the man page (whoami.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'whoami'
 ORIG = 'usr/bin/whoami'
 PROG = 'whoami'
-CANDIDATES = {'wega': 'src/common/cmd/whoami'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30

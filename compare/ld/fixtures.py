@@ -1,51 +1,5 @@
-"""Fixtures of the corpus of ld: the test objects test/*.c (built with the original cc), archives (ar, ranlib, test/mklib.py), the fixed\ncommand lines FIXED and the command lines of rnd(n, seed) (a fixed seed gives the same lines every time)."""
-import os
+"""The command lines of the corpus of ld; the files they work on: objects/trees/ld (mktrees.py)"""
 import random
-import shutil
-import subprocess
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
-import corpusc  # noqa: E402
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-TESTDIR = os.path.join(HERE, 'test')
-ROOT = None		# the file tree of the original system, EMU the emulator, W the work directory: set by progcfg.py before the use
-EMU = None
-W = None
-
-
-def orig(args, cwd, tool='ld'):
-    return corpusc.run(['/bin/' + tool] + args, cwd, base=[EMU, '-r', ROOT])
-
-
-
-def setup():
-    base = os.path.join(W, 'base')
-    os.makedirs(base)
-    for f in os.listdir(os.path.join(TESTDIR)):
-        if f.endswith('.c'):
-            shutil.copy(os.path.join(TESTDIR, f), base)
-    for f in sorted(os.listdir(base)):
-        r = orig(['-c', '-O', f], base, 'cc')
-        if r.returncode:
-            sys.exit('cc %s failed: %s' % (f, r.stderr.decode()))
-    mk = os.path.join(TESTDIR, 'mklib.py')
-    sh = lambda *a: subprocess.run(list(a), cwd=base, check=True, capture_output=True)
-    orig(['r', 'libx.a', 'b.o', 'c.o', 'd.o', 'u.o'], base, 'ar')
-    orig(['r', 'liby.a', 'd.o', 'c.o', 'u.o', 'b.o'], base, 'ar')
-    shutil.copy(os.path.join(base, 'libx.a'), os.path.join(base, 'librx.a'))
-    orig(['librx.a'], base, '../usr/bin/ranlib')
-    sh('python3', mk, 'libs1.a', 'b.o', 'c.o', 'd.o', 'u.o', 'e.o', 'f.o')
-    sh('python3', mk, 'libs2.a', 'a.o', 'c.o', 'b.o')
-    # the libc, with and without the table of contents (the original ranlib loses most long names)
-    shutil.copy(ROOT + '/lib/libc.a', os.path.join(base, 'lc.a'))
-    shutil.copy(ROOT + '/lib/libc.a', os.path.join(base, 'lcr.a'))
-    orig(['lcr.a'], base, '../usr/bin/ranlib')
-    # r*.o: relocatable outputs of the original ld, used as input
-    for name, opts, objs in (('r1.o', [], ['a.o', 'b.o']), ('r2.o', ['-i'], ['b.o', 'c.o', 'd.o']),
-                             ('r3.o', ['-d'], ['a.o', 'b.o', 'c.o', 'f.o']), ('r4.o', ['-x'], ['c.o', 'e.o'])):
-        orig(['-r'] + opts + ['-o', name] + objs, base)
 
 
 FIXED = [
@@ -67,6 +21,14 @@ FIXED = [
     '-t abc -o t d.o', '-t 0x -o t d.o', '-t 5z -o t d.o', '-t 07000 -o t d.o', '-t 4096 -o t d.o', '-bt 0x123 -o t d.o', '-bd 0x8123 -o t d.o',
     '-t', '-bt', '-e', '-u', '-o', '-l', '-o t d.o -l', '-r -o t', '-o t -x', '-s -r -o t d.o', '-o /nodir/t d.o', '-M -o t d.o', '-z -o t d.o',
     '-o t d.o d.o', '-o t a.o', '-u _nosuch -o t d.o', '-e nosuch -o t d.o', '-bt 0x100 -bd 0x200 -bb 0x300 -o t d.o',
+]
+
+# names of more than 8 characters with -u and -e, names of libraries, addresses that are none, an output called l.out, text over 64 KB
+LONG = '_a_very_long_symbol_name_here_for_testing'
+MORE = [
+    '-u %s -o t c.o b.o u.o' % LONG, '-e %s -o t c.o b.o u.o' % LONG, '-u _a_name_that_nothing_defines -o t d.o', '-u _' + 'n' * 130 + ' -o t d.o', '-o t d.o -labcdefghi',
+    '-o t d.o -labcdefghij', '-o t d.o -labcdefghijk', '-o t d.o -l' + 'x' * 70, '-o l.out d.o', 'd.o', '-t 08 -o t d.o', '-t 70000 -o t d.o', '-t -5 -o t d.o',
+    '-t 0xfffg -o t d.o', '-v d.o -o t d.o', '-b 0xff80 -o t d.o', '-i -bt 0xff00 -o t /lib/crt0.o a.o b.o u.o -lc',
 ]
 
 

@@ -23,32 +23,30 @@ main(argc, argv)
 int argc;
 char *argv[];
 {
-	int j;
-	char prev, c;
+	int prev, c;
 	int i;
 
 	if (argc > 2) {
-		printf("Usage: filter[ -n]\n");
-		printf("       with 'n' = 1 or 2\n");
-		printf("       default: K6313/14\n");
+		printf("Usage: dfilter[ -n]\n");
+		printf("       with 'n' = 0, 1 or 2\n");
+		printf("       n = 0  : K6313/14 (default)\n");
 		printf("       n = 1  : K6311/12\n");
 		printf("       n = 2  : as desired\n");
 		exit(1);
 	}
 	if (argc == 2) {
 		if (*argv[1] == '-') {
-			if (*++argv[1] == '1')
-				ptype = 1;
-			if (*argv[1] == '2')
-				ptype = 2;
-			if (ptype == 0)
+			c = argv[1][1];
+			if (c < '0' || c > '2' || argv[1][2])
 				goto bad;
+			ptype = c - '0';
 		} else {
 bad:
-			printf("bad option %s\n", *++argv);
+			printf("bad option %s\n", argv[1]);
 			exit(1);
 		}
 	}
+	prev = EOF;		/* the character that waits for a backspace; EOF: none */
 	while ((c = getchar()) != EOF) {
 		if (c == '\b') {
 			c = getchar();
@@ -65,7 +63,7 @@ bad:
 			continue;
 		}
 		if (mode == 0) {
-			if (prev != 0)
+			if (prev != EOF)
 				putchar(prev);
 			prev = c;
 			continue;
@@ -101,7 +99,11 @@ bad:
 			continue;
 		}
 	}
-	putchar(prev);
+	if (mode != 0)
+		switchmode(1);
+	else if (prev != EOF)
+		putchar(prev);
+	exit(0);
 }
 
 switchmode(on)

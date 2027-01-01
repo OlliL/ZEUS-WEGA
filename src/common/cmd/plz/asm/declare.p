@@ -168,7 +168,6 @@ GLOBAL
         EXIT
       FI
     OD
-#ifdef SHIPPED
     ! a name declared before in this LOCAL block (its copy, kind %6A %6C %70 %72): warning %63 and a fresh symbol,
       as for a name defined before; the original links the copy to itself in lastlocal, localdelete never ends !
     IF localdecl <> 0 THEN
@@ -179,7 +178,6 @@ GLOBAL
         RETURN
       FI
     FI
-#endif
     f := flagsof(n)
     IF f <> 0 THEN
       IF m = 8 ANDIF f AND 8 = 0 THEN
@@ -335,7 +333,6 @@ GLOBAL
     nx WORD
     dim WORD
     prev WORD
-    unused WORD
     p PSYM
     v LW
   ENTRY
@@ -541,7 +538,6 @@ GLOBAL
     f2v WORD
     n WORD
     f4v WORD
-    unused BYTE
     first BYTE
     f1v BYTE
     cur WORD
@@ -752,7 +748,6 @@ GLOBAL
   LOCAL
     p PSYM
     cur WORD
-    unused BYTE
     f1v BYTE
     n WORD
   ENTRY
@@ -792,7 +787,6 @@ GLOBAL
     type (vardecl), LABEL (labeldec) or PROCEDURE (procdef). !
   decls PROCEDURE
   LOCAL
-    unused WORD
     n WORD
   ENTRY
     DO

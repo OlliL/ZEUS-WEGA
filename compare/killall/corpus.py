@@ -14,7 +14,6 @@ import casefile  # noqa: E402
 NAME = 'killall'
 ORIG = 'etc/killall'
 PROG = 'killall'
-CANDIDATES = {'wega': 'src/common/cmd/killall'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True
 VERSION = '3.21'

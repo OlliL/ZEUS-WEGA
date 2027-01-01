@@ -1,0 +1,252 @@
+== ascii
+step 0 file: exit=0
+ t.in:	ascii text
+file 644 t.in as given
+== assembler-comment
+step 0 file: exit=0
+ t.in:	ascii text
+file 644 t.in as given
+== assembler-dot
+step 0 file: exit=0
+ t.in:	assembler program text
+file 644 t.in as given
+== assembler-label-dot
+step 0 file: exit=0
+ t.in:	assembler program text
+file 644 t.in as given
+== assembler-labels
+step 0 file: exit=0
+ t.in:	assembler program text
+file 644 t.in as given
+== binaries (wega)
+step 0 file: exit=0
+ /bin/ar:	executable  non-segmented
+ /bin/adb:	separate executable  non-segmented
+ /bin/cas:	separate executable segmented
+ /bin/fc:	executable , not stripped , segmented
+ /lib/as2:	overlay executable  non-segmented
+ /lib/crt0.o:	separate executable , not stripped ,  non-segmented
+ /lib/scrt0.o:	executable , not stripped , segmented
+ /lib/libc.a:	archive
+ /usr/lib/libPW.a:	archive
+== binaries (zeus)
+step 0 file: exit=0
+ /bin/ar:	executable  non-segmented
+ /bin/adb:	separate executable  non-segmented
+ /bin/cas:	separate executable segmented
+ /bin/fc:	cannot stat
+ /lib/as2:	overlay executable  non-segmented
+ /lib/crt0.o:	separate executable , not stripped ,  non-segmented
+ /lib/scrt0.o:	executable , not stripped , segmented
+ /lib/libc.a:	archive
+ /usr/lib/libPW.a:	archive
+== c-comment-first
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== c-comment-long
+host 0: exit=0
+step 1 file: exit=0
+ a:	c program text
+ b:	English text
+file 644 a
+ /* comment words
+ comment words
+\ 88 lines more, as the 1 above over and over
+  */
+ int x;
+file 644 b
+ /* comment words
+ comment words
+\ 198 lines more, as the 1 above over and over
+== c-define
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== c-function
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== c-hash-long
+step 0 file: exit=0
+ t.in:	data
+file 644 t.in as given
+== c-ifndef
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== c-program
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== c-semicolon
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== c-typedef
+step 0 file: exit=0
+ t.in:	c program text
+file 644 t.in as given
+== commands
+host 0: exit=0
+step 1 file: exit=0
+ t.in:	commands text
+file 755 t.in as given
+== csh
+step 0 file: exit=0
+ t.in:	csh command text
+file 644 t.in as given
+== data
+step 0 file: exit=0
+ t.in:	data
+file 644 t.in as given
+== dirs-and-missing
+step 0 file: exit=0
+ /bin:	directory
+ /usr:	directory
+ nonexistent:	cannot stat
+== empty
+step 0 file: exit=0
+ e:	empty
+file 644 e as given
+== english
+step 0 file: exit=0
+ t.in:	English text
+file 644 t.in as given
+== english-short
+step 0 file: exit=0
+ t.in:	ascii text
+file 644 t.in as given
+== fortran
+step 0 file: exit=0
+ t.in:	fortran program text
+file 644 t.in as given
+== fortran-common
+step 0 file: exit=0
+ t.in:	fortran program text
+file 644 t.in as given
+== fortran-garbage
+step 0 file: exit=0
+ t.in:	data
+file 644 t.in as given
+== list
+step 0 file: exit=1
+ /bin/ar:	executable  non-segmented
+ t.in:	cannot stat
+ nonexistent:	cannot stat
+ /lib/libc.a:	archive
+file 644 names as given
+== list-missing
+step 0 file: exit=2
+ Can't open nonexistent
+== many
+step 0 file: exit=0
+ a:	c program text
+ b:	assembler program text
+ /bin/ar:	executable  non-segmented
+ /lib/libc.a:	archive
+ /usr/lib/llib-lc:	c program text
+ /usr/man/man1/file.1:	roff, nroff, or eqn input text
+ /usr/include/stdio.h:	c program text
+ /etc/rc:	commands text
+ /etc/passwd:	ascii text
+file 644 a as given
+file 644 b as given
+== no-args
+step 0 file: exit=0
+== nonseg-overlay-unstripped
+step 0 file: exit=0
+ t.in:	overlay executable , not stripped ,  non-segmented
+file 644 t.in as given
+== old-archive
+step 0 file: exit=0
+ t.in:	old archive
+file 644 t.in as given
+== plz-bang-bang
+step 0 file: exit=0
+ t.in:	ascii text
+file 644 t.in as given
+== plz-comment-only
+step 0 file: exit=0
+ t.in:	ascii text
+file 644 t.in as given
+== plzasm
+step 0 file: exit=0
+ t.in:	plz/asm program text
+file 644 t.in as given
+== plzasm-seg-later
+step 0 file: exit=0
+ t.in:	plz/asm program text segmented
+file 644 t.in as given
+== plzasm-segmented
+step 0 file: exit=0
+ t.in:	plz/asm program text segmented
+file 644 t.in as given
+== plzsys
+step 0 file: exit=0
+ t.in:	plz/sys program text
+file 644 t.in as given
+== roff
+step 0 file: exit=0
+ t.in:	roff, nroff, or eqn input text
+file 644 t.in as given
+== roff-later
+step 0 file: exit=0
+ t.in:	roff, nroff, or eqn input text
+file 644 t.in as given
+== shell-test
+step 0 file: exit=0
+ t.in:	ascii text
+file 644 t.in as given
+== swapped
+step 0 file: exit=0
+ a:	Z8 executable, not stripped
+ b:	Z8 separate executable
+ c:	Z8 overlay executable
+ d:	overlay executable , not stripped ,  non-segmented
+ e:	executable , not stripped ,  non-segmented
+ f:	separate executable , not stripped ,  non-segmented
+ g:	overlay executable , not stripped ,  non-segmented
+ h:	executable , not stripped ,  non-segmented
+ i:	separate executable , not stripped ,  non-segmented
+file 644 a as given
+file 644 b as given
+file 644 c as given
+file 644 d as given
+file 644 e as given
+file 644 f as given
+file 644 g as given
+file 644 h as given
+file 644 i as given
+== troff-output
+step 0 file: exit=0
+ t.in:	troff output
+file 644 t.in as given
+== with-garbage
+step 0 file: exit=0
+ t.in:	c program text with garbage
+file 644 t.in as given
+== z8
+step 0 file: exit=0
+ t.in:	Z8 program text
+file 644 t.in as given
+== z8-exec
+step 0 file: exit=0
+ t.in:	Z8 executable, not stripped
+file 644 t.in as given
+== z8-plzcomment
+step 0 file: exit=0
+ t.in:	Z8 program text
+file 644 t.in as given
+== z8-separate
+step 0 file: exit=0
+ t.in:	Z8 separate executable, not stripped
+file 644 t.in as given
+== z80-exec-stripped
+step 0 file: exit=0
+ t.in:	Z80 executable
+file 644 t.in as given
+== z80-overlay
+step 0 file: exit=0
+ t.in:	Z80 overlay executable, not stripped
+file 644 t.in as given

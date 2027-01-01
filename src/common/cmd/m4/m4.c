@@ -592,9 +592,17 @@ char **ap;
 }
 
 doshift(ap, c)
-char **ap;
+register char **ap;
+register c;
 {
-	fprintf(stderr, "m4: shift not yet implemented\n");
+	/* all arguments but the first, each one quoted, with commas in between (System III) */
+	for (; c > 1; c--) {
+		putbak(rquote);
+		pbstr(ap[c]);
+		putbak(lquote);
+		if (c > 2)
+			putbak(',');
+	}
 }
 
 dodump(ap, c)

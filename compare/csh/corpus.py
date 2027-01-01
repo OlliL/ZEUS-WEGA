@@ -1,4 +1,4 @@
-"""Corpus of csh (host/recon/corpusrun.py): the original /bin/csh against the build. The cases are the blocks of
+"""Corpus of csh (host/recon/corpusrun.py): /bin/csh. The cases are the blocks of
 compare/csh/tests.txt (host/recon/casefile.py: the format; the default step is csh t.in: a script). They cover WEGA's
 changes (echo escapes and -n, the environment as shell variables, if( and while(, unsetenv, ignoreexit, nice, the
 type of a script by its first line, exportpath) and the Berkeley builtins, expressions, globbing, history, aliases and
@@ -16,7 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'csh'
 ORIG = 'bin/csh'
 PROG = 'csh'
-CANDIDATES = {'wega': 'src/common/cmd/csh/csh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True	# it starts itself for scripts and here documents (/bin/csh)

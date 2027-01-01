@@ -70,6 +70,8 @@ cleanup(FAIL);};
 #define SAME 0
 #define ANYREAD 04
 #define ANYWRITE 02
+/* an empty TZ: localtime takes the zone of the kernel (issue #625: there need not be a TZ) */
+#define KERNTZ	{ char *tz_, *getenv(); if ((tz_ = getenv("TZ")) != NULL) *tz_ = '\0'; }
 #define FAIL -1
 #define SUCCESS 0
 #define CNULL (char *) 0

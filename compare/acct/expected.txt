@@ -1,0 +1,4120 @@
+== arguments (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+ mail: can't send to wega
+ Mail saved in dead.letter
+ -- stderr
+ mv: /usr/adm/acct/nite/active and /usr/adm/acct/nite/active are identical
+host 4: exit=0
+ 644 45 ./acct/nite/active
+ 644 110 ./dead.letter
+ 664 0 ./wtmp
+host 5: exit=0
+ ERROR: runacct called with invalid arguments
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/dead.letter
+ To:  wega adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/nite/active
+ ERROR: runacct called with invalid arguments
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  wega adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+== arguments (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+ mail: can't send to zeus
+ Mail saved in dead.letter
+ -- stderr
+ mv: /usr/adm/acct/nite/active and /usr/adm/acct/nite/active are identical
+host 4: exit=0
+ 644 45 ./acct/nite/active
+ 644 110 ./dead.letter
+ 664 0 ./wtmp
+host 5: exit=0
+ ERROR: runacct called with invalid arguments
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/dead.letter
+ To:  zeus adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/nite/active
+ ERROR: runacct called with invalid arguments
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  zeus adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+== bad-state (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 runacct: exit=1
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING RESTARTED Thu Jan  5 05:40:00 EST 1989 **********
+ 
+\ 4 lines more, as the 1 above over and over
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+ mail: can't send to wega
+ Mail saved in dead.letter
+ -- stderr
+ cat: cannot open /usr/adm/acct/nite/statefile
+step 9 /usr/lib/acct/turnacct: exit=0
+host 10: exit=0
+ 644 57 ./acct/nite/active0105
+ 644 8 ./acct/nite/statefile
+ 644 57 ./active
+ 644 110 ./dead.letter
+ 664 29 ./fee
+ 664 928 ./pacct
+ 664 120 ./wtmp
+host 11: exit=0
+ restarting acctg for 0105 at NOSTATE
+ previous state was 
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/active
+ ERROR: invalid state, check /usr/adm/acct/nite/statefile
+file 644 /usr/adm/dead.letter
+ To:  adm wega 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/fee
+ 6 adm 0 0 0 0 0 0 0 0 0 0 17
+file 664 /usr/adm/pacct
+ 29 records
+\ no newline
+file 664 /usr/adm/wtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c                      ....#..\
+file 644 /usr/adm/acct/nite/active0105
+ restarting acctg for 0105 at NOSTATE
+ previous state was 
+file 644 /usr/adm/acct/nite/statefile
+ NOSTATE
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  adm wega 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+== bad-state (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 runacct: exit=1
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING RESTARTED Thu Jan  5 05:40:00 EST 1989 **********
+ 
+\ 4 lines more, as the 1 above over and over
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+ mail: can't send to zeus
+ Mail saved in dead.letter
+ -- stderr
+ cat: cannot open /usr/adm/acct/nite/statefile
+step 9 /usr/lib/acct/turnacct: exit=0
+host 10: exit=0
+ 644 57 ./acct/nite/active0105
+ 644 8 ./acct/nite/statefile
+ 644 57 ./active
+ 644 110 ./dead.letter
+ 664 29 ./fee
+ 664 928 ./pacct
+ 664 120 ./wtmp
+host 11: exit=0
+ restarting acctg for 0105 at NOSTATE
+ previous state was 
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/active
+ ERROR: invalid state, check /usr/adm/acct/nite/statefile
+file 644 /usr/adm/dead.letter
+ To:  adm zeus 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/fee
+ 6 adm 0 0 0 0 0 0 0 0 0 0 17
+file 664 /usr/adm/pacct
+ 29 records
+\ no newline
+file 664 /usr/adm/wtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c                      ....#..\
+file 644 /usr/adm/acct/nite/active0105
+ restarting acctg for 0105 at NOSTATE
+ previous state was 
+file 644 /usr/adm/acct/nite/statefile
+ NOSTATE
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  adm zeus 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+== chargefee (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/chargefee: exit=0
+step 4 /usr/lib/acct/chargefee: exit=0
+ charge invalid: -5
+step 5 /usr/lib/acct/chargefee: exit=0
+ charge invalid: 3x
+host 6: exit=0
+ 6 adm 0 0 0 0 0 0 0 0 0 0 12
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/fee
+ 6 adm 0 0 0 0 0 0 0 0 0 0 12
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== chargefee (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/chargefee: exit=0
+step 4 /usr/lib/acct/chargefee: exit=0
+ charge invalid: -5
+step 5 /usr/lib/acct/chargefee: exit=0
+ charge invalid: 3x
+host 6: exit=0
+ 6 adm 0 0 0 0 0 0 0 0 0 0 12
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/fee
+ 6 adm 0 0 0 0 0 0 0 0 0 0 12
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== chargefee-errors (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/chargefee: exit=0
+ usage: chargefee name number
+step 4 /usr/lib/acct/chargefee: exit=0
+ can't find login name nobody1
+step 5 /usr/lib/acct/chargefee: exit=0
+ charge invalid: x5
+host 6: exit=0
+ acct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== chargefee-errors (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/chargefee: exit=0
+ usage: chargefee name number
+step 4 /usr/lib/acct/chargefee: exit=0
+ can't find login name nobody1
+step 5 /usr/lib/acct/chargefee: exit=0
+ charge invalid: x5
+host 6: exit=0
+ acct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== ckpacct (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=0
+step 4 /usr/lib/acct/ckpacct: exit=0
+step 5 /usr/lib/acct/ckpacct: exit=0
+step 6 /usr/lib/acct/turnacct: exit=0
+host 7: exit=0
+ acct
+ pacct
+ pacct1
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 7 records
+\ no newline
+file 664 /usr/adm/pacct1
+ 16 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== ckpacct (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=0
+step 4 /usr/lib/acct/ckpacct: exit=0
+step 5 /usr/lib/acct/ckpacct: exit=0
+step 6 /usr/lib/acct/turnacct: exit=0
+host 7: exit=0
+ acct
+ pacct
+ pacct1
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 7 records
+\ no newline
+file 664 /usr/adm/pacct1
+ 16 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== ckpacct-locked (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/ckpacct: exit=0
+host 5: exit=0
+ acct
+ cklock1
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/cklock1 empty
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== ckpacct-locked (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/ckpacct: exit=0
+host 5: exit=0
+ acct
+ cklock1
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/cklock1 empty
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== ckpacct-night (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=0
+step 4 /usr/lib/acct/ckpacct: exit=0
+step 5 /usr/lib/acct/turnacct: exit=0
+host 6: exit=0
+ acct
+ pacct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 5 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== ckpacct-night (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=0
+step 4 /usr/lib/acct/ckpacct: exit=0
+step 5 /usr/lib/acct/turnacct: exit=0
+host 6: exit=0
+ acct
+ pacct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 5 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== day (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 sh: exit=0
+step 9 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+step 10 /usr/lib/acct/turnacct: exit=0
+host 11: exit=0
+ 664 597 ./acct/nite/active
+ 644 1516 ./acct/nite/cms
+ 664 181 ./acct/nite/ctmp
+ 644 1516 ./acct/nite/daycms
+ 644 192 ./acct/nite/daytacct
+ 644 5 ./acct/nite/lastdate
+ 664 159 ./acct/nite/lineuse
+ 664 0 ./acct/nite/log
+ 664 140 ./acct/nite/owtmp
+ 664 60 ./acct/nite/reboots
+ 644 9 ./acct/nite/statefile
+ 664 0 ./acct/nite/wtmperror
+ 664 384 ./acct/sum/cms
+ 664 0 ./acct/sum/cmsprev
+ 664 384 ./acct/sum/daycms
+ 664 136 ./acct/sum/loginlog
+ 644 928 ./acct/sum/pacct.0105
+ 644 4258 ./acct/sum/rprt0105
+ 664 192 ./acct/sum/tacct
+ 644 192 ./acct/sum/tacct0105
+ 664 0 ./acct/sum/tacctprev
+ 664 140 ./acct/sum/wtmp.0105
+ 664 0 ./fee
+ 664 4800 ./pacct
+ 664 0 ./wtmp
+host 12: exit=0
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 55 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 57 lines more, as the 1 above over and over
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      896 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ merged disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ COMPLETE
+file 644 t as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/fee empty
+file 664 /usr/adm/pacct
+ 150 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 664 /usr/adm/acct/nite/active
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      896 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ merged disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+file 644 /usr/adm/acct/nite/cms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+file 664 /usr/adm/acct/nite/ctmp
+ 2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
+ 2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
+ 2051	6	adm      	0	20400	599959900	Wed Jan  4 18:31:40 1989
+file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
+file 644 /usr/adm/acct/nite/daytacct
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 4276 aaab 40c0  ..@@..@...Bv..@.
+ 000020  0000 40e0 0000 0000 0025 000a 0001 0002  ..@......%......
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+ 000060  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000070  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
+ 000080  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
+ 000090  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 0000a0  0000 0000 0000 0000 0000 0000 0000 43aa  ..............C.
+ 0000b0  0000 0000 0000 0000 0000 0001 0000 0011  ................
+file 644 /usr/adm/acct/nite/lastdate
+ 0105
+file 664 /usr/adm/acct/nite/lineuse
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+file 664 /usr/adm/acct/nite/log empty
+file 664 /usr/adm/acct/nite/owtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c 636f 6e73 6f6c 6500  ....#..\console.
+ 000080  0000 0000 0000 0000 23c3 4600            ........#.F.
+file 664 /usr/adm/acct/nite/reboots
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+file 644 /usr/adm/acct/nite/statefile
+ COMPLETE
+file 664 /usr/adm/acct/nite/wtmperror empty
+file 664 /usr/adm/acct/sum/cms
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6772 6570 0000 0000 0000 0001 0000 0000  grep............
+ 000030  0000 0000 0000 0000 0000 00e2 0000 0000  ................
+ 000040  7365 6400 0000 0000 0000 0001 0000 0000  sed.............
+ 000050  0000 0000 0000 0000 0000 0017 0000 0000  ................
+ 000060  6163 6374 6d65 7267 0000 0001 0000 0000  acctmerg........
+ 000070  0000 0000 0000 0000 0000 00a2 0000 0000  ................
+ 000080  6c6e 0000 0000 0000 0000 0001 0000 0000  ln..............
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000a0  6c73 0000 0000 0000 0000 0002 0000 0000  ls..............
+ 0000b0  0000 0000 0000 0000 0000 0428 0000 0000  ...........(....
+ 0000c0  6461 7465 0000 0000 0000 0004 0000 0000  date............
+ 0000d0  0000 0000 0000 0000 0000 005c 0000 0000  ...........\....
+ 0000e0  6370 0000 0000 0000 0000 0002 0000 0000  cp..............
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000100  6563 686f 0000 0000 0000 0007 0000 0000  echo............
+ 000110  0000 0000 0000 0000 0000 00a0 0000 0000  ................
+ 000120  6361 7400 0000 0000 0000 0002 0000 0000  cat.............
+ 000130  0000 0000 0000 0000 0000 0016 0000 0000  ................
+ 000140  7368 0000 0000 0000 0000 0005 0000 0000  sh..............
+ 000150  0000 0000 0000 0000 0000 07b0 0000 0000  ................
+ 000160  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
+ 000170  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 664 /usr/adm/acct/sum/cmsprev empty
+file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
+file 664 /usr/adm/acct/sum/loginlog
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  adm
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/adm/acct/sum/pacct.0105
+ 29 records
+\ no newline
+file 644 /usr/adm/acct/sum/rprt0105
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 55 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 57 lines more, as the 1 above over and over
+file 664 /usr/adm/acct/sum/tacct as /usr/adm/acct/nite/daytacct
+file 644 /usr/adm/acct/sum/tacct0105 as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/tacctprev empty
+file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== day (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 sh: exit=0
+step 9 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+step 10 /usr/lib/acct/turnacct: exit=0
+host 11: exit=0
+ 664 597 ./acct/nite/active
+ 644 1516 ./acct/nite/cms
+ 664 181 ./acct/nite/ctmp
+ 644 1516 ./acct/nite/daycms
+ 644 192 ./acct/nite/daytacct
+ 644 5 ./acct/nite/lastdate
+ 664 159 ./acct/nite/lineuse
+ 664 0 ./acct/nite/log
+ 664 140 ./acct/nite/owtmp
+ 664 60 ./acct/nite/reboots
+ 644 9 ./acct/nite/statefile
+ 664 0 ./acct/nite/wtmperror
+ 664 384 ./acct/sum/cms
+ 664 0 ./acct/sum/cmsprev
+ 664 384 ./acct/sum/daycms
+ 664 136 ./acct/sum/loginlog
+ 644 928 ./acct/sum/pacct.0105
+ 644 4258 ./acct/sum/rprt0105
+ 664 192 ./acct/sum/tacct
+ 644 192 ./acct/sum/tacct0105
+ 664 0 ./acct/sum/tacctprev
+ 664 140 ./acct/sum/wtmp.0105
+ 664 0 ./fee
+ 664 4800 ./pacct
+ 664 0 ./wtmp
+host 12: exit=0
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 55 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 57 lines more, as the 1 above over and over
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      896 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ merged disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ COMPLETE
+file 644 t as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/fee empty
+file 664 /usr/adm/pacct
+ 150 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 664 /usr/adm/acct/nite/active
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      896 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ merged disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+file 644 /usr/adm/acct/nite/cms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+file 664 /usr/adm/acct/nite/ctmp
+ 2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
+ 2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
+ 2051	6	adm      	0	20400	599959900	Wed Jan  4 18:31:40 1989
+file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
+file 644 /usr/adm/acct/nite/daytacct
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 4276 aaab 40c0  ..@@..@...Bv..@.
+ 000020  0000 40e0 0000 0000 0025 000a 0001 0002  ..@......%......
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+ 000060  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000070  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
+ 000080  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
+ 000090  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 0000a0  0000 0000 0000 0000 0000 0000 0000 43aa  ..............C.
+ 0000b0  0000 0000 0000 0000 0000 0001 0000 0011  ................
+file 644 /usr/adm/acct/nite/lastdate
+ 0105
+file 664 /usr/adm/acct/nite/lineuse
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+file 664 /usr/adm/acct/nite/log empty
+file 664 /usr/adm/acct/nite/owtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c 636f 6e73 6f6c 6500  ....#..\console.
+ 000080  0000 0000 0000 0000 23c3 4600            ........#.F.
+file 664 /usr/adm/acct/nite/reboots
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+file 644 /usr/adm/acct/nite/statefile
+ COMPLETE
+file 664 /usr/adm/acct/nite/wtmperror empty
+file 664 /usr/adm/acct/sum/cms
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6772 6570 0000 0000 0000 0001 0000 0000  grep............
+ 000030  0000 0000 0000 0000 0000 00e2 0000 0000  ................
+ 000040  7365 6400 0000 0000 0000 0001 0000 0000  sed.............
+ 000050  0000 0000 0000 0000 0000 0017 0000 0000  ................
+ 000060  6163 6374 6d65 7267 0000 0001 0000 0000  acctmerg........
+ 000070  0000 0000 0000 0000 0000 00a2 0000 0000  ................
+ 000080  6c6e 0000 0000 0000 0000 0001 0000 0000  ln..............
+ 000090  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000a0  6c73 0000 0000 0000 0000 0002 0000 0000  ls..............
+ 0000b0  0000 0000 0000 0000 0000 0428 0000 0000  ...........(....
+ 0000c0  6461 7465 0000 0000 0000 0004 0000 0000  date............
+ 0000d0  0000 0000 0000 0000 0000 005c 0000 0000  ...........\....
+ 0000e0  6370 0000 0000 0000 0000 0002 0000 0000  cp..............
+ 0000f0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000100  6563 686f 0000 0000 0000 0007 0000 0000  echo............
+ 000110  0000 0000 0000 0000 0000 00a0 0000 0000  ................
+ 000120  6361 7400 0000 0000 0000 0002 0000 0000  cat.............
+ 000130  0000 0000 0000 0000 0000 0016 0000 0000  ................
+ 000140  7368 0000 0000 0000 0000 0005 0000 0000  sh..............
+ 000150  0000 0000 0000 0000 0000 07b0 0000 0000  ................
+ 000160  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
+ 000170  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 664 /usr/adm/acct/sum/cmsprev empty
+file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
+file 664 /usr/adm/acct/sum/loginlog
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  adm
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/adm/acct/sum/pacct.0105
+ 29 records
+\ no newline
+file 644 /usr/adm/acct/sum/rprt0105
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	170	483	77	117	102	2	19
+ 0	root	1	2	3	4	62	6	7	37	10	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 55 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        29        0.00       0.00         0.00   0.00    0.03     1.00        3717           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ acctmerg       1        0.00       0.00         0.00   0.00    1.00     1.00         162           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 45 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 57 lines more, as the 1 above over and over
+file 664 /usr/adm/acct/sum/tacct as /usr/adm/acct/nite/daytacct
+file 644 /usr/adm/acct/sum/tacct0105 as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/tacctprev empty
+file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== day-twice (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+step 9 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+ mail: can't send to wega
+ Mail saved in dead.letter
+step 10 /usr/lib/acct/turnacct: exit=0
+host 11: exit=0
+ 664 686 ./acct/nite/active0105
+ 644 1415 ./acct/nite/cms
+ 664 181 ./acct/nite/ctmp
+ 644 1415 ./acct/nite/daycms
+ 644 144 ./acct/nite/daytacct
+ 644 5 ./acct/nite/lastdate
+ 664 159 ./acct/nite/lineuse
+ 664 0 ./acct/nite/log
+ 664 140 ./acct/nite/owtmp
+ 664 60 ./acct/nite/reboots
+ 644 9 ./acct/nite/statefile
+ 664 0 ./acct/nite/wtmperror
+ 664 352 ./acct/sum/cms
+ 664 0 ./acct/sum/cmsprev
+ 664 352 ./acct/sum/daycms
+ 664 136 ./acct/sum/loginlog
+ 644 864 ./acct/sum/pacct.0105
+ 644 4013 ./acct/sum/rprt0105
+ 664 144 ./acct/sum/tacct
+ 644 144 ./acct/sum/tacct0105
+ 664 0 ./acct/sum/tacctprev
+ 664 140 ./acct/sum/wtmp.0105
+ 644 110 ./dead.letter
+ 664 0 ./fee
+ 664 5120 ./pacct
+ 664 0 ./wtmp
+host 12: exit=0
+ From root Thu Jan  5 05:40:00 1989
+ To:  wega adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/dead.letter
+ To:  wega adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/fee empty
+file 664 /usr/adm/pacct
+ 160 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 664 /usr/adm/acct/nite/active0105
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      832 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ no disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ ERROR: acctg already run for Thu Jan  5 05:40:00 EST 1989: check /usr/adm/acct/nite/lastdate
+file 644 /usr/adm/acct/nite/cms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+file 664 /usr/adm/acct/nite/ctmp
+ 2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
+ 2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
+ 2051	6	adm      	0	20400	599959900	Wed Jan  4 18:31:40 1989
+file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
+file 644 /usr/adm/acct/nite/daytacct
+ 000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
+ 000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
+ 000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
+ 000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
+ 000060  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 000070  0000 0000 0000 0000 0000 0000 0000 43aa  ..............C.
+ 000080  0000 0000 0000 0000 0000 0001 0000 0011  ................
+file 644 /usr/adm/acct/nite/lastdate
+ 0105
+file 664 /usr/adm/acct/nite/lineuse
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+file 664 /usr/adm/acct/nite/log empty
+file 664 /usr/adm/acct/nite/owtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c 636f 6e73 6f6c 6500  ....#..\console.
+ 000080  0000 0000 0000 0000 23c3 4600            ........#.F.
+file 664 /usr/adm/acct/nite/reboots
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+file 644 /usr/adm/acct/nite/statefile
+ COMPLETE
+file 664 /usr/adm/acct/nite/wtmperror empty
+file 664 /usr/adm/acct/sum/cms
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6772 6570 0000 0000 0000 0001 0000 0000  grep............
+ 000030  0000 0000 0000 0000 0000 00e2 0000 0000  ................
+ 000040  7365 6400 0000 0000 0000 0001 0000 0000  sed.............
+ 000050  0000 0000 0000 0000 0000 0017 0000 0000  ................
+ 000060  6c6e 0000 0000 0000 0000 0001 0000 0000  ln..............
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  6c73 0000 0000 0000 0000 0002 0000 0000  ls..............
+ 000090  0000 0000 0000 0000 0000 0428 0000 0000  ...........(....
+ 0000a0  6461 7465 0000 0000 0000 0004 0000 0000  date............
+ 0000b0  0000 0000 0000 0000 0000 005c 0000 0000  ...........\....
+ 0000c0  6370 0000 0000 0000 0000 0002 0000 0000  cp..............
+ 0000d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000e0  6563 686f 0000 0000 0000 0007 0000 0000  echo............
+ 0000f0  0000 0000 0000 0000 0000 00a0 0000 0000  ................
+ 000100  6361 7400 0000 0000 0000 0002 0000 0000  cat.............
+ 000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
+ 000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
+ 000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
+ 000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 664 /usr/adm/acct/sum/cmsprev empty
+file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
+file 664 /usr/adm/acct/sum/loginlog
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  adm
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/adm/acct/sum/pacct.0105
+ 27 records
+\ no newline
+file 644 /usr/adm/acct/sum/rprt0105
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 57 lines more, as the 1 above over and over
+file 664 /usr/adm/acct/sum/tacct as /usr/adm/acct/nite/daytacct
+file 644 /usr/adm/acct/sum/tacct0105 as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/tacctprev empty
+file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  wega adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+== day-twice (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+step 9 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+ mail: can't send to zeus
+ Mail saved in dead.letter
+step 10 /usr/lib/acct/turnacct: exit=0
+host 11: exit=0
+ 664 686 ./acct/nite/active0105
+ 644 1415 ./acct/nite/cms
+ 664 181 ./acct/nite/ctmp
+ 644 1415 ./acct/nite/daycms
+ 644 144 ./acct/nite/daytacct
+ 644 5 ./acct/nite/lastdate
+ 664 159 ./acct/nite/lineuse
+ 664 0 ./acct/nite/log
+ 664 140 ./acct/nite/owtmp
+ 664 60 ./acct/nite/reboots
+ 644 9 ./acct/nite/statefile
+ 664 0 ./acct/nite/wtmperror
+ 664 352 ./acct/sum/cms
+ 664 0 ./acct/sum/cmsprev
+ 664 352 ./acct/sum/daycms
+ 664 136 ./acct/sum/loginlog
+ 644 864 ./acct/sum/pacct.0105
+ 644 4013 ./acct/sum/rprt0105
+ 664 144 ./acct/sum/tacct
+ 644 144 ./acct/sum/tacct0105
+ 664 0 ./acct/sum/tacctprev
+ 664 140 ./acct/sum/wtmp.0105
+ 644 110 ./dead.letter
+ 664 0 ./fee
+ 664 5120 ./pacct
+ 664 0 ./wtmp
+host 12: exit=0
+ From root Thu Jan  5 05:40:00 1989
+ To:  zeus adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/dead.letter
+ To:  zeus adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/fee empty
+file 664 /usr/adm/pacct
+ 160 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 664 /usr/adm/acct/nite/active0105
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      832 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ no disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ ERROR: acctg already run for Thu Jan  5 05:40:00 EST 1989: check /usr/adm/acct/nite/lastdate
+file 644 /usr/adm/acct/nite/cms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+file 664 /usr/adm/acct/nite/ctmp
+ 2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
+ 2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
+ 2051	6	adm      	0	20400	599959900	Wed Jan  4 18:31:40 1989
+file 644 /usr/adm/acct/nite/daycms as /usr/adm/acct/nite/cms
+file 644 /usr/adm/acct/nite/daytacct
+ 000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
+ 000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
+ 000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
+ 000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
+ 000060  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 000070  0000 0000 0000 0000 0000 0000 0000 43aa  ..............C.
+ 000080  0000 0000 0000 0000 0000 0001 0000 0011  ................
+file 644 /usr/adm/acct/nite/lastdate
+ 0105
+file 664 /usr/adm/acct/nite/lineuse
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+file 664 /usr/adm/acct/nite/log empty
+file 664 /usr/adm/acct/nite/owtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c 636f 6e73 6f6c 6500  ....#..\console.
+ 000080  0000 0000 0000 0000 23c3 4600            ........#.F.
+file 664 /usr/adm/acct/nite/reboots
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+file 644 /usr/adm/acct/nite/statefile
+ COMPLETE
+file 664 /usr/adm/acct/nite/wtmperror empty
+file 664 /usr/adm/acct/sum/cms
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6772 6570 0000 0000 0000 0001 0000 0000  grep............
+ 000030  0000 0000 0000 0000 0000 00e2 0000 0000  ................
+ 000040  7365 6400 0000 0000 0000 0001 0000 0000  sed.............
+ 000050  0000 0000 0000 0000 0000 0017 0000 0000  ................
+ 000060  6c6e 0000 0000 0000 0000 0001 0000 0000  ln..............
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  6c73 0000 0000 0000 0000 0002 0000 0000  ls..............
+ 000090  0000 0000 0000 0000 0000 0428 0000 0000  ...........(....
+ 0000a0  6461 7465 0000 0000 0000 0004 0000 0000  date............
+ 0000b0  0000 0000 0000 0000 0000 005c 0000 0000  ...........\....
+ 0000c0  6370 0000 0000 0000 0000 0002 0000 0000  cp..............
+ 0000d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000e0  6563 686f 0000 0000 0000 0007 0000 0000  echo............
+ 0000f0  0000 0000 0000 0000 0000 00a0 0000 0000  ................
+ 000100  6361 7400 0000 0000 0000 0002 0000 0000  cat.............
+ 000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
+ 000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
+ 000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
+ 000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 664 /usr/adm/acct/sum/cmsprev empty
+file 664 /usr/adm/acct/sum/daycms as /usr/adm/acct/sum/cms
+file 664 /usr/adm/acct/sum/loginlog
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  adm
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/adm/acct/sum/pacct.0105
+ 27 records
+\ no newline
+file 644 /usr/adm/acct/sum/rprt0105
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 57 lines more, as the 1 above over and over
+file 664 /usr/adm/acct/sum/tacct as /usr/adm/acct/nite/daytacct
+file 644 /usr/adm/acct/sum/tacct0105 as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/tacctprev empty
+file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  zeus adm 
+ 
+ 
+ 
+ 
+ ************ ACCT ERRORS --- RUN ABORTED : see  /usr/adm/acct/nite/active ************
+ 
+\ 4 lines more, as the 1 above over and over
+== dodisk (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+host 4: exit=0
+ there
+ acct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== dodisk (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+host 4: exit=0
+ there
+ acct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== lastlogin (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 sh: exit=0
+step 5 /usr/lib/acct/lastlogin: exit=0
+host 6: exit=0
+ 00-00-00  adm
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  bin
+ 89-01-05  root
+file 644 t as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/nite/ctacct.0105
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
+ 000020  0000 40e0 0000 0000 0008 0009 0001 0002  ..@.............
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+file 644 /usr/adm/acct/sum/loginlog
+ 00-00-00  adm
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== lastlogin (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 sh: exit=0
+step 5 /usr/lib/acct/lastlogin: exit=0
+host 6: exit=0
+ 00-00-00  adm
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  bin
+ 89-01-05  root
+file 644 t as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/nite/ctacct.0105
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
+ 000020  0000 40e0 0000 0000 0008 0009 0001 0002  ..@.............
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+file 644 /usr/adm/acct/sum/loginlog
+ 00-00-00  adm
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== locked (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
+ mail: can't send to wega
+ Mail saved in dead.letter
+host 5: exit=0
+ 644 32 ./acct/nite/active
+ 644 0 ./acct/nite/lock
+ 644 80 ./dead.letter
+ 664 0 ./wtmp
+host 6: exit=0
+ ERROR: locks found, run aborted
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/dead.letter
+ To:  adm wega 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/nite/active
+ ERROR: locks found, run aborted
+file 644 /usr/adm/acct/nite/lock empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  adm wega 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+\ 4 lines more, as the 1 above over and over
+== locked (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 runacct: exit=1
+ Thu Jan  5 05:40:00 EST 1989
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
+ mail: can't send to zeus
+ Mail saved in dead.letter
+host 5: exit=0
+ 644 32 ./acct/nite/active
+ 644 0 ./acct/nite/lock
+ 644 80 ./dead.letter
+ 664 0 ./wtmp
+host 6: exit=0
+ ERROR: locks found, run aborted
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 644 /usr/adm/dead.letter
+ To:  adm zeus 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+ 
+ 
+ 
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/nite/active
+ ERROR: locks found, run aborted
+file 644 /usr/adm/acct/nite/lock empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+file 664 /usr/spool/mail/adm
+ From root Thu Jan  5 05:40:00 1989
+ To:  adm zeus 
+ 
+ 
+ 
+ 
+ *************** 2 CRONS or ACCT PROBLEMS ***************
+ 
+\ 4 lines more, as the 1 above over and over
+== monacct (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ 
+host 4: exit=0
+step 5 /usr/lib/acct/monacct: exit=0
+ usage: monacct fiscal-number
+step 6 /usr/lib/acct/monacct: exit=0
+host 7: exit=0
+ 644 96 ./acct/fiscal/cms01
+ 644 1186 ./acct/fiscal/fiscrpt01
+ 644 96 ./acct/fiscal/tacct01
+ 664 0 ./acct/sum/cms
+ 644 14 ./acct/sum/loginlog
+ 664 0 ./acct/sum/tacct
+ 664 96 ./pacct
+ 664 0 ./wtmp
+host 8: exit=0
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 t as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 3 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/fiscal/cms01
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6563 686f 0000 0000 0000 0001 0000 0000  echo............
+ 000030  0000 0000 0000 0000 0000 0001 0000 0000  ................
+ 000040  7368 0000 0000 0000 0000 0001 0000 0000  sh..............
+ 000050  0000 0000 0000 0000 0000 0356 0000 0000  ...........V....
+file 644 /usr/adm/acct/fiscal/fiscrpt01
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 /usr/adm/acct/fiscal/tacct01
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
+ 000020  0000 40e0 0000 0000 0008 0009 0001 0002  ..@.............
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+file 664 /usr/adm/acct/sum/cms empty
+file 644 /usr/adm/acct/sum/loginlog
+ 89-01-05 root
+file 664 /usr/adm/acct/sum/tacct empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== monacct (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ 
+host 4: exit=0
+step 5 /usr/lib/acct/monacct: exit=0
+ usage: monacct fiscal-number
+step 6 /usr/lib/acct/monacct: exit=0
+host 7: exit=0
+ 644 96 ./acct/fiscal/cms01
+ 644 1186 ./acct/fiscal/fiscrpt01
+ 644 96 ./acct/fiscal/tacct01
+ 664 0 ./acct/sum/cms
+ 644 14 ./acct/sum/loginlog
+ 664 0 ./acct/sum/tacct
+ 664 96 ./pacct
+ 664 0 ./wtmp
+host 8: exit=0
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 t as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 3 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/fiscal/cms01
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6563 686f 0000 0000 0000 0001 0000 0000  echo............
+ 000030  0000 0000 0000 0000 0000 0001 0000 0000  ................
+ 000040  7368 0000 0000 0000 0000 0001 0000 0000  sh..............
+ 000050  0000 0000 0000 0000 0000 0356 0000 0000  ...........V....
+file 644 /usr/adm/acct/fiscal/fiscrpt01
+ 
+ 
+ Jan  5 05:40 1989   Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 57 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  TOTAL COMMAND SUMMARY FOR FISCAL 01 Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         3        0.00       0.00         0.00   0.00    0.33     1.00         855           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ echo           1        0.00       0.00         0.00   0.00    1.00     1.00           1           0
+ sh             1        0.00       0.00         0.00   0.00    1.00     1.00         854           0
+ 
+\ 54 lines more, as the 1 above over and over
+ Jan  4 07:00 1989  LAST LOGIN Page 1
+ 
+ 
+ 89-01-05 root
+ 
+\ 59 lines more, as the 1 above over and over
+file 644 /usr/adm/acct/fiscal/tacct01
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
+ 000020  0000 40e0 0000 0000 0008 0009 0001 0002  ..@.............
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+file 664 /usr/adm/acct/sum/cms empty
+file 644 /usr/adm/acct/sum/loginlog
+ 89-01-05 root
+file 664 /usr/adm/acct/sum/tacct empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== nulladm (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/nulladm: exit=0
+host 5: exit=0
+ 664 0 a
+ 664 0 b
+file 664 a empty
+file 664 b empty
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== nulladm (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/nulladm: exit=0
+host 5: exit=0
+ 664 0 a
+ 664 0 b
+file 664 a empty
+file 664 b empty
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== prctmp (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/prctmp: exit=0
+ 
+ 
+ Jan  5 05:40 1989  SESSIONS, SORTED BY ENDING TIME Page 1
+ 
+ 
+ 
+ 		LOGIN	CONN.TIME(SECS)	START TIME	START TIME
+ 
+ 
+ 1	0	root	3400	0	599950600	Thu
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 ctmp as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== prctmp (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/prctmp: exit=0
+ 
+ 
+ Jan  5 05:40 1989  SESSIONS, SORTED BY ENDING TIME Page 1
+ 
+ 
+ 
+ 		LOGIN	CONN.TIME(SECS)	START TIME	START TIME
+ 
+ 
+ 1	0	root	3400	0	599950600	Thu
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 ctmp as given
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== prtacct (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+step 4 /usr/lib/acct/prtacct: exit=0
+ 
+ 
+ Jan  5 05:40 1989  THE HEADING Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 t as given
+file 644 tacct
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
+ 000020  0000 40e0 0000 0000 0008 0009 0001 0002  ..@.............
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== prtacct (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+step 4 /usr/lib/acct/prtacct: exit=0
+ 
+ 
+ Jan  5 05:40 1989  THE HEADING Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	11	22	33	44	55	66	77	88	99	2	2
+ 0	root	1	2	3	4	5	6	7	8	9	1	2
+ 2	bin	10	20	30	40	50	60	70	80	90	1	0
+ 
+\ 55 lines more, as the 1 above over and over
+file 644 t as given
+file 644 tacct
+ 000000  0000 726f 6f74 0000 0000 3f80 0000 4000  ..root....?...@.
+ 000010  0000 4040 0000 4080 0000 40a0 0000 40c0  ..@@..@...@...@.
+ 000020  0000 40e0 0000 0000 0008 0009 0001 0002  ..@.............
+ 000030  0002 6269 6e00 0000 0000 4120 0000 41a0  ..bin.....A ..A.
+ 000040  0000 41f0 0000 4220 0000 4248 0000 4270  ..A...B ..BH..Bp
+ 000050  0000 428c 0000 0000 0050 005a 0001 0000  ..B......P.Z....
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== remove (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/remove: exit=0
+host 5: exit=0
+ rprt0104
+ tacct
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/sum/rprt0104 empty
+file 644 /usr/adm/acct/sum/tacct empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== remove (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/remove: exit=0
+host 5: exit=0
+ rprt0104
+ tacct
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/adm/acct/sum/rprt0104 empty
+file 644 /usr/adm/acct/sum/tacct empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== restart (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+step 9 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING RESTARTED Thu Jan  5 05:40:00 EST 1989 **********
+ 
+\ 4 lines more, as the 1 above over and over
+ lastlogin: nite/ctacct.0105: cannot open
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+ -- stderr
+ acctcms: cannot open /usr/adm/Spacct?.0105
+ mv: cannot access nite/tmpwtmp: No such file or directory
+host 10: exit=0
+step 11 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING RESTARTED Thu Jan  5 05:40:00 EST 1989 **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+ -- stderr
+ mv: cannot access nite/tmpwtmp: No such file or directory
+step 12 /usr/lib/acct/turnacct: exit=0
+host 13: exit=0
+ 664 864 ./acct/nite/active
+ 644 1415 ./acct/nite/cms
+ 664 181 ./acct/nite/ctmp
+ 644 304 ./acct/nite/daycms
+ 644 144 ./acct/nite/daytacct
+ 644 5 ./acct/nite/lastdate
+ 664 159 ./acct/nite/lineuse
+ 664 0 ./acct/nite/log
+ 664 140 ./acct/nite/owtmp
+ 664 60 ./acct/nite/reboots
+ 644 9 ./acct/nite/statefile
+ 664 0 ./acct/nite/wtmperror
+ 664 352 ./acct/sum/cms
+ 664 352 ./acct/sum/cmsprev
+ 664 0 ./acct/sum/daycms
+ 664 136 ./acct/sum/loginlog
+ 644 864 ./acct/sum/pacct.0105
+ 644 9839 ./acct/sum/rprt0105
+ 664 144 ./acct/sum/tacct
+ 644 144 ./acct/sum/tacct0105
+ 664 144 ./acct/sum/tacctprev
+ 664 140 ./acct/sum/wtmp.0105
+ 664 0 ./fee
+ 664 8288 ./pacct
+ 664 0 ./wtmp
+host 14: exit=0
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 59 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ 
+\ 58 lines more, as the 1 above over and over
+\ 460 lines more, as the 330 above over and over
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      832 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ no disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at MERGETACCT
+ previous state was COMPLETE
+ updated sum/tacct
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at USEREXIT
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ COMPLETE
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/fee empty
+file 664 /usr/adm/pacct
+ 259 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 664 /usr/adm/acct/nite/active
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      832 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ no disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at MERGETACCT
+ previous state was COMPLETE
+ updated sum/tacct
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at USEREXIT
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+file 644 /usr/adm/acct/nite/cms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+file 664 /usr/adm/acct/nite/ctmp
+ 2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
+ 2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
+ 2051	6	adm      	0	20400	599959900	Wed Jan  4 18:31:40 1989
+file 644 /usr/adm/acct/nite/daycms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ 
+file 644 /usr/adm/acct/nite/daytacct
+ 000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
+ 000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
+ 000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
+ 000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
+ 000060  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 000070  0000 0000 0000 0000 0000 0000 0000 43aa  ..............C.
+ 000080  0000 0000 0000 0000 0000 0001 0000 0011  ................
+file 644 /usr/adm/acct/nite/lastdate
+ 0105
+file 664 /usr/adm/acct/nite/lineuse
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+file 664 /usr/adm/acct/nite/log empty
+file 664 /usr/adm/acct/nite/owtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c 636f 6e73 6f6c 6500  ....#..\console.
+ 000080  0000 0000 0000 0000 23c3 4600            ........#.F.
+file 664 /usr/adm/acct/nite/reboots
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+file 644 /usr/adm/acct/nite/statefile
+ COMPLETE
+file 664 /usr/adm/acct/nite/wtmperror empty
+file 664 /usr/adm/acct/sum/cms
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6772 6570 0000 0000 0000 0001 0000 0000  grep............
+ 000030  0000 0000 0000 0000 0000 00e2 0000 0000  ................
+ 000040  7365 6400 0000 0000 0000 0001 0000 0000  sed.............
+ 000050  0000 0000 0000 0000 0000 0017 0000 0000  ................
+ 000060  6c6e 0000 0000 0000 0000 0001 0000 0000  ln..............
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  6c73 0000 0000 0000 0000 0002 0000 0000  ls..............
+ 000090  0000 0000 0000 0000 0000 0428 0000 0000  ...........(....
+ 0000a0  6461 7465 0000 0000 0000 0004 0000 0000  date............
+ 0000b0  0000 0000 0000 0000 0000 005c 0000 0000  ...........\....
+ 0000c0  6370 0000 0000 0000 0000 0002 0000 0000  cp..............
+ 0000d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000e0  6563 686f 0000 0000 0000 0007 0000 0000  echo............
+ 0000f0  0000 0000 0000 0000 0000 00a0 0000 0000  ................
+ 000100  6361 7400 0000 0000 0000 0002 0000 0000  cat.............
+ 000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
+ 000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
+ 000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
+ 000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 664 /usr/adm/acct/sum/cmsprev as /usr/adm/acct/sum/cms
+file 664 /usr/adm/acct/sum/daycms empty
+file 664 /usr/adm/acct/sum/loginlog
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  adm
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/adm/acct/sum/pacct.0105
+ 27 records
+\ no newline
+file 644 /usr/adm/acct/sum/rprt0105
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 59 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ 
+\ 58 lines more, as the 1 above over and over
+\ 460 lines more, as the 330 above over and over
+file 664 /usr/adm/acct/sum/tacct
+ 000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
+ 000010  0000 0000 0000 0000 0000 42e2 aaab 0000  ..........B.....
+ 000020  0000 0000 0000 0000 0036 0002 0000 0000  .........6......
+ 000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000040  0000 0000 0000 0000 0000 42e9 5555 4319  ..........B.UUC.
+ 000050  5555 0000 0000 0000 0000 0002 0000 0000  UU..............
+ 000060  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 000070  0000 0000 0000 0000 0000 0000 0000 442a  ..............D*
+ 000080  0000 0000 0000 0000 0000 0002 0000 0022  ..............."
+file 644 /usr/adm/acct/sum/tacct0105 as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/tacctprev as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== restart (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/turnacct: exit=0
+step 5 /bin/echo: exit=0
+ work
+step 6 /bin/ls: exit=0
+ /
+step 7 /usr/lib/acct/chargefee: exit=0
+step 8 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ **********  SYSTEM ACCOUNTING STARTED Thu Jan  5 05:40:00 EST 1989  **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+step 9 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING RESTARTED Thu Jan  5 05:40:00 EST 1989 **********
+ 
+\ 4 lines more, as the 1 above over and over
+ lastlogin: nite/ctacct.0105: cannot open
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+ -- stderr
+ acctcms: cannot open /usr/adm/Spacct?.0105
+ mv: cannot access nite/tmpwtmp: No such file or directory
+host 10: exit=0
+step 11 runacct: exit=0
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING RESTARTED Thu Jan  5 05:40:00 EST 1989 **********
+ 
+\ 4 lines more, as the 1 above over and over
+ ********** SYSTEM ACCOUNTING COMPLETED Thu Jan  5 05:40:00 EST 1989 **********
+ -- stderr
+ mv: cannot access nite/tmpwtmp: No such file or directory
+step 12 /usr/lib/acct/turnacct: exit=0
+host 13: exit=0
+ 664 864 ./acct/nite/active
+ 644 1415 ./acct/nite/cms
+ 664 181 ./acct/nite/ctmp
+ 644 304 ./acct/nite/daycms
+ 644 144 ./acct/nite/daytacct
+ 644 5 ./acct/nite/lastdate
+ 664 159 ./acct/nite/lineuse
+ 664 0 ./acct/nite/log
+ 664 140 ./acct/nite/owtmp
+ 664 60 ./acct/nite/reboots
+ 644 9 ./acct/nite/statefile
+ 664 0 ./acct/nite/wtmperror
+ 664 352 ./acct/sum/cms
+ 664 352 ./acct/sum/cmsprev
+ 664 0 ./acct/sum/daycms
+ 664 136 ./acct/sum/loginlog
+ 644 864 ./acct/sum/pacct.0105
+ 644 9839 ./acct/sum/rprt0105
+ 664 144 ./acct/sum/tacct
+ 644 144 ./acct/sum/tacct0105
+ 664 144 ./acct/sum/tacctprev
+ 664 140 ./acct/sum/wtmp.0105
+ 664 0 ./fee
+ 664 8288 ./pacct
+ 664 0 ./wtmp
+host 14: exit=0
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 59 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ 
+\ 58 lines more, as the 1 above over and over
+\ 460 lines more, as the 330 above over and over
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      832 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ no disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at MERGETACCT
+ previous state was COMPLETE
+ updated sum/tacct
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at USEREXIT
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ COMPLETE
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/fee empty
+file 664 /usr/adm/pacct
+ 259 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 664 /usr/adm/acct/nite/active
+ Thu Jan  5 05:40:00 EST 1989
+ -rw-rw-r-- 1 root     system       29 DATE fee
+ -rw-rw-r-- 1 root     system      832 DATE pacct
+ -rw-rw-r-- 1 root     system      120 DATE wtmp
+ files setups complete
+ wtmp processing complete
+ connect acctg complete
+ process acctg complete for Spacct1.0105
+ all process actg complete for 0105
+ tacct merge to create daytacct complete
+ merged fees
+ no disk records
+ WARNING: recreating /usr/adm/sum/tacct 
+ updated sum/tacct
+ WARNING: recreating /usr/adm/sum/cms 
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at MERGETACCT
+ previous state was COMPLETE
+ updated sum/tacct
+ command summaries complete
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+ restarting acctg for 0105 at USEREXIT
+ system accounting completed at Thu Jan  5 05:40:00 EST 1989
+file 644 /usr/adm/acct/nite/cms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+file 664 /usr/adm/acct/nite/ctmp
+ 2049	0	root     	3400	0	599950600	Wed Jan  4 15:56:40 1989
+ 2050	3	bin      	3500	4600	599950900	Wed Jan  4 16:01:40 1989
+ 2051	6	adm      	0	20400	599959900	Wed Jan  4 18:31:40 1989
+file 644 /usr/adm/acct/nite/daycms
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ 
+file 644 /usr/adm/acct/nite/daytacct
+ 000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
+ 000010  0000 0000 0000 0000 0000 4262 aaab 0000  ..........Bb....
+ 000020  0000 0000 0000 0000 001b 0001 0000 0000  ................
+ 000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000040  0000 0000 0000 0000 0000 4269 5555 4299  ..........BiUUB.
+ 000050  5555 0000 0000 0000 0000 0001 0000 0000  UU..............
+ 000060  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 000070  0000 0000 0000 0000 0000 0000 0000 43aa  ..............C.
+ 000080  0000 0000 0000 0000 0000 0001 0000 0011  ................
+file 644 /usr/adm/acct/nite/lastdate
+ 0105
+file 664 /usr/adm/acct/nite/lineuse
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+file 664 /usr/adm/acct/nite/log empty
+file 664 /usr/adm/acct/nite/owtmp
+ 000000  7e00 0000 0000 0000 0000 0000 0000 0000  ~...............
+ 000010  23c2 82b0 7474 7931 0000 0000 726f 6f74  #...tty1....root
+ 000020  0000 0000 23c2 8508 7474 7932 0000 0000  ....#...tty2....
+ 000030  6269 6e00 0000 0000 23c2 8634 7474 7931  bin.....#..4tty1
+ 000040  0000 0000 0000 0000 0000 0000 23c2 9250  ............#..P
+ 000050  7474 7932 0000 0000 0000 0000 0000 0000  tty2............
+ 000060  23c2 a5d8 7474 7933 0000 0000 6164 6d00  #...tty3....adm.
+ 000070  0000 0000 23c2 a95c 636f 6e73 6f6c 6500  ....#..\console.
+ 000080  0000 0000 0000 0000 23c3 4600            ........#.F.
+file 664 /usr/adm/acct/nite/reboots
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+file 644 /usr/adm/acct/nite/statefile
+ COMPLETE
+file 664 /usr/adm/acct/nite/wtmperror empty
+file 664 /usr/adm/acct/sum/cms
+ 000000  6163 6374 6f6e 0000 0000 0001 0000 0000  accton..........
+ 000010  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000020  6772 6570 0000 0000 0000 0001 0000 0000  grep............
+ 000030  0000 0000 0000 0000 0000 00e2 0000 0000  ................
+ 000040  7365 6400 0000 0000 0000 0001 0000 0000  sed.............
+ 000050  0000 0000 0000 0000 0000 0017 0000 0000  ................
+ 000060  6c6e 0000 0000 0000 0000 0001 0000 0000  ln..............
+ 000070  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 000080  6c73 0000 0000 0000 0000 0002 0000 0000  ls..............
+ 000090  0000 0000 0000 0000 0000 0428 0000 0000  ...........(....
+ 0000a0  6461 7465 0000 0000 0000 0004 0000 0000  date............
+ 0000b0  0000 0000 0000 0000 0000 005c 0000 0000  ...........\....
+ 0000c0  6370 0000 0000 0000 0000 0002 0000 0000  cp..............
+ 0000d0  0000 0000 0000 0000 0000 0000 0000 0000  ................
+ 0000e0  6563 686f 0000 0000 0000 0007 0000 0000  echo............
+ 0000f0  0000 0000 0000 0000 0000 00a0 0000 0000  ................
+ 000100  6361 7400 0000 0000 0000 0002 0000 0000  cat.............
+ 000110  0000 0000 0000 0000 0000 0016 0000 0000  ................
+ 000120  7368 0000 0000 0000 0000 0004 0000 0000  sh..............
+ 000130  0000 0000 0000 0000 0000 07b0 0000 0000  ................
+ 000140  6368 6d6f 6400 0000 0000 0002 0000 0000  chmod...........
+ 000150  0000 0000 0000 0000 0000 0000 0000 0000  ................
+file 664 /usr/adm/acct/sum/cmsprev as /usr/adm/acct/sum/cms
+file 664 /usr/adm/acct/sum/daycms empty
+file 664 /usr/adm/acct/sum/loginlog
+ 00-00-00  anna
+ 00-00-00  bert
+ 00-00-00  daemon
+ 00-00-00  doc
+ 00-00-00  long name in the list
+ 89-01-05  adm
+ 89-01-05  bin
+ 89-01-05  root
+file 644 /usr/adm/acct/sum/pacct.0105
+ 27 records
+\ no newline
+file 644 /usr/adm/acct/sum/rprt0105
+ 
+ 
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  MONTHLY TOTAL COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS        27        0.00       0.00         0.00   0.00    0.04     1.00        3555           0
+ 
+ accton         1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ grep           1        0.00       0.00         0.00   0.00    1.00     1.00         226           0
+ sed            1        0.00       0.00         0.00   0.00    1.00     1.00          23           0
+ ln             1        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ ls             2        0.00       0.00         0.00   0.00    0.50     1.00        1064           0
+ date           4        0.00       0.00         0.00   0.00    0.25     1.00          92           0
+ cp             2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ echo           7        0.00       0.00         0.00   0.00    0.14     1.00         160           0
+ cat            2        0.00       0.00         0.00   0.00    0.50     1.00          22           0
+ sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1968           0
+ chmod          2        0.00       0.00         0.00   0.00    0.50     1.00           0           0
+ 
+\ 46 lines more, as the 1 above over and over
+ DATE  LAST LOGIN Page 1
+ 
+ 
+ 00-00-00  anna          00-00-00  doc           89-01-05  bin
+ 00-00-00  bert          00-00-00  long name in  89-01-05  root
+ 00-00-00  daemon        89-01-05  adm
+ 
+\ 59 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY REPORT FOR P8000 Page 1
+ 
+ 
+ from Wed Jan  4 15:46:40 1989
+ to   Thu Jan  5 05:40:00 1989
+ 
+ TOTAL DURATION IS 833 MINUTES
+ LINE	MINUTES	PERCENT	# SESS	# ON	# OFF
+ tty1	57	7	1	1	2
+ tty2	135	16	1	1	2
+ tty3	668	80	1	1	1
+ console	0	0	0	0	2
+ TOTALS	860	--	3	3	7
+ 
+\ 52 lines more, as the 1 above over and over
+ Jan  5 05:40 1989  DAILY USAGE REPORT FOR P8000 Page 1
+ 
+ 
+ 	LOGIN 	   CPU (MINS)	  KCORE-MINS	CONNECT (MINS)	DISK	# OF	# OF	# DISK	FEE
+ UID	NAME 	 PRIME	NPRIME	PRIME	NPRIME	PRIME	NPRIME	BLOCKS	PROCS	SESS	SAMPLES	
+ 0	TOTAL	0	0	0	0	115	417	0	27	3	0	17
+ 0	root	0	0	0	0	57	0	0	27	1	0	0
+ 3	bin	0	0	0	0	58	77	0	0	1	0	0
+ 6	adm	0	0	0	0	0	340	0	0	1	0	17
+ 
+\ 56 lines more, as the 1 above over and over
+ DATE  DAILY COMMAND SUMMARY Page 1
+ 
+ 
+ COMMAND   NUMBER      TOTAL       TOTAL       TOTAL   MEAN     MEAN     HOG      CHARS        BLOCKS
+ NAME        CMDS    KCOREMIN     CPU-MIN     REAL-MIN SIZE-K  CPU-MIN  FACTOR   TRNSFD         READ
+ 
+ TOTALS         0        0.00       0.00         0.00   0.00    1.00     1.00           0           0
+ 
+\ 58 lines more, as the 1 above over and over
+\ 460 lines more, as the 330 above over and over
+file 664 /usr/adm/acct/sum/tacct
+ 000000  0000 726f 6f74 0000 0000 0000 0000 0000  ..root..........
+ 000010  0000 0000 0000 0000 0000 42e2 aaab 0000  ..........B.....
+ 000020  0000 0000 0000 0000 0036 0002 0000 0000  .........6......
+ 000030  0003 6269 6e00 0000 0000 0000 0000 0000  ..bin...........
+ 000040  0000 0000 0000 0000 0000 42e9 5555 4319  ..........B.UUC.
+ 000050  5555 0000 0000 0000 0000 0002 0000 0000  UU..............
+ 000060  0006 6164 6d00 0000 0000 0000 0000 0000  ..adm...........
+ 000070  0000 0000 0000 0000 0000 0000 0000 442a  ..............D*
+ 000080  0000 0000 0000 0000 0000 0002 0000 0022  ..............."
+file 644 /usr/adm/acct/sum/tacct0105 as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/tacctprev as /usr/adm/acct/nite/daytacct
+file 664 /usr/adm/acct/sum/wtmp.0105 as /usr/adm/acct/nite/owtmp
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== sdisk (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/sdisk: exit=0
+host 4: exit=0
+ acct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== sdisk (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/sdisk: exit=0
+host 4: exit=0
+ acct
+ wtmp
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== startup-shutacct (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/startup: exit=0
+step 5 /bin/echo: exit=0
+ hi
+step 6 /usr/lib/acct/shutacct: exit=0
+step 7 /usr/lib/acct/shutacct: exit=0
+step 8 /usr/lib/acct/fwtmp: exit=0
+step 9 sh: exit=0
+ ~        P8000    600000000 Thu Jan  5 05:40:00 1989
+ ~        shutdown 600000000 Thu Jan  5 05:40:00 1989
+ ~        why      600000000 Thu Jan  5 05:40:00 1989
+step 10 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ rm         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ rm         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ rm         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ echo       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ acctwtmp   root     console  05:40:00 05:40:00     0.02    0.02    0.00
+host 11: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 9 records
+\ no newline
+file 664 /usr/adm/wtmp
+ 000000  7e00 0000 0000 0000 5038 3030 3000 0000  ~.......P8000...
+ 000010  23c3 4600 7e00 0000 0000 0000 7368 7574  #.F.~.......shut
+ 000020  646f 776e 23c3 4600 7e00 0000 0000 0000  down#.F.~.......
+ 000030  7768 7900 0000 0000 23c3 4600            why.....#.F.
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== startup-shutacct (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+host 3: exit=0
+step 4 /usr/lib/acct/startup: exit=0
+step 5 /bin/echo: exit=0
+ hi
+step 6 /usr/lib/acct/shutacct: exit=0
+step 7 /usr/lib/acct/shutacct: exit=0
+step 8 /usr/lib/acct/fwtmp: exit=0
+step 9 sh: exit=0
+ ~        P8000    600000000 Thu Jan  5 05:40:00 1989
+ ~        shutdown 600000000 Thu Jan  5 05:40:00 1989
+ ~        why      600000000 Thu Jan  5 05:40:00 1989
+step 10 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ rm         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ rm         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ rm         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ echo       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ acctwtmp   root     console  05:40:00 05:40:00     0.02    0.02    0.00
+host 11: exit=0
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 9 records
+\ no newline
+file 664 /usr/adm/wtmp
+ 000000  7e00 0000 0000 0000 5038 3030 3000 0000  ~.......P8000...
+ 000010  23c3 4600 7e00 0000 0000 0000 7368 7574  #.F.~.......shut
+ 000020  646f 776e 23c3 4600 7e00 0000 0000 0000  down#.F.~.......
+ 000030  7768 7900 0000 0000 23c3 4600            why.....#.F.
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== turnacct (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=0
+step 4 /bin/echo: exit=0
+ one
+step 5 /usr/lib/acct/turnacct: exit=0
+step 6 /bin/echo: exit=0
+ two
+step 7 /usr/lib/acct/turnacct: exit=0
+step 8 /usr/lib/acct/turnacct: exit=0
+step 9 /bin/echo: exit=0
+ three
+step 10 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ echo       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+step 11 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ cp         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ chmod      root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ echo       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ expr       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+step 12 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ cp         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ chmod      root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 5 records
+\ no newline
+file 664 /usr/adm/pacct1
+ 3 records
+\ no newline
+file 664 /usr/adm/pacct2
+ 7 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== turnacct (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=0
+step 4 /bin/echo: exit=0
+ one
+step 5 /usr/lib/acct/turnacct: exit=0
+step 6 /bin/echo: exit=0
+ two
+step 7 /usr/lib/acct/turnacct: exit=0
+step 8 /usr/lib/acct/turnacct: exit=0
+step 9 /bin/echo: exit=0
+ three
+step 10 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ echo       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+step 11 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ cp         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ chmod      root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ echo       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ expr       root     console  05:40:00 05:40:00     0.02    0.02    0.00
+step 12 sh: exit=0
+ COMMAND                      START    END          REAL     CPU    MEAN
+ NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)
+ cp         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ chmod      root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ #accton    root     console  05:40:00 05:40:00     0.02    0.02    0.00
+ sh         root     console  05:40:00 05:40:00     0.02    0.02    0.00
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/pacct
+ 5 records
+\ no newline
+file 664 /usr/adm/pacct1
+ 3 records
+\ no newline
+file 664 /usr/adm/pacct2
+ 7 records
+\ no newline
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */
+== turnacct-usage (wega)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=1
+ usage: turnacct on|off|switch
+step 4 /usr/lib/acct/turnacct: exit=1
+ usage: turnacct on|off|switch
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ -1	/* end of file */
+== turnacct-usage (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 /usr/lib/acct/turnacct: exit=1
+ usage: turnacct on|off|switch
+step 4 /usr/lib/acct/turnacct: exit=1
+ usage: turnacct on|off|switch
+--- the tree (layer) ---
+file 644 /etc/passwd
+ root::0:1::/:
+ daemon:*:1:1::/:
+ bin:*:3:3::/bin:
+ adm:*:6:3::/usr/adm:
+ anna::20:10:Test User:/z/anna:/bin/sh
+ bert::21:10::/z/bert:/bin/csh
+ doc::30:10::/usr/man:
+ long name in the list::22:11:Another:/z/long:
+file 664 /usr/adm/wtmp empty
+file 644 /usr/lib/acct/holidays
+ 1989, 	/* this year */
+ 52,	/* Washingtons Birthday, Feb. 21 */
+ 150,	/* Memorial Day, May 30 */
+ 185,	/* Independence Day, July 4 */
+ 248,	/* Labor Day, Sept. 5 */
+ 328,	/* Thanksgiving Day, Nov. 24 */
+ 359,	/* Christmas Day, Dec. 25 */
+ 365,	/* New Year's Eve, Dec. 31 */
+ -1	/* end of file */

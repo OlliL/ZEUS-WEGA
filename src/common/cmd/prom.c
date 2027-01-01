@@ -7,11 +7,11 @@ char sccsid[] = "@[$]prom.c	1.3  07/24/82 02:35:29 - Zilog Inc";
  * that of LOAD (comm.d/LOAD.c), without the answers of the other side.
  */
 #include <stdio.h>
+#include <ctype.h>
 #include <s.out.h>
 
 long lowpos;			/* the places of the two in the file */
 int swapped;			/* the bytes of the file are the other way round */
-int spare;
 long highpos;
 unsigned codend;
 struct s_exec hdr;
@@ -44,7 +44,6 @@ static int bflag = 0;		/* -b */
 static int odd = 0;		/* -b: the high bytes now */
 static int copied = 0;		/* the part is in the temporary file */
 static int found = 0;
-static int unused1 = 0;
 static char *whole = " ";
 static char *highbyte = "high byte";
 static char *lowbyte = "low byte";
@@ -177,9 +176,10 @@ char **argv;
 	while (reply != 'q') {
 		printf(" Ready: segment %x  start %x  end %x ", segno, start, end);
 		printf(" %s ? (y/r/s/q)", bflag ? (odd ? highbyte : lowbyte) : whole);
-		if ((reply = getchar()) != '\n')
-			while (getchar() != '\n')
+		if ((n = getchar()) != '\n' && n != EOF)
+			while ((i = getchar()) != '\n' && i != EOF)
 				;
+		reply = n == EOF ? 'q' : n;
 		switch (reply) {
 		case 'y':
 		case 'r':
@@ -206,6 +206,7 @@ char **argv;
 	}
 	fclose(in);
 	close(tfd);
+	exit(0);
 }
 
 /* the next part of the length of the PROM */
@@ -250,7 +251,6 @@ skip()
 /* the part start to end into the temporary file */
 copy()
 {
-	long unused2[4];
 	unsigned from, to;
 
 	lseek(tfd, 0x28L, 0);
@@ -319,8 +319,10 @@ long n;
 
 send()
 {
-	if ((device = fopen(devname, "w")) == NULL)
-		printf("errorin opening device");
+	if ((device = fopen(devname, "w")) == NULL) {
+		printf("error in opening device %s\n", devname);
+		exit(0x64);
+	}
 	load(tfd);
 	fclose(device);
 }
@@ -344,7 +346,7 @@ char **argv;
 		argc--;
 		switch ((*argv)[1]) {
 		case 's':
-			if (sscanf(argv++[1], "%x%c", &segno, &c) != 1) {
+			if (hexarg(argv++[1], &segno) == 0) {
 				printf("Option usage -s <hex value>\n");
 				exit(0x5c);
 			}
@@ -356,7 +358,7 @@ char **argv;
 			argv++;
 			break;
 		case 'o':
-			if (sscanf(argv++[1], "%x%c", &start, &c) != 1) {
+			if (hexarg(argv++[1], &start) == 0) {
 				printf("Option usage -o <hex value>\n");
 				exit(0x5c);
 			}
@@ -364,7 +366,7 @@ char **argv;
 			argv++;
 			break;
 		case 'l':
-			if (sscanf(argv++[1], "%x%c", &length, &c) != 1 || length == 0) {
+			if (hexarg(argv++[1], &length) == 0 || length == 0) {
 				printf("Option usage -l <hex value>\n");
 				exit(0x5c);
 			}
@@ -404,6 +406,18 @@ char **argv;
 	}
 }
 
+/* a hexadecimal number and nothing behind it; 0: none */
+hexarg(s, n)
+char *s;
+unsigned *n;
+{
+	char c;
+
+	if (s == NULL || !isxdigit(*s))
+		return(0);
+	return(sscanf(s, "%x%c", n, &c) == 1);
+}
+
 char *basename(s)
 register char *s;
 {
@@ -439,7 +453,6 @@ static int magic;
 static unsigned tsize;
 static unsigned dsize;
 static unsigned bsize;
-static int unused;
 static unsigned entry;
 
 puthex(n, digits, base)
@@ -453,15 +466,6 @@ int digits, base;
 	puthex(n / base, --digits, base);
 	d = n % base;
 	line[lcnt++] = (d < 10 ? '0' : 'A' - 10) + d;
-}
-
-rdword(fd)
-register int fd;
-{
-	int w;
-
-	read(fd, &w, 2);
-	return(w);
 }
 
 error(fmt, arg)

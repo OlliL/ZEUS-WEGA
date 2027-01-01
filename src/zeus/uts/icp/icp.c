@@ -78,7 +78,6 @@ icpopen(dev, flag)
 dev_t dev;
 {
 	register int d;
-	register int x1;		/* not used */
 
 	d = minor(dev);
 	if (d < 0 || d >= nicp) {
@@ -126,7 +125,7 @@ dev_t dev;
 		u.u_error = ENODEV;
 		return;
 	}
-	if ((u.u_offset & PHYSEG) && ((u.u_offset & 1) || (u.u_offset & 1))) {
+	if ((u.u_offset & PHYSEG) && (u.u_offset & 1)) {
 		u.u_error = EACCES;
 		return;
 	}
@@ -143,7 +142,7 @@ dev_t dev;
 		u.u_error = ENODEV;
 		return;
 	}
-	if ((u.u_offset & PHYSEG) && ((u.u_offset & 1) || (u.u_offset & 1))) {
+	if ((u.u_offset & PHYSEG) && (u.u_offset & 1)) {
 		u.u_error = EACCES;
 		return;
 	}
@@ -418,24 +417,22 @@ long d;
 {
 	if (!(STATE(d) & ICP_RUNNING)) {
 		STATE(d) |= ICP_ERROR;
-		printf("ICP %D is not responding\n", d);
+		printf("ICP %d is not responding\n", d);
 		wakeup(&icp_start[d]);
 	}
 }
 
-icp_isdead(d)
-long d;
+icp_isdead(arg)
+long arg;
 {
-	/* odd form: a name more in the function, only its place in the symbol table of cparse counts (the frame) */
-	extern int x1;
-	register int i;
+	register int i, d;
 
+	d = arg;
 	if (!(STATE(d) & ICP_ACK)) {
 		STATE(d) |= ICP_ERROR;
 		printf("ICP %D is not responding\n", d);
 		for (i = 0; i < ICP_PMAX; i++)
 			if (FUNC(d, i) != 0) {
-				/* sic: d is a long, both want an int: issue #716 */
 				(*FUNC(d, i))(PORT(d, i), Z_DIED);
 				icpset(PORT(d, i), PROTO(d, i), 0L, Z_UNSETP);
 			}
@@ -472,7 +469,8 @@ int *par;
 			goto nodev;
 	} else if (p != IIH_PPORT) {
 nodev:
-		u.u_error = ENODEV;		/* sic: no rvi(s): issue #717 */
+		u.u_error = ENODEV;
+		rvi(s);
 		return(0);
 	}
 	if (STATE(d) == ICP_ERROR || (STATE(d) & ICP_RUNNING) != ICP_RUNNING) {

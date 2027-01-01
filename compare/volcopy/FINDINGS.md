@@ -12,11 +12,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x00ec | System V 4.9 of the PDP-11 is the base. Disk to disk copies nothing (issue #658); the offset of lseek for -reel (issue #660). |
-| tapeck | 0x1068 | The texts that are never printed: a `while(0) { ... }` leaves the strings and no code (a guess at the form; S-DATA-STRINGS). The jump of the first arm to tapein is a goto. |
-| copy | 0x172e | The buffer is cleared only by half after a read error (issue #661). |
-| fcopy | 0x1e12 | The end of the parent's loop stands inside it: `for (;;) { if (left < Nblocks) { done: wait(...); ...; break; } ... goto done; }`. The rest is copied in bytes (issue #659). |
-| piperr | 0x2b0a | Block, a long, by %d (issue #662). |
+| main | 0x00ec | System V 4.9 of the PDP-11 is the base. |
+| tapeck | 0x1068 | The texts that are never printed: a `while(0) { ... }` leaves the strings and no code (a guess at the form; S-DATA-STRINGS). The jump of the first arm to tapein is a goto. 3.3 (306): the `while(0)` with the texts is gone. |
+| fcopy | 0x1e12 | The end of the parent's loop stands inside it: `for (;;) { if (left < Nblocks) { done: wait(...); ...; break; } ... goto done; }`. |
 
 ## Not reached by the corpus
 

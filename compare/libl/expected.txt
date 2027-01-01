@@ -1,0 +1,112 @@
+== allprint-cc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+~a\\\x08bb\\tc\\1  \\n
+\ no newline
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== allprint-scc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+~a\\\x08bb\\tc\\1  \\n
+\ no newline
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== main-yywrap-cc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+ word abc
+ number 4
+ word z
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== main-yywrap-scc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+ word abc
+ number 4
+ word z
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== reject-cc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/cc: exit=0
+ -- stderr
+ _yywrap	 ld: /lib/libl.a(yywrap.o): - warning: symbol redefined in archive
+step 2 sh: exit=0
+ 2 she, 3 he
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== reject-scc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/scc: exit=0
+ -- stderr
+ _yywrap	 sld: /lib/slibl.a(yywrap.o): - warning: symbol redefined in archive
+step 2 sh: exit=0
+ 2 she, 3 he
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== yacc-cc
+step 0 /usr/bin/yacc: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+ 14
+ 7
+host 3: exit=0
+file 644 g.y as given
+file 644 in as given
+== yacc-scc
+step 0 /usr/bin/yacc: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+ 14
+ 7
+host 3: exit=0
+file 644 g.y as given
+file 644 in as given
+== yyerror-cc
+step 0 /usr/bin/yacc: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+ status 1
+ -- stderr
+ syntax error
+host 3: exit=0
+file 644 g.y as given
+file 644 in as given
+== yyerror-scc
+step 0 /usr/bin/yacc: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+ status 1
+ -- stderr
+ syntax error
+host 3: exit=0
+file 644 g.y as given
+file 644 in as given
+== yyless-cc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/cc: exit=0
+step 2 sh: exit=0
+ <ab><cd><e> <fg>
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given
+== yyless-scc
+step 0 /usr/bin/lex: exit=0
+step 1 /bin/scc: exit=0
+step 2 sh: exit=0
+ <ab><cd><e> <fg>
+host 3: exit=0
+file 644 in as given
+file 644 w.l as given

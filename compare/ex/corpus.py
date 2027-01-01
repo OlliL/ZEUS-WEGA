@@ -1,5 +1,5 @@
-"""Corpus of ex (host/recon/corpusrun.py): the original /bin/ex of ZEUS 3.21 against the build (src/common/cmd/ex: ex/vi 2.13 of Plexus with the
-edits of Zilog, ccv0a, the old cas, shrink.sh, libc-v23.a, libtermlib), on the cases of compare/ex/tests.txt
+"""Corpus of ex (host/recon/corpusrun.py): /bin/ex (src/common/cmd/ex: ex/vi 2.13 of Plexus with the
+edits of Zilog, the old cas, shrink.sh, libtermlib), on the cases of compare/ex/tests.txt
 (host/recon/casefile.py): ex in line mode with the commands on stdin (not a terminal: no prompt), the file of the case as
 t.in; vi and view with the minimal terminal (machine: console, TERM=P8 of /etc/termcap), the keys typed by the operator.
 EXINIT sets directory=. so that the temporary file lies in the case directory, not in the /tmp of the tree. A non-terminal
@@ -20,7 +20,6 @@ NAME = 'ex'
 ORIG = 'bin/ex'
 PROG = 'ex'
 ALIASES = {'edit': 'bin/edit', 'vi': 'bin/vi', 'view': 'bin/view'}
-CANDIDATES = {'wega': 'src/common/cmd/ex/ex'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True	# called from a shell (stty)
 ROOT_WRITES = ['usr/preserve/', 'usr/spool/mail/', 'tmp/', 'x.out']	# the preserved buffers, the mail about them

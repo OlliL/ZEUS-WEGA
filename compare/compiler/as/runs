@@ -1,0 +1,19 @@
+a_decl_constexpr.s as @ -u -d dstr -o t.o
+a_decl_constexpr.s as @ -u -i -o t.o
+a_decl_constexpr.s as @ -u -p -o t.o
+a_decl_constexpr.s as @ -u -r -o t.o
+a_decl_constexpr.s as @ -u -v -o t.o
+a_decl_constexpr.s as @ -u -^ -o t.o
+a_decl_constexpr.s as @ -o t.o
+a_decl_constexpr.s as @ -ul -z -d 1 -l
+a_decl_constexpr.s as @ -f
+a_decl_constexpr.s as @ -u -j -o t.o
+a_decl_constexpr.s as @ -x
+a_decl_constexpr.s as -u
+a_decl_constexpr.s as nofile.s -u
+a_decl_constexpr.s as @ @
+a_decl_constexpr.s as @ -o
+a_decl_constexpr.s as @ -d
+a_decl_constexpr.s as @ -U -L -Z -O t.o
+a_decl_constexpr.s as @ -u -o /nodir/x
+a_decl_constexpr.s as @ -u -l -z -i -p -o t.o

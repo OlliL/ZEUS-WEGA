@@ -3,6 +3,7 @@
 #include	<stdio.h>
 
 char	*malloc();
+extern char	_sibuf[], _sobuf[];
 
 int
 _flsbuf(c, iop)
@@ -12,11 +13,13 @@ _flsbuf(c, iop)
 	register char *base;
 	register n, rn;
 	char c1;
-	extern char _sobuf[];
 
 	if (iop->_flag & _IORW) {
 		iop->_flag |= _IOWRT;
 		iop->_flag &= ~_IOEOF;
+	} else if ((iop->_flag & _IOWRT) == 0) {	/* a stream to read from */
+		iop->_flag |= _IOERR;
+		return(EOF);
 	}
 
 tryagain:
@@ -103,8 +106,12 @@ fclose(iop)
 			return(EOF);
 		if (iop->_flag & _IOMYBUF)
 			free(iop->_base);
-		if (iop->_flag & (_IOMYBUF|_IONBF))
+		/* the buffer of setbuf belongs to the caller: the next stream must not find it */
+		if (iop->_base != _sibuf && iop->_base != _sobuf) {
 			iop->_base = NULL;
+			iop->_ptr = NULL;
+		} else
+			iop->_ptr = (unsigned char *)iop->_base;
 	}
 	iop->_flag &=
 		~(_IOREAD|_IOWRT|_IONBF|_IOMYBUF|_IOERR|_IOEOF|_IOSTRG|_IORW);

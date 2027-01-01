@@ -17,7 +17,6 @@ int	nowdate;
 int	nowyear;
 int	cshflag;
 FILE	*fp;
-int	uniqno;		/* the name is a guess: a word of bss in the original that no code uses */
 
 main(argc, argv)
 char **argv;
@@ -54,11 +53,12 @@ char **argv;
 			unlink(file);
 			continue;
 		}
-		fp = fopen(file, "r");
+		if ((fp = fopen(file, "r")) == NULL)
+			continue;
 		c = getc(fp);
 		cshflag = c == '#' ? 1 : 0;
 		ungetc(c, fp);
-		close(fp);
+		fclose(fp);
 		run(file);
 	}
 	fclose(dirf);

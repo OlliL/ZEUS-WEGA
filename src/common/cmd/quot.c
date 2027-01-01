@@ -45,7 +45,6 @@ int	nmount;
 int	fi;
 unsigned	ino;
 unsigned	nfiles;
-int	checked;	/* not used (a word of the bss of the original; the name a guess, as in the quot of Ultrix) */
 
 struct	passwd	*getpwent();
 char	*malloc();
@@ -97,7 +96,7 @@ char **argv;
 			du[n].name = copy(lp->pw_name);
 		}
 		if((fd = open("/etc/mnttab", 0)) < 0) {
-			fprintf(stderr,"df: cannot open /etc/mnttab\n");
+			fprintf(stderr,"quot: cannot open /etc/mnttab\n");
 			exit(1);
 		}
 		i = read(fd, M, nmount * sizeof(struct mnttab));
@@ -237,6 +236,11 @@ register struct du *p1, *p2;
 		return(-1);
 	if (p1->blocks < p2->blocks)
 		return(1);
+	/* entries nobody has, then those without a name, at the end: uidindex stops at the first free one */
+	if (p1->uid == -1 || p2->uid == -1)
+		return((p1->uid == -1) - (p2->uid == -1));
+	if (p1->name == 0 || p2->name == 0)
+		return((p1->name == 0) - (p2->name == 0));
 	return(strcmp(p1->name, p2->name));
 }
 
@@ -328,7 +332,7 @@ struct mnttab **mp;
 		exit(2);
 	}
 	*mp = (struct mnttab *)calloc(n, sizeof(struct mnttab));
-	if(mp == 0) {	/* sic: the pointer, not the result of calloc */
+	if(*mp == 0) {
 		fprintf(stderr, "cannot allocate space for tables\n");
 		exit(2);
 	}

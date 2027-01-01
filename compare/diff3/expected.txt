@@ -1,0 +1,40 @@
+== all-different
+step 0 /usr/bin/diff3: exit=0
+ ====
+ 1:2,3c
+   two
+   three
+ 2:2,3c
+   2
+   three
+ 3:2,3c
+   two
+   3
+file 644 a as given
+file 644 b as given
+file 644 c as given
+== ed-script
+step 0 /usr/bin/diff3: exit=0
+ 2,3c
+ two
+ 3
+ .
+file 644 a as given
+file 644 b as given
+file 644 c as given
+== missing-file
+step 0 /usr/bin/diff3: exit=1
+ -- stderr
+ Usage: diff3 file1 file2 file3
+file 644 a as given
+file 644 b as given
+== same
+step 0 /usr/bin/diff3: exit=0
+file 644 a as given
+file 644 b as given
+file 644 c as given
+== two-files
+step 0 /usr/bin/diff3: exit=1
+ -- stderr
+ Usage: diff3 file1 file2 file3
+file 644 a as given

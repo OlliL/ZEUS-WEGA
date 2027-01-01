@@ -5,7 +5,7 @@
 
 extern int mcountlab;
 extern int structlab;
-extern long structsz;
+extern unsigned structsz;
 static char sccsid[] = "@(#)wrt3.c\t1.3  11/28/84 - Zilog Inc";
 
 
@@ -41,9 +41,10 @@ endline(f)
 
 	if (lflag) {
 		n = strlen(ftitle);
-		if (*(cp = &ftitle[n - 1]) == '"')
+		cp = &ftitle[n];
+		if (n && cp[-1] == '"')
 			cp--;
-		if (*cp-- == 'c' && *cp == '.' || f)
+		if (cp - ftitle >= 2 && cp[-1] == 'c' && cp[-2] == '.' || f)
 			printf("\t.line\t%d\t%s\t\n", lineno, ftitle);
 	}
 }
@@ -124,13 +125,13 @@ parminit(p)
 		if (s->stype == STRTY) {
 			if (sz == 1)
 #ifdef SEG
-				printf("\tld\t|_stkseg+~L1+%ld|(fp),%s\n", s->soffset / SZCHAR, rnames[r]);
+				printf(SHORTL1(s->soffset / SZCHAR) ? "\tld\t|_stkseg+~L1+%ld|(fp),%s\n" : "\tld\t_stkseg+~L1+%ld(fp),%s\n", s->soffset / SZCHAR, rnames[r]);
 #else
 				printf("\tld\t~L1+%ld(fp),%s\n", s->soffset / SZCHAR, rnames[r]);
 #endif
 			else if (sz == 2)
 #ifdef SEG
-				printf("\tldl\t|_stkseg+~L1+%ld|(fp),r%s\n", s->soffset / SZCHAR, rnames[r]);
+				printf(SHORTL1(s->soffset / SZCHAR) ? "\tldl\t|_stkseg+~L1+%ld|(fp),r%s\n" : "\tldl\t_stkseg+~L1+%ld(fp),r%s\n", s->soffset / SZCHAR, rnames[r]);
 #else
 				printf("\tldl\t~L1+%ld(fp),r%s\n", s->soffset / SZCHAR, rnames[r]);
 #endif
@@ -168,12 +169,12 @@ structretcode()
 	if (structret) {
 #ifdef SEG
 		printf("\tldl\trr4,#L%d\n", structlab);
-		printf("\tld\tr1,#%ld\n", structsz);
+		printf("\tld\tr1,#%u\n", structsz);
 		printf("\tldir\t@rr4,@r%s,r1\n", rnames[callreg(0)]);
 		printf("\tldl\tr%s,#L%d\n", rnames[callreg(0)], structlab);
 #else
 		printf("\tld\tr4,#L%d\n", structlab);
-		printf("\tld\tr1,#%ld\n", structsz);
+		printf("\tld\tr1,#%u\n", structsz);
 		printf("\tldir\t@r4,@%s,r1\n", rnames[callreg(0)]);
 		printf("\tld\t%s,#L%d\n", rnames[callreg(0)], structlab);
 #endif

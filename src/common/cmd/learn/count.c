@@ -3,7 +3,6 @@ main()
 {
 	int n;
 	int start;
-	int fd;	/* not used */
 	long pos;
 	int i;
 	char buf[80];
@@ -21,7 +20,5 @@ main()
 		buf[i] = 0;
 		printf("%s\n", buf);
 	}
-#ifdef SHIPPED
 	exit(0);	/* the original ends with what printf leaves */
-#endif
 }

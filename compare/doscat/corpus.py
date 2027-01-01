@@ -1,5 +1,5 @@
-"""Corpus of doscat (host/recon/corpusrun.py): the original /usr/bin/doscat against the shipped build (doscopy version 1.1,
-src/wega/cmd/doscopy/1.1), on the cases of compare/doscat/tests.txt (host/recon/casefile.py). Man page: /usr/man/man1/dos.1.
+"""Corpus of doscat (host/recon/corpusrun.py): /usr/bin/doscat (doscopy version 1.3,
+src/wega/cmd/doscopy), on the cases of compare/doscat/tests.txt (host/recon/casefile.py). Man page: /usr/man/man1/dos.1.
 The floppy of every case: host/recon/dospre.py; the files on it are put there by the original doscp, dosmkdir."""
 import os
 import sys
@@ -12,7 +12,6 @@ import dospre  # noqa: E402
 NAME = 'doscat'
 ORIG = 'usr/bin/doscat'
 PROG = 'doscat'
-CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/doscat'}
 SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 

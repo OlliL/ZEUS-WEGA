@@ -1,5 +1,5 @@
-"""Corpus of test (host/recon/corpusrun.py): the original /bin/test against the build (src/common/cmd/test.c: V7 test.c with the
-operators of System III sh/test.c, the WEGA sccsid, ccv1, libc-v6.a), on the cases of compare/test/tests.txt
+"""Corpus of test (host/recon/corpusrun.py): /bin/test (src/common/cmd/test.c: V7 test.c with the
+operators of System III sh/test.c, the WEGA sccsid), on the cases of compare/test/tests.txt
 (host/recon/casefile.py): every operator of the source, the errors, -a/-o/!/( ), the exit status."""
 import os
 import sys
@@ -11,7 +11,6 @@ import casefile  # noqa: E402
 NAME = 'test'
 ORIG = 'bin/test'
 PROG = 'test'
-CANDIDATES = {'wega': 'src/common/cmd/test'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

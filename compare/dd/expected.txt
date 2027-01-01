@@ -1,0 +1,251 @@
+== ascii
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ 000000  acb8 b580 bbbf b9b3 2c80 b2bc 3fc1 3e80  ........,...?.>.
+ 000010  b63f c280 cbbf 5fba bd80 3fc0 b5bc 80be  .?...._...?.....
+ 000020  b8b5 8025 2f3a 6080 b43f b706 8e2f b2b3  ...%/:`..?.../..
+ 000030  b4b5 b6b7 b8b9 cb2c 255f 3e3f babb bcbd  .......,%_>?....
+ 000040  bebf c0c1 c260 3a80 a0a1 a2a3 a4a5 a6a7  .....`:.........
+ 000050  a8d5 2e3c 282b 7c26 a9aa abac adae afb0  ...<(+|&........
+ 000060  b121 8090 9116 9394 9596 0498 998e 25b9  .!............%.
+ 000070  3eb5 80be b8bc b5b5 8e01 02ff 80b5 3eb4  >.............>.
+ 000080  8e                                       .
+file 644 t.in as given
+== bad-arg
+step 0 dd: exit=2
+ -- stderr
+ dd: bad arg foo=1
+file 644 t.in as given
+== bad-conv
+step 0 dd: exit=2
+ -- stderr
+ dd: bad arg xyz
+file 644 t.in as given
+== bad-of
+step 0 dd: exit=1
+ -- stderr
+ dd: cannot create /nodir/x
+ dd: No such file or directory
+file 644 t.in as given
+== bs
+step 0 dd: exit=0
+ -- stderr
+ 18+1 records in
+ 18+1 records out
+file 644 o as t.in given
+file 644 t.in as given
+== cbs
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ 000000  acb8 b580 bbbf b9b3 2c80 b2bc 3fc1 3e80  ........,...?.>.
+ 000010  b63f c280 0acb bf5f babd 803f c0b5 bc80  .?....._...?....
+ 000020  beb8 b580 252f 3a60 800a b43f b706 8e2f  ....%/:`...?.../
+ 000030  b2b3 b4b5 b6b7 b8b9 cb2c 255f 3e3f 0aba  .........,%_>?..
+ 000040  bbbc bdbe bfc0 c1c2 603a 80a0 a1a2 a3a4  ........`:......
+ 000050  a5a6 a70a a8d5 2e3c 282b 7c26 a9aa abac  .......<(+|&....
+ 000060  adae afb0 b121 8090 0a91 1693 9495 9604  .....!..........
+ 000070  9899 8e25 b93e b580 beb8 bcb5 b50a 8e01  ...%.>..........
+ 000080  02ff 80b5 3eb4 8e                        ....>..
+file 644 t.in as given
+== copy
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o as t.in given
+file 644 t.in as given
+== count
+step 0 dd: exit=0
+ -- stderr
+ 3+0 records in
+ 3+0 records out
+file 644 o
+ The quick brown fox jumps over
+\ no newline
+file 644 t.in as given
+== ebcdic
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ 000000  e388 8540 98a4 8983 9240 8299 96a6 9540  ...@.....@.....@
+ 000010  8696 a740 91a4 9497 a240 96a5 8599 40a3  ...@.....@....@.
+ 000020  8885 4093 81a9 a840 8496 874b 2581 8283  ..@....@...K%...
+ 000030  8485 8687 8889 9192 9394 9596 9798 99a2  ................
+ 000040  a3a4 a5a6 a7a8 a940 c1c2 c3c4 c5c6 c7c8  .......@........
+ 000050  c9d1 d2d3 d4d5 d6d7 d8d9 e2e3 e4e5 e6e7  ................
+ 000060  e8e9 40f0 f1f2 f3f4 f5f6 f7f8 f925 9389  ..@..........%..
+ 000070  9585 40a3 8899 8585 2501 02ff 4085 9584  ..@.....%...@...
+ 000080  25                                       %
+file 644 t.in as given
+== ibm
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ 000000  e388 8540 98a4 8983 9240 8299 96a6 9540  ...@.....@.....@
+ 000010  8696 a740 91a4 9497 a240 96a5 8599 40a3  ...@.....@....@.
+ 000020  8885 4093 81a9 a840 8496 874b 2581 8283  ..@....@...K%...
+ 000030  8485 8687 8889 9192 9394 9596 9798 99a2  ................
+ 000040  a3a4 a5a6 a7a8 a940 c1c2 c3c4 c5c6 c7c8  .......@........
+ 000050  c9d1 d2d3 d4d5 d6d7 d8d9 e2e3 e4e5 e6e7  ................
+ 000060  e8e9 40f0 f1f2 f3f4 f5f6 f7f8 f925 9389  ..@..........%..
+ 000070  9585 40a3 8899 8585 2501 02ff 4085 9584  ..@.....%...@...
+ 000080  25                                       %
+file 644 t.in as given
+== ibs-obs
+step 0 dd: exit=0
+ -- stderr
+ 25+1 records in
+ 43+0 records out
+file 644 o as t.in given
+file 644 t.in as given
+== kwb
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o as t.in given
+file 644 t.in as given
+== lcase
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ the quick brown fox jumps over the lazy dog.
+ abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz 0123456789
+ line three
+~\x01\x02\xff end
+file 644 t.in as given
+== missing
+step 0 dd: exit=1
+ -- stderr
+ dd: cannot open nofile
+ dd: No such file or directory
+file 644 t.in as given
+== multi
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ HT EUQCI KRBWO NOF XUJPM SVORET EHL ZA YOD.GA
+ CBEDGFIHKJMLONQPSRUTWVYX ZBADCFEHGJILKNMPORQTSVUXWZY0 21436587
+~9ILENT RHEE\x01
+~\xff\x02E DN
+file 644 t.in as given
+== noerror
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o as t.in given
+file 644 t.in as given
+== seek
+step 0 dd: exit=0
+ -- stderr
+ 12+1 records in
+ 12+1 records out
+file 644 o
+ 000000  0000 0000 0000 0000 0000 5468 6520 7175  ..........The qu
+ 000010  6963 6b20 6272 6f77 6e20 666f 7820 6a75  ick brown fox ju
+ 000020  6d70 7320 6f76 6572 2074 6865 206c 617a  mps over the laz
+ 000030  7920 646f 672e 0a61 6263 6465 6667 6869  y dog..abcdefghi
+ 000040  6a6b 6c6d 6e6f 7071 7273 7475 7677 7879  jklmnopqrstuvwxy
+ 000050  7a20 4142 4344 4546 4748 494a 4b4c 4d4e  z ABCDEFGHIJKLMN
+ 000060  4f50 5152 5354 5556 5758 595a 2030 3132  OPQRSTUVWXYZ 012
+ 000070  3334 3536 3738 390a 6c69 6e65 2074 6872  3456789.line thr
+ 000080  6565 0a01 02ff 2065 6e64 0a              ee.... end.
+file 644 t.in as given
+== skip
+step 0 dd: exit=0
+ -- stderr
+ 10+1 records in
+ 10+1 records out
+file 644 o
+ jumps over the lazy dog.
+ abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ line three
+~\x01\x02\xff end
+file 644 t.in as given
+== stdin
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o as t.in given
+file 644 t.in as given
+== stdout
+step 0 dd: exit=0
+ The quick brown fox jumps over the lazy dog.
+ abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ line three
+~\x01\x02\xff end
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 t.in as given
+== swab
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ hT euqci krbwo nof xujpm svoret ehl za yod.ga
+ cbedgfihkjmlonqpsrutwvyx zBADCFEHGJILKNMPORQTSVUXWZY0 21436587
+~9ilent rhee\x01
+~\xff\x02e dn
+file 644 t.in as given
+== sync
+step 0 dd: exit=0
+ -- stderr
+ 8+1 records in
+ 0+1 records out
+file 644 o
+ 000000  5468 6520 7175 6963 6b20 6272 6f77 6e20  The quick brown 
+ 000010  666f 7820 6a75 6d70 7320 6f76 6572 2074  fox jumps over t
+ 000020  6865 206c 617a 7920 646f 672e 0a61 6263  he lazy dog..abc
+ 000030  6465 6667 6869 6a6b 6c6d 6e6f 7071 7273  defghijklmnopqrs
+ 000040  7475 7677 7879 7a20 4142 4344 4546 4748  tuvwxyz ABCDEFGH
+ 000050  494a 4b4c 4d4e 4f50 5152 5354 5556 5758  IJKLMNOPQRSTUVWX
+ 000060  595a 2030 3132 3334 3536 3738 390a 6c69  YZ 0123456789.li
+ 000070  6e65 2074 6872 6565 0a01 02ff 2065 6e64  ne three.... end
+ 000080  0a00 0000 0000 0000 0000 0000 0000 0000  ................
+file 644 t.in as given
+== times
+step 0 dd: exit=0
+ -- stderr
+ 21+1 records in
+ 21+1 records out
+file 644 o as t.in given
+file 644 t.in as given
+== ucase
+step 0 dd: exit=0
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 o
+ THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.
+ ABCDEFGHIJKLMNOPQRSTUVWXYZ ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ LINE THREE
+~\x01\x02\xff END
+file 644 t.in as given
+== zero
+step 0 dd: exit=0
+ The quick brown fox jumps over the lazy dog.
+ abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ line three
+~\x01\x02\xff end
+ -- stderr
+ 0+1 records in
+ 0+1 records out
+file 644 t.in as given

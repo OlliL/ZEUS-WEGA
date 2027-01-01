@@ -1,0 +1,121 @@
+== break-chars
+step 0 ptx: exit=0
+ .xx "" "" "alpha-beta" ""
+ .xx "" "alpha-" "beta" ""
+file 644 brk as given
+file 644 ign as given
+file 644 t.in as given
+== cannot-open-ignore
+step 0 ptx: exit=1
+ -- stderr
+ Cannot open  file nosuch
+file 644 t.in as given
+== cannot-open-input
+step 0 ptx: exit=1
+ -- stderr
+ Cannot open data:  nosuch
+file 644 ign as given
+== cannot-open-output
+step 0 ptx: exit=1
+ -- stderr
+ Cannot open output file: nodir/out
+file 644 t.in as given
+== default
+step 0 ptx: exit=0
+ .xx "" "the quick" "fox" ""
+ .xx "" "the" "quick fox" ""
+file 644 t.in as given
+== default-ignore
+step 0 ptx: exit=0
+ .xx "" "the" "fox" ""
+file 644 t.in as given
+== fold
+step 0 ptx: exit=0
+ .xx "" "Beta" "alpha" ""
+ .xx "" "" "Beta alpha" ""
+file 644 ign as given
+file 644 t.in as given
+== gap
+step 0 ptx: exit=0
+ .xx "" "" "alpha beta" ""
+ .xx "" "alpha" "beta" ""
+file 644 ign as given
+file 644 t.in as given
+== ignore-and-only
+step 0 ptx: exit=1
+ -- stderr
+ Ignore file already given 
+file 644 ign as given
+file 644 t.in as given
+== ignore-file
+step 0 ptx: exit=0
+ .xx "" "" "alpha beta" ""
+file 644 ign as given
+file 644 t.in as given
+== illegal-argument
+step 0 ptx: exit=0
+ .xx "" "" "alpha" ""
+ -- stderr
+ Illegal argument: z
+file 644 ign as given
+file 644 t.in as given
+== only-and-ignore
+step 0 ptx: exit=1
+ -- stderr
+ Only file already given. 
+file 644 ign as given
+file 644 t.in as given
+== only-file
+step 0 ptx: exit=0
+ .xx "" "alpha beta" "gamma" ""
+file 644 only as given
+file 644 t.in as given
+== output-file
+step 0 ptx: exit=0
+step 1 cat: exit=0
+ .xx "" "" "alpha" ""
+file 644 ign as given
+file 644 out
+ .xx "" "" "alpha" ""
+file 644 t.in as given
+== reference
+step 0 ptx: exit=0
+ .xx "" "" "alpha beta" "" ref1
+ .xx "" "alpha" "beta" "" ref1
+file 644 ign as given
+file 644 t.in as given
+== stdin
+step 0 ptx: exit=0
+ .xx "" "" "alpha" ""
+file 644 ign as given
+file 644 t.in as given
+== too-many-names
+step 0 ptx: exit=1
+ -- stderr
+ Too many filenames 
+== troff-width
+step 0 ptx: exit=0
+ .xx "" "" "alpha beta" ""
+ .xx "" "alpha" "beta" ""
+file 644 ign as given
+file 644 t.in as given
+== truncated
+step 0 ptx: exit=0
+ .xx "" "" "alpha" ""
+ -- stderr
+ Lines truncated to 200 chars. 
+file 644 ign as given
+file 644 t.in as given
+== width
+step 0 ptx: exit=0
+ .xx "gamma delta" "" "alpha beta" ""
+ .xx "delta" "alpha" "beta gamma" ""
+ .xx "" "beta gamma" "delta" "alpha"
+ .xx "" "alpha beta" "gamma delta" ""
+file 644 ign as given
+file 644 t.in as given
+== wrong-width
+step 0 ptx: exit=1
+ -- stderr
+ Wrong width: 0
+file 644 t.in as given

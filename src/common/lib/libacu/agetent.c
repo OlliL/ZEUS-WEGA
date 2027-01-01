@@ -3,7 +3,7 @@
 agetent(bp, name)
 char	*bp, *name;
 {
-	int	found, i;
+	int	found, more;
 	char	buf[80];
 	char	*p;
 	FILE	*fp;
@@ -15,32 +15,45 @@ char	*bp, *name;
 	while (fgets(buf, 80, fp) != NULL) {
 		p = buf;
 		if (!found) {
-			if (strncmp(p, name, 2) != 0)
+			if (!isname(p, name))
 				continue;
 			found++;
 		}
-		while (*p != '\n')
+		while (*p != '\n' && *p != '\0')
 			p++;
-		p--;
-		if (*p == '\\') {
+		*p = '\0';
+		more = p > buf && *--p == '\\';
+		if (more)
 			*p = '\0';
-			p = buf;
-			if (*p == '\t')
-				p++;
-			strcat(bp, p);
-		}
-		else {
+		p = buf;
+		if (*p == '\t')
 			p++;
-			*p = '\0';
-			p = buf;
-			if (*p == '\t')
-				p++;
-			strcat(bp, p);
+		strcat(bp, p);
+		if (!more)
 			break;
-		}
 	}
 	fclose(fp);
 	if (found)
 		return(strlen(bp));
 	return(0);
+}
+
+/* name is one of the names of the entry p: "r8|rm8|UDS RM-8:IF=..." */
+static
+isname(p, name)
+char	*p, *name;
+{
+	int	n;
+
+	n = strlen(name);
+	for (;;) {
+		if (strncmp(p, name, n) == 0 && (p[n] == '|' || p[n] == ':'))
+			return(1);
+		while (*p != '|') {
+			if (*p == ':' || *p == '\0')
+				return(0);
+			p++;
+		}
+		p++;
+	}
 }

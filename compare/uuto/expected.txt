@@ -1,0 +1,388 @@
+== directory (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 4 sh: exit=0
+ == C.othern0001
+ S  /usr/work/d/e/c ~/receive/hans/WEGA/d/e/ zeus -dcn D.0 644 hans
+ == C.othern0002
+ S  /usr/work/d/a ~/receive/hans/WEGA/d/ zeus -dcn D.0 644 hans
+ S  /usr/work/d/b ~/receive/hans/WEGA/d/ zeus -dcn D.0 644 hans
+ == LOG
+ zeus other (1/5-11:40-17276) QUE'D (C.othern0001)
+ zeus other (1/5-11:40-20776) QUE'D (C.othern0002)
+ zeus other (1/5-11:40-2193) FAILED (call to other )
+ zeus other (1/5-11:40-2193) WRONG TIME TO CALL (other)
+ zeus other (1/5-11:40-24505) FAILED (call to other )
+ zeus other (1/5-11:40-24505) WRONG TIME TO CALL (other)
+d 755 d
+d 755 d/e
+file 644 d/a as given
+file 644 d/b as given
+file 644 d/e/c as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0002	   zeus	  other	600000000	600000000	   4000
+ 0001	   zeus	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 644 /usr/lib/uucp/USERFILE
+ , /
+w /usr/spool/uucp/LOGFILE
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/d/e/c ~/receive/hans/WEGA/d/e/ zeus -dcn D.0 644 hans
+file 644 /usr/spool/uucp/C.othern0002
+ S  /usr/work/d/a ~/receive/hans/WEGA/d/ zeus -dcn D.0 644 hans
+ S  /usr/work/d/b ~/receive/hans/WEGA/d/ zeus -dcn D.0 644 hans
+file 644 /usr/work/d/a as d/a given
+file 644 /usr/work/d/b as d/b given
+file 644 /usr/work/d/e/c as d/e/c given
+== here (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+step 4 sh: exit=0
+ /usr/spool/uucppublic
+ /usr/spool/uucppublic/receive
+ /usr/spool/uucppublic/receive/adm
+ /usr/spool/uucppublic/receive/adm/WEGA
+ /usr/spool/uucppublic/receive/adm/WEGA/f
+step 5 uupick: exit=0
+ from system WEGA: file f
+ ?
+file 644 f as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucp/LOGFILE
+ zeus WEGA (1/5-11:40-18054) DONE (WORK HERE)
+file 644 /usr/spool/uucppublic/receive/adm/WEGA/f as f given
+file 644 /usr/work/f as f given
+== no-file (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 uuto: exit=2
+ Usage: /bin/uuto [-m -p] file ... remote!user
+step 3 uuto: exit=2
+ Usage: /bin/uuto [-m -p] file ... remote!user
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+== not-found (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 uuto: exit=0
+ nosuch: file/directory not found
+file 644 f as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+== options (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 4 sh: exit=0
+ == C.othern0001
+ S  /usr/work/f ~/receive/hans/WEGA/ zeus -dcn D.0 644 hans
+ == C.othern0002
+ S  /usr/work/f ~/receive/hans/WEGA/ zeus -dcmn D.0 644 hans
+ == LOG
+ zeus other (1/5-11:40-18212) QUE'D (C.othern0002)
+ zeus other (1/5-11:40-27846) FAILED (call to other )
+ zeus other (1/5-11:40-27846) WRONG TIME TO CALL (other)
+ zeus other (1/5-11:40-7193) QUE'D (C.othern0001)
+ zeus other (1/5-11:40-8996) FAILED (call to other )
+ zeus other (1/5-11:40-8996) WRONG TIME TO CALL (other)
+file 644 f as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0002	   zeus	  other	600000000	600000000	   4000
+ 0001	   zeus	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0002
+\ no newline
+file 644 /usr/lib/uucp/USERFILE
+ , /
+w /usr/spool/uucp/LOGFILE
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f ~/receive/hans/WEGA/ zeus -dcn D.0 644 hans
+file 644 /usr/spool/uucp/C.othern0002
+ S  /usr/work/f ~/receive/hans/WEGA/ zeus -dcmn D.0 644 hans
+file 644 /usr/work/f as f given
+== pick-all (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys1: file a
+ ?
+ from system sys2: file b
+ ?
+ -- stderr
+ 0 blocks
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys2/b as P/sys2/b given
+file 666 /usr/work/a as P/sys1/a given
+file 666 /usr/work/dir/x as P/sys1/dir/x given
+== pick-delete (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys1: file a
+ ?
+ from system sys1: directory dir
+ ?
+ from system sys2: file b
+ ?
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys1/dir/x as P/sys1/dir/x given
+== pick-end (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys1: file a
+ ?
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys1/a as P/sys1/a given
+file 666 /usr/spool/uucppublic/receive/adm/sys1/dir/x as P/sys1/dir/x given
+file 666 /usr/spool/uucppublic/receive/adm/sys2/b as P/sys2/b given
+== pick-escape (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys1: file a
+ ?
+ in
+ !
+ ?
+ usage: [d][m dir][a dir][p][q][cntl-d][!cmd][*][new-line]
+ ?
+ usage: [d][m dir][a dir][p][q][cntl-d][!cmd][*][new-line]
+ ?
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys1/a as P/sys1/a given
+file 666 /usr/spool/uucppublic/receive/adm/sys1/dir/x as P/sys1/dir/x given
+file 666 /usr/spool/uucppublic/receive/adm/sys2/b as P/sys2/b given
+== pick-move (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys1: file a
+ ?
+ from system sys1: directory dir
+ ?
+ from system sys2: file b
+ ?
+ -- stderr
+ 0 blocks
+ 0 blocks
+ cannot write in <in>
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys2/b as P/sys2/b given
+file 666 /usr/work/a as P/sys1/a given
+file 666 /usr/work/in/dir/x as P/sys1/dir/x given
+== pick-nothing (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 uupick: exit=0
+ Nothing to pick.
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+== pick-print (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys1: file a
+ ?
+ content of a
+ ?
+ from system sys1: directory dir
+ ?
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys1/a as P/sys1/a given
+file 666 /usr/spool/uucppublic/receive/adm/sys1/dir/x as P/sys1/dir/x given
+file 666 /usr/spool/uucppublic/receive/adm/sys2/b as P/sys2/b given
+== pick-system (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ from system sys2: file b
+ ?
+file 644 ans as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+file 666 /usr/spool/uucppublic/receive/adm/sys1/a as P/sys1/a given
+file 666 /usr/spool/uucppublic/receive/adm/sys1/dir/x as P/sys1/dir/x given
+file 666 /usr/spool/uucppublic/receive/adm/sys2/b as P/sys2/b given
+== pick-usage (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 uupick: exit=0
+ Usage: /bin/uupick [-s sysname]
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /
+== remote (zeus)
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 sh: exit=0
+ -- stderr
+ File /usr/lib/uucp/R_stat access denied
+step 4 sh: exit=0
+ == C.othern0001
+ S  /usr/work/f ~/receive/hans/WEGA/ zeus -dcn D.0 644 hans
+ S  /usr/work/g ~/receive/hans/WEGA/ zeus -dcn D.0 644 hans
+ == LOG
+ zeus other (1/5-11:40-20143) FAILED (call to other )
+ zeus other (1/5-11:40-20143) WRONG TIME TO CALL (other)
+ zeus other (1/5-11:40-7035) QUE'D (C.othern0001)
+file 644 f as given
+file 644 g as given
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/L_stat
+ other	600000000	02
+file 644 /usr/lib/uucp/L_sub empty
+file 644 /usr/lib/uucp/R_stat
+ 0001	   zeus	  other	600000000	600000000	   4000
+file 666 /usr/lib/uucp/SEQF
+ 0001
+\ no newline
+file 644 /usr/lib/uucp/USERFILE
+ , /
+w /usr/spool/uucp/LOGFILE
+file 644 /usr/spool/uucp/C.othern0001
+ S  /usr/work/f ~/receive/hans/WEGA/ zeus -dcn D.0 644 hans
+ S  /usr/work/g ~/receive/hans/WEGA/ zeus -dcn D.0 644 hans
+file 644 /usr/work/f as f given
+file 644 /usr/work/g as g given
+== usage (zeus)
+host 0: exit=0
+host 1: exit=0
+step 2 uuto: exit=2
+ Usage: /bin/uuto [-m -p] file ... remote!user
+step 3 uuto: exit=2
+ Usage: /bin/uuto [-m -p] file ... remote!user
+--- the tree (layer) ---
+file 644 /etc/utmp
+ 000000  636f 6e73 6f6c 6500 6164 6d00 0000 0000  console.adm.....
+ 000010  23c3 4600                                #.F.
+file 644 /usr/lib/uucp/L.sys
+ other Never tty7 9600 tty7 x login:
+file 644 /usr/lib/uucp/USERFILE
+ , /

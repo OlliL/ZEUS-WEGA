@@ -116,28 +116,25 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-25",
-  "reached": 549,
-  "of": 711,
+  "measured": "2026-12-30",
+  "reached": 671,
+  "of": 740,
   "reason": "mygets, getnl and puts for lines over the buffer, comments that span the end of the input.",
   "functions": {
    "main": {
-    "reached": "345/456"
+    "reached": "393/452"
    },
-   "puts": {
-    "reached": "20/25"
-   },
-   "lookup": {
-    "reached": "51/55"
+   "quit": {
+    "reached": "13/15"
    },
    "mygets": {
-    "reached": "19/40"
+    "reached": "36/40"
    },
    "getnl": {
-    "reached": "25/42"
+    "reached": "37/39"
    },
    "comment": {
-    "reached": "21/25"
+    "reached": "23/25"
    }
   }
  }

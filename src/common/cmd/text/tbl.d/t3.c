@@ -56,7 +56,11 @@ for(cp=line; (c = *cp) != ';'; cp++)
 			t=nb;
 			if ( *cp == '(')
 				while ((ci= *++cp) != ')')
+					{
+					if (ci == 0 || t >= &nb[sizeof(nb)-2])
+						error("Global option: ) missing");
 					*t++ = ci;
+					}
 			else cp--;
 			*t++ = 0; *t=0;
 			if (lp->optadd == &tab)

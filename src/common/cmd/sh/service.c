@@ -10,9 +10,6 @@ static char sccsid[] = "@[$]service.c\t2.2  05/27/84 07:40:24 - Zilog Inc";
 
 #include	"defs.h"
 
-PROC VOID	prp();
-PROC VOID	prn();
-
 
 PROC VOID	gsort();
 
@@ -145,6 +142,7 @@ execscr(p,t)
 {
 	INT		fd, n, argc, i;
 	CHAR		buf[80];
+	CHAR		path[80];
 	STRING		*ap;
 	INT		bad;
 	STRING		shell;
@@ -160,7 +158,7 @@ execscr(p,t)
 		THEN	failed(p,badscript);
 		FI
 	OD
-	IF buf[0]!='#'
+	IF n<=0 ORF buf[0]!='#'
 	THEN	return;
 	FI
 	IF buf[1]!='!'
@@ -168,11 +166,10 @@ execscr(p,t)
 	ELSE	SWITCH buf[2] IN
 
 		    case '/':
-			i=2;
-			REP	shell[i-2]=buf[i];
-				i++;
-			PER buf[i]!=NL DONE
-			shell[i-2]=0;
+			FOR i=2; i<n ANDF buf[i]!=NL; i++
+			DO	path[i-2]=buf[i] OD
+			path[i-2]=0;
+			shell=path;
 			break;
 
 		    case 's':
@@ -224,12 +221,10 @@ LOCAL STRING	execs(ap,t)
 		flags=0;
 		comdiv=0; ioset=0;
 		clearup(); /* remove open files and for loop junk */
-#ifdef SHIPPED
 		/* keep p: copyargs (execscr) allocates, and addblok writes
 		 * a 0 to the top of the stack, where p starts
 		 */
 		p=endstak(p+length(p)-1);
-#endif
 		execscr(p,t);
 		IF input THEN close(input) FI
 		close(output); output=2;
@@ -287,7 +282,7 @@ VOID	post(pcsid)
 VOID	await(i, bckg)
 	INT		i, bckg;
 {
-	INT		rc=0, wx=0;
+	INT		rc=0;
 	INT		w;
 	INT		ipwc = pwc;
 
@@ -341,14 +336,14 @@ VOID	await(i, bckg)
 			newline();
 		FI
 
-		IF rc==0 ANDF found != 0
+		/* the status of a pipeline is that of its last command, i; without one that of the first that failed */
+		IF found != 0 ANDF (p==i ORF (i<=0 ANDF rc==0))
 		THEN	rc = (sig ? sig|SIGFLG : w_hi);
 		FI
-		wx |= w;
 		IF p == i THEN break FI
 	OD
 
-	IF wx ANDF flags&errflg
+	IF rc ANDF flags&errflg
 	THEN	exitsh(rc);
 	FI
 	exitval=rc; exitset();

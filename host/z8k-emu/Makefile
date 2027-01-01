@@ -1,6 +1,6 @@
 # z8k-emu: user-mode Z8000 emulator that runs original WEGA binaries on Linux.
 CC     ?= cc
-CFLAGS ?= -O2 -Wall
+CFLAGS ?= -O2 -Wall -Wextra
 
 all: z8k-emu
 
@@ -10,7 +10,7 @@ all: z8k-emu
 WEGA_SRC = main.c sys.c sout.c fs.c mount.c sig.c proc.c dev.c devsw.c drv_md.c drv_fd.c drv_tape.c drv_ud.c drv_mm.c drv_sio.c drv_lp.c \
 	backend.c user.c run.c host.c devtab_gen.c ktab.c cover.c kcall.c tty.c reclock.c fault.c line.c dirlink.c trace.c limit.c
 
-z8k-emu: z8k.c epu.c fpe_gen.c $(WEGA_SRC) z8k.h z8k_int.h wega.h host.h dev.h
+z8k-emu: z8k.c epu.c fpe_gen.c $(WEGA_SRC) z8k.h z8k_int.h wega.h host.h dev.h ulayout.h
 	$(CC) $(CFLAGS) -o $@ z8k.c epu.c $(WEGA_SRC)
 
 # the emulator of host/tools/nativebuild.sh: writing a program that runs is an error (txtbsy.c); not in z8k-emu, whose bytes are in the

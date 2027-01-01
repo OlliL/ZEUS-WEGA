@@ -121,23 +121,29 @@ void doit(char *name, int rel, int lev)
 		fclose(in);
 		return;
 	}
+	nerr = errors;		/* read first: nothing is touched when the version is not there */
+	vp = readchk(in, rel, lev);
+	if (nerr != errors) {
+		fclose(in);
+		freevers(vp);
+		return;
+	}
 	if (!pflag) {
 		if (stat(lockname, &st) != -1 && eflag) {
 			pw = getpwuid(st.st_uid);
 			date = wega_ctime(st.st_mtime);	/* host: the ctime of the libc of WEGA (wtime.c) */
-#ifdef SHIPPED
 			/* an owner not in /etc/passwd: the original reads the name through the null pointer (issue #548) */
 			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw ? pw->pw_name : "", date);
-#else
-			/* host: the original reads the name through the null pointer and gets an empty one (issue #548) */
-			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw ? pw->pw_name : "", date);
-#endif
+			fclose(in);
+			freevers(vp);
 			errors++;
 			return;
 		}
 		if (stat(outname, &st) != -1) {
 			if (st.st_mode & 0222) {
 				fprintf(stderr, "%s: writable %s exists\n", progname, outname);
+				fclose(in);
+				freevers(vp);
 				errors++;
 				return;
 			}
@@ -147,6 +153,7 @@ void doit(char *name, int rel, int lev)
 		if ((fd = creat(outname, mode)) == -1) {
 			fprintf(stderr, "%s: cannot create %s\n", progname, outname);
 			fclose(in);
+			freevers(vp);
 			errors++;
 			return;
 		}
@@ -156,26 +163,25 @@ void doit(char *name, int rel, int lev)
 		if (nfiles > 1)
 			printf("%s:\n", outname);
 	}
-	nerr = errors;
-	vp = readchk(in, rel, lev);
-	if (nerr == errors) {
-		apply(in, out, vp, "");
-		if (fflush(out) == -1) {
-			fprintf(stderr, "%s: %s: write error\n", progname, outname);
-			unlink(outname);
-			exit(1);
-		}
-		if (eflag) {
-			if ((lfd = creat(lockname, 0444)) == -1) {
-				fprintf(stderr, "%s: cannot create lockfile %s\n", progname, lockname);
-				unlink(outname);
-				errors++;
-				return;
-			}
-			close(lfd);
-		}
-		summary(vp);
+	apply(in, out, vp, "");
+	if (fflush(out) == -1) {
+		fprintf(stderr, "%s: %s: write error\n", progname, outname);
+		unlink(outname);
+		exit(1);
 	}
+	if (eflag) {
+		if ((lfd = creat(lockname, 0444)) == -1) {
+			fprintf(stderr, "%s: cannot create lockfile %s\n", progname, lockname);
+			unlink(outname);
+			fclose(in);
+			fclose(out);
+			freevers(vp);
+			errors++;
+			return;
+		}
+		close(lfd);
+	}
+	summary(vp);
 	fclose(in);
 	if (out != stdout)
 		fclose(out);

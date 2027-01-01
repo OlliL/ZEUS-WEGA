@@ -1,0 +1,228 @@
+== anchor
+step 0 grep: exit=0
+ apple pie
+ apple crumble
+file 644 t.in as given
+== b
+step 0 grep: exit=0
+ 0:date cake
+file 644 t.in as given
+== bad-option
+step 0 grep: exit=2
+ -- stderr
+ grep: illegal option -- x
+ usage: grep -blcnsv pattern file . . .
+file 644 t.in as given
+== braces
+step 0 grep: exit=0
+ apple pie
+ apple crumble
+ Apple juice
+file 644 t.in as given
+== c
+step 0 grep: exit=0
+ 2
+file 644 t.in as given
+== class
+step 0 grep: exit=0
+ banana split
+ date cake
+file 644 t.in as given
+== dollar
+step 0 grep: exit=0
+ banana split
+ cherry tart
+file 644 t.in as given
+== dot-star
+step 0 grep: exit=0
+ apple pie
+ apple crumble
+ date cake
+file 644 t.in as given
+== empty-pattern
+step 0 grep: exit=2
+ -- stderr
+ RE error
+file 644 t.in as given
+== group
+step 0 grep: exit=0
+ banana split
+file 644 t.in as given
+== l
+step 0 grep: exit=0
+ t.in
+ u
+file 644 t.in as given
+file 644 u as given
+== missing
+step 0 grep: exit=2
+ t.in:apple pie
+ t.in:apple crumble
+ -- stderr
+ grep: can't open nofile
+file 644 t.in as given
+== n
+step 0 grep: exit=0
+ 1:apple pie
+ 2:banana split
+ 3:cherry tart
+ 4:apple crumble
+ 5:date cake
+file 644 t.in as given
+== neg-class
+step 0 grep: exit=0
+ date cake
+ fig roll
+ Apple juice
+file 644 t.in as given
+== no-match
+step 0 grep: exit=1
+file 644 t.in as given
+== options-together
+step 0 grep: exit=0
+ 2:banana split
+ 3:cherry tart
+ 5:date cake
+ 6:fig roll
+ 7:Apple juice
+file 644 t.in as given
+== re-error
+step 0 grep: exit=2
+ -- stderr
+ RE error
+file 644 t.in as given
+== re-forms
+step 0 grep: exit=0
+ abab
+step 1 grep: exit=0
+ abab
+ aaab
+ abxab
+ abcabc
+step 2 grep: exit=0
+ abxab
+ abcabc
+step 3 grep: exit=0
+ abab
+ aaab
+ aaaa
+ abcabc
+step 4 grep: exit=0
+ abab
+ aaab
+ a]b
+ a-b
+ aaaa
+ abcabc
+ a^b
+ a.b
+ a*b
+step 5 grep: exit=0
+ a]b
+step 6 grep: exit=0
+ abab
+ aaab
+ abxab
+ a-b
+step 7 grep: exit=0
+ aaab
+ aaaa
+step 8 grep: exit=0
+ abab
+ aaab
+ abxab
+ abcabc
+step 9 grep: exit=0
+ abab
+ aaab
+ aaaa
+step 10 grep: exit=0
+ a]b
+ a-b
+ a^b
+ a.b
+ a*b
+ xyz
+ xyx
+step 11 grep: exit=0
+ abab
+ aaab
+ abxab
+ abcabc
+step 12 grep: exit=0
+ a^b
+step 13 grep: exit=0
+ a.b
+step 14 grep: exit=0
+ a*b
+step 15 grep: exit=0
+ xyx
+step 16 grep: exit=0
+ xyx
+step 17 grep: exit=2
+ -- stderr
+ RE error
+step 18 grep: exit=2
+ -- stderr
+ RE error
+step 19 grep: exit=2
+ -- stderr
+ RE error
+step 20 grep: exit=2
+ -- stderr
+ RE error
+step 21 grep: exit=2
+ -- stderr
+ RE error
+step 22 grep: exit=1
+file 644 t.in as given
+== read-error
+host 0: exit=0
+step 1 grep: exit=2
+ 0
+ -- stderr
+ grep: read error on big
+step 2 grep: exit=2
+ 170
+file 644 big
+ apple
+\ 399 lines more, as the 1 above over and over
+== s-missing
+step 0 grep: exit=2
+ t.in:apple pie
+ t.in:apple crumble
+file 644 t.in as given
+== simple
+step 0 grep: exit=0
+ apple pie
+ apple crumble
+file 644 t.in as given
+== stdin
+step 0 grep: exit=0
+ banana split
+file 644 in as given
+== two-files
+step 0 grep: exit=0
+ t.in:apple pie
+ t.in:apple crumble
+ u:apple tree
+file 644 t.in as given
+file 644 u as given
+== usage
+step 0 grep: exit=2
+ -- stderr
+ usage: grep -blcnsv pattern file . . .
+== v
+step 0 grep: exit=0
+ banana split
+ cherry tart
+ date cake
+ fig roll
+ Apple juice
+file 644 t.in as given
+== y
+step 0 grep: exit=2
+ -- stderr
+ grep: illegal option -- y
+ usage: grep -blcnsv pattern file . . .
+file 644 t.in as given

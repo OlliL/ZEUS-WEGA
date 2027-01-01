@@ -108,7 +108,6 @@ step: awk -f nofile t.in
 x
 -- case
 step: awk
-fixed: output ' record number 3.496018e-310\n' ''
 
 == x-re
 # b.c, lex: regular expressions, classes, escapes, operators
@@ -315,7 +314,6 @@ step: awk -f p10 t.in
 step: awk -f p11 t.in
 step: awk -f p12 t.in
 step: awk -f p13 t.in
-fixed: output 'step 8 awk: exit=0\nalpha 3 4.5 x\nbeta -7 0 y\ngamma 12 1e3 z\n\ndelta 0 abc alpha\na.b+c (x) [y] $5\n' 'step 8 awk: exit=2\n-- stderr\nawk: regular expression too long\n\n'
 
 == x-arith
 # arith, incrdecr, assign, uminus, relop, boolop of every kind of value
@@ -834,3 +832,92 @@ step: awk -F: -f prog t.in
 step: awk -F: {print$1} a:b t.in
 step: awk -
 stdin: prog
+
+== printf-long
+# man printf(3); issue #517: any length, too few arguments, a percent sign in a string, %%, %c
+-- p0
+BEGIN { s = "x"; for (i = 0; i < 11; i++) s = s s; t = sprintf("%s|%s", s, s); print length(t) }
+-- p1
+BEGIN { printf "%d %d\n", 1 }
+-- p2
+BEGIN { printf "%s %s\n", "100%d", "50%s"; printf "10%%\n" > "out"; printf "%c%c\n", "abc", 66 }
+-- case
+step: awk -f p0
+expect: output contains '4097'
+step: awk -f p1
+expect: output contains 'not enough arguments'
+step: awk -f p2
+expect: output contains '100%d 50%s'
+expect: output contains 'aB'
+expect: file out contains '10%'
+
+== fields-below-0
+# issue #517: a field below 0 is refused as one that is too large
+-- in
+a
+-- case
+step: awk '{ print $(NF-2) }' in
+expect: output contains 'trying to access field -1'
+expect: exit 2
+
+== getline
+# this awk has no getline: a variable is no statement; the message names no address (issue #517)
+-- in
+a
+b
+-- case
+step: awk '{ getline; print }' in
+expect: output contains 'illegal statement'
+
+== f-alone
+# issue #517: -f without a file name
+-- case
+step: awk -f
+expect: output contains 'no file name behind -f'
+expect: exit 2
+
+== long-pieces
+# src: substr and split take pieces longer than 100 characters, print, records and $0 are held to 512
+-- p0
+BEGIN { s = "0123456789"; for (i = 0; i < 4; i++) s = s s; t = substr(s, 2, 150); print length(t), t
+	n = split(s ":" s, a, ":"); print n, length(a[1]), a[2] }
+-- p1
+BEGIN { s = "x"; for (i = 0; i < 12; i++) s = s s; print s }
+-- p2
+{ $1 = $1 $1 $1; print length }
+-- case
+host: awk 'BEGIN{for(i=0;i<3000;i++)printf "y"; print ""}' > l1; awk 'BEGIN{for(i=0;i<400;i++)printf "y"; print ""}' > l2
+step: awk -f p0
+step: awk -f p1
+step: awk '{ print length }' l1
+step: awk -f p2 l2
+expect: output contains 'giant record'
+
+== comment-long
+# man: # to the end of the line is a comment; src awk.lx.l: of any length, also without a newline at the end of the file; the line behind it counts (issue #877)
+-- p1
+# cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+{ print "one", $1 }
+   # dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+END { print "two }
+-- p2
+{ print "ok" }
+# eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+-- t.in
+x
+-- case
+step: awk -f p1 t.in
+expect: output contains 'line 4'
+step: awk -f p2 t.in
+expect: output contains 'ok'
+
+== word-long
+# src ncform: a word longer than the buffer of lex: the message, exit status 1 (issue #877)
+-- p
+{ wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww = 1 }
+-- t.in
+x
+-- case
+step: awk -f p t.in
+expect: exit 1
+expect: output contains 'Input string too long, limit 200'

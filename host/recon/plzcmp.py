@@ -25,7 +25,7 @@ def load(spec):
     m = re.match(r'^(.*)@([0-9a-fA-F]+)-([0-9a-fA-F]+)$', spec)
     if m:
         f, lo, hi = m.group(1), int(m.group(2), 16), int(m.group(3), 16)
-    p = f if os.path.exists(f) else os.path.join(paths.WEGA_ROOT, f)
+    p = f if os.path.exists(f) else os.path.join(paths.ORIG_ROOT, f)
     a = SOut(open(p, 'rb').read())
     code = bytes(a.image[0:a.segs[0]['code']])
     lo, hi = lo or 0, hi or len(code)

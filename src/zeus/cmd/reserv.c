@@ -62,7 +62,6 @@ struct	lockblk lk;
 int	rmtmaj;
 int	mtmaj;
 int	ctmaj;
-int	unused;
 int	btmaj;
 char	*tdev;
 
@@ -161,7 +160,8 @@ doit()
 {
 	int n, r, i, fmt;
 	int x;
-	int status;		/* wait gets its value, not its address */
+	int status;
+	int freed = 0;		/* a device was reserved */
 
 	if (!mflag && stat("/dev/resdev", &st) != -1 && major(st.st_rdev) != ctmaj) {
 		mflag++;
@@ -232,6 +232,8 @@ doit()
 			if (qflag)
 				query();
 			if (fflag) {
+				if (st.st_mode & 0600)
+					freed++;
 				r = give();
 				if (r)
 					exit(1);
@@ -257,6 +259,8 @@ doit()
 			if (qflag)
 				query();
 			if (fflag) {
+				if (st.st_mode & 0600)
+					freed++;
 				r = give();
 				if (r)
 					exit(1);
@@ -281,15 +285,25 @@ doit()
 		if ((x = fork()) == -1)
 			exit(3);
 		if (x)
-			wait(status);
+			if (wait(&status) != -1)
+				exit(status & 0377 ? 1 : (status >> 8) & 0377);
 		if (x == 0)
 			reserve();
 	}
 	if (fflag) {
+		if (!freed)
+			exit(1);
+		if ((qfd = open(qfile, 2)) < 0) {
+			perror(qfile);
+			exit(3);
+		}
 		lockpid();
-		qfd = open(qfile, 2);
-		x = read(qfd, &q, 2);
-		kill(q.q_pid, SIGKILL);
+		get(0L, &q.q_pid, 2);
+		if (q.q_pid > 1)
+			kill(q.q_pid, SIGKILL);
+		q.q_pid = -1;
+		put(0L, &q.q_pid, 2);
+		ulpid();
 		ulfirst();
 	}
 }

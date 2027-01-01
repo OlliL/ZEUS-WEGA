@@ -79,6 +79,7 @@ char **argv;
 			pb.pt_cpu[0], pb.pt_cpu[1],
 			pb.pt_mem);
 	}
+	exit(0);
 }
 
 /*

@@ -1,0 +1,2904 @@
+== debug
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .	lex token = |x|
+ .	x is not a keyword
+ .	257text: S11 <- x; b=0,h=60,lf=2,rf=2
+ .ds 11 "x
+ .	lex token = |sub|
+ .	shift: 291;ps=7
+ .	lex token = |i|
+ .	i is not a keyword
+ .	257text: S12 <- i; b=0,h=42,lf=2,rf=2
+ .ds 12 "i
+ .	lex token = |sup|
+ .	shift: 290;ps=4
+ .	lex token = |2|
+ .	2 is not a keyword
+ .	257text: S13 <- \f12\fP; b=0,h=36,lf=1,rf=1
+ .ds 13 "\f12\fP
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	shift2 s11 <- 11 12 13
+ .as 12 \|
+ .nr 12 \w'\s7\*(12'
+ .ds 13 \|\|\*(13
+ .nr 13 \w'\s7\*(13'
+ .nr 14 \n(13
+ .if \n(12>\n(14 .nr 14 \n(12
+ .as 11 \v'12u'\s7\*(12\h'-\n(12u'\v'-36u'\
+ \s7\*(13\h'-\n(13u+\n(14u'\s10\v'24u'
+ .	257text: S12 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(pl
+ .	lex token = |a|
+ .	a is not a keyword
+ .	e:eb: S11 <- S11 S12; b=12, h=78
+ .as 11 "\*(12
+ .	257text: S12 <- a; b=0,h=60,lf=2,rf=2
+ .ds 12 "a
+ .	lex token = |over|
+ .	lex token = |b|
+ .	b is not a keyword
+ .	257text: S13 <- b; b=0,h=60,lf=2,rf=2
+ .ds 13 "b
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	b:bob: S12 <- S12 over S13; b=42, h=138
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \w'\s10\*(13'
+ .nr 14 \n(12
+ .if \n(13>\n(14 .nr 14 \n(13
+ .nr 14 \n(14+\s10.5m\s0
+ .ds 12 \v'42u'\h'\n(14u-\n(13u/2u'\*(13\
+ \h'-\n(13u-\n(12u/2u'\v'-78u'\*(12\
+ \h'-\n(14u-\n(12u/2u+.1m'\v'18u'\l'\n(14u-.2m'\h'.1m'\v'18u'
+ .	e:eb: S11 <- S11 S12; b=42, h=138
+ .as 11 "\*(12
+ .	257text: S12 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(pl
+ .	lex token = |sqrt|
+ .	e:eb: S11 <- S11 S12; b=42, h=138
+ .as 11 "\*(12
+ .	lex token = |c|
+ .	c is not a keyword
+ .	257text: S12 <- c; b=0,h=60,lf=2,rf=2
+ .ds 12 "c
+ .	lex token = |.EN|
+ .	sqrt: S12 <- S12;b=0, h=63
+ .as 12 \|
+ .nr 12 \w'\s10\*(12'
+ .ds 12 \v'0u'\s9\v'-.2m'\(sr\l'\n(12u\(rn'\v'.2m'\s10\v'0u'\h'-\n(12u'\*(12
+ .	e:eb: S11 <- S11 S12; b=42, h=138
+ .as 11 "\*(12
+ .	answer <- S11, h=138,b=42
+ .ds 11 \x'0'\x'0-24u'\f2\s10\*(11\|\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 138>\n(.v .ne 138u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .	lex token = |sum|
+ .ds 11 \s10\v'.3m'\s+5\(*S\s-5\v'-.3m'\s10
+ .	funny: S11 <- \(*S; h=78 b=18
+ .	lex token = |from|
+ .	from: old ps 10, new ps 7, fflg 1
+ .	lex token = |i|
+ .	i is not a keyword
+ .	257text: S12 <- i; b=0,h=42,lf=2,rf=2
+ .ds 12 "i
+ .	lex token = |to|
+ .	to: old ps 7, new ps 7
+ .	lex token = |n|
+ .	n is not a keyword
+ .	257text: S13 <- n; b=0,h=42,lf=2,rf=2
+ .ds 13 "n
+ .	lex token = |x|
+ .	x is not a keyword
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s7\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'60u'\h'\n(14u-\n(12u/2u'\s7\*(12\s10\h'-\n(14u-\n(12u/2u'\v'-60u'\
+ \h'\n(14u-\n(11u/2u'\*(11\h'\n(14u-\n(11u/2u'\
+ \v'-60u'\h'-\n(14u-\n(13u/2u'\s7\*(13\s10\h'\n(14u-\n(13u/2u'\v'60u'\
+ 
+ .	from to: S14 <- 11 f 12 t 13; h=162 b=60
+ .	257text: S11 <- x; b=0,h=60,lf=2,rf=2
+ .ds 11 "x
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	e:eb: S14 <- S14 S11; b=60, h=162
+ .as 14 "\*(11
+ .	257text: S11 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 11 "\(pl
+ .	lex token = |pile|
+ .	e:eb: S14 <- S14 S11; b=60, h=162
+ .as 14 "\|\*(11
+ .	lex token = |a|
+ .	a is not a keyword
+ .	257text: S11 <- a; b=0,h=60,lf=2,rf=2
+ .ds 11 "a
+ .	lex token = |above|
+ .	lex token = |b|
+ .	b is not a keyword
+ .	257text: S12 <- b; b=0,h=60,lf=2,rf=2
+ .ds 12 "b
+ .	S13 <- - pile of: S11 S12;h=120 b=30
+ .nr 11 \w'\s10\*(11'
+ .nr 13 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(13 .nr 13 \n(12
+ .ds 13 \v'30u'\h'0u*\n(13u'\
+ \v'0u'\h'\n(13u-\n(12u/2u'\*(12\h'-\n(13u-\n(12u/2u'\v'0-60u'\
+ \v'0u'\h'\n(13u-\n(11u/2u'\*(11\h'-\n(13u-\n(11u/2u'\v'0-60u'\
+ \v'90u'\h'1u*\n(13u'
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	e:eb: S14 <- S14 S13; b=60, h=162
+ .as 14 "\*(13
+ .	257text: S11 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 11 "\(pl
+ .	lex token = |left|
+ .	e:eb: S14 <- S14 S11; b=60, h=162
+ .as 14 "\*(11
+ .	lex token = |(|
+ .	( is not a keyword
+ .	lex token = |y|
+ .	y is not a keyword
+ .	257text: S11 <- y; b=0,h=60,lf=2,rf=2
+ .ds 11 "y
+ .	lex token = |right|
+ .	lex token = |)|
+ .	) is not a keyword
+ .ds 11 \|\v'-6u'\b'\(lt\(lb'\v'6u'\*(11\|\v'-6u'\b'\(rt\(rb'\v'6u'
+ .	curly: h=60 b=0 n=1 v=-6 l=(, r=)
+ .	lex token = |.EN|
+ .	e:eb: S14 <- S14 S11; b=60, h=162
+ .as 14 "\*(11
+ .	answer <- S14, h=162,b=60
+ .ds 14 \x'0'\x'0-30u'\f2\s10\*(14\s\n(99\f\n(98\x'48u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 162>\n(.v .ne 162u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .	lex token = |matrix|
+ .	lex token = |ccol|
+ .	lex token = |1|
+ .	1 is not a keyword
+ .	257text: S11 <- \f11\fP; b=0,h=60,lf=1,rf=1
+ .ds 11 "\f11\fP
+ .	lex token = |above|
+ .	lex token = |2|
+ .	2 is not a keyword
+ .	257text: S12 <- \f12\fP; b=0,h=60,lf=1,rf=1
+ .ds 12 "\f12\fP
+ .	67 column of S11 S12, rows=2
+ .	colct=2
+ .	row 1: b=0, hb=60
+ .	row 2: b=0, hb=60
+ .	S13 <- C pile of: S11 S12;h=144 b=30
+ .nr 11 \w'\s10\*(11'
+ .nr 13 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(13 .nr 13 \n(12
+ .ds 13 \v'30u'\h'0u*\n(13u'\
+ \v'0u'\h'\n(13u-\n(12u/2u'\*(12\h'-\n(13u-\n(12u/2u'\v'0-84u'\
+ \v'0u'\h'\n(13u-\n(11u/2u'\*(11\h'-\n(13u-\n(11u/2u'\v'0-84u'\
+ \v'138u'\h'1u*\n(13u'
+ .	matrix S11: r=2, c=1, h=144, b=30
+ .ds 11 "\*(13
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	257text: S12 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(pl
+ .	lex token = |x|
+ .	x is not a keyword
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	257text: S12 <- x; b=0,h=60,lf=2,rf=2
+ .ds 12 "x
+ .	lex token = |dot|
+ .nr 12 \w'\s10\*(12'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 14 \s10.1m\s0
+ .if \n(ct>1 .nr 14 \s10.15m\s0
+ .ds 13 \s10\v'-.67m'.\v'.67m'\s0
+ .nr 13 \w'\s10\*(13'
+ .as 12 \h'-\n(12u-\n(13u/2u+\n(14u'\v'0-\n(10u'\*(13\v'\n(10u'\h'-\n(13u+\n(12u/2u-\n(14u'
+ .	diacrit: 0 over S12, lf=2, rf=2, h=69,b=0
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	257text: S12 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(pl
+ .	lex token = |size|
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\|\*(12
+ .	lex token = |9|
+ .	9 is not a keyword
+ .	setsize 9; ps = 9
+ .	lex token = |bold|
+ .ft 3
+ .	setfont 3 3
+ .	lex token = |y|
+ .	y is not a keyword
+ .	257text: S12 <- y; b=0,h=54,lf=1,rf=1
+ .ds 12 "y
+ .	lex token = |+|
+ .	+ is not a keyword
+ .	b:fb: S12 <- \f3 S12 \f2 b=0,h=54,lf=1,rf=1
+ .ds 12 \f3\*(12\f2
+ .ft 2
+ .	b:sb: S12 <- \s9 S12 \s10; b=0, h=54
+ .ds 12 \s9\*(12\s10
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	257text: S12 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(pl
+ .	lex token = |fat|
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	lex token = |z|
+ .	z is not a keyword
+ .	257text: S12 <- z; b=0,h=60,lf=2,rf=2
+ .ds 12 "z
+ .	lex token = |+|
+ .	+ is not a keyword
+ .nr 12 \w'\s10\*(12'
+ .ds 12 \*(12\h'-\n(12u+2u'\*(12
+ .	fat 12, sh=2
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	257text: S12 <- \(pl; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(pl
+ .	lex token = |x|
+ .	x is not a keyword
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\|\*(12
+ .	257text: S12 <- x; b=0,h=60,lf=2,rf=2
+ .ds 12 "x
+ .	lex token = |up|
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	lex token = |10|
+ .	10 is not a keyword
+ .	lex token = |y|
+ .	y is not a keyword
+ .	257text: S12 <- y; b=0,h=60,lf=2,rf=2
+ .ds 12 "y
+ .	lex token = |.EN|
+ .ds 12 \v'-6u'\*(12\v'6u'
+ .	move 12 dir 298 amt 6; h=60 b=0
+ .	e:eb: S11 <- S11 S12; b=30, h=144
+ .as 11 "\*(12
+ .	answer <- S11, h=144,b=30
+ .ds 11 \x'0'\x'0-42u'\f2\s10\*(11\|\s\n(99\f\n(98\x'18u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .	lex token = |x|
+ .	x is not a keyword
+ .	257text: S11 <- x; b=0,h=60,lf=2,rf=2
+ .ds 11 "x
+ .	lex token = |mark|
+ .	lex token = |=|
+ .	= is not a keyword
+ .	257text: S12 <- \(eq; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(eq
+ .	lex token = |int|
+ .ds 12 \k(97\*(12
+ .	mark 12
+ .	e:eb: S11 <- S11 S12; b=0, h=60
+ .as 11 "\|\*(12
+ .ds 12 \s10\v'.1m'\s+4\(is\s-4\v'-.1m'\s10
+ .	lex token = |sub|
+ .	shift: 291;ps=7
+ .	lex token = |0|
+ .	0 is not a keyword
+ .	257text: S13 <- \f10\fP; b=0,h=42,lf=1,rf=1
+ .ds 13 "\f10\fP
+ .	lex token = |sup|
+ .	shift: 290;ps=4
+ .	lex token = |1|
+ .	1 is not a keyword
+ .	257text: S14 <- \f11\fP; b=0,h=36,lf=1,rf=1
+ .ds 14 "\f11\fP
+ .	lex token = |y|
+ .	y is not a keyword
+ .ds 13 \h'-0.4m'\v'0.4m'\*(13\v'-0.4m'
+ .ds 14 \v'-0.3m'\*(14\v'0.3m'
+ .	shift2 s12 <- 12 13 14
+ .nr 13 \w'\s7\*(13'
+ .ds 14 \|\*(14
+ .nr 14 \w'\s7\*(14'
+ .nr 15 \n(14
+ .if \n(13>\n(15 .nr 15 \n(13
+ .as 12 \v'18u'\s7\*(13\h'-\n(13u'\v'-63u'\
+ \s7\*(14\h'-\n(14u+\n(15u'\s10\v'45u'
+ .	integral: S12; h=96 b=18
+ .	e:eb: S11 <- S11 S12; b=18, h=96
+ .as 11 "\*(12
+ .	257text: S12 <- y; b=0,h=60,lf=2,rf=2
+ .ds 12 "y
+ .	lex token = |.EN|
+ .	e:eb: S11 <- S11 S12; b=18, h=96
+ .as 11 "\*(12
+ .	answer <- S11, h=96,b=18
+ .ds 11 \x'0'\x'0-6u'\f2\s10\*(11\|\s\n(99\f\n(98\x'6u'
+ .nr 11 \w'\*(11'
+ .nr MK 1
+ .if 96>\n(.v .ne 96u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .	lex token = |lineup|
+ .ds 11 \h'|\n(97u'
+ .	lineup 0
+ .	lex token = |=|
+ .	= is not a keyword
+ .	257text: S12 <- \(eq; b=0,h=60,lf=1,rf=1
+ .ds 12 "\(eq
+ .	lex token = |roman|
+ .	e:eb: S11 <- S11 S12; b=18, h=96
+ .as 11 "\|\*(12
+ .ft 1
+ .	setfont 1 1
+ .	lex token = |w|
+ .	w is not a keyword
+ .	257text: S12 <- w; b=0,h=60,lf=1,rf=1
+ .ds 12 "w
+ .	lex token = |.EN|
+ .	b:fb: S12 <- \f1 S12 \f2 b=0,h=60,lf=1,rf=1
+ .ds 12 \f1\*(12\f2
+ .ft 2
+ .	e:eb: S11 <- S11 S12; b=18, h=96
+ .as 11 "\*(12
+ .	answer <- S11, h=96,b=18
+ .ds 11 \x'0'\x'0-6u'\f2\s10\*(11\s\n(99\f\n(98\x'6u'
+ .nr 11 \w'\*(11'
+ .nr MK 1
+ .if 96>\n(.v .ne 96u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== define
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .rm 11 
+ .as 11 "The term 
+ .ps 10
+ .ft 2
+ .ds 12 "x
+ .ds 13 "\f11\fP
+ .as 12 \v'12u'\s-3\|\*(13\s+3\v'-12u'
+ .ds 13 "\(pl
+ .as 12 "\*(13
+ .ds 13 "yy
+ .as 12 "\*(13
+ .ds 12 \x'0'\f2\s10\*(12\|\s\n(99\f\n(98
+ .as 11 \*(12
+ .ps \n(99
+ .ft \n(98
+ .as 11 " is in the line, and 
+ .ps 10
+ .ft 2
+ .ds 12 "never
+ .ds 13 "seen
+ .ds 14 "\f12\fP
+ .nr 13 \w'\s10\*(13'
+ .nr 14 \w'\s10\*(14'
+ .nr 15 \n(13
+ .if \n(14>\n(15 .nr 15 \n(14
+ .nr 15 \n(15+\s10.5m\s0
+ .ds 13 \v'42u'\h'\n(15u-\n(14u/2u'\*(14\
+ \h'-\n(14u-\n(13u/2u'\v'-78u'\*(13\
+ \h'-\n(15u-\n(13u/2u+.1m'\v'18u'\l'\n(15u-.2m'\h'.1m'\v'18u'
+ .as 12 "\*(13
+ .ds 12 \x'0'\x'0-24u'\f2\s10\*(12\s\n(99\f\n(98\x'30u'
+ .as 11 \*(12
+ .ps \n(99
+ .ft \n(98
+ .as 11 " too.
+ .ps \n(99
+ .ft \n(98
+ \*(11
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f11\fP
+ .as 11 \v'12u'\s-3\|\*(12\s+3\v'-12u'
+ .ds 12 "yy
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-90u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'30u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-36u'\f2\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 150>\n(.v .ne 150u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ps \n(99
+ .ft \n(98
+ .EN
+ Now $ is a dollar again.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "again
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== diacrit
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .nr 11 \w'\s10\*(11'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 13 \s10.1m\s0
+ .if \n(ct>1 .nr 13 \s10.15m\s0
+ .ds 12 \s10\v'-.67m'.\v'.67m'\s0
+ .nr 12 \w'\s10\*(12'
+ .as 11 \h'-\n(11u-\n(12u/2u+\n(13u'\v'0-\n(10u'\*(12\v'\n(10u'\h'-\n(12u+\n(11u/2u-\n(13u'
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "\^f\|\|\f1(\fPt\|\f1)\fP
+ .nr 12 \w'\s10\*(12'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 14 \s10.1m\s0
+ .if \n(ct>1 .nr 14 \s10.15m\s0
+ .ds 13 \s10\v'.18m'\h'.05m'\l'\n(12u-.1m\(rn'\h'.05m'\v'-.18m'\s0
+ .nr 13 \w'\s10\*(13'
+ .as 12 \h'-\n(12u-\n(13u/2u+\n(14u'\v'0-\n(10u'\*(13\v'\n(10u'\h'-\n(13u+\n(12u/2u-\n(14u'
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 69>\n(.v .ne 69u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "y
+ .nr 11 \w'\s10\*(11'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 13 \s10.1m\s0
+ .if \n(ct>1 .nr 13 \s10.15m\s0
+ .ds 12 \s10\v'-.67m'..\v'.67m\s0'
+ .nr 12 \w'\s10\*(12'
+ .as 11 \h'-\n(11u-\n(12u/2u+\n(13u'\v'0-\n(10u'\*(12\v'\n(10u'\h'-\n(12u+\n(11u/2u-\n(13u'
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 69>\n(.v .ne 69u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .nr 11 \w'\s10\*(11'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 13 \s10.1m\s0
+ .if \n(ct>1 .nr 13 \s10.15m\s0
+ .ds 12 ^
+ .nr 12 \w'\s10\*(12'
+ .as 11 \h'-\n(11u-\n(12u/2u+\n(13u'\v'0-\n(10u'\*(12\v'\n(10u'\h'-\n(12u+\n(11u/2u-\n(13u'
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "b
+ .nr 12 \w'\s10\*(12'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 14 \s10.1m\s0
+ .if \n(ct>1 .nr 14 \s10.15m\s0
+ .ds 13 ~
+ .nr 13 \w'\s10\*(13'
+ .as 12 \h'-\n(12u-\n(13u/2u+\n(14u'\v'0-\n(10u'\*(13\v'\n(10u'\h'-\n(13u+\n(12u/2u-\n(14u'
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 69>\n(.v .ne 69u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .nr 11 \w'\s10\*(11'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 13 \s10.1m\s0
+ .if \n(ct>1 .nr 13 \s10.15m\s0
+ .ds 12 \v'-.4m'\s7\(->\s0\v'.4m'
+ .nr 12 \w'\s10\*(12'
+ .as 11 \h'-\n(11u-\n(12u/2u+\n(13u'\v'0-\n(10u'\*(12\v'\n(10u'\h'-\n(12u+\n(11u/2u-\n(13u'
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .nr 12 \w'\s10\*(12'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 14 \s10.1m\s0
+ .if \n(ct>1 .nr 14 \s10.15m\s0
+ .ds 13 \v'-.4m'\s7\z\(<-\(->\s0\v'.4m'
+ .nr 13 \w'\s10\*(13'
+ .as 12 \h'-\n(12u-\n(13u/2u+\n(14u'\v'0-\n(10u'\*(13\v'\n(10u'\h'-\n(13u+\n(12u/2u-\n(14u'
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 69>\n(.v .ne 69u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "z
+ .nr 11 \w'\s10\*(11'
+ .nr 10 0u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 13 \s10.1m\s0
+ .if \n(ct>1 .nr 13 \s10.15m\s0
+ .ds 12 \l'\n(11u\(ul'
+ .nr 13 0
+ .nr 10 0-0
+ .nr 12 \w'\s10\*(12'
+ .as 11 \h'-\n(11u-\n(12u/2u+\n(13u'\v'0-\n(10u'\*(12\v'\n(10u'\h'-\n(12u+\n(11u/2u-\n(13u'
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .nr 11 \w'\s10\*(11'
+ .nr 10 6u
+ .if \n(ct>1 .nr 10 \n(10+\s10.25m\s0
+ .nr 13 \s10.1m\s0
+ .if \n(ct>1 .nr 13 \s10.15m\s0
+ .ds 12 \s10\v'.18m'\h'.05m'\l'\n(11u-.1m\(rn'\h'.05m'\v'-.18m'\s0
+ .nr 12 \w'\s10\*(12'
+ .as 11 \h'-\n(11u-\n(12u/2u+\n(13u'\v'0-\n(10u'\*(12\v'\n(10u'\h'-\n(12u+\n(11u/2u-\n(13u'
+ .ds 11 \x'0'\x'0-3u'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 75>\n(.v .ne 75u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== errors
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ syntax error
+ file t.in, between lines 2 and 4
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ syntax error
+ file t.in, between lines 5 and 7
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ missing " in no end
+ file t.in, between lines 8 and 9
+ .ds 11 "no end
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ Include not yet implemented
+ file t.in, between lines 11 and 11
+ .ds 11 "file
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ syntax error
+ file t.in, between lines 14 and 14
+ .ps \n(99
+ .ft \n(98
+ .EN
+ -- stderr
+ eqn: syntax error
+ file t.in, between lines 2 and 4
+ eqn: syntax error
+ file t.in, between lines 5 and 7
+ eqn: missing " in no end
+ file t.in, between lines 8 and 9
+ eqn: Include not yet implemented
+ file t.in, between lines 11 and 11
+ eqn: syntax error
+ file t.in, between lines 14 and 14
+file 644 t.in as given
+== fatal
+step 0 eqn: exit=1
+ eqn fatal error: can't open file nofile
+ file nofile, between lines 0 and 1
+ -- stderr
+ eqn: fatal error: can't open file nofile
+ file nofile, between lines 0 and 1
+step 1 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ eqn fatal error: can't open file nofile
+ file nofile, between lines 2 and 1
+ -- stderr
+ eqn: fatal error: can't open file nofile
+ file nofile, between lines 2 and 1
+step 2 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+~eqn fatal error: Unexpected end of input at \xff
+ file PATH=/bin:/usr/bin, between lines 2 and 3
+ -- stderr
+~eqn: fatal error: Unexpected end of input at \xff
+ file PATH=/bin:/usr/bin, between lines 2 and 3
+step 3 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: Unexpected end of input at never ends
+ .EN
+ 
+ file (null), between lines 2 and 4
+ -- stderr
+ eqn: fatal error: Unexpected end of input at never ends
+ .EN
+ 
+ file (null), between lines 2 and 4
+step 4 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: Unexpected end of input at 
+ file HOME=/, between lines 2 and 3
+ -- stderr
+ eqn: fatal error: Unexpected end of input at 
+ file HOME=/, between lines 2 and 3
+step 5 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 delim.in as given
+file 644 eof.in as given
+file 644 noen.in as given
+file 644 t.in as given
+file 644 undef.in as given
+== files
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ text of two
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "b
+ .ds 12 "\f12\fP
+ .as 11 \v'12u'\s-3\|\*(12\s+3\v'-12u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 72>\n(.v .ne 72u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 1 eqn: exit=0
+ text of two
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "b
+ .ds 12 "\f12\fP
+ .as 11 \v'12u'\s-3\|\*(12\s+3\v'-12u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 72>\n(.v .ne 72u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ text of two
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "b
+ .ds 12 "\f12\fP
+ .as 11 \v'12u'\s-3\|\*(12\s+3\v'-12u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 72>\n(.v .ne 72u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+file 644 two.in as given
+== fromto
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.3m'\s+5\(*S\s-5\v'-.3m'\s10
+ .ds 12 "i\|\(eq\f10\fP
+ .ds 13 "n
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s7\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'60u'\h'\n(14u-\n(12u/2u'\s7\*(12\s10\h'-\n(14u-\n(12u/2u'\v'-60u'\
+ \h'\n(14u-\n(11u/2u'\*(11\h'\n(14u-\n(11u/2u'\
+ \v'-60u'\h'-\n(14u-\n(13u/2u'\s7\*(13\s10\h'\n(14u-\n(13u/2u'\v'60u'\
+ 
+ .ds 11 "x
+ .ds 12 "i
+ .as 11 \v'12u'\s-3\*(12\s+3\|\v'-12u'
+ .as 14 "\*(11
+ .ds 14 \x'0'\x'0-30u'\f2\s10\*(14\s\n(99\f\n(98\x'48u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 162>\n(.v .ne 162u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.1m'\s+4\(is\s-4\v'-.1m'\s10
+ .ds 12 "a
+ .ds 13 "b
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s7\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'60u'\h'\n(14u-\n(12u/2u'\s7\*(12\s10\h'-\n(14u-\n(12u/2u'\v'-60u'\
+ \h'\n(14u-\n(11u/2u'\*(11\h'\n(14u-\n(11u/2u'\
+ \v'-78u'\h'-\n(14u-\n(13u/2u'\s7\*(13\s10\h'\n(14u-\n(13u/2u'\v'78u'\
+ 
+ .ds 11 "\^f\|\|\f1(\fPx\|\f1)\fP
+ .as 14 "\*(11
+ .ds 11 "dx
+ .as 14 "\*(11
+ .ds 14 \x'0'\x'0-48u'\f2\s10\*(14\|\s\n(99\f\n(98\x'48u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 180>\n(.v .ne 180u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.3m'\s+5\(*P\s-5\v'-.3m'\s10
+ .ds 12 "k
+ .ds 13 "\(if
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s7\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'60u'\h'\n(14u-\n(12u/2u'\s7\*(12\s10\h'-\n(14u-\n(12u/2u'\v'-60u'\
+ \h'\n(14u-\n(11u/2u'\*(11\h'\n(14u-\n(11u/2u'\
+ \v'-60u'\h'-\n(14u-\n(13u/2u'\s7\*(13\s10\h'\n(14u-\n(13u/2u'\v'60u'\
+ 
+ .ds 11 "y
+ .as 14 "\*(11
+ .ds 14 \x'0'\x'0-30u'\f2\s10\*(14\|\s\n(99\f\n(98\x'48u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 162>\n(.v .ne 162u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.3m'\s+5\(cu\s-5\v'-.3m'\s10
+ .ds 12 "i
+ .nr 11 \w'\s10\*(11'
+ .nr 13 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(13 .nr 13 \n(12
+ .ds 13 \v'60u'\h'\n(13u-\n(12u/2u'\s7\*(12\s10\h'-\n(13u-\n(12u/2u'\v'-60u'\
+ \h'\n(13u-\n(11u/2u'\*(11\h'\n(13u-\n(11u/2u'\
+ 
+ .ds 11 "A
+ .ds 12 "i
+ .as 11 \v'12u'\s-3\*(12\s+3\|\v'-12u'
+ .as 13 "\*(11
+ .ds 13 \x'0'\f2\s10\*(13\s\n(99\f\n(98\x'48u'
+ .nr 13 \w'\*(13'
+ .nr MK 0
+ .if 120>\n(.v .ne 120u
+ .rn 13 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.3m'\s+5\(ca\s-5\v'-.3m'\s10
+ .ds 12 "n
+ .nr 11 \w'\s10\*(11'
+ .nr 13 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(13 .nr 13 \n(12
+ .ds 13 \h'\n(13u-\n(11u/2u'\*(11\h'\n(13u-\n(11u/2u'\
+ \v'-60u'\h'-\n(13u-\n(12u/2u'\s7\*(12\s10\h'\n(13u-\n(12u/2u'\v'60u'\
+ 
+ .ds 11 "B
+ .as 13 "\*(11
+ .ds 13 \x'0'\x'0-30u'\f2\s10\*(13\|\s\n(99\f\n(98\x'6u'
+ .nr 13 \w'\*(13'
+ .nr MK 0
+ .if 120>\n(.v .ne 120u
+ .rn 13 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\f1lim\fP
+ .ds 12 "n
+ .ds 13 "\(->
+ .as 12 "\|\*(13
+ .ds 13 "\(if
+ .as 12 "\*(13
+ .nr 11 \w'\s10\*(11'
+ .nr 13 \n(11
+ .nr 12 \w'\s7\*(12'
+ .if \n(12>\n(13 .nr 13 \n(12
+ .ds 13 \v'42u'\h'\n(13u-\n(12u/2u'\s7\*(12\s10\h'-\n(13u-\n(12u/2u'\v'-42u'\
+ \h'\n(13u-\n(11u/2u'\*(11\h'\n(13u-\n(11u/2u'\
+ 
+ .ds 11 "x
+ .ds 12 "n
+ .as 11 \v'12u'\s-3\*(12\s+3\|\v'-12u'
+ .as 13 "\*(11
+ .ds 11 "\(eq
+ .as 13 "\*(11
+ .ds 11 "\f10\fP
+ .as 13 "\*(11
+ .ds 13 \x'0'\f2\s10\*(13\s\n(99\f\n(98\x'30u'
+ .nr 13 \w'\*(13'
+ .nr MK 0
+ .if 102>\n(.v .ne 102u
+ .rn 13 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.1m'\s+4\(is\s-4\v'-.1m'\s10
+ .ds 12 "\f10\fP
+ .ds 13 "\f11\fP
+ .ds 12 \h'-0.4m'\v'0.4m'\*(12\v'-0.4m'
+ .ds 13 \v'-0.3m'\*(13\v'0.3m'
+ .nr 12 \w'\s7\*(12'
+ .ds 13 \|\*(13
+ .nr 13 \w'\s7\*(13'
+ .nr 14 \n(13
+ .if \n(12>\n(14 .nr 14 \n(12
+ .as 11 \v'18u'\s7\*(12\h'-\n(12u'\v'-63u'\
+ \s7\*(13\h'-\n(13u+\n(14u'\s10\v'45u'
+ .ds 12 "x
+ .as 11 "\*(12
+ .ds 12 "dx
+ .as 11 "\*(12
+ .ds 11 \x'0'\x'0-6u'\f2\s10\*(11\|\s\n(99\f\n(98\x'6u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 96>\n(.v .ne 96u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.1m'\s+4\(is\s-4\v'-.1m'\s10
+ .ds 12 "a
+ .ds 12 \h'-0.4m'\v'0.4m'\*(12\v'-0.4m'
+ .as 11 \v'18u'\s-3\*(12\s+3\|\v'-18u'
+ .ds 12 "\^f\|
+ .as 11 "\*(12
+ .ds 11 \x'0'\x'0-6u'\f2\s10\*(11\|\s\n(99\f\n(98\x'6u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 96>\n(.v .ne 96u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \s10\v'.1m'\s+4\(is\s-4\v'-.1m'\s10
+ .ds 12 "b
+ .ds 12 \v'-0.3m'\*(12\v'0.3m'
+ .as 11 \v'-45u'\s-3\*(12\s+3\|\v'45u'
+ .ds 12 "g
+ .as 11 "\*(12
+ .ds 11 \x'0'\x'0-6u'\f2\s10\*(11\|\s\n(99\f\n(98\x'6u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 96>\n(.v .ne 96u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== limits
+step 0 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: token aaaaaaaaaaaaaaaaaaaa... too long
+ file t.in, between lines 2 and 2
+ -- stderr
+ eqn: fatal error: token aaaaaaaaaaaaaaaaaaaa... too long
+ file t.in, between lines 2 and 2
+step 1 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: quoted string aaaaaaaaaaaaaaaaaaaa... too long
+ file quoted.in, between lines 2 and 2
+ -- stderr
+ eqn: fatal error: quoted string aaaaaaaaaaaaaaaaaaaa... too long
+ file quoted.in, between lines 2 and 2
+step 2 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: pushback overflow
+ file pushback.in, between lines 2 and 4
+ -- stderr
+ eqn: fatal error: pushback overflow
+ file pushback.in, between lines 2 and 4
+step 3 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "a
+ .ds 13 "a
+ .ds 14 "a
+ .ds 15 "a
+ .ds 16 "a
+ .ds 17 "a
+ .ds 18 "a
+ .ds 19 "a
+ .ds 20 "a
+ .ds 21 "a
+ .ds 22 "a
+ .ds 23 "a
+ .ds 24 "a
+ .ds 25 "a
+ .ds 26 "a
+ .ds 27 "a
+ .ds 28 "a
+ .ds 29 "a
+ .ds 30 "a
+ .ds 31 "a
+ .ds 32 "a
+ .ds 33 "a
+ .ds 34 "a
+ .ds 35 "a
+ .ds 36 "a
+ .ds 37 "a
+ .ds 38 "a
+ .ds 39 "a
+ .ds 40 "a
+ .ds 41 "a
+ .ds 42 "a
+ .ds 43 "a
+ .ds 44 "a
+ .ds 45 "a
+ .ds 46 "a
+ .ds 47 "a
+ .ds 48 "a
+ .ds 49 "a
+ .ds 50 "a
+ .ds 51 "a
+ .ds 52 "a
+ .ds 53 "a
+ .ds 54 "a
+ .ds 55 "a
+ .ds 56 "a
+ .ds 57 "a
+ .ds 58 "a
+ .ds 59 "a
+ .ds 60 "a
+ .ds 61 "a
+ .ds 62 "a
+ .ds 63 "a
+ .ds 64 "a
+ .ds 65 "a
+ .ds 66 "a
+ .ds 67 "a
+ .ds 68 "a
+ .ds 69 "a
+ .ds 70 "a
+ .ds 71 "a
+ .ds 72 "a
+ .ds 73 "a
+ .ds 74 "a
+ .ds 75 "a
+ .ds 76 "a
+ .ds 77 "a
+ .ds 78 "a
+ .ds 79 "a
+ .ds 80 "a
+ .ds 81 "a
+ .ds 82 "a
+ .ds 83 "a
+ .ds 84 "a
+ .ds 85 "a
+ .ds 86 "a
+ .ds 87 "a
+ .ds 88 "a
+ .ds 89 "a
+ .ds 90 "a
+ .ds 91 "a
+ .ds 92 "a
+ .ds 93 "a
+ .ds 94 "a
+ .ds 95 "a
+ .ds 96 "a
+ .ds 97 "a
+ .ds 98 "a
+ .ds 99 "a
+ eqn fatal error: no eqn strings left
+ file strings.in, between lines 2 and 2
+ -- stderr
+ eqn: fatal error: no eqn strings left
+ file strings.in, between lines 2 and 2
+step 4 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: converted token -------------------------... too long
+ file conv.in, between lines 2 and 3
+ -- stderr
+ eqn: fatal error: converted token -------------------------... too long
+ file conv.in, between lines 2 and 3
+file 644 conv.in as given
+file 644 pushback.in as given
+file 644 quoted.in as given
+file 644 strings.in as given
+file 644 t.in as given
+== limits-2
+host 0: exit=0
+host 1: exit=0
+step 2 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: Bizarre delimiters at xxxxxxxxxxxxxxxxxxxx
+ file biz.in, between lines 2 and 2
+ -- stderr
+ eqn: fatal error: Bizarre delimiters at xxxxxxxxxxxxxxxxxxxx
+ file biz.in, between lines 2 and 2
+step 3 eqn: exit=1
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ eqn fatal error: Unterminated definition at yyyyyyyyyyyyyyyyyyyy
+ file und.in, between lines 2 and 2
+ -- stderr
+ eqn: fatal error: Unterminated definition at yyyyyyyyyyyyyyyyyyyy
+ file und.in, between lines 2 and 2
+file 644 biz.in
+ .EQ
+~delim \{x*500}
+ .EN
+file 644 und.in
+ .EQ
+~define xx "\{y*500}"
+ .EN
+== matrix
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\f11\fP
+ .ds 12 "\f10\fP
+ .ds 13 "\f10\fP
+ .ds 14 "\f11\fP
+ .nr 11 \w'\s10\*(11'
+ .nr 15 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(15 .nr 15 \n(12
+ .ds 15 \v'30u'\h'0u*\n(15u'\
+ \v'0u'\h'\n(15u-\n(12u/2u'\*(12\h'-\n(15u-\n(12u/2u'\v'0-84u'\
+ \v'0u'\h'\n(15u-\n(11u/2u'\*(11\h'-\n(15u-\n(11u/2u'\v'0-84u'\
+ \v'138u'\h'1u*\n(15u'
+ .nr 13 \w'\s10\*(13'
+ .nr 11 \n(13
+ .nr 14 \w'\s10\*(14'
+ .if \n(14>\n(11 .nr 11 \n(14
+ .ds 11 \v'30u'\h'0u*\n(11u'\
+ \v'0u'\h'\n(11u-\n(14u/2u'\*(14\h'-\n(11u-\n(14u/2u'\v'0-84u'\
+ \v'0u'\h'\n(11u-\n(13u/2u'\*(13\h'-\n(11u-\n(13u/2u'\v'0-84u'\
+ \v'138u'\h'1u*\n(11u'
+ .ds 12 "\*(15\ \ \*(11
+ .ds 12 \x'0'\x'0-42u'\f2\s10\*(12\s\n(99\f\n(98\x'18u'
+ .nr 12 \w'\*(12'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 12 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "i
+ .as 11 \v'12u'\s-3\*(12\s+3\|\v'-12u'
+ .ds 12 "y
+ .ds 13 "\f12\fP
+ .as 12 \v'12u'\s-3\|\*(13\s+3\v'-12u'
+ .ds 13 "\f11\fP
+ .ds 14 "\f12\fP\f12\fP\f12\fP
+ .ds 15 "a
+ .ds 16 "b
+ .nr 11 \w'\s10\*(11'
+ .nr 17 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(17 .nr 17 \n(12
+ .ds 17 \v'42u'\h'0u*\n(17u'\
+ \v'-12u'\*(12\h'-\n(12u'\v'0-84u'\
+ \v'-12u'\*(11\h'-\n(11u'\v'0-84u'\
+ \v'150u'\h'1u*\n(17u'
+ .nr 13 \w'\s10\*(13'
+ .nr 11 \n(13
+ .nr 14 \w'\s10\*(14'
+ .if \n(14>\n(11 .nr 11 \n(14
+ .ds 11 \v'42u'\h'1u*\n(11u'\
+ \v'-12u'\h'-\n(14u'\*(14\v'0-84u'\
+ \v'-12u'\h'-\n(13u'\*(13\v'0-84u'\
+ \v'150u'\h'0u*\n(11u'
+ .nr 15 \w'\s10\*(15'
+ .nr 12 \n(15
+ .nr 16 \w'\s10\*(16'
+ .if \n(16>\n(12 .nr 12 \n(16
+ .ds 12 \v'42u'\h'0u*\n(12u'\
+ \v'-12u'\h'\n(12u-\n(16u/2u'\*(16\h'-\n(12u-\n(16u/2u'\v'0-60u'\
+ \v'-12u'\h'\n(12u-\n(15u/2u'\*(15\h'-\n(12u-\n(15u/2u'\v'0-60u'\
+ \v'102u'\h'1u*\n(12u'
+ .ds 13 "\*(17\ \ \*(11\ \ \*(12
+ .ds 13 \x'0'\x'0-54u'\f2\s10\*(13\s\n(99\f\n(98\x'30u'
+ .nr 13 \w'\*(13'
+ .nr MK 0
+ .if 168>\n(.v .ne 168u
+ .rn 13 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== move
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "y
+ .ds 12 \v'-6u'\*(12\v'6u'
+ .as 11 "\*(12
+ .ds 12 "z
+ .ds 12 \v'12u'\*(12\v'-12u'
+ .as 11 "\*(12
+ .ds 12 "w
+ .ds 12 \h'18u'\*(12
+ .as 11 "\*(12
+ .ds 12 "v
+ .ds 12 \h'-24u'\*(12
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "y
+ .ds 12 \v'-72u'\*(12\v'72u'
+ .as 11 "\*(12
+ .ds 12 "z
+ .ds 12 \h'-3u'\*(12
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ I
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\(eq
+ .ds 12 \k(97\*(12
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "z
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 1
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ I
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 \h'|\n(97u'
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "w
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 1
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .nr 11 \w'\s10\*(11'
+ .ds 11 \h'|\n(97u-\n(11u'\*(11
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 1
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== options
+step 0 eqn: exit=0
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .rm 11 
+ .as 11 "The value 
+ .ps 10
+ .ft 2
+ .ds 12 "a
+ .ds 13 "b
+ .as 12 \v'12u'\s-3\*(13\s+3\|\v'-12u'
+ .ds 12 \x'0'\f2\s10\*(12\s\n(99\f\n(98
+ .as 11 \*(12
+ .ps \n(99
+ .ft \n(98
+ .as 11 " here.
+ .ps \n(99
+ .ft \n(98
+ \*(11
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .ds 12 "y
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-30u'\f2\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 1 eqn: exit=0
+ The value $a sub b$ here.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 12
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-27u'\s-3\|\*(12\s+3\v'27u'
+ .ds 12 "y
+ .nr 11 \w'\s12\*(11'
+ .nr 12 \w'\s12\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s12.5m\s0
+ .ds 11 \v'51u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-93u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'21u'\l'\n(13u-.2m'\h'.1m'\v'21u'
+ .ds 11 \x'0'\x'0-39u'\f2\s12\*(11\s\n(99\f\n(98\x'36u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 177>\n(.v .ne 177u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 2 eqn: exit=0
+ The value $a sub b$ here.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .ds 12 "y
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-30u'\f2\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 3 eqn: exit=0
+ The value $a sub b$ here.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft B
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\*(12\s+3\v'24u'
+ .ds 12 "y
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-30u'\fB\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 4 eqn: exit=0
+ The value $a sub b$ here.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .ds 12 "y
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-30u'\f2\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 5 eqn: exit=0
+ The value $a sub b$ here.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .	lex token = |x|
+ .	x is not a keyword
+ .	257text: S11 <- x; b=0,h=60,lf=2,rf=2
+ .ds 11 "x
+ .	lex token = |sup|
+ .	shift: 290;ps=7
+ .	lex token = |2|
+ .	2 is not a keyword
+ .	257text: S12 <- \f12\fP; b=0,h=42,lf=1,rf=1
+ .ds 12 "\f12\fP
+ .	lex token = |over|
+ .	b:b shift b: S11 <- S11 vert -24 S12 vert 24; b=0, h=66
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .	lex token = |y|
+ .	y is not a keyword
+ .	257text: S12 <- y; b=0,h=60,lf=2,rf=2
+ .ds 12 "y
+ .	lex token = |.EN|
+ .	b:bob: S11 <- S11 over S12; b=42, h=144
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .	answer <- S11, h=144,b=42
+ .ds 11 \x'0'\x'0-30u'\f2\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 6 eqn: exit=0
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .rm 11 
+ .as 11 "The value 
+ .ps 9
+ .ft I
+ .ds 12 "a
+ .ds 13 "b
+ .as 12 \v'9u'\s-3\*(13\s+3\v'-9u'
+ .ds 12 \x'0'\fI\s9\*(12\s\n(99\f\n(98
+ .as 11 \*(12
+ .ps \n(99
+ .ft \n(98
+ .as 11 " here.
+ .ps \n(99
+ .ft \n(98
+ \*(11
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 9
+ .ft I
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-21u'\s-3\*(12\s+3\v'21u'
+ .ds 12 "y
+ .nr 11 \w'\s9\*(11'
+ .nr 12 \w'\s9\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s9.5m\s0
+ .ds 11 \v'39u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-69u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'15u'\l'\n(13u-.2m'\h'.1m'\v'15u'
+ .ds 11 \x'0'\x'0-24u'\fI\s9\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 126>\n(.v .ne 126u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== over
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-24u'\f2\s10\*(11\s\n(99\f\n(98\x'30u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 138>\n(.v .ne 138u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "b
+ .as 11 "\*(12
+ .ds 12 "c
+ .ds 13 "\(pl
+ .as 12 "\|\*(13
+ .ds 13 "d
+ .ds 14 "\f12\fP
+ .as 13 \v'-24u'\s-3\|\*(14\s+3\v'24u'
+ .as 12 "\*(13
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'48u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-84u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-24u'\f2\s10\*(11\s\n(99\f\n(98\x'36u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "x
+ .ds 13 "\f12\fP
+ .as 12 \v'-24u'\s-3\|\*(13\s+3\v'24u'
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "b
+ .as 11 "\*(12
+ .ds 12 "x
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "c
+ .as 11 "\*(12
+ .as 11 \|
+ .nr 11 \w'\s10\*(11'
+ .ds 11 \v'0u'\s10\v'-.2m'\(sr\l'\n(11u\(rn'\v'.2m'\s10\v'0u'\h'-\n(11u'\*(11
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 72>\n(.v .ne 72u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\f11\fP
+ .ds 12 "a
+ .ds 13 "b
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \w'\s10\*(13'
+ .nr 14 \n(12
+ .if \n(13>\n(14 .nr 14 \n(13
+ .nr 14 \n(14+\s10.5m\s0
+ .ds 12 \v'42u'\h'\n(14u-\n(13u/2u'\*(13\
+ \h'-\n(13u-\n(12u/2u'\v'-78u'\*(12\
+ \h'-\n(14u-\n(12u/2u+.1m'\v'18u'\l'\n(14u-.2m'\h'.1m'\v'18u'
+ .nr 12 \w'\s10\*(12'
+ .ds 12 \v'42u'\s21\v'-.2m'\(sr\l'\n(12u\(rn'\v'.2m'\s10\v'-42u'\h'-\n(12u'\*(12
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'90u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-126u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \x'0'\x'0-24u'\f2\s10\*(11\s\n(99\f\n(98\x'120u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 228>\n(.v .ne 228u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== paren
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \|\v'-3u'\b'\(lt\(bv\(lb'\v'3u'\*(11\|\v'-3u'\b'\(rt\(bv\(rb'\v'3u'
+ .ds 11 \x'0'\x'0-45u'\f2\s10\*(11\s\n(99\f\n(98\x'51u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 180>\n(.v .ne 180u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .ds 12 "y
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \|\v'-6u'\b'\(lc\(bv\(lf'\v'6u'\*(11\|\v'-6u'\b'\(rc\(bv\(rf'\v'6u'
+ .ds 11 \x'0'\x'0-48u'\f2\s10\*(11\s\n(99\f\n(98\x'48u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 180>\n(.v .ne 180u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .ds 13 "c
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'60u'\h'0u*\n(14u'\
+ \v'0u'\h'\n(14u-\n(13u/2u'\*(13\h'-\n(14u-\n(13u/2u'\v'0-60u'\
+ \v'0u'\h'\n(14u-\n(12u/2u'\*(12\h'-\n(14u-\n(12u/2u'\v'0-60u'\
+ \v'0u'\h'\n(14u-\n(11u/2u'\*(11\h'-\n(14u-\n(11u/2u'\v'0-60u'\
+ \v'120u'\h'1u*\n(14u'
+ .ds 14 \|\v'-6u'\b'\(lt\(lk\(lb'\v'6u'\*(14\|\v'-6u'\b'\(rt\(rk\(rb'\v'6u'
+ .ds 14 \x'0'\x'0-48u'\f2\s10\*(14\s\n(99\f\n(98\x'48u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 180>\n(.v .ne 180u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 11 \|\v'-6u'\b'||'\v'6u'\*(11\|\v'-6u'\b'||'\v'6u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 11 \|\v'-6u'\(lc\v'6u'\*(11\|\v'-6u'\(rc\v'6u'
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "y
+ .ds 12 \|\v'-6u'\(lf\v'6u'\*(12\|\v'-6u'\(rf\v'6u'
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .nr 11 \w'\s10\*(11'
+ .nr 12 \w'\s10\*(12'
+ .nr 13 \n(11
+ .if \n(12>\n(13 .nr 13 \n(12
+ .nr 13 \n(13+\s10.5m\s0
+ .ds 11 \v'42u'\h'\n(13u-\n(12u/2u'\*(12\
+ \h'-\n(12u-\n(11u/2u'\v'-78u'\*(11\
+ \h'-\n(13u-\n(11u/2u+.1m'\v'18u'\l'\n(13u-.2m'\h'.1m'\v'18u'
+ .ds 11 \|\v'-3u'\b'\(lt\(bv\(lb'\v'3u'\*(11
+ .ds 11 \x'0'\x'0-45u'\f2\s10\*(11\s\n(99\f\n(98\x'51u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 180>\n(.v .ne 180u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .ds 13 "c
+ .ds 14 "d
+ .nr 11 \w'\s10\*(11'
+ .nr 15 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(15 .nr 15 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(15 .nr 15 \n(13
+ .nr 14 \w'\s10\*(14'
+ .if \n(14>\n(15 .nr 15 \n(14
+ .ds 15 \v'90u'\h'0u*\n(15u'\
+ \v'0u'\h'\n(15u-\n(14u/2u'\*(14\h'-\n(15u-\n(14u/2u'\v'0-60u'\
+ \v'0u'\h'\n(15u-\n(13u/2u'\*(13\h'-\n(15u-\n(13u/2u'\v'0-60u'\
+ \v'0u'\h'\n(15u-\n(12u/2u'\*(12\h'-\n(15u-\n(12u/2u'\v'0-60u'\
+ \v'0u'\h'\n(15u-\n(11u/2u'\*(11\h'-\n(15u-\n(11u/2u'\v'0-60u'\
+ \v'150u'\h'1u*\n(15u'
+ .ds 15 \|\v'-6u'\v'6u'\*(15\|\v'-6u'\b''\v'6u'
+ .ds 15 \x'0'\x'0-78u'\f2\s10\*(15\s\n(99\f\n(98\x'78u'
+ .nr 15 \w'\*(15'
+ .nr MK 0
+ .if 240>\n(.v .ne 240u
+ .rn 15 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== piles
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "b
+ .ds 13 "c
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'60u'\h'0u*\n(14u'\
+ \v'0u'\h'\n(14u-\n(13u/2u'\*(13\h'-\n(14u-\n(13u/2u'\v'0-60u'\
+ \v'0u'\h'\n(14u-\n(12u/2u'\*(12\h'-\n(14u-\n(12u/2u'\v'0-60u'\
+ \v'0u'\h'\n(14u-\n(11u/2u'\*(11\h'-\n(14u-\n(11u/2u'\v'0-60u'\
+ \v'120u'\h'1u*\n(14u'
+ .ds 14 \x'0'\x'0-48u'\f2\s10\*(14\s\n(99\f\n(98\x'48u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 180>\n(.v .ne 180u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "yy
+ .ds 13 "zzz
+ .nr 11 \w'\s10\*(11'
+ .nr 14 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(14 .nr 14 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'84u'\h'0u*\n(14u'\
+ \v'0u'\*(13\h'-\n(13u'\v'0-84u'\
+ \v'0u'\*(12\h'-\n(12u'\v'0-84u'\
+ \v'0u'\*(11\h'-\n(11u'\v'0-84u'\
+ \v'168u'\h'1u*\n(14u'
+ .ds 14 \x'0'\x'0-72u'\f2\s10\*(14\s\n(99\f\n(98\x'72u'
+ .nr 14 \w'\*(14'
+ .nr MK 0
+ .if 228>\n(.v .ne 228u
+ .rn 14 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "yy
+ .nr 11 \w'\s10\*(11'
+ .nr 13 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(13 .nr 13 \n(12
+ .ds 13 \v'30u'\h'0u*\n(13u'\
+ \v'0u'\h'\n(13u-\n(12u/2u'\*(12\h'-\n(13u-\n(12u/2u'\v'0-84u'\
+ \v'0u'\h'\n(13u-\n(11u/2u'\*(11\h'-\n(13u-\n(11u/2u'\v'0-84u'\
+ \v'138u'\h'1u*\n(13u'
+ .ds 13 \x'0'\x'0-42u'\f2\s10\*(13\s\n(99\f\n(98\x'18u'
+ .nr 13 \w'\*(13'
+ .nr MK 0
+ .if 144>\n(.v .ne 144u
+ .rn 13 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "yy
+ .ds 13 "zzz
+ .ds 14 "wwww
+ .nr 11 \w'\s10\*(11'
+ .nr 15 \n(11
+ .nr 12 \w'\s10\*(12'
+ .if \n(12>\n(15 .nr 15 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(15 .nr 15 \n(13
+ .nr 14 \w'\s10\*(14'
+ .if \n(14>\n(15 .nr 15 \n(14
+ .ds 15 \v'114u'\h'1u*\n(15u'\
+ \v'0u'\h'-\n(14u'\*(14\v'0-84u'\
+ \v'0u'\h'-\n(13u'\*(13\v'0-84u'\
+ \v'0u'\h'-\n(12u'\*(12\v'0-84u'\
+ \v'0u'\h'-\n(11u'\*(11\v'0-84u'\
+ \v'222u'\h'0u*\n(15u'
+ .ds 15 \x'0'\x'0-126u'\f2\s10\*(15\s\n(99\f\n(98\x'102u'
+ .nr 15 \w'\*(15'
+ .nr MK 0
+ .if 312>\n(.v .ne 312u
+ .rn 15 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "A
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "a
+ .ds 13 "b
+ .nr 12 \w'\s10\*(12'
+ .nr 14 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(14 .nr 14 \n(13
+ .ds 14 \v'30u'\h'0u*\n(14u'\
+ \v'0u'\h'\n(14u-\n(13u/2u'\*(13\h'-\n(14u-\n(13u/2u'\v'0-60u'\
+ \v'0u'\h'\n(14u-\n(12u/2u'\*(12\h'-\n(14u-\n(12u/2u'\v'0-60u'\
+ \v'90u'\h'1u*\n(14u'
+ .ds 12 "\ 
+ .as 14 "\*(12
+ .ds 12 "\ 
+ .as 14 "\*(12
+ .ds 12 "c
+ .ds 13 "d
+ .nr 12 \w'\s10\*(12'
+ .nr 15 \n(12
+ .nr 13 \w'\s10\*(13'
+ .if \n(13>\n(15 .nr 15 \n(13
+ .ds 15 \v'30u'\h'0u*\n(15u'\
+ \v'0u'\h'\n(15u-\n(13u/2u'\*(13\h'-\n(15u-\n(13u/2u'\v'0-60u'\
+ \v'0u'\h'\n(15u-\n(12u/2u'\*(12\h'-\n(15u-\n(12u/2u'\v'0-60u'\
+ \v'90u'\h'1u*\n(15u'
+ .as 14 "\*(15
+ .ds 14 \|\v'-6u'\b'\(lc\(lf'\v'6u'\*(14\|\v'-6u'\b'\(rc\(rf'\v'6u'
+ .as 11 "\*(14
+ .ds 11 \x'0'\x'0-18u'\f2\s10\*(11\s\n(99\f\n(98\x'18u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 120>\n(.v .ne 120u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== plain
+step 0 eqn: exit=0
+ A line of text.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "z
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ More text.
+ .EQ (1.1)
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "b
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+step 1 eqn: exit=0
+ A line of text.
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "z
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ More text.
+ .EQ (1.1)
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "b
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== sizefont
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 11 \s12\*(11\s10
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .ds 12 \s12\*(12\s10
+ .as 11 "\*(12
+ .ds 12 "\(mi
+ .as 11 "\|\*(12
+ .ds 12 "z
+ .ds 12 \s7\*(12\s10
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 72>\n(.v .ne 72u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ft 1
+ .ds 11 "a
+ .ds 11 \f1\*(11\f2
+ .ft 2
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ft 2
+ .ds 12 "b
+ .ds 12 \f2\*(12\f2
+ .ft 2
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ft 3
+ .ds 12 "c
+ .ds 12 \f3\*(12\f2
+ .ft 2
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ft 1
+ .ds 12 "d
+ .ds 12 \f1\*(12\f2
+ .ft 2
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "e
+ .nr 12 \w'\s10\*(12'
+ .ds 12 \*(12\h'-\n(12u+2u'\*(12
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ps 14
+ .ds 11 "x
+ .ds 11 \x'0'\f2\s14\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 84>\n(.v .ne 84u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 14
+ .ft 2
+ .ft 3
+ .ds 11 "y
+ .ds 11 \x'0'\f3\s14\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 84>\n(.v .ne 84u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 14
+ .ft 3
+ .ps 16
+ .ds 11 "z
+ .ds 11 \x'0'\f3\s16\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 96>\n(.v .ne 96u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 16
+ .ft 3
+ .ps 15
+ .ds 11 "w
+ .ds 11 \x'0'\f3\s15\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 90>\n(.v .ne 90u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== subsup
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "i
+ .as 11 \v'12u'\s-3\*(12\s+3\|\v'-12u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 72>\n(.v .ne 72u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "\f12\fP
+ .as 11 \v'-24u'\s-3\|\*(12\s+3\v'24u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 66>\n(.v .ne 66u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "i
+ .ds 13 "\f12\fP
+ .as 12 \|
+ .nr 12 \w'\s7\*(12'
+ .ds 13 \|\|\*(13
+ .nr 13 \w'\s7\*(13'
+ .nr 14 \n(13
+ .if \n(12>\n(14 .nr 14 \n(12
+ .as 11 \v'12u'\s7\*(12\h'-\n(12u'\v'-36u'\
+ \s7\*(13\h'-\n(13u+\n(14u'\s10\v'24u'
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 78>\n(.v .ne 78u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "e
+ .ds 12 "x
+ .ds 13 "\f12\fP
+ .as 12 \v'-15u'\s-3\|\*(13\s+3\v'15u'
+ .ds 13 "\(pl
+ .as 12 "\*(13
+ .ds 13 "y
+ .ds 14 "\f12\fP
+ .as 13 \v'-15u'\s-3\|\*(14\s+3\v'15u'
+ .as 12 "\*(13
+ .ds 13 "k
+ .as 12 \v'15u'\s-3\*(13\s+3\|\v'-15u'
+ .as 11 \v'-39u'\s-3\|\*(12\s+3\v'39u'
+ .ds 11 \x'0'\x'0-21u'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 93>\n(.v .ne 93u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "x
+ .ds 12 "i
+ .ds 13 "\^j
+ .as 12 \v'15u'\s-3\*(13\s+3\|\v'-15u'
+ .ds 13 "a
+ .ds 14 "b
+ .as 13 \v'-15u'\s-3\|\*(14\s+3\|\v'15u'
+ .nr 12 \w'\s7\*(12'
+ .ds 13 \|\*(13
+ .nr 13 \w'\s7\*(13'
+ .nr 14 \n(13
+ .if \n(12>\n(14 .nr 14 \n(12
+ .as 11 \v'12u'\s7\*(12\h'-\n(12u'\v'-36u'\
+ \s7\*(13\h'-\n(13u+\n(14u'\s10\v'24u'
+ .ds 11 \x'0'\x'0-12u'\f2\s10\*(11\|\s\n(99\f\n(98\x'15u'
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 111>\n(.v .ne 111u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given
+== words
+step 0 eqn: exit=0
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\(*a
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\(*b
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\(*G
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\(*D
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\(*w
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "a
+ .ds 12 "\(>=
+ .as 11 "\|\*(12
+ .ds 12 "b
+ .as 11 "\*(12
+ .ds 12 "\(<=
+ .as 11 "\|\*(12
+ .ds 12 "c
+ .as 11 "\*(12
+ .ds 12 "\(!=
+ .as 11 "\|\*(12
+ .ds 12 "d
+ .as 11 "\*(12
+ .ds 12 "\(==
+ .as 11 "\|\*(12
+ .ds 12 "e
+ .as 11 "\*(12
+ .ds 12 "\(+-
+ .as 11 "\|\*(12
+ .ds 12 "\^f\|
+ .as 11 "\*(12
+ .ds 12 "\(->
+ .as 11 "\|\*(12
+ .ds 12 "g
+ .as 11 "\*(12
+ .ds 12 "\(<-
+ .as 11 "\|\*(12
+ .ds 12 "h
+ .as 11 "\*(12
+ .ds 12 "<\h'-.3m'<
+ .as 11 "\|\*(12
+ .ds 12 "i
+ .as 11 "\*(12
+ .ds 12 ">\h'-.3m'>
+ .as 11 "\|\*(12
+ .ds 12 "\^j
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\(if
+ .ds 12 "\(pd
+ .as 11 "\*(12
+ .ds 12 "\f1\(12\fP
+ .as 11 "\*(12
+ .ds 12 "\f1\(fm\fP
+ .as 11 "\*(12
+ .ds 12 "\v'-.2m'\z\(ap\v'.25m'\(ap\v'-.05m'
+ .as 11 "\*(12
+ .ds 12 "
+ .as 11 "\*(12
+ .ds 12 "\v'-.3m'.\v'.3m'
+ .as 11 "\*(12
+ .ds 12 "\(mu
+ .as 11 "\*(12
+ .ds 12 "\(gr
+ .as 11 "\*(12
+ .ds 12 "\(gr
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\f1sin\fP
+ .ds 12 "x
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "\f1cos\fP
+ .as 11 "\*(12
+ .ds 12 "y
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "\f1log\fP
+ .as 11 "\*(12
+ .ds 12 "z
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "\f1exp\fP
+ .as 11 "\*(12
+ .ds 12 "w
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\|\*(12
+ .ds 12 "\f1lim\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1max\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1min\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1Re\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1Im\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1and\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1if\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1for\fP
+ .as 11 "\*(12
+ .ds 12 "\(pl
+ .as 11 "\*(12
+ .ds 12 "\f1det\fP
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "quoted text
+ .ds 12 "x
+ .as 11 "\*(12
+ .ds 12 "\ 
+ .as 11 "\|\*(12
+ .ds 12 "y
+ .as 11 "\*(12
+ .ds 12 "\|
+ .as 11 "\|\*(12
+ .ds 12 "z
+ .as 11 "\*(12
+ .ds 12 "\f1,\fP
+ .as 11 "\|\*(12
+ .ds 12 "\v'-.3m'\ .\ .\ .\ \v'.3m'
+ .as 11 "\*(12
+ .ds 12 "a
+ .as 11 "\*(12
+ .ds 12 ",\ .\ .\ .\ ,\|
+ .as 11 "\|\*(12
+ .ds 12 "b
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 60>\n(.v .ne 60u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+ .EQ
+ .nr 99 \n(.s
+ .nr 98 \n(.f
+ .ps 10
+ .ft 2
+ .ds 11 "\^f\|\|\f1(\fPx\|\f1)\fP
+ .ds 12 "\(eq
+ .as 11 "\*(12
+ .ds 12 "\f12\fPx
+ .ds 13 "\f13\fP
+ .as 12 \v'-24u'\s-3\|\*(13\s+3\v'24u'
+ .as 11 "\*(12
+ .ds 12 "\(mi
+ .as 11 "\*(12
+ .ds 12 "\f11\fP\f1.\fP\f15\fPe
+ .ds 13 "x
+ .as 12 \v'-24u'\s-3\|\*(13\s+3\|\v'24u'
+ .as 11 "\*(12
+ .ds 12 "\f1;\fP
+ .as 11 "\*(12
+ .ds 12 "a\f2\(fm\fP
+ .as 11 "\*(12
+ .ds 12 "\(eq
+ .as 11 "\|\*(12
+ .ds 12 "b*
+ .as 11 "\*(12
+ .ds 12 "\(sl
+ .as 11 "\|\*(12
+ .ds 12 "c
+ .as 11 "\*(12
+ .ds 11 \x'0'\f2\s10\*(11\|\s\n(99\f\n(98
+ .nr 11 \w'\*(11'
+ .nr MK 0
+ .if 66>\n(.v .ne 66u
+ .rn 11 10
+ \*(10
+ .ps \n(99
+ .ft \n(98
+ .EN
+file 644 t.in as given

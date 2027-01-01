@@ -214,8 +214,7 @@ defid( q, class )  NODE *q; {
 	/* WEGA: members and structure names have their own name space */
 
 	if( ( (class==MOU || class==MOS || class&FIELD) && (scl==MOU || scl==MOS || scl&FIELD) ) ||
-			( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ||
-			( (class==UNAME || class==STNAME) && (scl==MOU || scl==MOS || class&FIELD) ) ){/* make a new entry */
+			( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ){/* make a new entry */
 		int k;
 		struct symtab ** memp;
 		char * cname;
@@ -225,12 +224,13 @@ defid( q, class )  NODE *q; {
 			/* while */ *memp && (*memp)->sclass != STNAME
 				&& (*memp)->sclass != UNAME;
 			/* iterate */ --memp){
-			if( (*memp)->sflags & SMEMB && !strcmp( &ntab[p->sname], &ntab[(*memp)->sname] ) ){
+			if( !strcmp( &ntab[p->sname], &ntab[(*memp)->sname] ) ){
 				uerror2( "redeclaration1 of: %s", &ntab[p->sname] );
 				break;
 				}
 			}
 		p = (struct symtab *) copysym( &idp ); /* update p and idp to new entry */
+		q->sn.rsym = (long) idp;
 		goto enter;
 		}
 	if( blevel > slev && class != EXTERN && !( class == LABEL && slev >= 2 ) ){
@@ -248,7 +248,7 @@ defid( q, class )  NODE *q; {
 	p->stype = type;
 	p->sclass = class;
 	p->slevel = blevel;
-	p->sfld8 = ftnno+1;
+	p->sblkno = ftnno+1;
 	p->offset = NOOFFSET;
 	p->symno = symcount++;
 	if( class == STNAME || class == UNAME || class == ENAME ) {
@@ -313,9 +313,9 @@ defid( q, class )  NODE *q; {
 			cp2 = &ntab[p->sname];
 			p->sname = ntab_globals;
 			while( *cp1++ = *cp2 ) ++cp2;
-			ntabindx -= len;
+			if( cp2 == &ntab[ntabindx-1] ) ntabindx -= len;	/* the name was the last one */
 			if( ntabindx > ntab_globals ){
-				fprintf( stderr, "ntabindx = %d, ntab_gl obals = %d\n", ntabindx, ntab_globals );
+				fprintf( stderr, "ntabindx = %d, ntab_globals = %d\n", ntabindx, ntab_globals );
 				cerror( "name table overflow - 1" );
 				}
 			}
@@ -333,7 +333,7 @@ defid( q, class )  NODE *q; {
 		break;
 	case REGISTER:
 		if( p->stype == DOUBLE || p->stype == FLOAT ){
-			p->sfldb = fregvar--;
+			p->sregno = fregvar--;
 			if( fminrvar > fregvar ) fminrvar = fregvar;
 			}
 		else setreg( p, p->stype );
@@ -391,14 +391,14 @@ ftnend(){ /* end of function */
 		locctr(DATA);
 		if( ftell( outfile ) > ftnpos ){ /* the sizes into the function head of the .I file */
 			fseek( outfile, ftnpos, 0 );
-			fprintf( outfile, "%05.5ld\t", maxoff );
-			fprintf( outfile, "%04.4d", tmpoff );
+			fprintf( outfile, "%05ld\t", maxoff );
+			fprintf( outfile, "%04d", tmpoff );
 			fseek( outfile, 0L, 2 );
 			}
 		locctr(PROG);
 		pos = ftell( dfile );	/* the size of the data of the function into the .D file */
 		fseek( dfile, dpos-9, 0 );
-		fprintf( dfile, "%07.7ld", pos-dpos );
+		fprintf( dfile, "%07ld", pos-dpos );
 		fseek( dfile, 0L, 2 );
 		fprintf( dfile, "0000000\t\n" );
 		}
@@ -413,7 +413,7 @@ argalloc( a, n ) NODE *a[]; { /* the offsets of the arguments a[0] ... a[n-1] th
 	j = 0;
 	for( i=n-1; i>=0; --i ){
 		p = STP(a[i]->sn.rsym);
-		if( p->sfldc == 1 && p->stype != DOUBLE ){
+		if( p->sparpos == 1 && p->stype != DOUBLE ){
 			if( j ){
 				q = STP(a[j]->sn.rsym);
 				sz = (tsize( q->stype, q->dimoff, q->sizoff ) + 15) / 16;
@@ -426,7 +426,7 @@ argalloc( a, n ) NODE *a[]; { /* the offsets of the arguments a[0] ... a[n-1] th
 		}
 	for( i=n-1; i>=0; --i ){
 		p = STP(a[i]->sn.rsym);
-		if( p->sfldc == 1 && p->stype == DOUBLE ){
+		if( p->sparpos == 1 && p->stype == DOUBLE ){
 			if( oalloc( p, &autooff ) ) cerror( "bad argument" );
 			}
 		}
@@ -470,7 +470,7 @@ dclargs(){
 			}
 		args[n++] = q;
 		q->tn.lval = getpreg( p, p->stype );
-		if( p->sfldc == 2 ){ /* on the stack: the offset */
+		if( p->sparpos == 2 ){ /* on the stack: the offset */
 			long o;
 			char c;
 			struct symtab *s;
@@ -514,7 +514,7 @@ setreg( p, t ) register struct symtab *p; register TWORD t; { /* a register for 
 
 	default:
 		if( ISPTR(t) ) goto lng;
-		p->sfldb = regvar--;
+		p->sregno = regvar--;
 		if( minrvar > regvar ) minrvar = regvar;
 		if( regvar == lregvar ) lregvar -= 2;
 		else regvar = lregvar+1;
@@ -523,7 +523,7 @@ setreg( p, t ) register struct symtab *p; register TWORD t; { /* a register for 
 	case LONG:
 	case ULONG:
 	lng:
-		p->sfldb = lregvar;
+		p->sregno = lregvar;
 		if( lregvar-1 < minrvar ) minrvar = lregvar-1;
 		if( lregvar+1 == regvar ) regvar -= 2;
 		lregvar -= 2;
@@ -532,7 +532,7 @@ setreg( p, t ) register struct symtab *p; register TWORD t; { /* a register for 
 	switch( t ){
 
 	default:
-		p->sfldb = regvar--;
+		p->sregno = regvar--;
 		if( minrvar > regvar ) minrvar = regvar;
 		if( regvar == lregvar ) lregvar -= 2;
 		else regvar = lregvar+1;
@@ -540,7 +540,7 @@ setreg( p, t ) register struct symtab *p; register TWORD t; { /* a register for 
 
 	case LONG:
 	case ULONG:
-		p->sfldb = lregvar;
+		p->sregno = lregvar;
 		if( lregvar-1 < minrvar ) minrvar = lregvar-1;
 		if( lregvar+1 == regvar ) regvar -= 2;
 		lregvar -= 2;
@@ -562,7 +562,7 @@ getpreg( p, t ) register TWORD t; register struct symtab *p; { /* the register f
 	int k;
 
 	if( !pregfull ){
-		p->sfldc = 1;
+		p->sparpos = 1;
 		switch( t ){
 
 		default:
@@ -600,7 +600,7 @@ getpreg( p, t ) register TWORD t; register struct symtab *p; { /* the register f
 			}
 		pregfull = 1;
 		}
-	p->sfldc = 2;
+	p->sparpos = 2;
 	return( 15 );
 	}
 
@@ -617,6 +617,7 @@ rstruct( idn, soru ) struct symtab *idn; { /* reference to a structure or union,
 		q->sn.rsym = (long) idn;
 		q->in.type = (soru&INSTRUCT) ? STRTY : ( (soru&INUNION) ? UNIONTY : ENUMTY );
 		defid( q, (soru&INSTRUCT) ? STNAME : ( (soru&INUNION) ? UNAME : ENAME ) );
+		p = STP(q->sn.rsym);	/* a new entry when the name was another one */
 		break;
 
 	case STRTY:
@@ -909,15 +910,5 @@ vfdalign( n ) register OFFSZ n; { /* make inoff have the offset the next alignme
 	m = inoff;
 	SETOFF( m, n );
 	inforce( m );
-	}
-
-/* name and purpose assumed: every argument of a call passes through it (cgram1.y, elist) and it returns it
-   unchanged; the unused register variable and the 4 bytes of frame look like the rest of debug code that was
-   left out by the preprocessor in the shipped build */
-NODE *
-argdebug( x ) register NODE *x; {
-	register a;
-
-	return( x );
 	}
 

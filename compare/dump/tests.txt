@@ -41,13 +41,12 @@ host: wc -c < $Z8K_OVERLAY/etc/ddate
 expect: output contains '0'
 
 == ddate-twice
-# src (a quirk, KNOWLEDGE.md): putitime counts the entry it finds (n++ before the compare) and then writes at the index n: an entry
-# of the same file system and level is not replaced but a new one follows it (22 bytes per entry: 44 after two dumps); an
-# entry of the same level does not give the date of the next dump (only a lower level does): the last dump is a full one
+# man: a date for each file system and level: the entry is replaced (issue #275), one of 22 bytes
 -- case
 step: dump 0u
 step: dump 0u
 host: wc -c < $Z8K_OVERLAY/etc/ddate
+expect: output contains '22'
 step: dump 0
 expect: output is '     date = Thu Jan  5 05:40:00 1989\ndump date = the epoch\ndumping /dev/rz to /dev/dumpdev\nI\nII\nestimated 28 disk blocks on 1 disk\nIII\nIV\nDONE\n40 diskblocks on 1 disk\n'
 
@@ -157,3 +156,31 @@ step: dump 0u
 signal: INT at 'insert disk 2: '
 host: wc -c < $Z8K_OVERLAY/etc/ddate
 expect: output contains '0'
+
+== ddate-others
+# the entry of another file system behind the one replaced stays
+-- case
+step: dump 0u /dev/rz
+step: dump 0u /dev/rmd4
+step: dump 0u /dev/rz
+host: python3 -c "d=open('$Z8K_OVERLAY/etc/ddate','rb').read(); print(len(d), d[:3], d[22:27])"
+expect: output contains "44 b'rz"
+expect: output contains "b'rmd4"
+
+== no-second-disk
+# the question for the next disk at the end of the input: no disk is written a second time
+-- case
+host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000
+step: sh -c '/etc/dump 0 /dev/rz < /dev/null'
+expect: exit 1
+expect: output contains 'dump aborted'
+
+== to-a-file
+# a file for the archive, listed and read again
+-- case
+host: : > arch
+step: dump 0f arch
+step: /etc/dumpdir f arch
+step: /etc/restor tf arch
+expect: exit 0
+expect: output contains 'dir/sub/c'

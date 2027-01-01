@@ -67,6 +67,7 @@ xlong:
 
 badarg:
 	printf("Bad argument\n");
+	exit(1);
 }
 
 number(str)

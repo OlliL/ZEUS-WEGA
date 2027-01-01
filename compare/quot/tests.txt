@@ -83,3 +83,33 @@ data
 -- case
 host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format y.img 100 500000000; python3 $W put y.img /a f 644 3 0 500000000; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 5 0 500000000
 step: quot y.img z.img
+
+== two-users
+# src (qcmp): the second file system finds the names of its users too: those without blocks in the first stood behind the free entries
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format y.img 100 500000000; python3 $W put y.img /a f 644 3 0 500000000; python3 $W format z.img 100 500000000; for u in 0 1 2 3; do python3 $W put z.img /u$u f 644 $u 0 500000000; done
+step: quot -f y.img z.img
+
+== list-of-files
+# man: -n: the names of the files behind their i-numbers (as ncheck sorts them) come with their owner; -f and -c with a large file
+-- f
+data
+-- in
+1	/one
+2	/two
+3	/three
+4	/four
+90	/none
+-- in2
+no numbers
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; head -c 300000 /dev/zero > big; python3 $W format z.img 1500 500000000; python3 $W put z.img /a f 644 3 0 500000000; python3 $W put z.img /b big 644 77 0 500000000
+step: quot -n z.img
+stdin: in
+step: quot -n z.img
+stdin: in2
+step: quot -c z.img
+step: quot -f z.img
+host: rm big z.img

@@ -1,0 +1,63 @@
+== cannot-open
+step 0 wc: exit=1
+       1      1       2 t.in
+       1      1       2 total
+ -- stderr
+ wc: can't open nofile
+step 1 wc: exit=1
+ -- stderr
+ wc: can't open nofile
+file 644 t.in as given
+== default
+step 0 wc: exit=0
+       4      6      30 t.in
+file 644 t.in as given
+== empty
+step 0 wc: exit=0
+       0      0       0 k.in
+file 644 k.in as given
+== no-newline
+step 0 wc: exit=0
+       1      2       8 k.in
+file 644 k.in as given
+== options
+step 0 wc: exit=0
+       2 t.in
+step 1 wc: exit=0
+       4  t.in
+step 2 wc: exit=0
+       8 t.in
+step 3 wc: exit=0
+       8      4       2 t.in
+step 4 wc: exit=0
+       4       8 t.in
+file 644 t.in as given
+== several
+step 0 wc: exit=0
+       1      2       4 t.in
+       2      4       8 b.in
+       3      6      12 total
+step 1 wc: exit=0
+       1 t.in
+       2 b.in
+       1 t.in
+       4 total
+file 644 b.in as given
+file 644 t.in as given
+== stdin
+step 0 wc: exit=0
+       1      2       4
+step 1 wc: exit=0
+       1
+file 644 t.in as given
+== unknown-option
+step 0 wc: exit=2
+ -- stderr
+ usage: wc [-lwc] [name ...]
+step 1 wc: exit=0
+       1 t.in
+file 644 t.in as given
+== words
+step 0 wc: exit=0
+       1      3      11 k.in
+file 644 k.in as given

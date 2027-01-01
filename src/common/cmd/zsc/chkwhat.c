@@ -17,12 +17,12 @@ char **argv;
 {
 	argc--;
 	progname = *argv++;
-	if (**argv == '-') {
+	if (argc > 0 && strcmp(*argv, "-w") == 0) {
 		wflag++;
 		argc--;
 		argv++;
 	}
-	if (argc == 0) {
+	if (argc == 0 || **argv == '-') {
 		fprintf(stderr, usage, progname);
 		exit(1);
 	}
@@ -53,11 +53,11 @@ char *name;
 				printf("%s: ", name);
 			if (wflag)
 				printf("%s ", pattern);
-			for (c = getc(fp); c && c != '\n' && c != '"' && c != '\''; c = getc(fp))
+			for (c = getc(fp); c != EOF && c && c != '\n' && c != '"' && c != '\''; c = getc(fp))
 				putchar(c);
 			putchar('\n');
 		}
-		p = pattern;
+		p = c == *pattern ? pattern + 1 : pattern;	/* a new beginning */
 	}
 	fclose(fp);
 }

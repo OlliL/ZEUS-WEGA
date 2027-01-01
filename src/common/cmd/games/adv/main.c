@@ -9,16 +9,14 @@ main(argc,argv)
 int argc;
 char **argv;
 {       register int i;
-	int rval,fa;
+	int rval;
 	struct text *kk;
 	int ll;
 	extern trapdel();
 	static reenter = 0;
-#ifdef SHIPPED
-	/* localtime of the libc of today reads TZ: environ of the saved game points into a stack that is gone (only with the shipped libc) */
+	/* localtime of the libc of today reads TZ: environ of the saved game points into a stack that is gone */
 	extern char **environ;
 	char **env;
-#endif
 #ifdef WEGA
 	if ((datfd = open(reenter? "/z/games/lib/adventure": "a.out", 0)) < 0) {
 #else
@@ -32,7 +30,7 @@ char **argv;
 	if (setup==0) init(argv[0]);    /* set up initial variables     */
 	if (argc==1) startup();         /* prepare for a user           */
 	else                            /* restarting a saved game      */
-	{       int fd,fb;
+	{       int fd;
 		struct s_exec header;
 		struct segt seg;
 		fd=open(argv[1],0);
@@ -44,16 +42,12 @@ char **argv;
 		read(fd,&header,sizeof header);
 		read(fd,&seg,sizeof seg);
 		brk(seg.sg_data);
-#ifdef SHIPPED
 		env = environ;
-#endif
 		if (read(fd,0,seg.sg_data)!=seg.sg_data)
 		{       write(2, "Read error (poof!)\n", 19);
 			exit(1);
 		}
-#ifdef SHIPPED
 		environ = env;
-#endif
 		close(fd);
 	}
 	signal(2,trapdel);
@@ -342,8 +336,7 @@ char **argv;
 			ciao(argv[0]);
 			continue;
 		    case 31:                    /* hours=8310           */
-			printf("Colossal cave is closed 9am-5pm Mon ");
-			printf("through Fri except holidays.\n");
+			printf("Colossal cave is open all day, every day.\n");
 			goto l2012;
 		    default: bug(23);
 		}

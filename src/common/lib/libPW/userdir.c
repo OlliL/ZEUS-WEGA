@@ -1,8 +1,6 @@
 /*
 	Gets user's login directory.
 	The argument must be an integer.
-	Note the assumption about position of directory field in
-	password file (no group id in password file).
 	Returns pointer to login directory on success,
 	0 on failure.
         Remembers user ID and login directory for subsequent calls.
@@ -25,12 +23,14 @@ register int uid;
 		while (*cp++ != ':') ; /* login name */
 		while (*cp++ != ':') ; /* passwd */
 		while (*cp++ != ':') ; /* user ID */
+		while (*cp++ != ':') ; /* group ID */
 		while (*cp++ != ':') ; /* comment */
 		for (i=0; i<32; i++) {
 			if ((ldir[i] = *cp)=='\0' || *cp==':') break;
 			cp++;
 		}
 		ldir[i] = '\0';
+		ouid = uid;
 	}
 	return(ldir);
 }

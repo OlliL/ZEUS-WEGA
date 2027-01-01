@@ -20,10 +20,10 @@
 
 	if ( $#argv < 2 ) then
 		shut
-		if ( $status == 1 ) exit 1
+		if ( $status == 1 ) goto fixer
 	else
 		shut $*
-		if ( $status == 1 ) exit 1
+		if ( $status == 1 ) goto fixer
 	endif
 
 # now go do halt never to return
@@ -36,3 +36,4 @@ fixer:
 		cp /etc/motd.save /etc/motd
 		rm -f /etc/motd.save
 	endif
+	exit 1

@@ -40,11 +40,9 @@ machine: user 0 0
 machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - adm -c 'echo $TERM'
-fixed: output 'h\013COPR. 1981 ZILOG INC.' ''
 
 == root-dash-longshell
-# src: SHELL=... goes to a buffer of 20 bytes: a shell of 14 characters and more (/usr/lib/uucp/uucico) overruns it, over the
-# pointer to the PATH of a user (issue #613)
+# src: SHELL= with a long shell (/usr/lib/uucp/uucico) and the PATH of a user (issue #613)
 -- case
 machine: user 0 0
 machine: time 600000000
@@ -98,3 +96,17 @@ host: mkdir -p $Z8K_OVERLAY/usr/adm
 host: touch $Z8K_OVERLAY/usr/adm/sulog
 step: su bin -c 'echo y'
 step: cat /usr/adm/sulog
+
+== root-own-environment
+# src envalt: root without - keeps its environment, with the PATH of root and without PS1; also when there is no PATH
+-- case
+machine: user 0 0
+machine: time 600000000
+env: AAA=1
+env: PS1=x>
+env: PATH=/bin:/nowhere
+host: mkdir -p $Z8K_OVERLAY/usr/adm $Z8K_OVERLAY/etc
+host: printf 'zero::0:0::/:\n' > $Z8K_OVERLAY/etc/passwd
+step: su zero -c env
+expect: output contains 'PATH=/bin:/etc:/usr/bin'
+expect: output contains 'AAA=1'

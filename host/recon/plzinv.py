@@ -24,8 +24,8 @@ ZEUS = paths.ZEUS_ROOT
 
 
 def path(f):
-    return f if os.path.exists(f) and not os.path.exists(os.path.join(paths.WEGA_ROOT, f)) else \
-        os.path.join(paths.WEGA_ROOT, f)
+    return f if os.path.exists(f) and not os.path.exists(os.path.join(paths.ORIG_ROOT, f)) else \
+        os.path.join(paths.ORIG_ROOT, f)
 
 
 def sout(f):

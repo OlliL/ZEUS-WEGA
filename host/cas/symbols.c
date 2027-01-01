@@ -14,6 +14,10 @@ defsym(NODE *np, NODE *val)
 	struct sym *sp, *ip, *q;
 	int redef;
 
+	if (np->n_type != 7) {		/* no name: a syntax error, reported already */
+		nfreed = nalloc;
+		return;
+	}
 	redef = 0;
 	sp = stabp(np->n_w);
 	if (sp == 0) {
@@ -70,8 +74,8 @@ defsym(NODE *np, NODE *val)
 			nfreed += 2;
 		}
 		sp->s_0 = q->s_0;
-		ip->s_2 = evalint(val);
-		ip->s_0 = (cursec << 8) | cursub;
+		ip->s_2 = (uint16_t)evalint(val);
+		ip->s_0 = itabp(q->s_8)->s_0;
 		break;
 	default:
 		error(2, "Invalid assignment\n");
@@ -186,11 +190,11 @@ defcomm(NODE *size, NODE *list)
 	if (exprtype(size) != 3)
 		error(2, "Invalid constant\n");
 	p = list;
-	q = p;
-	while (q != 0) {
+	while (p != 0) {
 		q = p->n_next;
-		defsym(p, size);
-		p = q;
+		defsym(p, size);	/* counts p and size */
+		if ((p = q) != 0)
+			nfreed--;
 	}
 }
 

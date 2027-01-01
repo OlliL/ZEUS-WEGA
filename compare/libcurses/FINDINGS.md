@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | makenew |  | 1.3 of 10/01/84: win->_flags = 0 in makenew; by vz (vl gives makenew a word more, whatever stands in front of it). |
-| wdelch |  | temp2 first, temp1 = temp2 - 1; == for = at _lastch (issue #601). |
+| wdelch |  | temp2 first, temp1 = temp2 - 1; at _lastch = (System III: ==, issue #601). |
 
 ## Differences from the base
 

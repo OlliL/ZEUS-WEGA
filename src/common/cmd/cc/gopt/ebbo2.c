@@ -10,20 +10,22 @@ extern struct stent stores[];
 extern int ebbcalls, nkill, nstores, vnnext, nuse;
 extern struct quad *qhead;
 extern char *vnlist;
-struct aln { int x0; struct aln *next; struct aln *link; };
-struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* an entry of htab (guessed) */
 extern struct hent *htab[32];
 extern struct aln *usetbl[];
 extern struct aln *killtbl[];
 /* an entry of the value table (name guessed): 16 bytes */
-struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };
 extern struct quad *checkalias();
 extern struct quad *vnumber();
 extern void ebbfix(), resetbb(), ebbclean();
 extern void checkuse(), clear(), addstore(), exprenter(), ebbcall();
 extern unsigned curblk;
-extern struct qa constfold();
+extern int constfold(), constlook(), dconstlook();
 extern struct hent *exprfind();
+
+static int intsize();
+static long conval();
+static void setcon();
+static struct vn *conentry();
 
 /* forward declarations (the functions are in the order of the original) */
 void ebbinit();
@@ -123,7 +125,8 @@ struct quad *q;
 					if (q->c.w0 == DOUBLE || q->c.w0 == FLOAT)
 						break;
 				default:
-					tmp = constfold(q);
+					if (!constfold(q, &tmp))
+						break;
 					vd = vnfind(&tmp);
 					vc = vnfind(&q->c);
 					vc->val = vd->val;
@@ -278,7 +281,7 @@ struct vn *
 vnfind(p)
 struct qa *p;
 {
-	register struct vn *e, *prev;
+	register struct vn *e, *prev = 0;
 
 	if (bdebug > 2) {
 		printf("// find: ");
@@ -305,7 +308,7 @@ struct qa *p;
 	e->val = vnnext++;
 	e->dead = 0;
 	if (p->b2 == OABTEMP)
-		e->al = betatbl[p->w4].x0;
+		e->al = betatbl[p->w4].alias;
 	else if (p->b2 == OATEMP)
 		e->al = -p->w4;
 	else if (p->b2 == OANAME)
@@ -327,6 +330,7 @@ struct qa *p;
 int flag;
 {
 	struct vn *e;
+	int t;
 
 	e = (struct vn *)vnlist;
 	while (e != 0) {
@@ -340,7 +344,16 @@ int flag;
 					printf("(value = %d)\n", vn);
 				}
 				denorm(p);
+				t = p->w0;
 				*p = e->a;
+				/* the operand keeps its own type */
+				if (flag == 1 && (e->a.b2 == OAICON || e->a.b2 == OALCON)) {
+					if (intsize(t))
+						setcon(p, e->a.b2 == OALCON ? constbl[e->a.w4] : (long)e->a.w4, t);
+					else if (ISPTR(t))
+						p->w0 = t;
+				} else if (flag == 1 && intsize(t) && intsize(t) == intsize(e->a.w0))
+					p->w0 = t;
 				normop(p);
 			}
 			return;
@@ -418,7 +431,8 @@ int *fl;
 	h = h % 32;
 	*fl = 1;
 	for (e = htab[h]; e != 0; e = e->next) {
-		if (e->op == q->op && e->v1 == va && e->v2 == vb && e->q->c.w0 == q->c.w0) {
+		if (e->op == q->op && e->v1 == va && e->v2 == vb && e->q->c.w0 == q->c.w0 &&
+		    ISUNSIGNED(e->q->a.w0) == ISUNSIGNED(q->a.w0) && intsize(e->q->a.w0) == intsize(q->a.w0)) {
 			vc = vnfind(&e->q->c)->val;
 			if (vc == e->val) {
 				if (e->q->c.b2 == OATEMP && e->num != curblk)
@@ -464,119 +478,207 @@ struct quad *q;
 	e->q = q;
 }
 
-/* the value of the operation of q computed at compile time: the operands are constants (name guessed from the error messages); the result is an operand c of the quad */
-struct qa
-constfold(q)
-struct quad *q;
+/* the size of an integer of the type t in bytes, 0 for another type */
+static int
+intsize(t)
+	int t;
 {
-	struct qa r;
+	switch (t) {
+	case CHAR:
+	case UCHAR:
+		return 1;
+	case INT:
+	case UNSIGNED:
+		return 2;
+	case LONG:
+	case ULONG:
+		return 4;
+	}
+	return 0;
+}
+
+/* the value v as one of the type t */
+static long
+conval(v, t)
+	long v;
+	int t;
+{
+	switch (t) {
+	case CHAR:
+		v &= 0xff;
+		return v & 0x80 ? v - 0x100 : v;
+	case UCHAR:
+		return v & 0xff;
+	case INT:
+		v &= 0xffffL;
+		return v & 0x8000L ? v - 0x10000L : v;
+	case UNSIGNED:
+		return v & 0xffffL;
+	}
+	return v;
+}
+
+/* the operand p becomes the constant v of the type t (the forms of operand(), quads2.c) */
+static void
+setcon(p, v, t)
+	struct qa *p;
+	long v;
+	int t;
+{
+	v = conval(v, t);
+	if (v < 0x7fff && v > -0x7fff) {
+		p->b2 = OAICON;
+		p->w4 = v;
+	} else {
+		p->b2 = OALCON;
+		p->w4 = constlook(v);
+	}
+	p->w0 = t;
+}
+
+/* the entry of the constant that the operand p is known to be */
+static struct vn *
+conentry(p)
+	struct qa *p;
+{
+	struct vn *x, *e;
+
+	x = vnfind(p);
+	if (x->a.b2 == OALCON || x->a.b2 == OAICON || x->a.b2 == OAFCON)
+		return x;
+	for (e = (struct vn *)vnlist; e != 0; e = e->next)
+		if (e->val == x->val && (e->a.b2 == OALCON || e->a.b2 == OAICON || e->a.b2 == OAFCON) && e->cst)
+			return e;
+	return 0;
+}
+
+/* the quad q with constant operands is computed: *r is the result; 0 when it has to be left to the program (name guessed) */
+int
+constfold(q, r)
+	struct quad *q;
+	struct qa *r;
+{
 	long res, op1, op2;
 	double d1, d2, dr;
-	struct vn *e, *x;
-	int found;
+	struct vn *x, *y;
+	int ta, tb, f1, f2, uns;
 
 	if (bdebug > 3) {
 		printf("// compute :");
 		prquad(q);
 	}
-	x = vnfind(&q->a);
-	if (!(x->a.b2 == OALCON || x->a.b2 == OAICON || x->a.b2 == OAFCON)) {
-		found = 0;
-		for (e = (struct vn *)vnlist; e != 0; e = e->next) {
-			if (e->val == x->val && (e->a.b2 == OALCON || e->a.b2 == OAICON || e->a.b2 == OAFCON) && e->cst) {
-				found = 1;
-				break;
-			}
-		}
-		if (found)
-			x = e;
-		else {
-			if (bdebug)
-				for (e = (struct vn *)vnlist; e != 0; e = e->next) {
-					propnd(&e->a);
-					printf(" value = %d, dead = %s\n", e->val, e->dead ? "TRUE" : "FALSE");
-				}
-			cerror("error in compile time constant propagation (1)");
-		}
-	}
-	if (x->a.b2 == OALCON)
-		op1 = constbl[x->a.w4];
-	else if (x->a.b2 == OAICON)
-		op1 = x->a.w4;
-	else if (x->a.b2 == OAFCON)
+	op1 = op2 = 0;
+	d1 = d2 = 0;
+	f1 = f2 = 0;
+	ta = tb = q->a.w0;
+	x = conentry(&q->a);
+	if (x == 0)
+		return 0;
+	if (x->a.b2 == OAFCON) {
+		f1 = 1;
 		d1 = fconsttbl[x->a.w4].d;
+	} else
+		op1 = x->a.b2 == OALCON ? constbl[x->a.w4] : (long)x->a.w4;
 	if (q->b.b2) {
-		x = vnfind(&q->b);
-		if (!(!x->a.b2 == OALCON || x->a.b2 == OAICON || x->a.b2 == OAFCON)) {
-			found = 0;
-			for (e = (struct vn *)vnlist; e != 0; e = e->next) {
-				if (e->val == x->val && (e->a.b2 == OALCON || e->a.b2 == OAICON || e->a.b2 == OAFCON) && e->cst) {
-					found = 1;
-					break;
-				}
-			}
-			if (found)
-				x = e;
-			else
-				cerror("error in compile time constant propagation (2)");
-		}
-		if (x->a.b2 == OALCON)
-			op2 = constbl[x->a.w4];
-		else if (x->a.b2 == OAICON)
-			op2 = x->a.w4;
-		else if (x->a.b2 == OAFCON)
-			d2 = fconsttbl[x->a.w4].d;
+		tb = q->b.w0;
+		y = conentry(&q->b);
+		if (y == 0)
+			return 0;
+		if (y->a.b2 == OAFCON) {
+			f2 = 1;
+			d2 = fconsttbl[y->a.w4].d;
+		} else
+			op2 = y->a.b2 == OALCON ? constbl[y->a.w4] : (long)y->a.w4;
 	}
-	if (x->a.b2 != OAFCON) {
-		if (bdebug > 1)
-			printf("// compute: op1 = %ld, op2 = %ld\n", op1, op2);
-		switch (q->op) {
-		case QADD: res = op1 + op2; break;
-		case QAND: res = op1 & op2; break;
-		case QCONV: res = op1; break;
-		case QDIV: res = op1 / op2; break;
-		case QEQ: res = op1 == op2; break;
-		case QGE: res = op1 >= op2; break;
-		case QGT: res = op1 > op2; break;
-		case QLE: res = op1 <= op2; break;
-		case QLT: res = op1 < op2; break;
-		case QMULT: res = op1 * op2; break;
-		case QNE: res = op1 != op2; break;
-		case QNOT: res = !op1; break;
-		case QOR: res = op1 | op2; break;
-		case QREM: res = op1 % op2; break;
-		case QSHIFTL: res = op1 << op2; break;
-		case QSHIFTR: res = op2 >> op2; break;
-		case QSUB: res = op1 - op2; break;
-		default:
-			cerror("error in compile time constant propagation (3) (%d)", q->op);
-		}
-		r.b2 = OALCON;
-		r.w4 = constlook(res);
-		r.w0 = q->c.w0;
-		return r;
-	} else {
+	if (f1 || f2) {
+		if ((f1 == 0 && ta != DOUBLE && ta != FLOAT) || (q->b.b2 && f2 == 0 && tb != DOUBLE && tb != FLOAT))
+			return 0;
+		if (f1 == 0)
+			d1 = op1;
+		if (q->b.b2 && f2 == 0)
+			d2 = op2;
 		switch (q->op) {
 		case QADD: dr = d1 + d2; break;
-		case QCONV: dr = d1; break;
-		case QDIV: dr = d1 / d2; break;
-		case QEQ: dr = d1 == d2; break;
-		case QGE: dr = d1 >= d2; break;
-		case QGT: dr = d1 > d2; break;
-		case QLE: dr = d1 <= d2; break;
-		case QLT: dr = d1 < d2; break;
-		case QMULT: dr = d1 * d2; break;
-		case QNE: dr = d1 != d2; break;
-		case QNOT: dr = !d1; break;
 		case QSUB: dr = d1 - d2; break;
+		case QMULT: dr = d1 * d2; break;
+		case QDIV:
+			if (d2 == 0)
+				return 0;
+			dr = d1 / d2;
+			break;
+		case QEQ: res = d1 == d2; goto intres;
+		case QNE: res = d1 != d2; goto intres;
+		case QGE: res = d1 >= d2; goto intres;
+		case QGT: res = d1 > d2; goto intres;
+		case QLE: res = d1 <= d2; goto intres;
+		case QLT: res = d1 < d2; goto intres;
+		case QCONV:
+			if (d1 >= 32767. || d1 <= -32767.)
+				return 0;
+			res = d1;
+			goto intres;
 		default:
-			cerror("error in compile time constant propagation (4) (%d)", q->op);
+			return 0;
 		}
-		r.b2 = OAFCON;
-		r.w4 = dconstlook(dr);
-		r.w0 = q->c.w0;
-		return r;
+		if (q->c.w0 != DOUBLE && q->c.w0 != FLOAT)
+			return 0;
+		r->b2 = OAFCON;
+		r->w4 = dconstlook(dr);
+		r->w0 = q->c.w0;
+		return 1;
 	}
+	if (!intsize(q->c.w0) && !ISPTR(q->c.w0))
+		return 0;
+	op1 = conval(op1, ta);
+	op2 = conval(op2, tb);
+	/* the operands are long, or both are taken as the unsigned one of them */
+	uns = ta == ULONG || tb == ULONG || ISPTR(ta) || ISPTR(tb);
+	if (intsize(ta) == 2 && intsize(tb) == 2 && (ta == UNSIGNED || tb == UNSIGNED) && q->op != QSHIFTL && q->op != QSHIFTR) {
+		op1 &= 0xffffL;
+		op2 &= 0xffffL;
+	}
+	if (bdebug > 1)
+		printf("// compute: op1 = %ld, op2 = %ld\n", op1, op2);
+	switch (q->op) {
+	case QADD: res = op1 + op2; break;
+	case QSUB: res = op1 - op2; break;
+	case QMULT: res = op1 * op2; break;
+	case QAND: res = op1 & op2; break;
+	case QOR: res = op1 | op2; break;
+	case QXOR: res = op1 ^ op2; break;
+	case QCONV: res = op1; break;
+	case QNOT: res = !op1; break;
+	case QEQ: res = op1 == op2; break;
+	case QNE: res = op1 != op2; break;
+	case QGE: res = uns ? (unsigned long)op1 >= (unsigned long)op2 : op1 >= op2; break;
+	case QGT: res = uns ? (unsigned long)op1 > (unsigned long)op2 : op1 > op2; break;
+	case QLE: res = uns ? (unsigned long)op1 <= (unsigned long)op2 : op1 <= op2; break;
+	case QLT: res = uns ? (unsigned long)op1 < (unsigned long)op2 : op1 < op2; break;
+	case QDIV:
+	case QREM:
+		if (op2 == 0 || uns)
+			return 0;
+		res = q->op == QDIV ? op1 / op2 : op1 % op2;
+		break;
+	case QSHIFTL:
+	case QSHIFTR:
+		if (op2 < 0 || op2 >= (intsize(ta) == 4 ? 32 : 16))
+			return 0;
+		if (q->op == QSHIFTL)
+			res = op1 << op2;
+		else if (ta == ULONG)
+			res = (unsigned long)op1 >> op2;
+		else
+			res = op1 >> op2;
+		break;
+	default:
+		return 0;
+	}
+intres:
+	if (q->c.w0 == DOUBLE || q->c.w0 == FLOAT)
+		return 0;
+	setcon(r, res, q->c.w0);
+	return 1;
 }
 
 /* the operation of q does nothing: the second operand is the neutral element (name guessed) */
@@ -586,6 +688,8 @@ struct quad *q;
 {
 	int x;
 
+	if (q->a.w0 != q->c.w0)	/* the operation also converts */
+		return 0;
 	switch (q->op) {
 	case QADD:
 	case QSUB:
@@ -651,12 +755,12 @@ int ot;
 {
 	struct aln *x, *y;
 	struct vn *e;
-	int k, v1, v2;
+	int v1, v2;
 
 	if (q->op == QSTORE || q->op == QMOVE) {
 		y = x = (struct aln *)checkalias(q, ot);
 		if (q->c.b2 == OABTEMP)
-			v1 = betatbl[q->c.w4].x1;
+			v1 = betatbl[q->c.w4].sym;
 		else
 			v1 = q->c.w4;
 		for (; x != 0; x = x->next) {
@@ -674,7 +778,7 @@ int ot;
 		if (y == 0) {
 			for (e = (struct vn *)vnlist; e != 0; e = e->next) {
 				if (e->a.b2 == OABTEMP)
-					v2 = betatbl[e->a.w4].x1;
+					v2 = betatbl[e->a.w4].sym;
 				else if (e->a.b2 == OANAME)
 					v2 = e->a.w4;
 				else
@@ -769,7 +873,7 @@ void
 checkuse(q)
 struct quad *q;
 {
-	struct aln *p;
+	struct aln *p = 0;
 
 	if (bdebug > 3) {
 		printf("// in checkuse ---");
@@ -819,7 +923,6 @@ void
 addstore(q)
 struct quad *q;
 {
-	int k;
 	struct sym *x;
 
 	if (q->op == QSTORE || q->op == QMOVE) {
@@ -881,7 +984,7 @@ L1:				q = delquad(q);
 					goto L1;
 				break;
 			case OABTEMP:
-				if (ctpos[betatbl[q->c.w4].v.x[0]] <= 1)
+				if (ctpos[betatbl[q->c.w4].tempno] <= 1)
 					goto L1;
 				break;
 			}

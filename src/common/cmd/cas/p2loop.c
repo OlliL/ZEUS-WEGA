@@ -13,6 +13,7 @@ static char sccsid[] = "@[$]/as/as/p2loop.c\t1.5  07/31/84 11:50:30 Copr. 1981 Z
 
 int subsw = 0;				/* the subsection was changed (gen.c) */
 int savelflag = 0;
+extern int inpass2;			/* expr.c */
 
 extern NODE *igetexpr(), *sgetnode();	/* getops.c */
 
@@ -20,6 +21,7 @@ pass2()
 {
 	unsigned char c;
 
+	inpass2 = 1;
 	symadjust();
 	ohdrinit();
 	osymout();
@@ -46,10 +48,8 @@ pass2()
 p2tag(tag)
 unsigned char tag;
 {
-	long lv;
 	register int x;
 	register NODE *np;
-	register long l;
 
 	switch (tag) {
 	case 15:
@@ -96,7 +96,7 @@ unsigned char tag;
 		genl(igetl(), 0L, 1);
 		break;
 	case 10:
-		asmins(igetaddr());
+		asmins((struct irow *)igetl());
 		break;
 	case 12:
 		setsub(0);
@@ -125,7 +125,7 @@ unsigned char tag;
 		break;
 	case 8:
 		np = mknode7(igetw());
-		genwop(np, 0);
+		genwop(np);
 		nfreed++;
 		break;
 	case 9:
@@ -140,7 +140,7 @@ unsigned char tag;
 		break;
 	case 24:
 		np = igetexpr();
-		genwop(np, 0);
+		genwop(np);
 		nfreed++;
 		break;
 	case 25:
@@ -213,7 +213,7 @@ unsigned n;
 			switch (c) {
 			case 8:
 			case 24:
-				genwop(np, 0);
+				genwop(np);
 				break;
 			case 7:
 			case 25:

@@ -22,7 +22,6 @@
    "callers": [
     "0x0000"
    ],
-   "note": "strcmp of two numbers (curdrive, newdrive): issue #698.",
    "symptoms": []
   },
   "more": {

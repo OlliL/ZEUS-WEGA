@@ -3,7 +3,9 @@ static char sccsid[] = "@[$]SEND.c	1.2  07/23/82 21:54:46 - Zilog Inc";
 /*
  * SEND: started by the monitor of the P8000 emulator; reads the memory
  * of the emulator as records "/AAAA LL CC data CC" from the standard
- * input and writes it as an s.out file (N_MAGIC1 header, SF_SEND).
+ * input and writes it as an s.out file (SF_SEND). SEND: the third argument
+ * is the end address, the file is of type N_MAGIC1. U8SEND, the same program
+ * for the 8-bit emulators: the length less 1, X_MAGIC1.
  * Answers to the monitor: "0\r" ok, "7\r" checksum error, "9\r" error.
  */
 
@@ -12,10 +14,12 @@ static char sccsid[] = "@[$]SEND.c	1.2  07/23/82 21:54:46 - Zilog Inc";
 
 int	sum = 0;
 int	count;
+int	u8 = 0;		/* called as U8SEND */
 char	data[60];
 struct s_exec hdr;
 struct segt seg;
 extern char hbuf[], nbuf[];
+char	*strrchr();
 
 char *
 substr(n, s)
@@ -24,7 +28,7 @@ char *s;
 {
 	int i;
 
-l:	if (n > 2)
+	if (n > 2)
 		n = 2;
 	for (i = 0; i < n; i++)
 		hbuf[i] = *s++;
@@ -56,7 +60,7 @@ int n;
 {
 	int i;
 
-l:	if (n > 4) {
+	if (n > 4) {
 		printf("9\r");
 		exit(1);
 	}
@@ -146,7 +150,7 @@ header(start, end, fd)
 unsigned start, end;
 int fd;
 {
-	hdr.s_magic = X_MAGIC1;
+	hdr.s_magic = u8 ? X_MAGIC1 : N_MAGIC1;
 	hdr.s_imsize = end - start + 1;
 	hdr.s_bss = 0L;
 	hdr.s_segt = 16;
@@ -177,7 +181,13 @@ char *argv[];
 {
 	unsigned start, end;
 	int fd, c;
+	char *p;
 
+	if ((p = strrchr(argv[0], '/')) == NULL)
+		p = argv[0];
+	else
+		p++;
+	u8 = strcmp(p, "U8SEND") == 0;
 	if (argc < 4) {
 		printf("9\r");
 		exit(1);
@@ -187,7 +197,9 @@ char *argv[];
 		exit(1);
 	}
 	start = htoi(argv[2]);
-	end = htoi(argv[3]) + start;
+	end = htoi(argv[3]);
+	if (u8)
+		end += start;
 	hdr.s_entry = argc > 4 ? htoi(argv[4]) : start;
 	header(start, end, fd);
 	printf("0\r");
@@ -201,4 +213,5 @@ char *argv[];
 	}
 	printf("0\r");
 	chmod(argv[1], 0755);
+	exit(0);
 }

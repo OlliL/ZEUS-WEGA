@@ -30,7 +30,6 @@ char	strsum[] = "/usr/lib/problems/strfile";
 
 int	(*osig[3])();
 int	(*csig[3])();
-char	opendate[6];
 char	*seqfile;
 char	*dir;
 char	*sumfile;
@@ -56,26 +55,6 @@ char	*malloc(), *mktemp(), *getlogin(), *getseq(), *fmttime(), *getdate(), *pars
 struct tm *localtime();
 int	quit();
 
-/*
- * a line of the summary file that is still open: its date into opendate (not called)
- */
-isopen(line, unused)
-char *line;
-{
-	register char *p;
-	register int i;
-
-	if (strncmp(line, "open", 4))
-		return (0);
-	p = line + 6;
-	while (*p++ != ':')
-		;
-	for (i = 0; *p != ':'; p++, i++)
-		opendate[i] = *p;
-	opendate[i] = '\0';
-	return (1);
-}
-
 fatal(msg, code)
 char *msg;
 {
@@ -98,7 +77,7 @@ quit()
 	exit(-1);
 }
 
-char	editor[] = "/bin/vi";
+char	editor[64] = "/bin/vi";
 char	sdelim[] = "\n\n\n\n\n\n\n\n\n\177\n\n\n\n";
 char	*keys[] = {
 	"Title:",
@@ -153,7 +132,6 @@ char **argv;
 {
 	register char *p;
 	register int c;
-	register int unused;
 
 	init(argv);
 	printf("Would you like a copy of this trouble\nreport sent to you via mail(1)? (y/anything) ");
@@ -202,6 +180,8 @@ char **argv;
 			break;
 		case 8:
 			while (!chktype(p)) {
+				if (feof(stdin))
+					fatal("end of the input: no report", 1);
 				if (*p != '?')
 					invalid(p);
 				c = getfield(prompts[field], delims[field], p);
@@ -228,6 +208,8 @@ char **argv;
 			edit(c);
 			if (c)
 				break;
+			if (*p == '\0' && feof(stdin))
+				fatal("end of the input: no report", 1);
 			if (*p == 'q')
 				quit();
 			if (*p == 's') {
@@ -245,6 +227,7 @@ char **argv;
 		listing();
 	if (mflag)
 		mailcopy();
+	exit(0);
 }
 
 init(argv)
@@ -279,9 +262,9 @@ putfield(fp, label, val)
 FILE *fp;
 char *label, *val;
 {
-	if (strcmp(label, 0))
+	if (label)
 		fprintf(fp, "%s", label);
-	if (strcmp(val, 0))
+	if (val)
 		fprintf(fp, "%s\n", val);
 }
 
@@ -295,7 +278,7 @@ runedit()
 		fatal("bad fork", -4);
 	if (pid == 0) {
 		execl(editor, editor, desname, 0);
-		fprintf(stderr, "Unknown editor %s: starting the default editor\n", editor[5]);
+		fprintf(stderr, "Unknown editor %s: starting the default editor\n", editor);
 		execl("/bin/vi", "vi", desname, 0);
 		fatal("Unable to start editor \n", -9);
 	}
@@ -340,12 +323,17 @@ neweditor()
 
 	buf = malloc(256);
 	p = buf;
-	gets(buf);
+	if (fgets(buf, 256, stdin) == NULL)
+		*buf = '\0';
+	for (; *p; p++)
+		if (*p == '\n')
+			*p = '\0';
+	p = buf;
 	for (; *p == ' '; p++)
 		if (*p == '\0')
 			break;
 	if (strlen(p) > 0)
-		strcpy(&editor[5], p);
+		strncpy(&editor[5], p, sizeof editor - 6);
 	free(buf);
 	return (0);
 }
@@ -420,7 +408,6 @@ char *file;
 {
 	register FILE *fp;
 	struct lockblk lk;
-	int unused;
 	long r;
 	int seq;
 	char *s;
@@ -561,25 +548,10 @@ char *line;
 	}
 }
 
-/*
- * copy up to the newline (not called)
- */
-copyline(to, from)
-char *to, *from;
-{
-	while (*to != '\n') {
-		if (*to == '\0')
-			break;
-		*to++ = *from++;
-	}
-	*to = '\0';
-}
-
 listing()
 {
 	register int pid;
 	int status;
-	int unused2;
 
 	if ((pid = fork()) == -1)
 		fatal("unable to start process", -31);
@@ -672,7 +644,6 @@ mailcopy()
 {
 	register int pid;
 	int status;
-	int unused;
 	char *cp;
 
 	if ((pid = fork()) == -1)

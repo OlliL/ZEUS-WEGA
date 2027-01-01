@@ -1,6 +1,5 @@
 # The cases of the corpus of what (compare/what/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = /usr/man/man1/what.1, src = src/common/cmd/sccs/src/what.c. The exit status is not compared (RC_UNDEFINED: main
-# ends without exit).
+# comes from: man = /usr/man/man1/what.1, src = src/common/cmd/sccs/src/what.c.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
@@ -40,7 +39,7 @@ expect: output is '\tin\n'
 @(#)ok
 -- case
 step: what nosuch t.in
-expect: output is "t.in:\n\tok\n-- stderr\ncan't open nosuch (26)\n"
+expect: output is "t.in:\n\tok\n-- stderr\ncan't open nosuch\n"
 
 == none
 # man: no pattern: only the name

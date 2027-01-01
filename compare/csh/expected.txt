@@ -1,0 +1,2636 @@
+== alias
+step 0 csh: exit=1
+ aliased x
+ first y
+ second
+ echo aliased
+ -- stderr
+ ll: Command not found.
+file 644 t.in as given
+== braces
+host 0: exit=0
+step 1 csh: exit=0
+ abx acx ex
+ f1 f2 f9 f3 f1x
+ t3 f1 f3
+ f1 f2 f1x
+ f1 f2 f3 f1x
+ treffer
+step 2 csh: exit=1
+ -- stderr
+ Missing }.
+step 3 csh: exit=1
+ -- stderr
+ Missing ].
+step 4 csh: exit=1
+ -- stderr
+ switch: Missing ].
+step 5 csh: exit=1
+ -- stderr
+ Missing }.
+file 644 f1 empty
+file 644 f1x empty
+file 644 f2 empty
+file 644 f3 empty
+file 644 t.in as given
+file 644 t2 as given
+file 644 t3 as given
+file 644 t4 as given
+file 644 t5 as given
+file 644 t6 as given
+== cd
+step 0 csh: exit=1
+ r
+ p t.in t2 t3 t4 t5
+ y
+ std
+ /usr/lib/tabset
+ 0
+ /bin
+ -- stderr
+ usr/lib/: No such file or directory
+step 1 csh: exit=1
+ -- stderr
+ nichtda: No such file or directory
+step 2 csh: exit=1
+ -- stderr
+ cd: No home.
+step 3 csh: exit=1
+ -- stderr
+ wert: No such file or directory
+d 755 p
+file 644 t.in as given
+file 644 t2 as given
+file 644 t3 as given
+file 644 t4 as given
+file 644 t5 as given
+d 755 p/q
+d 755 p/q2
+d 755 p/q/r
+file 644 p/q/r/x as given
+file 644 p/q2/y as given
+== cflag
+step 0 csh: exit=1
+ -- stderr
+ No file for $0.
+== control-chars
+host 0: exit=0
+step 1 csh: exit=0
+~a\x01b\x7fc
+file 644 t.in
+ 000000  6563 686f 2061 0162 7f63 0a              echo a.b.c.
+== echo
+step 0 csh: exit=0
+ hello world
+ no newline
+ a	b c
+~oct\x081 z
+ xafter
+file 644 t.in as given
+== echo-backslash
+step 0 csh: exit=0
+ a\b c\qd
+file 644 t.in as given
+== ends
+step 0 csh: exit=1
+ sh: Killed
+step 1 csh: exit=0
+ 24209: sh: Killed
+ 0
+step 2 csh: exit=1
+ 3
+ (): Terminated
+step 3 csh: exit=1
+ -- stderr
+ Not login shell.
+step 4 csh: exit=0
+ a
+ b
+ c
+step 5 csh: exit=3
+ sh: Exit status 3
+step 6 csh: exit=1
+ sh: Illegal instruction
+step 7 csh: exit=0
+ a
+ c
+ -- stderr
+ +5: Command not found.
+ -x: Command not found.
+file 644 t.in as given
+file 644 t2 as given
+file 644 t3 as given
+file 644 t4 as given
+file 644 t5 as given
+file 644 t6 as given
+file 644 t7 as given
+file 644 t8 as given
+file 644 t9 as given
+== environment
+step 0 csh: exit=0
+ bar val
+file 644 t.in as given
+== environment-all
+step 0 csh: exit=1
+ b 1
+ b
+ x y
+ 0
+ -- stderr
+ setenv: Too few arguments.
+file 644 t.in as given
+== errors
+step 0 csh: exit=1
+ -- stderr
+ Too many ('s.
+file 644 t.in as given
+== exec-types
+host 0: exit=0
+step 1 csh: exit=1
+ -- stderr
+ ./noexec: Permission denied.
+step 2 csh: exit=0
+ sh ./shs a
+ csh ./cshs b
+ sh shs a
+ sh shs a
+ full
+ exec
+ -- stderr
+ hashstat: Command not found.
+ shs: echo: not found
+step 3 csh: exit=1
+ -- stderr
+ ./bad: non-ascii shell script.
+step 4 csh: exit=1
+ -- stderr
+ nofile: No such file or directory
+step 5 csh: exit=0
+step 6 csh: exit=0
+ csh cshs a
+d 755 d
+file 755 bad
+ 000000  e707                                     ..
+file 755 cshs as given
+file 755 empty as given
+file 644 noexec as given
+file 755 shs as given
+file 644 t.in as given
+file 644 t2 as given
+file 644 t3
+ ./bad
+== exit
+step 0 csh: exit=4
+ Can't exit, ignoreexit is set
+ after
+file 644 t.in as given
+== expressions (wega)
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>if (1 + 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 + 2) ; echo $x\x0d
+~3\x0d
+~<>if (7 - 10) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (7 - 10) ; echo $x\x0d
+~-3\x0d
+~<>if (3 * 4) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (3 * 4) ; echo $x\x0d
+~12\x0d
+~<>if (17 / 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (17 / 5) ; echo $x\x0d
+~3\x0d
+~<>if (17 % 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (17 % 5) ; echo $x\x0d
+~2\x0d
+~<>if (1 << 4) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 << 4) ; echo $x\x0d
+~16\x0d
+~<>if (256 >> 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (256 >> 3) ; echo $x\x0d
+~32\x0d
+~<>if (6 & 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (6 & 3) ; echo $x\x0d
+~2\x0d
+~<>if (6 | 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (6 | 3) ; echo $x\x0d
+~7\x0d
+~<>if (6 ^ 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (6 ^ 3) ; echo $x\x0d
+~5\x0d
+~<>if (~ 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (~ 5) ; echo $x\x0d
+~-6\x0d
+~<>if (! 0) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (! 0) ; echo $x\x0d
+~1\x0d
+~<>if (! 5) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (! 5) ; echo $x\x0d
+~0\x0d
+~<>if (1 < 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 < 2) ; echo $x\x0d
+~1\x0d
+~<>if (2 <= 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (2 <= 2) ; echo $x\x0d
+~1\x0d
+~<>if (3 > 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (3 > 2) ; echo $x\x0d
+~1\x0d
+~<>if (2 >= 3) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (2 >= 3) ; echo $x\x0d
+~0\x0d
+~<>if (1 == 01) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (1 == 01) ; echo $x\x0d
+~0\x0d
+~<>if (a == a) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (a == a) ; echo $x\x0d
+~1\x0d
+~<>if (a != b) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (a != b) ; echo $x\x0d
+~1\x0d
+~<>if ((1 + 2) * 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ((1 + 2) * 3) ; echo $x\x0d
+~9\x0d
+~<>if (1 || 0) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 || 0) ; echo $x\x0d
+~1\x0d
+~<>if (0 || 0) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (0 || 0) ; echo $x\x0d
+~0\x0d
+~<>if (1 && 0) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (1 && 0) ; echo $x\x0d
+~0\x0d
+~<>if (1 && 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 && 2) ; echo $x\x0d
+~1\x0d
+~<>if (010 + 1) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (010 + 1) ; echo $x\x0d
+~11\x0d
+~<>if (-5 + 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-5 + 2) ; echo $x\x0d
+~-3\x0d
+~<>if (- 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (- 5) ; echo $x\x0d
+~-5\x0d
+~<>if (2 - 3 - 4) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (2 - 3 - 4) ; echo $x\x0d
+~3\x0d
+~<>if (1 + 2 * 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 + 2 * 3) ; echo $x\x0d
+~7\x0d
+~<>if ((1 < 2) + (2 < 1)) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ((1 < 2) + (2 < 1)) ; echo $x\x0d
+~1\x0d
+~<>if ({ true }) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ({ true }) ; echo $x\x0d
+~1\x0d
+~<>if ({ sh -c "exit 1" }) echo yes; echo $status\x0d
+~1\x0d
+~<>@ x = ({ sh -c "exit 1" }) ; echo $x\x0d
+~0\x0d
+~<>if (-e t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-e t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-f t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-f t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-d .) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-d .) ; echo $x\x0d
+~1\x0d
+~<>if (-d t.in) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (-d t.in) ; echo $x\x0d
+~0\x0d
+~<>if (-z empty) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-z empty) ; echo $x\x0d
+~1\x0d
+~<>if (-z t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-z t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-r t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-r t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-w t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-w t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-x t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-x t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-o t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-o t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-e nosuch) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (-e nosuch) ; echo $x\x0d
+~0\x0d
+~<>if (! -e nosuch) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (! -e nosuch) ; echo $x\x0d
+~1\x0d
+~<>if (1 + a) echo yes; echo $status\x0d
+~if: Expression syntax.\x0d
+~<>@ x = (1 + a) ; echo $x\x0d
+~@: Expression syntax.\x0d
+~<>if (a + 1) echo yes; echo $status\x0d
+~if: Expression syntax.\x0d
+~<>@ x = (a + 1) ; echo $x\x0d
+~@: Expression syntax.\x0d
+~<>if (100 * 400) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (100 * 400) ; echo $x\x0d
+~-25536\x0d
+~<>if ("" == "") echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ("" == "") ; echo $x\x0d
+~1\x0d
+~<>if (()) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (()) ; echo $x\x0d
+~0\x0d
+~<>set a = (1 2 3)\x0d
+~<>@ a[2] = 5 ; echo $a\x0d
+~1 5 3\x0d
+~<>@ a[2]++ ; echo $a\x0d
+~1 6 3\x0d
+~<>@ a[2]-- ; echo $a\x0d
+~1 5 3\x0d
+~<>@ i = 4\x0d
+~<>@ i += 3 ; echo $i\x0d
+~7\x0d
+~<>@ i -= 1 ; echo $i\x0d
+~6\x0d
+~<>@ i *= 2 ; echo $i\x0d
+~12\x0d
+~<>@ i /= 3 ; echo $i\x0d
+~4\x0d
+~<>@ i %= 3 ; echo $i\x0d
+~1\x0d
+~<>@ i ^= 7 ; echo $i\x0d
+~6\x0d
+~<>@ i <<= 2 ; echo $i\x0d
+~=\x0d
+~@: Syntax error.\x0d
+~<>@ i++ ; echo $i\x0d
+~7\x0d
+~<>@ i-- ; echo $i\x0d
+~6\x0d
+~<>@ i ?= 2\x0d
+~@: Expression syntax.\x0d
+~<>@ i = a ; echo $i\x0d
+~@: Expression syntax.\x0d
+~<>@ a[9]++\x0d
+~@: Subscript out of range.\x0d
+~<>@ a[2\x0d
+~@: Subscript error.\x0d
+~<>@\x0d
+~a       (1 5 3)\x0d
+~argv    ()\x0d
+~home    .\x0d
+~i       6\x0d
+~path    (/bin /usr/bin)\x0d
+~prompt  <>\x0d
+~shell   /bin/csh\x0d
+~status  0\x0d
+~tz      EST5EDT\x0d
+~x       0\x0d
+~<>set\x0d
+~a       (1 5 3)\x0d
+~argv    ()\x0d
+~home    .\x0d
+~i       6\x0d
+~path    (/bin /usr/bin)\x0d
+~prompt  <>\x0d
+~shell   /bin/csh\x0d
+~status  0\x0d
+~tz      EST5EDT\x0d
+~x       0\x0d
+~<>exit\x0d
+ <>
+\ no newline
+file 644 empty as given
+file 644 t.in as given
+== expressions (zeus)
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>if (1 + 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 + 2) ; echo $x\x0d
+~3\x0d
+~<>if (7 - 10) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (7 - 10) ; echo $x\x0d
+~-3\x0d
+~<>if (3 * 4) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (3 * 4) ; echo $x\x0d
+~12\x0d
+~<>if (17 / 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (17 / 5) ; echo $x\x0d
+~3\x0d
+~<>if (17 % 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (17 % 5) ; echo $x\x0d
+~2\x0d
+~<>if (1 << 4) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 << 4) ; echo $x\x0d
+~16\x0d
+~<>if (256 >> 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (256 >> 3) ; echo $x\x0d
+~32\x0d
+~<>if (6 & 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (6 & 3) ; echo $x\x0d
+~2\x0d
+~<>if (6 | 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (6 | 3) ; echo $x\x0d
+~7\x0d
+~<>if (6 ^ 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (6 ^ 3) ; echo $x\x0d
+~5\x0d
+~<>if (~ 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (~ 5) ; echo $x\x0d
+~-6\x0d
+~<>if (! 0) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (! 0) ; echo $x\x0d
+~1\x0d
+~<>if (! 5) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (! 5) ; echo $x\x0d
+~0\x0d
+~<>if (1 < 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 < 2) ; echo $x\x0d
+~1\x0d
+~<>if (2 <= 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (2 <= 2) ; echo $x\x0d
+~1\x0d
+~<>if (3 > 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (3 > 2) ; echo $x\x0d
+~1\x0d
+~<>if (2 >= 3) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (2 >= 3) ; echo $x\x0d
+~0\x0d
+~<>if (1 == 01) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (1 == 01) ; echo $x\x0d
+~0\x0d
+~<>if (a == a) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (a == a) ; echo $x\x0d
+~1\x0d
+~<>if (a != b) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (a != b) ; echo $x\x0d
+~1\x0d
+~<>if ((1 + 2) * 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ((1 + 2) * 3) ; echo $x\x0d
+~9\x0d
+~<>if (1 || 0) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 || 0) ; echo $x\x0d
+~1\x0d
+~<>if (0 || 0) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (0 || 0) ; echo $x\x0d
+~0\x0d
+~<>if (1 && 0) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (1 && 0) ; echo $x\x0d
+~0\x0d
+~<>if (1 && 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 && 2) ; echo $x\x0d
+~1\x0d
+~<>if (010 + 1) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (010 + 1) ; echo $x\x0d
+~11\x0d
+~<>if (-5 + 2) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-5 + 2) ; echo $x\x0d
+~-3\x0d
+~<>if (- 5) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (- 5) ; echo $x\x0d
+~-5\x0d
+~<>if (2 - 3 - 4) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (2 - 3 - 4) ; echo $x\x0d
+~3\x0d
+~<>if (1 + 2 * 3) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (1 + 2 * 3) ; echo $x\x0d
+~7\x0d
+~<>if ((1 < 2) + (2 < 1)) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ((1 < 2) + (2 < 1)) ; echo $x\x0d
+~1\x0d
+~<>if ({ true }) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ({ true }) ; echo $x\x0d
+~1\x0d
+~<>if ({ sh -c "exit 1" }) echo yes; echo $status\x0d
+~1\x0d
+~<>@ x = ({ sh -c "exit 1" }) ; echo $x\x0d
+~0\x0d
+~<>if (-e t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-e t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-f t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-f t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-d .) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-d .) ; echo $x\x0d
+~1\x0d
+~<>if (-d t.in) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (-d t.in) ; echo $x\x0d
+~0\x0d
+~<>if (-z empty) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-z empty) ; echo $x\x0d
+~1\x0d
+~<>if (-z t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-z t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-r t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-r t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-w t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-w t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-x t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-x t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-o t.in) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (-o t.in) ; echo $x\x0d
+~1\x0d
+~<>if (-e nosuch) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (-e nosuch) ; echo $x\x0d
+~0\x0d
+~<>if (! -e nosuch) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (! -e nosuch) ; echo $x\x0d
+~1\x0d
+~<>if (1 + a) echo yes; echo $status\x0d
+~if: Expression syntax.\x0d
+~<>@ x = (1 + a) ; echo $x\x0d
+~@: Expression syntax.\x0d
+~<>if (a + 1) echo yes; echo $status\x0d
+~if: Expression syntax.\x0d
+~<>@ x = (a + 1) ; echo $x\x0d
+~@: Expression syntax.\x0d
+~<>if (100 * 400) echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = (100 * 400) ; echo $x\x0d
+~-25536\x0d
+~<>if ("" == "") echo yes; echo $status\x0d
+~yes\x0d
+~0\x0d
+~<>@ x = ("" == "") ; echo $x\x0d
+~1\x0d
+~<>if (()) echo yes; echo $status\x0d
+~0\x0d
+~<>@ x = (()) ; echo $x\x0d
+~0\x0d
+~<>set a = (1 2 3)\x0d
+~<>@ a[2] = 5 ; echo $a\x0d
+~1 5 3\x0d
+~<>@ a[2]++ ; echo $a\x0d
+~1 6 3\x0d
+~<>@ a[2]-- ; echo $a\x0d
+~1 5 3\x0d
+~<>@ i = 4\x0d
+~<>@ i += 3 ; echo $i\x0d
+~7\x0d
+~<>@ i -= 1 ; echo $i\x0d
+~6\x0d
+~<>@ i *= 2 ; echo $i\x0d
+~12\x0d
+~<>@ i /= 3 ; echo $i\x0d
+~4\x0d
+~<>@ i %= 3 ; echo $i\x0d
+~1\x0d
+~<>@ i ^= 7 ; echo $i\x0d
+~6\x0d
+~<>@ i <<= 2 ; echo $i\x0d
+~=\x0d
+~@: Syntax error.\x0d
+~<>@ i++ ; echo $i\x0d
+~7\x0d
+~<>@ i-- ; echo $i\x0d
+~6\x0d
+~<>@ i ?= 2\x0d
+~@: Expression syntax.\x0d
+~<>@ i = a ; echo $i\x0d
+~@: Expression syntax.\x0d
+~<>@ a[9]++\x0d
+~@: Subscript out of range.\x0d
+~<>@ a[2\x0d
+~@: Subscript error.\x0d
+~<>@\x0d
+~a       (1 5 3)\x0d
+~argv    ()\x0d
+~home    .\x0d
+~i       6\x0d
+~path    (/bin /usr/bin)\x0d
+~prompt  <>\x0d
+~shell   /bin/csh\x0d
+~status  0\x0d
+~tz      PST8PDT\x0d
+~x       0\x0d
+~<>set\x0d
+~a       (1 5 3)\x0d
+~argv    ()\x0d
+~home    .\x0d
+~i       6\x0d
+~path    (/bin /usr/bin)\x0d
+~prompt  <>\x0d
+~shell   /bin/csh\x0d
+~status  0\x0d
+~tz      PST8PDT\x0d
+~x       0\x0d
+~<>exit\x0d
+ <>
+\ no newline
+file 644 empty as given
+file 644 t.in as given
+== first-line
+host 0: exit=0
+step 1 csh: exit=0
+ ./s1 a none
+ sh b
+ csh 2argv
+ plain e
+ foo
+ 0
+ sx
+ cx
+ plain f
+ shell of ./s7 g h
+ shell of ./s4
+ -- stderr
+ ./s8: non-ascii shell script.
+file 755 s1 as given
+file 755 s2 as given
+file 755 s3 as given
+file 755 s4 as given
+file 755 s5 as given
+file 755 s6 as given
+file 755 s7 as given
+file 755 s8
+ 000000  6563 686f 20c3 a40a                      echo ...
+file 644 t.in as given
+== foreach
+step 0 csh: exit=0
+ f=one
+ f=two
+ f=three
+file 644 t.in as given
+== glob
+host 0: exit=0
+step 1 csh: exit=1
+ d/a.c d/b.c
+ d/c.h
+ d/a.c d/b.c
+ d/a.c d/c.h
+ -- stderr
+ echo: No match.
+d 755 d
+file 644 t.in as given
+file 644 d/a.c empty
+file 644 d/b.c empty
+file 644 d/c.h empty
+== glob-2
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>echo * \x0d
+~a ab b bc d lines\x0d
+~<>echo */* \x0d
+~d/x d/y\x0d
+~<>echo .* \x0d
+~. .. .hid\x0d
+~<>echo ?? [ab]* [a-c]? [^a]* [a-]* [z-a]*\x0d
+~Missing ].\x0d
+~<>echo d/[xy] d/* ./d/* d//x\x0d
+~d/x d/y d/x d/y ./d/x ./d/y d//x\x0d
+~<>echo {a,b}* {a,nosuch} x{1,{2,3}}y {a,}z d/{x,y}\x0d
+~a ab b bc a nosuch x1y x2y x3y az z d/x d/y\x0d
+~<>echo a*\\b \\* "*" '*' "a"*\x0d
+~echo: No match.\x0d
+~<>echo *nosuch* a*\x0d
+~a ab\x0d
+~<>echo *nosuch*\x0d
+~echo: No match.\x0d
+~<>set nonomatch\x0d
+~<>echo *nosuch* a*\x0d
+~*nosuch* a ab\x0d
+~<>unset nonomatch\x0d
+~<>set noglob\x0d
+~<>echo * ~ {a,b}\x0d
+~* ~ {a,b}\x0d
+~<>unset noglob\x0d
+~<>echo ~ ~/ab ~bin\x0d
+~. ./ab /bin\x0d
+~<>echo `echo a b c` "`echo a b c`" `echo "a  b"` "x`echo 1 2`y" `echo`z\x0d
+~a b c a b c a b x1 2y z\x0d
+~<>echo `cat lines` "`cat lines`"\x0d
+~one two three one two three\x0d
+~<>set x = (`cat lines`)\x0d
+~<>echo $#x $x[2]\x0d
+~3 two\x0d
+~<>glob a* ; echo\x0d
+~a\x00ab\x0d
+~<>echo $x[1]:q $x:x\x0d
+~one one two three\x0d
+~<>set y = /usr/lib/x.c\x0d
+~<>echo $y:h $y:t $y:r $y:e\x0d
+~Variable syntax.\x0d
+~<>echo $y:z\x0d
+~Variable syntax.\x0d
+~<>set z = (/a/b.c /d/e.f)\x0d
+~<>echo $z:h $z:gh $z:gt $z:gr\x0d
+~/a /d/e.f /a /d b.c e.f /a/b /d/e\x0d
+~<>cat < a*\x0d
+~a*: Ambiguous.\x0d
+~<>cat < d/*\x0d
+~d/*: Ambiguous.\x0d
+~<>echo x > d/*\x0d
+~d/*: Ambiguous.\x0d
+~<>echo $<\x0d
+~Variable syntax.\x0d
+~<>typed line\x0d
+~typed: Command not found.\x0d
+~<>set w = $< ; echo $w\x0d
+~Variable syntax.\x0d
+~<>another line\x0d
+~another: Command not found.\x0d
+~<>exit\x0d
+ <>
+\ no newline
+d 755 d
+file 644 .hid as given
+file 644 a as given
+file 644 ab as given
+file 644 b as given
+file 644 bc as given
+file 644 lines as given
+file 644 d/x as given
+file 644 d/y as given
+== goto
+step 0 csh: exit=1
+ n=3
+ -- stderr
+ nowhere: label not found.
+file 644 t.in as given
+== heredoc-long
+host 0: exit=0
+host 1: exit=0
+host 2: exit=0
+step 3 csh: exit=0
+ zeile 0  ohne Ersatz
+ zeile 1  ohne Ersatz
+ zeile 2  ohne Ersatz
+ zeile 3  ohne Ersatz
+ zeile 4  ohne Ersatz
+ zeile 5  ohne Ersatz
+ zeile 6  ohne Ersatz
+ zeile 7  ohne Ersatz
+ zeile 8  ohne Ersatz
+ zeile 9  ohne Ersatz
+ zeile 10  ohne Ersatz
+ zeile 11  ohne Ersatz
+ zeile 12  ohne Ersatz
+ zeile 13  ohne Ersatz
+ zeile 14  ohne Ersatz
+ zeile 15  ohne Ersatz
+ zeile 16  ohne Ersatz
+ zeile 17  ohne Ersatz
+ zeile 18  ohne Ersatz
+ zeile 19  ohne Ersatz
+ zeile 20  ohne Ersatz
+ zeile 21  ohne Ersatz
+ zeile 22  ohne Ersatz
+ zeile 23  ohne Ersatz
+ zeile 24  ohne Ersatz
+ zeile 25  ohne Ersatz
+ zeile 26  ohne Ersatz
+ zeile 27  ohne Ersatz
+ zeile 28  ohne Ersatz
+ zeile 29  ohne Ersatz
+ zeile 30  ohne Ersatz
+ zeile 31  ohne Ersatz
+ zeile 32  ohne Ersatz
+ zeile 33  ohne Ersatz
+ zeile 34  ohne Ersatz
+ zeile 35  ohne Ersatz
+ zeile 36  ohne Ersatz
+ zeile 37  ohne Ersatz
+ zeile 38  ohne Ersatz
+ zeile 39  ohne Ersatz
+ zeile 40 wert mit $v und x
+ zeile 41 wert mit $v und x
+ zeile 42 wert mit $v und x
+ zeile 43 wert mit $v und x
+ zeile 44 wert mit $v und x
+ zeile 45 wert mit $v und x
+ zeile 46 wert mit $v und x
+ zeile 47 wert mit $v und x
+ zeile 48 wert mit $v und x
+ zeile 49 wert mit $v und x
+ zeile 50 wert mit $v und x
+ zeile 51 wert mit $v und x
+ zeile 52 wert mit $v und x
+ zeile 53 wert mit $v und x
+ zeile 54 wert mit $v und x
+ zeile 55 wert mit $v und x
+ zeile 56 wert mit $v und x
+ zeile 57 wert mit $v und x
+ zeile 58 wert mit $v und x
+ zeile 59 wert mit $v und x
+ zeile 60 wert mit $v und x
+ zeile 61 wert mit $v und x
+ zeile 62 wert mit $v und x
+ zeile 63 wert mit $v und x
+ zeile 64 wert mit $v und x
+ zeile 65 wert mit $v und x
+ zeile 66 wert mit $v und x
+ zeile 67 wert mit $v und x
+ zeile 68 wert mit $v und x
+ zeile 69 wert mit $v und x
+ zeile 70 wert mit $v und x
+ zeile 71 wert mit $v und x
+ zeile 72 wert mit $v und x
+ zeile 73 wert mit $v und x
+ zeile 74 wert mit $v und x
+ zeile 75 wert mit $v und x
+ zeile 76 wert mit $v und x
+ zeile 77 wert mit $v und x
+ zeile 78 wert mit $v und x
+ zeile 79 wert mit $v und x
+ zeile 80 wert mit $v und x
+ zeile 81 wert mit $v und x
+ zeile 82 wert mit $v und x
+ zeile 83 wert mit $v und x
+ zeile 84 wert mit $v und x
+ zeile 85 wert mit $v und x
+ zeile 86 wert mit $v und x
+ zeile 87 wert mit $v und x
+ zeile 88 wert mit $v und x
+ zeile 89 wert mit $v und x
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35
+ 36
+ 37
+ 38
+ 39
+ 40
+ 41
+ 42
+ 43
+ 44
+ 45
+ 46
+ 47
+ 48
+ 49
+ 50
+ 51
+ 52
+ 53
+ 54
+ 55
+ 56
+ 57
+ 58
+ 59
+ 60
+ 61
+ 62
+ 63
+ 64
+ 65
+ 66
+ 67
+ 68
+ 69
+ 70
+ 71
+ 72
+ 73
+ 74
+ 75
+ 76
+ 77
+ 78
+ 79
+ 80
+ 81
+ 82
+ 83
+ 84
+ 85
+ 86
+ 87
+ 88
+ 89
+ 90
+ 91
+ 92
+ 93
+ 94
+ 95
+ 96
+ 97
+ 98
+ 99
+ 100
+ 101
+ 102
+ 103
+ 104
+ 105
+ 106
+ 107
+ 108
+ 109
+ 110
+ 111
+ 112
+ 113
+ 114
+ 115
+ 116
+ 117
+ 118
+ 119
+ 120
+ 121
+ 122
+ 123
+ 124
+ 125
+ 126
+ 127
+ 128
+ 129
+ 130
+ 131
+ 132
+ 133
+ 134
+ 135
+ 136
+ 137
+ 138
+ 139
+ 140
+ 141
+ 142
+ 143
+ 144
+ 145
+ 146
+ 147
+ 148
+ 149
+ 150
+ 151
+ 152
+ 153
+ 154
+ 155
+ 156
+ 157
+ 158
+ 159
+ 160
+ 161
+ 162
+ 163
+ 164
+ 165
+ 166
+ 167
+ 168
+ 169
+ 170
+ 171
+ 172
+ 173
+ 174
+ 175
+ 176
+ 177
+ 178
+ 179
+ 180
+ 181
+ 182
+ 183
+ 184
+ 185
+ 186
+ 187
+ 188
+ 189
+ 190
+ 191
+ 192
+ 193
+ 194
+ 195
+ 196
+ 197
+ 198
+ 199
+ 200
+ 201
+ 202
+ 203
+ 204
+ 205
+ 206
+ 207
+ 208
+ 209
+ 210
+ 211
+ 212
+ 213
+ 214
+ 215
+ 216
+ 217
+ 218
+ 219
+ 220
+ 221
+ 222
+ 223
+ 224
+ 225
+ 226
+ 227
+ 228
+ 229
+ 230
+ 231
+ 232
+ 233
+ 234
+ 235
+ 236
+ 237
+ 238
+ 239
+ 240
+ 241
+ 242
+ 243
+ 244
+ 245
+ 246
+ 247
+ 248
+ 249
+ 250
+ 251
+ 252
+ 253
+ 254
+ 255
+ 256
+ 257
+ 258
+ 259
+ 260
+ 261
+ 262
+ 263
+ 264
+ 265
+ 266
+ 267
+ 268
+ 269
+ 270
+ 271
+ 272
+ 273
+ 274
+ 275
+ 276
+ 277
+ 278
+ 279
+ 280
+ 281
+ 282
+ 283
+ 284
+ 285
+ 286
+ 287
+ 288
+ 289
+ 290
+ 291
+ 292
+ 293
+ 294
+ 295
+ 296
+ 297
+ 298
+ 299
+ 300
+step 4 csh: exit=1
+ -- stderr
+ Line overflow.
+step 5 csh: exit=1
+ -- stderr
+ Line overflow.
+step 6 csh: exit=1
+ -- stderr
+ E: << terminator not found.
+host 7: exit=0
+file 644 mk as given
+file 644 t.in
+ cat << "E"
+ zeile 0  ohne Ersatz
+ zeile 1  ohne Ersatz
+ zeile 2  ohne Ersatz
+ zeile 3  ohne Ersatz
+ zeile 4  ohne Ersatz
+ zeile 5  ohne Ersatz
+ zeile 6  ohne Ersatz
+ zeile 7  ohne Ersatz
+ zeile 8  ohne Ersatz
+ zeile 9  ohne Ersatz
+ zeile 10  ohne Ersatz
+ zeile 11  ohne Ersatz
+ zeile 12  ohne Ersatz
+ zeile 13  ohne Ersatz
+ zeile 14  ohne Ersatz
+ zeile 15  ohne Ersatz
+ zeile 16  ohne Ersatz
+ zeile 17  ohne Ersatz
+ zeile 18  ohne Ersatz
+ zeile 19  ohne Ersatz
+ zeile 20  ohne Ersatz
+ zeile 21  ohne Ersatz
+ zeile 22  ohne Ersatz
+ zeile 23  ohne Ersatz
+ zeile 24  ohne Ersatz
+ zeile 25  ohne Ersatz
+ zeile 26  ohne Ersatz
+ zeile 27  ohne Ersatz
+ zeile 28  ohne Ersatz
+ zeile 29  ohne Ersatz
+ zeile 30  ohne Ersatz
+ zeile 31  ohne Ersatz
+ zeile 32  ohne Ersatz
+ zeile 33  ohne Ersatz
+ zeile 34  ohne Ersatz
+ zeile 35  ohne Ersatz
+ zeile 36  ohne Ersatz
+ zeile 37  ohne Ersatz
+ zeile 38  ohne Ersatz
+ zeile 39  ohne Ersatz
+ "E"
+ set v = wert
+ cat << E
+ zeile 40 $v mit \$v und `echo x`
+ zeile 41 $v mit \$v und `echo x`
+ zeile 42 $v mit \$v und `echo x`
+ zeile 43 $v mit \$v und `echo x`
+ zeile 44 $v mit \$v und `echo x`
+ zeile 45 $v mit \$v und `echo x`
+ zeile 46 $v mit \$v und `echo x`
+ zeile 47 $v mit \$v und `echo x`
+ zeile 48 $v mit \$v und `echo x`
+ zeile 49 $v mit \$v und `echo x`
+ zeile 50 $v mit \$v und `echo x`
+ zeile 51 $v mit \$v und `echo x`
+ zeile 52 $v mit \$v und `echo x`
+ zeile 53 $v mit \$v und `echo x`
+ zeile 54 $v mit \$v und `echo x`
+ zeile 55 $v mit \$v und `echo x`
+ zeile 56 $v mit \$v und `echo x`
+ zeile 57 $v mit \$v und `echo x`
+ zeile 58 $v mit \$v und `echo x`
+ zeile 59 $v mit \$v und `echo x`
+ zeile 60 $v mit \$v und `echo x`
+ zeile 61 $v mit \$v und `echo x`
+ zeile 62 $v mit \$v und `echo x`
+ zeile 63 $v mit \$v und `echo x`
+ zeile 64 $v mit \$v und `echo x`
+ zeile 65 $v mit \$v und `echo x`
+ zeile 66 $v mit \$v und `echo x`
+ zeile 67 $v mit \$v und `echo x`
+ zeile 68 $v mit \$v und `echo x`
+ zeile 69 $v mit \$v und `echo x`
+ zeile 70 $v mit \$v und `echo x`
+ zeile 71 $v mit \$v und `echo x`
+ zeile 72 $v mit \$v und `echo x`
+ zeile 73 $v mit \$v und `echo x`
+ zeile 74 $v mit \$v und `echo x`
+ zeile 75 $v mit \$v und `echo x`
+ zeile 76 $v mit \$v und `echo x`
+ zeile 77 $v mit \$v und `echo x`
+ zeile 78 $v mit \$v und `echo x`
+ zeile 79 $v mit \$v und `echo x`
+ zeile 80 $v mit \$v und `echo x`
+ zeile 81 $v mit \$v und `echo x`
+ zeile 82 $v mit \$v und `echo x`
+ zeile 83 $v mit \$v und `echo x`
+ zeile 84 $v mit \$v und `echo x`
+ zeile 85 $v mit \$v und `echo x`
+ zeile 86 $v mit \$v und `echo x`
+ zeile 87 $v mit \$v und `echo x`
+ zeile 88 $v mit \$v und `echo x`
+ zeile 89 $v mit \$v und `echo x`
+ `cat lang`
+ E
+file 644 t2
+ cat << E
+~\{y*600}
+ E
+file 644 t3
+ cat << 'E'
+~\{y*600}
+ 'E'
+file 644 t4
+ set v = 12345678901234567890
+ cat << E
+ $v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v$v
+ E
+file 644 t5
+ cat << E
+ kein Ende
+== heredoc-script
+step 0 csh: exit=1
+ 1 2 3 2 3 1 0 1 2 3x
+ com mand `no` $v \ a\
+ b
+ $v `x` \
+ 	tab
+ 1 2 3
+ -- stderr
+ w: Undefined variable.
+file 644 t.in as given
+== history
+step 0 csh: exit=1
+ one two
+ -- stderr
+ 0: Event not found.
+file 644 t.in as given
+== if-else
+step 0 csh: exit=0
+ small
+ paren
+file 644 t.in as given
+== interrupt
+step 0 csh: exit=0
+~waits\x0d
+~out\x0d
+~last\x0d
+file 644 s as given
+== login
+step 0 csh: exit=1
+ -- stderr
+ Not login shell.
+file 644 t.in as given
+== more-words
+step 0 csh: exit=0
+ one two two three one three 3 three
+ two two three
+ two three
+ p2 p2 t.in
+ a\c
+~ b\\tc\\nd\\\\e\\A\\\x082\\b\\f\\r\\v
+ no newline
+ /bin /usr/bin
+ .
+ 3
+ :/bin
+ 7 three
+ y 1
+ 0 xx
+ a b c
+ a b  c
+ 1
+ 27
+ nicer
+ \
+ abcd
+ -- stderr
+ +5: Command not found.
+ eval: Command not found.
+ eval: Command not found.
+ e: Command not found.
+file 644 t.in as given
+== nice
+step 0 csh: exit=0
+ low
+ plain
+file 644 t.in as given
+== option-V
+step 0 csh: exit=0
+ cshrc 0
+ a b
+ behind
+ last
+ -- stderr
+ echo cshrc $?prompt 
+ echo $argv ; nosuch ; echo behind ; false ; echo last 
+ nosuch: Command not found.
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-Xx
+step 0 csh: exit=0
+ cshrc 0
+ a b
+ behind
+ last
+ -- stderr
+ echo cshrc 0
+ echo a b
+ nosuch
+ nosuch: Command not found.
+ echo behind
+ false
+ echo last
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-bad
+step 0 csh: exit=0
+ cshrc 0
+ a b
+ behind
+ last
+ -- stderr
+ nosuch: Command not found.
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-c
+step 0 csh: exit=1
+ cshrc 0
+ -- stderr
+ No file for $0.
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-e
+step 0 csh: exit=1
+ cshrc 0
+ a b
+ nosuch: Exit status 1
+ -- stderr
+ nosuch: Command not found.
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-f
+step 0 csh: exit=0
+ a b
+ behind
+ last
+ -- stderr
+ nosuch: Command not found.
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-i
+step 0 csh: exit=0
+ cshrc 1
+ % from stdin
+ second
+ % 
+\ no newline
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-n
+step 0 csh: exit=0
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-none
+step 0 csh: exit=0
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-s
+step 0 csh: exit=0
+ cshrc 1
+ from stdin a b
+ second
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-t
+step 0 csh: exit=0
+ cshrc 0
+ from stdin
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-v
+step 0 csh: exit=0
+ cshrc 0
+ a b
+ behind
+ last
+ -- stderr
+ echo $argv ; nosuch ; echo behind ; false ; echo last 
+ nosuch: Command not found.
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== option-x
+step 0 csh: exit=0
+ cshrc 0
+ a b
+ behind
+ last
+ -- stderr
+ echo a b
+ nosuch
+ nosuch: Command not found.
+ echo behind
+ false
+ echo last
+file 644 .cshrc as given
+file 644 k as given
+file 644 s as given
+== path
+step 0 csh: exit=0
+ :/bin:/usr/bin
+file 644 t.in as given
+== redirect
+step 0 csh: exit=1
+ a
+ b
+ -- stderr
+ f: File exists.
+file 644 f
+ a
+ b
+file 644 t.in as given
+== script-shells
+host 0: exit=0
+step 1 csh: exit=0
+ one
+ /bin/csh
+ one
+ /bin/csh
+file 755 one as given
+file 644 t.in as given
+file 755 two as given
+== script-type
+host 0: exit=0
+step 1 csh: exit=0
+ sh: ./a
+ sh2
+ csh2
+ csh3
+file 755 a
+ echo sh: $0
+file 755 b
+ #!sh
+ echo sh2
+file 755 c
+ #!csh
+ set x = csh2
+ echo $x
+file 755 d
+ #
+ set x = csh3
+ echo $x
+file 644 t.in as given
+== script-unknown
+host 0: exit=0
+step 1 csh: exit=0
+ after
+ -- stderr
+ ./e: Command not found.
+file 755 e
+ #!ksh
+ echo x
+file 644 t.in as given
+== scripts
+step 0 csh: exit=5
+ 1 a
+ 1 c
+ one
+ falls
+ falls
+ 3 a
+ 3 c
+ inner
+ 3
+ else
+ at 1
+ at 0
+ r
+ r
+ file
+ lab
+ a
+ 2 two three
+file 644 t.in as given
+== setenv
+step 0 csh: exit=0
+ one
+ two
+ status 1
+file 644 t.in as given
+== setenv-limit
+step 0 csh: exit=1
+~\{0123456789*40}
+ -- stderr
+ setenv: Failed.  Would exceed string limit.
+file 644 t.in as given
+== setenv-new
+step 0 csh: exit=1
+ -- stderr
+ setenv: Failed.  Would exceed string limit.
+file 644 t.in as given
+== setenv-uncounted
+step 0 csh: exit=1
+ -- stderr
+ setenv: Failed.  Would exceed string limit.
+file 644 t.in as given
+== skip-if
+step 0 csh: exit=0
+ yes
+file 644 t.in as given
+== source
+step 0 csh: exit=0
+ in source
+ back 1
+file 644 s as given
+file 644 t.in as given
+== source-redirect
+step 0 csh: exit=1
+ before
+ -- stderr
+ source: Output redirection not allowed.
+file 644 s as given
+file 644 t.in as given
+== status
+step 0 csh: exit=0
+ 255
+ 0
+file 644 t.in as given
+== substitute
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>set history = 30\x0d
+~<>echo "abc/def" "abc"\x0d
+~abc/def abc\x0d
+~<>!!:s/abc/[&]/\x0d
+~echo "[abc]/def" "abc" \x0d
+~[abc]/def abc\x0d
+~<>!3:s/abc/\\&-x/\x0d
+~echo "&-x/def" "abc" \x0d
+~&-x/def abc\x0d
+~<>!2:s,c\\,d,x,\x0d
+~Modifier failed.\x0d
+~<>echo abc/def abc\x0d
+~abc/def abc\x0d
+~<>!!:s,c/d,\\,,\x0d
+~echo ab,ef abc \x0d
+~ab,ef abc\x0d
+~<>!!:sabc\x0d
+~Bad substitute.\x0d
+~<>!!:s abc x \x0d
+~Bad substitute.\x0d
+~<>!!:gs/a/b\x0d
+~echo bb,ef bbcabc bbc x \x0d
+~bb,ef bbcabc bbc x\x0d
+~<>!e:g&\x0d
+~echo bb,ef bbcbbc bbc x \x0d
+~bb,ef bbcbbc bbc x\x0d
+~<>!e:gh\x0d
+~bcho bb,bf bbcbbc bbc x \x0d
+~bcho: Command not found.\x0d
+~<>!e:gz\x0d
+~Bad ! modifier: z.\x0d
+~<>!e:s/b\x0d
+~Bad substitute.\x0d
+~<>exit\x0d
+ <>
+\ no newline
+== switch
+step 0 csh: exit=1
+ -- stderr
+ Variable syntax.
+file 644 t.in as given
+== time
+step 0 csh: exit=0
+ a
+ 0.0u 0.0s 0:00 0%
+ built in
+ 0.0u 0.0s 0:00 0%
+ b
+ 0.0 user-sec., 0.0 system-sec., 0:00 real-time, 0% of capacity
+ built in
+ 0.0 user-sec., 0.0 system-sec., 0:00 real-time, 0% of capacity
+ 0.0 user-sec., 0.0 system-sec., 0:00 real-time, 0% of capacity
+ 0.0u 0.0s 0:00 0%
+ e
+ 0.0u 0.0s 0:00 0%
+ f
+step 1 csh: exit=1
+ -- stderr
+ Badly placed ()'s.
+file 644 t.in as given
+file 644 t2 as given
+== tty-errors (wega)
+step 0 csh: exit=3
+~# set prompt = '<''>'\x0d
+~<>echo (a\x0d
+~Too many ('s.\x0d
+~<>echo a)\x0d
+~Too many )'s.\x0d
+~<>(echo a\x0d
+~Too many ('s.\x0d
+~<>echo "a\x0d
+~Unmatched ".\x0d
+~<>echo 'b\x0d
+~Unmatched '.\x0d
+~<>echo `c\x0d
+~Unmatched `.\x0d
+~<>| cat\x0d
+~Invalid null command.\x0d
+~<>echo a |\x0d
+~Invalid null command.\x0d
+~<>echo a | | cat\x0d
+~Invalid null command.\x0d
+~<>echo a >\x0d
+~Missing name for redirect.\x0d
+~<>echo a > b > c\x0d
+~Ambiguous output redirect.\x0d
+~<>echo a < b < c\x0d
+~Ambiguous input redirect.\x0d
+~<>echo a >& \x0d
+~Missing name for redirect.\x0d
+~<>(echo a) b\x0d
+~Badly placed ()'s.\x0d
+~<>() \x0d
+~Invalid null command.\x0d
+~<>(echo a) > x | cat\x0d
+~Ambiguous output redirect.\x0d
+~<>echo a | cat < x\x0d
+~Ambiguous input redirect.\x0d
+~<>nosuch\x0d
+~nosuch: Command not found.\x0d
+~<>./nosuch\x0d
+~./nosuch: Command not found.\x0d
+~<>cd nosuch\x0d
+~nosuch: No such file or directory\x0d
+~<>cd a b\x0d
+~cd: Too many arguments.\x0d
+~<>chdir\x0d
+~<>set 1a = 2\x0d
+~<>set a[1 = 2\x0d
+~set: Subscript error.\x0d
+~<>set a[9] = 2\x0d
+~a: Undefined variable.\x0d
+~<>set a = (1 2 3)\x0d
+~<>set a[9] = 2\x0d
+~set: Subscript out of range.\x0d
+~<>set a[0] = 2\x0d
+~set: Subscript out of range.\x0d
+~<>set a[2] = two\x0d
+~<>echo $a $a[2] $#a $a[2-] $a[-2] $a[*] $a[4] \x0d
+~Subscript out of range.\x0d
+~<>echo $a[5-]\x0d
+~\x0d
+~<>echo $a[x]\x0d
+~Variable syntax.\x0d
+~<>echo $nosuch\x0d
+~nosuch: Undefined variable.\x0d
+~<>echo ${a\x0d
+~Variable syntax.\x0d
+~<>echo $a[1\x0d
+~Variable syntax.\x0d
+~<>echo $\x0d
+~$\x0d
+~<>echo $?a $?b $?0 $$ \x0d
+~1 0 0 100\x0d
+~<>echo $b\x0d
+~b: Undefined variable.\x0d
+~<>@\x0d
+~1a      2\x0d
+~a       (1 two 3)\x0d
+~argv    ()\x0d
+~home    .\x0d
+~path    (/bin /usr/bin)\x0d
+~prompt  <>\x0d
+~shell   /bin/csh\x0d
+~status  0\x0d
+~tz      EST5EDT\x0d
+~<>@ 1 = 2\x0d
+~@: Syntax error.\x0d
+~<>@ b\x0d
+~@: Syntax error.\x0d
+~<>@ b = 1 +\x0d
+~<>@ b = x\x0d
+~@: Expression syntax.\x0d
+~<>@ b = (1 + 2\x0d
+~Too many ('s.\x0d
+~<>@ b = 1 / 0\x0d
+~Divide by 0.\x0d
+~<>@ b = 1 % 0\x0d
+~Mod by 0.\x0d
+~<>@ b = 08\x0d
+~<>if\x0d
+~if: Too few arguments.\x0d
+~<>if (1\x0d
+~Too many ('s.\x0d
+~<>if 1 echo x\x0d
+~x\x0d
+~<>if (1) \x0d
+~<>if (x +) echo y\x0d
+~if: Expression syntax.\x0d
+~<>while\x0d
+~while: Too few arguments.\x0d
+~<>end\x0d
+~end: Not in while/foreach.\x0d
+~<>endif\x0d
+~<>else\x0d
+~? endif\x0d
+~<>if (0) then\x0d
+~? echo no\x0d
+~? else\x0d
+~<><>echo else\x0d
+~else\x0d
+~<>endif\x0d
+~<>endsw\x0d
+~<>breaksw\x0d
+~? endsw\x0d
+~<>break\x0d
+~break: Not in while/foreach.\x0d
+~<>continue\x0d
+~continue: Not in while/foreach.\x0d
+~<>foreach\x0d
+~foreach: Too few arguments.\x0d
+~<>foreach i\x0d
+~foreach: Too few arguments.\x0d
+~<>foreach 1 (a)\x0d
+~foreach: Invalid variable.\x0d
+~<>foreach a b\x0d
+~foreach: Too few arguments.\x0d
+~<>switch\x0d
+~switch: Too few arguments.\x0d
+~<>switch (a\x0d
+~Too many ('s.\x0d
+~<>goto\x0d
+~goto: Too few arguments.\x0d
+~<>case x:\x0d
+~<>default:\x0d
+~<>exit (\x0d
+~Too many ('s.\x0d
+~<>exit x y\x0d
+~exit: Expression syntax.\x0d
+~<>shift nosuch\x0d
+~nosuch: Undefined variable.\x0d
+~<>shift a b\x0d
+~shift: Too many arguments.\x0d
+~<>shift a\x0d
+~<>shift a\x0d
+~<>shift a\x0d
+~<>shift a\x0d
+~shift: No more words.\x0d
+~<>shift argv\x0d
+~shift: No more words.\x0d
+~<>unset\x0d
+~unset: Too few arguments.\x0d
+~<>unset [\x0d
+~unset: Missing ].\x0d
+~<>unalias\x0d
+~unalias: Too few arguments.\x0d
+~<>alias a b\x0d
+~<>alias a a x\x0d
+~<>a\x0d
+~a: Command not found.\x0d
+~<>alias alias x\x0d
+~alias: Too dangerous to alias that.\x0d
+~<>alias unalias x\x0d
+~unalias: Too dangerous to alias that.\x0d
+~<>setenv\x0d
+~setenv: Too few arguments.\x0d
+~<>setenv a b c\x0d
+~setenv: Too many arguments.\x0d
+~<>setenv a\x0d
+~setenv: Too few arguments.\x0d
+~<>unsetenv\x0d
+~unsetenv: Too few arguments.\x0d
+~<>unsetenv nosuch\x0d
+~<>onintr\x0d
+~onintr: Can't from terminal.\x0d
+~<>onintr nolabel x\x0d
+~onintr: Can't from terminal.\x0d
+~<>repeat\x0d
+~repeat: Too few arguments.\x0d
+~<>repeat 2\x0d
+~repeat: Too few arguments.\x0d
+~<>repeat x echo\x0d
+~repeat: Badly formed number.\x0d
+~<>repeat 2 echo two\x0d
+~two\x0d
+~two\x0d
+~<>nohup\x0d
+~nohup: Can't from terminal.\x0d
+~<>nice\x0d
+~<>nice +\x0d
+~+: Command not found.\x0d
+~<>nice +x\x0d
+~+x: Command not found.\x0d
+~<>nice -5\x0d
+~<>nice +4 echo n\x0d
+~+4: Command not found.\x0d
+~<>time echo\x0d
+~\x0d
+~0.0u 0.0s 0:00 0%\x0d
+~<>wait x\x0d
+~wait: Too many arguments.\x0d
+~<>umask 9\x0d
+~umask: Improper mask.\x0d
+~<>umask x\x0d
+~umask: Improper mask.\x0d
+~<>umask 22\x0d
+~<>umask\x0d
+~22\x0d
+~<>source\x0d
+~source: Too few arguments.\x0d
+~<>source nosuch\x0d
+~nosuch: No such file or directory\x0d
+~<>login nosuch\x0d
+~Not login shell.\x0d
+~<>logout x\x0d
+~logout: Too many arguments.\x0d
+~<>eval\x0d
+~eval: Command not found.\x0d
+~<>exec\x0d
+~exec: Too few arguments.\x0d
+~<>exec nosuch\x0d
+~nosuch: Command not found.\x0d
+~<>glob\x0d
+~\x0d
+~<>rehash\x0d
+~<>unhash\x0d
+~<>hashstat\x0d
+~hashstat: Command not found.\x0d
+~<>newgrp\x0d
+~Not login shell.\x0d
+~<>kill\x0d
+~usage: kill [ -signo ] pid ...\x0d
+~<>limit\x0d
+~limit: Command not found.\x0d
+~<>echo *.nosuch\x0d
+~echo: No match.\x0d
+~<>echo [\x0d
+~Missing ].\x0d
+~<>echo {a\x0d
+~Missing }.\x0d
+~<>echo a{b,c}d {a,b}{1,2} {} {a} {,x}\x0d
+~abd acd a1 a2 b1 b2  a  x\x0d
+~<>echo ~nosuch\x0d
+~Unknown user: nosuch.\x0d
+~<>echo ~/x ~root/x\x0d
+~Unknown user: root.\x0d
+~<>echo "$a[2]" '$a' \\$a\x0d
+~Subscript out of range.\x0d
+~<>exit 3\x0d
+ <>
+\ no newline
+file 644 b as given
+== tty-errors (zeus)
+step 0 csh: exit=3
+~# set prompt = '<''>'\x0d
+~<>echo (a\x0d
+~Too many ('s.\x0d
+~<>echo a)\x0d
+~Too many )'s.\x0d
+~<>(echo a\x0d
+~Too many ('s.\x0d
+~<>echo "a\x0d
+~Unmatched ".\x0d
+~<>echo 'b\x0d
+~Unmatched '.\x0d
+~<>echo `c\x0d
+~Unmatched `.\x0d
+~<>| cat\x0d
+~Invalid null command.\x0d
+~<>echo a |\x0d
+~Invalid null command.\x0d
+~<>echo a | | cat\x0d
+~Invalid null command.\x0d
+~<>echo a >\x0d
+~Missing name for redirect.\x0d
+~<>echo a > b > c\x0d
+~Ambiguous output redirect.\x0d
+~<>echo a < b < c\x0d
+~Ambiguous input redirect.\x0d
+~<>echo a >& \x0d
+~Missing name for redirect.\x0d
+~<>(echo a) b\x0d
+~Badly placed ()'s.\x0d
+~<>() \x0d
+~Invalid null command.\x0d
+~<>(echo a) > x | cat\x0d
+~Ambiguous output redirect.\x0d
+~<>echo a | cat < x\x0d
+~Ambiguous input redirect.\x0d
+~<>nosuch\x0d
+~nosuch: Command not found.\x0d
+~<>./nosuch\x0d
+~./nosuch: Command not found.\x0d
+~<>cd nosuch\x0d
+~nosuch: No such file or directory\x0d
+~<>cd a b\x0d
+~cd: Too many arguments.\x0d
+~<>chdir\x0d
+~<>set 1a = 2\x0d
+~<>set a[1 = 2\x0d
+~set: Subscript error.\x0d
+~<>set a[9] = 2\x0d
+~a: Undefined variable.\x0d
+~<>set a = (1 2 3)\x0d
+~<>set a[9] = 2\x0d
+~set: Subscript out of range.\x0d
+~<>set a[0] = 2\x0d
+~set: Subscript out of range.\x0d
+~<>set a[2] = two\x0d
+~<>echo $a $a[2] $#a $a[2-] $a[-2] $a[*] $a[4] \x0d
+~Subscript out of range.\x0d
+~<>echo $a[5-]\x0d
+~\x0d
+~<>echo $a[x]\x0d
+~Variable syntax.\x0d
+~<>echo $nosuch\x0d
+~nosuch: Undefined variable.\x0d
+~<>echo ${a\x0d
+~Variable syntax.\x0d
+~<>echo $a[1\x0d
+~Variable syntax.\x0d
+~<>echo $\x0d
+~$\x0d
+~<>echo $?a $?b $?0 $$ \x0d
+~1 0 0 100\x0d
+~<>echo $b\x0d
+~b: Undefined variable.\x0d
+~<>@\x0d
+~1a      2\x0d
+~a       (1 two 3)\x0d
+~argv    ()\x0d
+~home    .\x0d
+~path    (/bin /usr/bin)\x0d
+~prompt  <>\x0d
+~shell   /bin/csh\x0d
+~status  0\x0d
+~tz      PST8PDT\x0d
+~<>@ 1 = 2\x0d
+~@: Syntax error.\x0d
+~<>@ b\x0d
+~@: Syntax error.\x0d
+~<>@ b = 1 +\x0d
+~<>@ b = x\x0d
+~@: Expression syntax.\x0d
+~<>@ b = (1 + 2\x0d
+~Too many ('s.\x0d
+~<>@ b = 1 / 0\x0d
+~Divide by 0.\x0d
+~<>@ b = 1 % 0\x0d
+~Mod by 0.\x0d
+~<>@ b = 08\x0d
+~<>if\x0d
+~if: Too few arguments.\x0d
+~<>if (1\x0d
+~Too many ('s.\x0d
+~<>if 1 echo x\x0d
+~x\x0d
+~<>if (1) \x0d
+~<>if (x +) echo y\x0d
+~if: Expression syntax.\x0d
+~<>while\x0d
+~while: Too few arguments.\x0d
+~<>end\x0d
+~end: Not in while/foreach.\x0d
+~<>endif\x0d
+~<>else\x0d
+~? endif\x0d
+~<>if (0) then\x0d
+~? echo no\x0d
+~? else\x0d
+~<><>echo else\x0d
+~else\x0d
+~<>endif\x0d
+~<>endsw\x0d
+~<>breaksw\x0d
+~? endsw\x0d
+~<>break\x0d
+~break: Not in while/foreach.\x0d
+~<>continue\x0d
+~continue: Not in while/foreach.\x0d
+~<>foreach\x0d
+~foreach: Too few arguments.\x0d
+~<>foreach i\x0d
+~foreach: Too few arguments.\x0d
+~<>foreach 1 (a)\x0d
+~foreach: Invalid variable.\x0d
+~<>foreach a b\x0d
+~foreach: Too few arguments.\x0d
+~<>switch\x0d
+~switch: Too few arguments.\x0d
+~<>switch (a\x0d
+~Too many ('s.\x0d
+~<>goto\x0d
+~goto: Too few arguments.\x0d
+~<>case x:\x0d
+~<>default:\x0d
+~<>exit (\x0d
+~Too many ('s.\x0d
+~<>exit x y\x0d
+~exit: Expression syntax.\x0d
+~<>shift nosuch\x0d
+~nosuch: Undefined variable.\x0d
+~<>shift a b\x0d
+~shift: Too many arguments.\x0d
+~<>shift a\x0d
+~<>shift a\x0d
+~<>shift a\x0d
+~<>shift a\x0d
+~shift: No more words.\x0d
+~<>shift argv\x0d
+~shift: No more words.\x0d
+~<>unset\x0d
+~unset: Too few arguments.\x0d
+~<>unset [\x0d
+~unset: Missing ].\x0d
+~<>unalias\x0d
+~unalias: Too few arguments.\x0d
+~<>alias a b\x0d
+~<>alias a a x\x0d
+~<>a\x0d
+~a: Command not found.\x0d
+~<>alias alias x\x0d
+~alias: Too dangerous to alias that.\x0d
+~<>alias unalias x\x0d
+~unalias: Too dangerous to alias that.\x0d
+~<>setenv\x0d
+~setenv: Too few arguments.\x0d
+~<>setenv a b c\x0d
+~setenv: Too many arguments.\x0d
+~<>setenv a\x0d
+~setenv: Too few arguments.\x0d
+~<>unsetenv\x0d
+~unsetenv: Too few arguments.\x0d
+~<>unsetenv nosuch\x0d
+~<>onintr\x0d
+~onintr: Can't from terminal.\x0d
+~<>onintr nolabel x\x0d
+~onintr: Can't from terminal.\x0d
+~<>repeat\x0d
+~repeat: Too few arguments.\x0d
+~<>repeat 2\x0d
+~repeat: Too few arguments.\x0d
+~<>repeat x echo\x0d
+~repeat: Badly formed number.\x0d
+~<>repeat 2 echo two\x0d
+~two\x0d
+~two\x0d
+~<>nohup\x0d
+~nohup: Can't from terminal.\x0d
+~<>nice\x0d
+~<>nice +\x0d
+~+: Command not found.\x0d
+~<>nice +x\x0d
+~+x: Command not found.\x0d
+~<>nice -5\x0d
+~<>nice +4 echo n\x0d
+~+4: Command not found.\x0d
+~<>time echo\x0d
+~\x0d
+~0.0u 0.0s 0:00 0%\x0d
+~<>wait x\x0d
+~wait: Too many arguments.\x0d
+~<>umask 9\x0d
+~umask: Improper mask.\x0d
+~<>umask x\x0d
+~umask: Improper mask.\x0d
+~<>umask 22\x0d
+~<>umask\x0d
+~22\x0d
+~<>source\x0d
+~source: Too few arguments.\x0d
+~<>source nosuch\x0d
+~nosuch: No such file or directory\x0d
+~<>login nosuch\x0d
+~Not login shell.\x0d
+~<>logout x\x0d
+~logout: Too many arguments.\x0d
+~<>eval\x0d
+~eval: Command not found.\x0d
+~<>exec\x0d
+~exec: Too few arguments.\x0d
+~<>exec nosuch\x0d
+~nosuch: Command not found.\x0d
+~<>glob\x0d
+~\x0d
+~<>rehash\x0d
+~<>unhash\x0d
+~<>hashstat\x0d
+~hashstat: Command not found.\x0d
+~<>newgrp\x0d
+~Not login shell.\x0d
+~<>kill\x0d
+~usage: kill [ -signo ] pid ...\x0d
+~<>limit\x0d
+~limit: Command not found.\x0d
+~<>echo *.nosuch\x0d
+~echo: No match.\x0d
+~<>echo [\x0d
+~Missing ].\x0d
+~<>echo {a\x0d
+~Missing }.\x0d
+~<>echo a{b,c}d {a,b}{1,2} {} {a} {,x}\x0d
+~abd acd a1 a2 b1 b2  a  x\x0d
+~<>echo ~nosuch\x0d
+~Unknown user: nosuch.\x0d
+~<>echo ~/x ~root/x\x0d
+~Unknown user: root.\x0d
+~<>echo "$a[2]" '$a' \\$a\x0d
+~Subscript out of range.\x0d
+~<>exit 3\x0d
+ <>
+\ no newline
+file 644 b as given
+== tty-history
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>set history = 20\x0d
+~<>echo one two three four\x0d
+~one two three four\x0d
+~<>echo a/b/c.d e/f.g\x0d
+~a/b/c.d e/f.g\x0d
+~<>!!\x0d
+~echo a/b/c.d e/f.g \x0d
+~a/b/c.d e/f.g\x0d
+~<>!echo\x0d
+~echo a/b/c.d e/f.g \x0d
+~a/b/c.d e/f.g\x0d
+~<>!-2\x0d
+~echo a/b/c.d e/f.g \x0d
+~a/b/c.d e/f.g\x0d
+~<>!2\x0d
+~set history = 20 \x0d
+~<>!?two?\x0d
+~echo one two three four \x0d
+~one two three four\x0d
+~<>!?b/c?:%\x0d
+~a/b/c.d \x0d
+~a/b/c.d: Command not found.\x0d
+~<>!2:0 !2:1 !2:$ !2:^ !2:1-2 !2:2* !2:* !2:-2 !2:2-\x0d
+~set history 20 history history = = 20 history = 20 set history = = \x0d
+~<>echo !$ !^ !*\x0d
+~echo = history history 20 history history = = 20 history = 20 set history = = \x0d
+~= history history 20 history history = = 20 history = 20 set history = =\x0d
+~<>echo !3:1:h !3:1:t !3:1:r !3:gr !3:gt\x0d
+~Modifier failed.\x0d
+~<>^e/f^E/F^\x0d
+~Modifier failed.\x0d
+~<>!!:s/E/x/\x0d
+~Modifier failed.\x0d
+~<>!!:gs/x/yy/ \x0d
+~Modifier failed.\x0d
+~<>!!:&\x0d
+~Modifier failed.\x0d
+~<>!!:p\x0d
+~echo one one one echo one two three four echo one two three four \x0d
+~<>!echo:q\x0d
+~echo one one one echo one two three four echo one two three four \x0d
+~one one one echo one two three four echo one two three four\x0d
+~<>!echo:x\x0d
+~echo one one one echo one two three four echo one two three four \x0d
+~one one one echo one two three four echo one two three four\x0d
+~<>echo {!2:1}x !{2:2}x !2:1"x"\x0d
+~echo {history}x =x history"x" \x0d
+~historyx =x historyx\x0d
+~<>echo !#:0 !# \x0d
+~echo echo echo echo echo \x0d
+~echo echo echo echo\x0d
+~<>echo \\!x '\\!' !\x0d
+~!x ! !\x0d
+~<>echo a!=b c!(d\x0d
+~Too many ('s.\x0d
+~<>!nosuch\x0d
+~nosuch: Event not found.\x0d
+~<>!99\x0d
+~99: Event not found.\x0d
+~<>!-99\x0d
+~-74: Event not found.\x0d
+~<>!?nosuch?\x0d
+~nosuch: Event not found.\x0d
+~<>!2:9\x0d
+~Bad ! arg selector.\x0d
+~<>!2:s/nosuch/x/\x0d
+~Modifier failed.\x0d
+~<>!2:z\x0d
+~Bad ! modifier: z.\x0d
+~<>!?x\x0d
+~echo !x '!' ! \x0d
+~!x ! !\x0d
+~<>^nosuch^x\x0d
+~Modifier failed.\x0d
+~<>^^\x0d
+~Modifier failed.\x0d
+~<>!2:s//q/\x0d
+~Modifier failed.\x0d
+~<>history\x0d
+~     2  set history = 20 \x0d
+~    21  echo {history}x =x history"x" \x0d
+~    22  echo echo echo echo echo \x0d
+~    23  echo !x '!' ! \x0d
+~    24  echo a!=b c! ( d \x0d
+~    25  set history = 20 \x0d
+~    26  set history = 20 \x0d
+~    27  echo !x '!' ! \x0d
+~    28  echo !x '!' ! \x0d
+~    29  echo !x '!' ! \x0d
+~    30  set history = 20 \x0d
+~    31  history \x0d
+~<>h\x0d
+~h: Command not found.\x0d
+~<>set history = 3\x0d
+~<>history\x0d
+~    30  set history = 20 \x0d
+~    31  history \x0d
+~    32  h \x0d
+~    33  set history = 3 \x0d
+~    34  history \x0d
+~<>history 2\x0d
+~history: Too many arguments.\x0d
+~<>unset history\x0d
+~<>history\x0d
+~<>exit\x0d
+ <>
+\ no newline
+== tty-jobs
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>sleep 1 &\x0d
+~24051\x0d
+~<>wait\x0d
+~<>sh -c 'exit 3' &\x0d
+~24209\x0d
+~<>wait\x0d
+~<>sleep 1 | cat &\x0d
+~24367\x0d
+~24526\x0d
+~<>wait\x0d
+~<>sh -c 'kill -9 $$'\x0d
+~sh: Killed\x0d
+~<>sh -c 'kill -15 $$'\x0d
+~sh: Terminated\x0d
+~<>sh -c 'kill -10 $$'\x0d
+~sh: Bus error\x0d
+~<>sh -c 'kill -13 $$'\x0d
+~<>sh -c 'exit 5'\x0d
+~<>echo $status\x0d
+~5\x0d
+~<>(exit 4)\x0d
+~<>echo $status\x0d
+~4\x0d
+~<>true | sh -c 'exit 6'\x0d
+~<>echo $status\x0d
+~6\x0d
+~<>nohup echo no\x0d
+~no\x0d
+~<>repeat 3 echo x\x0d
+~x\x0d
+~x\x0d
+~x\x0d
+~<>unset noclobber\x0d
+~<>echo a >! o1 ; echo b >>! o1 ; cat o1\x0d
+~a\x0d
+~b\x0d
+~<>set noclobber\x0d
+~<>echo a > o1\x0d
+~o1: File exists.\x0d
+~<>echo a >> o2\x0d
+~o2: No such file or directory\x0d
+~<>echo a >>! o2\x0d
+~<>echo a >&! o2 ; cat < o2\x0d
+~a\x0d
+~<>(echo out; sh -c 'echo err 1>&2') |& cat\x0d
+~out\x0d
+~err\x0d
+~<>set echo\x0d
+~<>echo $1 a b\x0d
+~echo a b\x0d
+~a b\x0d
+~<>unset echo\x0d
+~unset echo\x0d
+~<>set verbose\x0d
+~<>echo v\x0d
+~echo v \x0d
+~v\x0d
+~<>unset verbose\x0d
+~unset verbose \x0d
+~<>exit\x0d
+ <>
+\ no newline
+file 644 o1
+ a
+ b
+file 644 o2
+ a
+== tty-long
+step 0 csh: exit=1
+~# foreach i (a b)\x0d
+~? echo $i \\\x0d
+~more\x0d
+~? end\x0d
+~a more\x0d
+~b more\x0d
+~# while ($?x)\x0d
+~? end\x0d
+~# switch (abc)\x0d
+~? case a*:\x0d
+~# echo matched\x0d
+~matched\x0d
+~# breaksw\x0d
+~? default:\x0d
+~? echo no\x0d
+~? endsw\x0d
+~# cat << X\x0d
+~line $home `echo c`\x0d
+~\\$x \\\\\x0d
+~X\x0d
+~line . c\x0d
+~$x \\\x0d
+~# cat << "X"\x0d
+~$home `x`\x0d
+~"X"\x0d
+~$home `x`\x0d
+~# cat << `X`\x0d
+~a\x0d
+~`X`\x0d
+~a\x0d
+~# if (1) then\x0d
+~# echo then\x0d
+~then\x0d
+~# else\x0d
+~? echo else\x0d
+~? endif\x0d
+~# if (0) then\x0d
+~? echo then\x0d
+~? else if (1) then\x0d
+~# echo second\x0d
+~second\x0d
+~# endif\x0d
+~# goto a\x0d
+~? a:\x0d
+~# echo \{w*399}\x0d
+~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww: Command not found.\x0d
+ # 
+\ no newline
+file 644 k as given
+== tty-mail
+step 0 csh: exit=0
+~# set prompt = '<''>'\x0d
+~<>set history = 5\x0d
+~<>echo a\x0d
+~a\x0d
+~<>set mail = (0 box box2)\x0d
+~<>sleep 2; echo letter > box; sleep 2\x0d
+~New mail in box.\x0d
+~<>echo x\x0d
+~x\x0d
+~<>sleep 2; echo letter > box2; sleep 2\x0d
+~New mail in box2.\x0d
+~<>echo y\x0d
+~y\x0d
+~<>set mail = box\x0d
+~<>sleep 2; echo more >> box; sleep 2\x0d
+~<>echo z\x0d
+~z\x0d
+~<>set mail = nobox\x0d
+~<>echo\x0d
+~\x0d
+~<>set mail\x0d
+~<>echo\x0d
+~\x0d
+~<>set ignoreeof\x0d
+~<>\x0d
+~Use "exit" to leave csh.\x0d
+~<>\x0d
+~Use "exit" to leave csh.\x0d
+~<>echo behind\x0d
+~behind\x0d
+~<>unset ignoreeof\x0d
+ <>
+\ no newline
+file 644 box
+ letter
+ more
+file 644 box2
+ letter
+== umask
+step 0 csh: exit=1
+ 27
+ -- stderr
+ umask: Improper mask.
+file 644 t.in as given
+== variables
+step 0 csh: exit=0
+ 16
+ 3 two two three
+ 7
+ 0 1
+file 644 t.in as given
+== while
+step 0 csh: exit=0
+ i=1
+ i=3
+ done 4
+file 644 t.in as given

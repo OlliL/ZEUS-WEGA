@@ -12,6 +12,7 @@ WINDOW	*win;
 
 	if (scrnflg)
 		delwin(scrn);
+	scrnflg = FALSE;
 	if ((scrn = newwin(win->_maxy, win->_maxx, win->_begy, win->_begx)) == NULL)
 		return(FALSE);
 	scrnflg = TRUE;
@@ -62,9 +63,9 @@ int	top;
 
 	werase(win);
 	wmove(win, top, 0);
-	i = 0;
+	i = top;
 	while (fgets(buf, 256, fp) != NULL) {
-		if (i++ >= win->_maxy - 1) {
+		if (i >= win->_maxy - 1) {
 			wmove(win, win->_maxy - 1, strlen(pgmsg));
 			wmesg(win, pgmsg, (char *)0);
 			if ((c = getkey()) != PAGEFOR)
@@ -72,11 +73,12 @@ int	top;
 			wrefresh(win);
 			wclear(win);
 			wmove(win, top, 0);
-			i = 0;
-		} else
-			waddstr(win, buf);
+			i = top;
+		}
+		waddstr(win, buf);
+		i++;
 	}
-	for (i = i; i < win->_maxy - 1; i++) {
+	for (; i < win->_maxy - 1; i++) {
 		wmove(win, i, 0);
 		wclrtoeol(win);
 	}
@@ -122,10 +124,11 @@ whelp(win, file)
 WINDOW	*win;
 char	*file;
 {
-	int	y, x;
+	int	y, x, ok;
 	char	c;
 	FILE	*fp;
 
+	ok = TRUE;
 	getyx(win, y, x);
 	if (hilite)
 		whighlight(win, FALSE);
@@ -145,11 +148,10 @@ char	*file;
 		wmesg(win, crmsg, (char *)0);
 		while (getkey() != '\r')
 			;
-		if (!wresscrn(win))
-			return(0);
+		ok = wresscrn(win);
 	}
 	goback(win, y, x);
-	return(1);
+	return(ok);
 bad:
 	wmesg(win, "Cannot open %s", file);
 	wmove(win, y, x);

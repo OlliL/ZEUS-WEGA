@@ -3,7 +3,7 @@
 # spopt is the same source with -DSPOPT.
 #
 #   make                 build ./popt and ./spopt
-#   test                 ../../tools/corpus.sh --host popt spopt   (the corpora of ../../../compare/popt and spopt, no make target)
+#   test                 ../../tools/corpus.sh popt spopt   (the corpora of ../../../compare/popt and spopt, no make target)
 #   make clean
 
 HOSTCC = cc

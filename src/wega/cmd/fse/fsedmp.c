@@ -108,7 +108,7 @@ int length;
 void dump_ed(command)
 byte command;
 { long   cnt,col,pagelen;
-  short  y,i,j;
+  short  y,i;
   byte   value,b;
   char   displayc;
 

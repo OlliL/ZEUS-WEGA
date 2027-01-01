@@ -40,7 +40,7 @@ def main():
         i = a.index('-w')
         wf = a[i + 1]
         del a[i:i + 2]
-    g = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
+    g = SOut(open(os.path.join(CFG.ORIG_ROOT, CFG.ORIG_BIN), 'rb').read())
     gimg = bytes(g.image)
     res, conf, none, cnt = {}, [], set(), {}
     for path in a:

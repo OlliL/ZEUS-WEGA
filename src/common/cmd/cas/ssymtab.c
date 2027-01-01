@@ -228,6 +228,10 @@ blkclose()
 	unsigned a;
 	unsigned b;
 
+	if (blklevel == 1) {		/* the level of the file itself */
+		error(2, "No block to close\n");
+		return;
+	}
 	blklevel--;
 	if (blkstack[blklevel] != 0L) {
 		n = blkstack[blklevel];

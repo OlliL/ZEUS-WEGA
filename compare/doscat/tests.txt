@@ -45,12 +45,11 @@ step: doscat /dev/rfd1:a.dat
 expect: output is 'abc\n'
 
 == ctrl-z-chunk
-# src (a quirk): control-Z ends the conversion of one chunk only: the next chunk (here the cluster of 32 bytes) is copied;
-# the first chunk gives ab, the second 56789ABCDEFGH and the newline
+# man: control-Z ends a text file, wherever it stands: the clusters behind it (here of 32 bytes) are not copied (issue #255)
 -- case
 host: printf 'ab\032cdefghijklmnopqrstuvwxyz0123456789ABCDEFGH\r\n' > a.dat; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 0:32 A.DAT=a.dat
 step: doscat /dev/rfd1:a.dat
-expect: output is 'ab56789ABCDEFGH\n'
+expect: output is 'ab'
 
 == chunk-end-cr
 # src (a quirk): a CR that is the last byte of a chunk is replaced by a blank (the LF that follows in the next chunk stays):
@@ -62,11 +61,11 @@ step: doscat -r /dev/rfd1:a.dat
 expect: output is 'abcdefghijklmnopqrstuvwxyz01234\r\nyz\r\n'
 
 == chunk-end-cr-text
-# the text conversion of chunk-end-cr: the CR at the end of the chunk becomes a blank before the newline
+# the text conversion of chunk-end-cr: a CR at the end of a cluster belongs to the LF of the next one (issue #255)
 -- case
 host: printf 'abcdefghijklmnopqrstuvwxyz01234\r\nyz\r\n' > a.dat; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 0:32 A.DAT=a.dat
 step: doscat /dev/rfd1:a.dat
-expect: output is 'abcdefghijklmnopqrstuvwxyz01234 \nyz\n'
+expect: output is 'abcdefghijklmnopqrstuvwxyz01234\nyz\n'
 
 == chunk-cr-inside
 # src: a CR LF that does not cross a chunk (CR at index 30) is converted
@@ -138,12 +137,12 @@ step: doscat /dev/rfd1:docs/memo.txt
 expect: output is 'memo\n'
 
 == directory
-# src: a directory has size 0: doscat of it outputs nothing, status 0
+# a directory has no text: a message, status 2
 -- case
 step: /usr/bin/dosmkdir /dev/rfd1:docs
 step: doscat /dev/rfd1:docs
-expect: exit 0
-expect: output is ''
+expect: exit 2
+expect: output is '-- stderr\ndoscat: DOCS ist ein Verzeichnis\n'
 
 == not-found
 # src: a name that is not on the disk: message, status 2; the next arguments are still copied
@@ -170,10 +169,10 @@ expect: exit 2
 expect: output is '-- stderr\ndoscat: Fehler in /dev/rfd2\n'
 
 == wega-missing
-# src: a WEGA file that does not exist: cat reports, the status of system() is shifted: doscat ends with 0 (the low byte of 256)
+# a WEGA file that does not exist: cat reports it, doscat ends with the status of cat (issue #256)
 -- case
 step: doscat nofile
-expect: exit 0
+expect: exit 2
 
 == usage
 # src: no file: usage, status 1; a missing file after the options too
@@ -254,8 +253,9 @@ expect: exit 2
 expect: output is '-- stderr\ndoscat: Fehler in /dev/rfd1\n'
 
 == device-root
-# src (a quirk): a DCP path without a name (the root of the disk) is handed to /bin/cat as the device: the raw disk
+# a disk without a name behind it is no file: a message, not the raw disk (issue #256)
 -- case
 host: printf 'x\r\n' > a.dat; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 0:32 A.DAT=a.dat
 step: doscat /dev/rfd1:
-expect: exit 0
+expect: exit 2
+expect: output contains 'keine DCP-Datei'

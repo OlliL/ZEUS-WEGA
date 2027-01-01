@@ -3084,3 +3084,49 @@ step: tbl a nofile b
 step: tbl nofile
 step: tbl 
 stdin: a
+
+== format-lines
+# src: a row whose formats are all lines takes no data; it is a row all the same (issue #512: the original crashes here)
+-- t
+.TS
+allbox;
+- | =.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl t
+expect: exit 0
+
+== option-parenthesis
+# src getcomm: an option without its ), and more than its room holds: the message (issue #878)
+-- a
+.TS
+delim(;
+l.
+a
+.TE
+-- b
+.TS
+linesize(111111111111111111111111111111111111111111111111111111111111);
+l.
+a
+.TE
+-- case
+step: tbl a
+expect: exit 1
+expect: output contains ') missing'
+step: tbl b
+expect: exit 1
+expect: output contains ') missing'

@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'mkmt'
 ORIG = 'etc/mkmt'
 PROG = 'mkmt'
-CANDIDATES = {'wega': 'src/zeus/cmd/mkmt.sh'}
 SYSTEMS = ('zeus',)	# only ZEUS has the nine track tape
 VERSION = '3.21'
 INSTALLED = True

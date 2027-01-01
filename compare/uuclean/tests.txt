@@ -32,12 +32,15 @@ machine: time 2000000000
 step: uuclean -d.
 
 == hours-overflow
-# src main: -n (hours) through atoi into a 16-bit int: 100000 becomes -31072, a negative age, every file with a prefix goes
+# src main: -n takes a long: a file is not older than 100000 hours, it stays (issue #31); a time that is no number is refused
 -- C.sysA1234
 x
 -- case
 machine: time 2000000000
 step: uuclean -d. -pC. -n100000
+step: uuclean -d. -pC. -n-1
+expect: output contains 'bad time -n-1'
+expect: file C.sysA1234 contains 'x'
 
 == dir
 # src main: a directory with a prefix stays
@@ -71,7 +74,7 @@ step: uuclean -z -d. -pC.
 step: uuclean -dnodir -pC.
 
 == many-prefixes
-# src stpre: at most 8 prefixes (MAXPRE - 2) are kept
+# src stpre: man: up to 10 prefixes
 -- a1
 -- b1
 -- c1
@@ -100,8 +103,18 @@ host: mkdir -p "$Z8K_OVERLAY/usr/spool/mail"
 step: uuclean -m -d. -pC.
 step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
 
-# no case for files of uucp (uid 2): sdmail compares the owner with pw_uid of a NULL pointer, 2 by chance, and takes the name from there
-# (KNOWLEDGE.md): undefined, the shipped build reads other bytes
+== directory-below
+# src main: -d with a path from the current directory
+-- d/C.a
+x
+-- C.b
+y
+-- case
+machine: time 2000000000
+step: uuclean -dd -pC.
+expect: exit 0
+expect: missing d/C.a
+expect: file C.b contains 'y'
 
 == mail-nobody
 -- C.a

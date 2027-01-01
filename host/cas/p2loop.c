@@ -19,6 +19,7 @@ pass2(void)
 {
 	int c;
 
+	inpass2 = 1;
 	symadjust();
 	ohdrinit();
 	osymout();
@@ -47,7 +48,6 @@ p2tag(int tag)
 {
 	int x;
 	NODE *np;
-	int32_t l;
 
 	switch (tag) {
 	case 15:
@@ -93,10 +93,7 @@ p2tag(int tag)
 		genl(igetl(), 0, 1);
 		break;
 	case 10:
-		/* a row that is none: the data behind a record of .stabl, whose tag pass 2 does not know */
-		l = igetl();
-		if (l >= 0 && l < NITAB1)
-			asmins(&itab1[l]);
+		asmins(&itab1[igetl()]);
 		break;
 	case 12:
 		setsub(0);
@@ -125,7 +122,7 @@ p2tag(int tag)
 		break;
 	case 8:
 		np = mknode7(igetw());
-		genwop(np, 0);
+		genwop(np);
 		nfreed++;
 		break;
 	case 9:
@@ -140,7 +137,7 @@ p2tag(int tag)
 		break;
 	case 24:
 		np = igetexpr();
-		genwop(np, 0);
+		genwop(np);
 		nfreed++;
 		break;
 	case 25:
@@ -193,7 +190,7 @@ p2rep(unsigned n)
 			switch (c) {
 			case 8:
 			case 24:
-				genwop(np, 0);
+				genwop(np);
 				break;
 			case 7:
 			case 25:

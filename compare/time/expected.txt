@@ -1,0 +1,32 @@
+== cat
+step 0 time: exit=0
+ some text
+ -- stderr
+ 0.5u 0.5s 0:00 0%
+file 644 t.in as given
+== echo
+step 0 time: exit=0
+ hi
+ -- stderr
+ 0.5u 0.5s 0:00 0%
+== missing
+step 0 time: exit=2
+ -- stderr
+ nosuchcmd: No such file or directory
+ 0.5u 0.5s 0:00 0%
+== none
+step 0 time: exit=0
+== status
+step 0 time: exit=3
+ -- stderr
+ 0.5u 0.5s 0:00 0%
+== v-echo
+step 0 time: exit=0
+ hi
+ -- stderr
+ 0.5 user-sec., 0.5 system-sec., 0:00 real-time, 0% of capacity
+== v-only
+step 0 time: exit=2
+ -- stderr
+ (null): No such file or directory
+ 0.5 user-sec., 0.5 system-sec., 0:00 real-time, 0% of capacity

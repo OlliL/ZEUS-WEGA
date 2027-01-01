@@ -1,5 +1,4 @@
-"""Configuration of the recon toolkit (host/recon/progcfg.py) for cpp (/lib/cpp of ZEUS 3.21: tools with WEGA=$ZEUS_ROOT),
-built with ccvz and libc-v15 (increment 210; WEGA 3.1's by ccv0p, -H and libc-v2: tag v3.1-wega)."""
+"""Configuration of the recon toolkit (host/recon/progcfg.py) for cpp (/lib/cpp of ZEUS 3.21: tools with WEGA=$ZEUS_ROOT)."""
 import os
 import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 

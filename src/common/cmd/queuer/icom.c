@@ -84,7 +84,7 @@ getlkpid(fd, off, lkoff)
 int fd;
 long off, lkoff;
 {
-	int pid, n;
+	int pid;
 	struct lockblk lk, lk2;
 	int ret;
 
@@ -146,7 +146,7 @@ int fd;
 long off;
 char *prog, *file;
 {
-	int pid, n;
+	int pid;
 	struct lockblk lk;
 	char buf[150];
 
@@ -219,7 +219,6 @@ int sev;
 {
 	long now;
 	struct tm *tm;
-	int pid;
 	char buf[150];
 	struct lockblk lk;
 	struct stat st;
@@ -253,9 +252,6 @@ int sev;
 	case INFO:
 		strcat(buf, "\n");
 		break;
-	default:
-		strcat(buf, "(Unknown Error)\n");
-		break;
 	}
 	if (isatty(logfd)) {
 		if (write(logfd, buf, strlen(buf)) != strlen(buf))
@@ -270,14 +266,8 @@ int sev;
 			;
 		unlk(logfd, LKNOBLOCK | LKEXP, &lk);
 	}
-	switch (sev) {
-	case FATAL:
-	default:
+	if (sev == FATAL)
 		exit(-1);
-	case WARN:
-	case INFO:
-		break;
-	}
 }
 
 getstat(fd, ds)

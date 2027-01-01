@@ -519,11 +519,7 @@ register struct packet *pkt;
 
 /* the head of the queue: the original starts at the first entry, the null pointer when there is none, and so keeps the head at address 0 of
    the program (issue #451); without the copyright text there (crt0) that ends in a memory fault. &pkt->p_q is System III's */
-#ifdef SHIPPED
 #define QHEAD(pkt)	((struct queue *)&pkt->p_q)
-#else
-#define QHEAD(pkt)	pkt->p_q
-#endif
 
 addq(pkt,ser,keep,iord,user)
 struct packet *pkt;

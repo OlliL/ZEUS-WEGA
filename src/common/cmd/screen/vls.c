@@ -15,17 +15,18 @@ static char sccsid[] = " @[$]vls.c\t1.2 07/26/82 08:32:28 - Zilog Inc ";
 #include <signal.h>
 #include <pwd.h>
 
-#ifdef SHIPPED	/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
+/* the getkey of the libscreen of the update no longer takes h for LEFT (issue #767) */
 static
 getk()
 {
 	int c;
 
 	c = getkey();
+	if (feof(stdin))	/* no key will come */
+		quit();
 	return(c == 'h' ? LEFT : c);
 }
 #define getkey	getk
-#endif
 
 #define	NFILES	1024
 /* as sys/param.h (it clashes with the left and right of screen.h) */
@@ -80,8 +81,8 @@ int	outcol;
 int	off;
 int	bottom;
 int	intty;
+int	status;		/* the exit status */
 int	savey, savex;
-struct	sgttyb sgsave, ttystate;
 char	c;
 char	dirname[512];
 char	firstdir[512];
@@ -109,22 +110,21 @@ char **argv;
 	}
 	fixedwidth = 2;
 	hilite = TRUE;
-	if (argv[1][0] == '-')
+	if (argc > 1 && argv[1][0] == '-')
 		if (argv[1][1] == 'h') {
 			hilite = FALSE;
 			argc--;
 			argv++;
 		} else {
 			fprintf(stderr, "Usage: vls [-h] file ...\n");
-			quit();
-			exit(2);
+			fail();
 		}
 	if (argc == 1)
 		argv = &dotp - 1;
 	else
 		argc--;
 	if (!getwd(firstdir))
-		quit();
+		fail();
 	strcpy(dirname, firstdir);
 	savey = 2;
 	savex = 0;
@@ -148,10 +148,10 @@ char **argv;
 		if (ep->ltype=='d') {
 			if (chdir(ep->ln.namep)) {
 				mesg("Cannot change directory", 0);
-				quit();
+				fail();
 			}
 			if (!getwd(dirname))
-				quit();
+				fail();
 			pdirectory(dirname, slastp);
 		} else {
 			erase();
@@ -181,8 +181,6 @@ pdirectory(name, lp)
 char *name;
 struct lbuf **lp;
 {
-	int i;
-
 	filewidth = 0;
 	erase();
 	refresh();
@@ -354,7 +352,6 @@ pem(slp, lp)
 {
 	int ncols, nrows, row, col, line;
 	char str[16];
-	struct lbuf **fp;
 	register struct lbuf **ep;
 
 	setcol();
@@ -377,8 +374,7 @@ pem(slp, lp)
 			for (;;) {
 				c = getkey();
 				if (c == LEFT) {
-					for (fp = slp + line * ncols; fp < lp; fp++)
-						free(*fp);
+					freerest(slp, lp, nrows, row);
 					command(c);
 					move(stdscr->_cury + 1, stdscr->_curx);
 					return;
@@ -388,8 +384,7 @@ pem(slp, lp)
 						continue;
 					}
 					command(c);
-					for (fp = slp + line * ncols; fp < lp; fp++)
-						free(*fp);
+					freerest(slp, lp, nrows, row);
 					return;
 				} else if (c == 'L' || c == COLON || c == HELP) {
 					command(c);
@@ -412,6 +407,20 @@ pem(slp, lp)
 		if (outcol)
 			newline();
 	}
+}
+
+/*
+ * freerest: free the entries of the rows from row on, which are not printed
+ * (the list stands column by column in the table)
+ */
+freerest(slp, lp, nrows, row)
+register struct lbuf **slp, **lp;
+{
+	register i;
+
+	for (i = 0; slp + i < lp; i++)
+		if (i % nrows >= row)
+			free(slp[i]);
 }
 
 compar(pp1, pp2)
@@ -509,14 +518,14 @@ char c;
 	case RIGHT:
 		if (t != '/') {
 			mesg("%s is not a directory", str);
-			return;
+			return(0);
 		}
 		if (dirname[1])
 			strcat(dirname, "/");
 		strcat(dirname, str);
 		if (chdir(dirname)) {
 			mesg("Cannot change directory", 0);
-			return;
+			return(0);
 		}
 		savey = stdscr->_cury;
 		savex = stdscr->_curx;
@@ -525,7 +534,7 @@ char c;
 	case LEFT:
 		if (chdir(dotdot)) {
 			mesg("Cannot change directory", 0);
-			return;
+			return(0);
 		}
 		i = strlen(dirname) - 1;
 		if (i > 0) {
@@ -538,7 +547,7 @@ char c;
 
 	case 'L':
 		longlist(str);
-		return;
+		return(0);
 
 	case COLON:
 		if ((c2 = colon()) == 'q')
@@ -548,10 +557,10 @@ char c;
 	case HELP:
 		if (!help("/usr/lib/screen/vlshelp"))
 			mesg("Cannot display help file", 0);
-		return;
+		return(0);
 	}
 	if ((ep = gstat(dirname)) == NULL)
-		return;
+		return(0);
 	ep->ln.namep = dirname;
 	ep->lflags &= ~ISARG;
 	pdirectory(dirname, slastp);
@@ -563,6 +572,7 @@ char c;
 	} else
 		move(2, 0);
 	refresh();
+	return(0);
 }
 
 word(str)
@@ -717,6 +727,12 @@ struct direct dir;
 	return(1);
 }
 
+fail()
+{
+	status = 2;
+	quit();
+}
+
 quit()
 {
 	signal(SIGINT, quit);
@@ -728,5 +744,5 @@ quit()
 		delwin(scrn);
 	gonormal();
 	endwin();
-	exit(2);
+	exit(status);
 }

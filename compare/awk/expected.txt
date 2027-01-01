@@ -1,0 +1,1484 @@
+== arith
+step 0 awk: exit=0
+ 7 12 -1 0
+ 13 30 7 1
+ 2.5 0 2.5 2.5
+ 3 15.5 5.16667 7 4
+ 4 1 0 1000000 0.3
+file 644 prog as given
+file 644 t.in as given
+== comment-long
+step 0 awk: exit=0
+ -- stderr
+ awk: newline in string near line 3
+ awk: syntax error near line 4
+ awk: illegal statement near line 4
+step 1 awk: exit=0
+ ok
+file 644 p1 as given
+file 644 p2 as given
+file 644 t.in as given
+== control
+step 0 awk: exit=0
+ 1 3 
+ 1 3 
+ 1 3 
+ 3 4 2
+ 3
+file 644 prog as given
+file 644 t.in as given
+== errors
+step 0 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 1 awk: exit=0
+ -- stderr
+ awk: newline in string near line 1
+step 2 awk: exit=2
+ -- stderr
+ awk: division by zero
+  record number 1
+step 3 awk: exit=2
+ -- stderr
+ awk: illegal reference to array x
+  record number 1
+step 4 awk: exit=2
+ -- stderr
+ awk: can't open nofile
+file 644 nl as given
+file 644 t.in as given
+== f-alone
+step 0 awk: exit=2
+ -- stderr
+ awk: no file name behind -f
+== fields
+step 0 awk: exit=0
+ 1 3 alpha
+ 2 2 one
+ 3 1 x:y:z
+step 1 awk: exit=0
+ gamma
+ two
+ x:y:z
+step 2 awk: exit=0
+ 
+ 
+ y
+step 3 awk: exit=0
+ betaalpha
+ twoone
+ x:y:z
+step 4 awk: exit=0
+ 3
+file 644 t.in as given
+== fields-below-0
+step 0 awk: exit=2
+ -- stderr
+ awk: trying to access field -1
+  record number 1
+file 644 in as given
+== files
+step 0 awk: exit=0
+ t.in x
+ t.in x
+step 1 awk: exit=2
+ -- stderr
+ awk: can't open nofile
+step 2 awk: exit=0
+file 644 t.in as given
+== getline
+step 0 awk: exit=2
+ -- stderr
+ awk: illegal statement
+  record number 1
+file 644 in as given
+== long-pieces
+host 0: exit=0
+step 1 awk: exit=0
+ 150 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890
+ 2 160 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+step 2 awk: exit=2
+ -- stderr
+ awk: string xxxxxxxxxxxxxxxxxxxx ... too long to print
+step 3 awk: exit=2
+ -- stderr
+ awk: record `yyyyyyyyyyyyyyyyyyyy...' too long
+step 4 awk: exit=2
+ -- stderr
+ awk: built giant record `yyyyyyyyyyyyyyyyyyyy...'
+  record number 1
+file 644 l1
+~\{y*3000}
+file 644 l2
+~\{y*400}
+file 644 p0 as given
+file 644 p1 as given
+file 644 p2 as given
+== pattern
+step 0 awk: exit=0
+ banana 10
+step 1 awk: exit=0
+ banana 10
+ cherry 7
+step 2 awk: exit=0
+ cherry 7
+step 3 awk: exit=0
+ cherry 7
+step 4 awk: exit=0
+ banana
+ cherry
+step 5 awk: exit=0
+ start
+ end
+step 6 awk: exit=0
+ apple 3
+ banana 10
+file 644 t.in as given
+== printf-long
+step 0 awk: exit=0
+ 4097
+step 1 awk: exit=2
+ -- stderr
+ awk: not enough arguments in printf(%d %d
+ )
+step 2 awk: exit=0
+ 100%d 50%s
+ aB
+file 644 out
+ 10%
+file 644 p0 as given
+file 644 p1 as given
+file 644 p2 as given
+== strings
+step 0 awk: exit=0
+ ell 7 11
+ 3 a c
+    ab|cd   |42
+ world-hello
+ string compare
+ number
+file 644 prog as given
+file 644 t.in as given
+== usage
+step 0 awk: exit=2
+ -- stderr
+ awk: Usage: awk [-f source | 'cmds'] [files]
+file 644 t.in as given
+== vars
+step 0 awk: exit=0
+ 1-3;
+ 4-6;
+ 1;
+ 4;
+host 1: exit=0
+ 2;
+ 5;
+file 644 out
+ 2;
+ 5;
+file 644 prog as given
+file 644 t.in as given
+== word-long
+step 0 awk: exit=1
+ -- stderr
+ Input string too long, limit 200
+file 644 p as given
+file 644 t.in as given
+== x-arith
+step 0 awk: exit=0
+ 7.5 -1.5 13.5 3 -3 3
+ 8.5 -0.5 3 4.5
+ 1.33333
+ 3 3
+ alpha 8 4.5 x
+ alpha 8 4.5 x
+ 4
+ -7 -7 0 -2 7 -7
+ -6 -6 -7 0
+ -4.44444
+ -7 -7
+ beta -2 0 y
+ beta -2 0 y
+ 4
+ 1012 -988 12000 2 -12 12
+ 1013 -987 12 1000
+ 4.37037
+ 12 12
+ gamma 17 1000 z
+ gamma 17 1000 z
+ 4
+ 0 0 0 0 0 
+ 1 1 0 0
+ 2.24691
+ 0 0
+ 
+ 
+ 0
+ 0 0 0 0 0 0
+ 1 1 0 0
+ 0.831276
+ 0 0
+ delta 5 0 alpha
+ delta 5 0 alpha
+ 4
+ 0 0 0 0 0 (x)
+ 1 1 0 0
+ -0.112483
+ 0 0
+ a.b+c 5 0 $5
+ a.b+c 5 0 $5
+ 4
+ -0.112483 0 -0.112483 -0.1124830 12 1 2 7 1 1 1.5 101 5 1 7
+step 1 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 2 awk: exit=0
+ -- stderr
+ awk: syntax error near line 3
+ awk: bailing out near line 3
+step 3 awk: exit=2
+ -- stderr
+ awk: division by zero
+step 4 awk: exit=2
+ -- stderr
+ awk: division by zero
+step 5 awk: exit=2
+ -- stderr
+ awk: division by zero
+step 6 awk: exit=2
+ -- stderr
+ awk: division by zero
+step 7 awk: exit=0
+ 3.5 2 -1 1e+30 1e-30 1.23457e+11 0.1 100000000 2.14748e+09 -2.14748e+09 3 1e+12
+step 8 awk: exit=0
+ 7
+ 3 12
+ -3
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 t.in as given
+== x-control
+step 0 awk: exit=0
+ 0
+ 1
+ 3
+ 1 1
+ 4
+ 00
+ 01
+ 10
+ 11
+ -1
+ b
+ three
+ d
+ e
+ end 5
+step 1 awk: exit=0
+  2
+  2
+ gamma 1
+ alpha 3
+ x 2
+ $5 2
+ y 2
+ delta 1
+ z 2
+ beta 1
+ a.b+c 1
+ 10
+step 2 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 3 awk: exit=2
+ -- stderr
+ awk: unexpected break, continue or next
+step 4 awk: exit=2
+ -- stderr
+ awk: unexpected break, continue or next
+step 5 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 6 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 7 awk: exit=0
+step 8 awk: exit=2
+ -- stderr
+ awk: n is not an array
+  record number 1
+step 9 awk: exit=0
+step 10 awk: exit=0
+step 11 awk: exit=0
+step 12 awk: exit=0
+step 13 awk: exit=0
+step 14 awk: exit=0
+ 3
+ 2
+ 1
+step 15 awk: exit=0
+ b
+step 16 awk: exit=0
+ x
+step 17 awk: exit=0
+ ab
+ c
+step 18 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 19 awk: exit=0
+ alpha 3 4.5 x
+ 1
+ beta -7 0 y
+ 2
+ gamma 12 1e3 z
+ 3
+ 
+ 4
+ delta 0 abc alpha
+ 5
+ a.b+c (x) [y] $5
+ 6
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 p10 as given
+file 644 p11 as given
+file 644 p12 as given
+file 644 p13 as given
+file 644 p14 as given
+file 644 p15 as given
+file 644 p16 as given
+file 644 p17 as given
+file 644 p18 as given
+file 644 p19 as given
+file 644 t.in as given
+== x-fields
+step 0 awk: exit=0
+ alpha two 4.5 x
+ beta two 0 y
+ gamma two 1e3 z
+ 
+ delta two abc alpha
+ a.b+c two [y] $5
+step 1 awk: exit=2
+ -- stderr
+ awk: can't set $0
+  record number 1
+step 2 awk: exit=0
+ alpha-3-4.5-x
+ alpha-3
+ beta--7-0-y
+ beta--7
+ gamma-12-1e3-z
+ gamma-12
+ 
+ -
+ delta-0-abc-alpha
+ delta-0
+ a.b+c-(x)-[y]-$5
+ a.b+c-(x)
+step 3 awk: exit=0
+ alpha 3 4.5 x|
+ beta -7 0 y|
+ gamma 12 1e3 z|
+ |
+ delta 0 abc alpha|
+ a.b+c (x) [y] $5|
+step 4 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 5 awk: exit=0
+ 1 12 alpha
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+step 6 awk: exit=0
+ 1: 
+ 2: lph
+ 3:  3 4.5 x
+ bet
+ 4:  -7 0 y
+ g
+ 5: mm
+ 6:  12 1e3 z
+ 
+ delt
+ 7:  0 
+ 8: bc 
+ 9: lph
+ 10: 
+ 
+step 7 awk: exit=0
+ alpha 3 4.5 
+step 8 awk: exit=0
+ alpha 3 4.5 x
+ 2
+ beta -7 0 y
+ 2
+ gamma 12 1e3 z
+ 2
+ 
+ 2
+ delta 0 abc alpha
+ 2
+ a.b+c (x) [y] $5
+ 2
+step 9 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 10 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 11 awk: exit=0
+ alpha 3 1
+ beta -7 1
+ gamma 12 1
+   1
+ delta 0 1
+ a.b+c (x) 1
+step 12 awk: exit=2
+ -- stderr
+ awk: trying to access field 100
+step 13 awk: exit=2
+ -- stderr
+ awk: trying to access field 60
+step 14 awk: exit=0
+ t.in
+ 0 0
+ t.in 6 0 
+step 15 awk: exit=0
+ x
+ 10
+\ 10 lines more, as the 2 above over and over
+step 16 awk: exit=0
+ 13 13 13alpha 13
+ 11 11 11beta 11
+ 14 14 14gamma 14
+ 0 0 0 0
+ 17 17 17delta 17
+ 16 16 16a.b+c 16
+step 17 awk: exit=0
+ 4.50 3.14
+ 3.14
+ 0 3.14
+ 3.14
+ 1001.00 3.14
+ 3.14
+ 0 3.14
+\ 5 lines more, as the 2 above over and over
+step 18 awk: exit=0
+ alpha 3  x
+ 4
+ beta -7  y
+ 4
+ gamma 12  z
+ 4
+ 
+ 0
+ delta 0  alpha
+ 4
+ a.b+c (x)  $5
+ 4
+step 19 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 20 awk: exit=0
+ lph
+  -7 0 y
+ mm
+ 
+  0 
+ .b+c (x) [y] $5
+step 21 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 22 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 23 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 p10 as given
+file 644 p11 as given
+file 644 p12 as given
+file 644 p13 as given
+file 644 p14 as given
+file 644 p15 as given
+file 644 p16 as given
+file 644 p17 as given
+file 644 p18 as given
+file 644 p19 as given
+file 644 p20 as given
+file 644 t.in as given
+== x-limits
+step 0 awk: exit=0
+ 13 4
+ 11 4
+ 14 4
+ 0 0
+ 17 4
+ 16 4
+step 1 awk: exit=0
+ 4096
+step 2 awk: exit=0
+ 300
+step 3 awk: exit=0
+~\{x*256}
+step 4 awk: exit=0
+ 0
+step 5 awk: exit=0
+ 5
+step 6 awk: exit=0
+ 129
+host 7: exit=0
+step 8 awk: exit=2
+ -- stderr
+ awk: record `xxxxxxxxxxxxxxxxxxxx...' too long
+step 9 awk: exit=2
+ -- stderr
+ awk: record `f f f f f f f f f f ...' has too many fields
+step 10 awk: exit=0
+ 90 45
+step 11 awk: exit=0
+step 12 awk: exit=0
+ 3 2
+step 13 awk: exit=0
+ 90 45
+step 14 awk: exit=2
+ -- stderr
+ awk: can't open nofile
+step 15 awk: exit=2
+ 13 4
+ 11 4
+ 14 4
+ 0 0
+ 17 4
+ 16 4
+ -- stderr
+ awk: can't open nofile
+  record number 6
+step 16 awk: exit=0
+ 13 4
+ 11 4
+ 14 4
+ 0 0
+ 17 4
+ 16 4
+file 644 l1
+~\{x*600}
+file 644 l2
+ f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f 
+file 644 l3
+ f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f f 
+file 644 l4
+ no newline
+\ no newline
+file 644 l5
+ 000000  6120 6200 6320 640a                      a b.c d.
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 t.in as given
+== x-options
+step 0 awk: exit=0
+ 1 t.in alpha
+ 1 t.in beta
+ 1 t.in gamma
+ 1 t.in 
+ 1 t.in delta
+ 1 t.in a.b+c
+ 2 t.in alpha
+ 2 t.in beta
+ 2 t.in gamma
+ 2 t.in 
+ 2 t.in delta
+ 2 t.in a.b+c
+step 1 awk: exit=0
+ x t.in alpha
+ x t.in beta
+ x t.in gamma
+ x t.in 
+ x t.in delta
+ x t.in a.b+c
+step 2 awk: exit=0
+  t.in alpha
+  t.in beta
+  t.in gamma
+  t.in 
+  t.in delta
+  t.in a.b+c
+step 3 awk: exit=0
+step 4 awk: exit=0
+  - alpha
+  - beta
+  - gamma
+  - 
+  - delta
+  - a.b+c
+  t.in alpha
+  t.in beta
+  t.in gamma
+  t.in 
+  t.in delta
+  t.in a.b+c
+step 5 awk: exit=0
+  t.in alpha
+  t.in beta
+  t.in gamma
+  t.in 
+  t.in delta
+  t.in a.b+c
+step 6 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 7 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 8 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 9 awk: exit=0
+step 10 awk: exit=2
+ -- stderr
+ awk: can't open nofile
+step 11 awk: exit=2
+ -- stderr
+ awk: can't open nofile
+step 12 awk: exit=0
+  t.in alpha
+  t.in beta
+  t.in gamma
+  t.in 
+  t.in delta
+  t.in a.b+c
+step 13 awk: exit=0
+  t.in alpha 3 4.5 x
+  t.in beta -7 0 y
+  t.in gamma 12 1e3 z
+  t.in 
+  t.in delta 0 abc alpha
+  t.in a.b+c (x) [y] $5
+step 14 awk: exit=2
+ -- stderr
+ awk: can't open a:b
+step 15 awk: exit=0
+file 644 prog as given
+file 644 t.in as given
+== x-output
+step 0 awk: exit=0
+step 1 awk: exit=0
+ gamma
+ delta
+ beta
+ alpha
+ a.b+c
+ 
+step 2 awk: exit=0
+ alpha
+ beta
+ gamma
+ 
+ delta
+ a.b+c
+step 3 awk: exit=0
+step 4 awk: exit=0
+step 5 awk: exit=2
+ -- stderr
+ awk: can't open file /nodir/x
+step 6 awk: exit=2
+ -- stderr
+ awk: too many output files 10
+step 7 awk: exit=0
+step 8 awk: exit=0
+ alpha3
+ beta-7
+ gamma12
+ 
+ delta0
+ a.b+c(x)
+step 9 awk: exit=0
+host 10: exit=0
+ a.b+c
+ alpha
+ beta
+ delta
+ f0
+ f1
+ f2
+ f3
+ f4
+ f5
+ f6
+ f7
+ f8
+ f9
+ gamma
+ o1
+ o2
+ o3
+ o4
+ o5
+ o6
+ out1
+ out2
+ out3
+ out4
+ out5
+ out6
+ p00
+ p01
+ p02
+ p03
+ p04
+ p05
+ p06
+ p07
+ p08
+ p09
+ t.in
+ alpha
+ beta
+ gamma
+ 
+ delta
+ a.b+c
+ 3
+ alpha
+ -7
+ beta
+ 12
+ gamma
+ 
+ 
+ 0
+ delta
+ (x)
+ a.b+c
+ alpha
+ beta
+ gamma
+ 
+ delta
+ a.b+c
+ alpha 3
+ beta -7
+ gamma 12
+  
+ delta 0
+ a.b+c (x)
+\ 6 lines more, as the 6 above over and over
+ to ab
+\ 5 lines more, as the 1 above over and over
+ 1
+file 644 a.b+c
+ a.b+c (x) [y] $5
+file 644 alpha
+ alpha 3 4.5 x
+file 644 beta
+ beta -7 0 y
+file 644 delta
+ delta 0 abc alpha
+file 644 f0
+ 0
+file 644 f1
+ 1
+file 644 f2
+ 2
+file 644 f3
+ 3
+file 644 f4
+ 4
+file 644 f5
+ 5
+file 644 f6
+ 6
+file 644 f7
+ 7
+file 644 f8
+ 8
+file 644 f9
+ 9
+file 644 gamma
+ gamma 12 1e3 z
+file 644 o1 as alpha
+file 644 o2 as beta
+file 644 o3 as gamma
+file 644 o4
+ 
+file 644 o5 as delta
+file 644 o6 as a.b+c
+file 644 out1
+ alpha
+ beta
+ gamma
+ 
+ delta
+ a.b+c
+file 644 out2
+ 3
+ alpha
+ -7
+ beta
+ 12
+ gamma
+ 
+ 
+ 0
+ delta
+ (x)
+ a.b+c
+file 644 out3 as out1
+file 644 out4
+ alpha 3
+ beta -7
+ gamma 12
+  
+ delta 0
+ a.b+c (x)
+file 644 out5 as out4
+file 644 out6
+ to ab
+\ 5 lines more, as the 1 above over and over
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 t.in as given
+== x-re
+step 0 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 1 awk: exit=0
+ 1: alpha 3 4.5 x
+ 6: a.b+c (x) [y] $5
+step 2 awk: exit=0
+ 5: delta 0 abc alpha
+step 3 awk: exit=0
+ 6: a.b+c (x) [y] $5
+step 4 awk: exit=0
+ 6: a.b+c (x) [y] $5
+step 5 awk: exit=0
+ 5: delta 0 abc alpha
+step 6 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 7 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 8 awk: exit=0
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+step 9 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 5: delta 0 abc alpha
+step 10 awk: exit=0
+ 1: alpha 3 4.5 x
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+step 11 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 12 awk: exit=0
+ 6: a.b+c (x) [y] $5
+step 13 awk: exit=0
+ 6: a.b+c (x) [y] $5
+step 14 awk: exit=0
+ 6: a.b+c (x) [y] $5
+step 15 awk: exit=0
+ 2: beta -7 0 y
+ 6: a.b+c (x) [y] $5
+step 16 awk: exit=0
+ 4: 
+step 17 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 18 awk: exit=0
+ 2: beta -7 0 y
+ 5: delta 0 abc alpha
+step 19 awk: exit=0
+step 20 awk: exit=0
+ 6: a.b+c (x) [y] $5
+step 21 awk: exit=0
+step 22 awk: exit=0
+step 23 awk: exit=0
+step 24 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 25 awk: exit=0
+ 1: alpha 3 4.5 x
+ 6: a.b+c (x) [y] $5
+step 26 awk: exit=0
+ 1: alpha 3 4.5 x
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+step 27 awk: exit=0
+ 5: delta 0 abc alpha
+step 28 awk: exit=0
+step 29 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 30 awk: exit=0
+ 2: beta -7 0 y
+ 5: delta 0 abc alpha
+step 31 awk: exit=0
+step 32 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 4: 
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 33 awk: exit=0
+ 2: beta -7 0 y
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 34 awk: exit=0
+ 1: alpha 3 4.5 x
+ 2: beta -7 0 y
+ 3: gamma 12 1e3 z
+ 5: delta 0 abc alpha
+ 6: a.b+c (x) [y] $5
+step 35 awk: exit=0
+ alpha 3 4.5 x
+ a.b+c (x) [y] $5
+step 36 awk: exit=0
+ 
+step 37 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+ awk: illegal statement near line 1
+step 38 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 39 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 40 awk: exit=0
+ 
+step 41 awk: exit=0
+ beta -7 0 y
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 42 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 43 awk: exit=0
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+step 44 awk: exit=0
+ r beta -7 0 y
+ r gamma 12 1e3 z
+step 45 awk: exit=0
+ 1
+ 2
+ 3
+ 5
+ 6
+step 46 awk: exit=0
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 p10 as given
+file 644 p11 as given
+file 644 p12 as given
+file 644 p13 as given
+file 644 p14 as given
+file 644 p15 as given
+file 644 p16 as given
+file 644 p17 as given
+file 644 p18 as given
+file 644 p19 as given
+file 644 p20 as given
+file 644 p21 as given
+file 644 p22 as given
+file 644 p23 as given
+file 644 p24 as given
+file 644 p25 as given
+file 644 p26 as given
+file 644 p27 as given
+file 644 p28 as given
+file 644 p29 as given
+file 644 p30 as given
+file 644 p31 as given
+file 644 p32 as given
+file 644 p33 as given
+file 644 p34 as given
+file 644 p35 as given
+file 644 p36 as given
+file 644 p37 as given
+file 644 p38 as given
+file 644 p39 as given
+file 644 p40 as given
+file 644 p41 as given
+file 644 p42 as given
+file 644 p43 as given
+file 644 p44 as given
+file 644 p45 as given
+file 644 p46 as given
+file 644 t.in as given
+== x-re-bad
+step 0 awk: exit=0
+ -- stderr
+ awk: newline in character class near line 1
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 1 awk: exit=0
+ -- stderr
+ awk: newline in regular expression near line 1
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 2 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 3 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 4 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 5 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 6 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 7 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ gamma 12 1e3 z
+ 
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+step 8 awk: exit=2
+ -- stderr
+ awk: regular expression too long
+ 
+step 9 awk: exit=0
+step 10 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 11 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 12 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 13 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 p10 as given
+file 644 p11 as given
+file 644 p12 as given
+file 644 p13 as given
+file 644 t.in as given
+== x-strings
+step 0 awk: exit=0
+ lpha al alp pha    234
+ eta be bet ta    234
+ amma ga gam mma    234
+        234
+ elta de del lta    234
+ .b+c a. a.b b+c    234
+step 1 awk: exit=0
+ 1 0 1 0
+ 4 3 1 0
+ 2 0 1 0
+ 0 0 0 0
+ 5 4 1 0
+ 1 0 1 0
+step 2 awk: exit=2
+ 4 alpha x
+ -- stderr
+ awk: illegal reference to array a
+  record number 1
+step 3 awk: exit=0
+ alpha|     alpha|alpha     |al|a|3|3|3|3|3|3|3|4.500000e+00|4.50|4.5|%
+ beta|      beta|beta      |be|b|-7|-7|-7|-7|fff9|177771|-7|0.000000e+00|0.00|0|%
+ gamma|     gamma|gamma     |ga|g|12|12|12|12|c|14|12|1.000000e+03|1000.00|1000|%
+ |          |          |||0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+ delta|     delta|delta     |de|d|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+ a.b+c|     a.b+c|a.b+c     |a.|a|0|0|0|0|0|0|0|0.000000e+00|0.00|0|%
+step 4 awk: exit=0
+~100000 303240 186a0 %hd \x05
+\ 5 lines more, as the 1 above over and over
+step 5 awk: exit=0
+ a b
+ no newline
+ 	"\\/x\b\f\rA
+step 6 awk: exit=2
+ -- stderr
+ awk: not enough arguments in printf(%s %s
+ )
+step 7 awk: exit=2
+ -- stderr
+ awk: not enough arguments in printf(%d
+ )
+step 8 awk: exit=0
+step 9 awk: exit=0
+ %z
+step 10 awk: exit=0
+ alpha-3 7
+ beta--7 7
+ gamma-12 8
+ - 1
+ delta-0 7
+ a.b+c-(x) 9
+ alpha-3beta--7gamma-12-delta-0a.b+c-(x)
+step 11 awk: exit=0
+ 5 0 -3 0 1.41421 2.71828 2.30259 1.70141e+38 -1.70141e+38 -1.70141e+38 NAN(400000)
+step 12 awk: exit=0
+ 1 2 2 3 3 4 
+ 5
+step 13 awk: exit=2
+ -- stderr
+ awk: illegal reference to array x
+step 14 awk: exit=0
+step 15 awk: exit=2
+ -- stderr
+ awk: x is not an array
+step 16 awk: exit=2
+ -- stderr
+ awk: illegal reference to array NF
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 p10 as given
+file 644 p11 as given
+file 644 p12 as given
+file 644 p13 as given
+file 644 p14 as given
+file 644 p15 as given
+file 644 p16 as given
+file 644 t.in as given
+== x-syntax
+step 0 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 1 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 2 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 3 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 4 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 5 awk: exit=0
+ -- stderr
+ awk: newline in string near line 1
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 6 awk: exit=0
+ -- stderr
+ awk: newline in string near line 1
+ awk: newline in string near line 2
+ awk: syntax error near line 3
+ awk: illegal statement near line 3
+step 7 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 8 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 9 awk: exit=0
+step 10 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 11 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+ awk: illegal statement near line 2
+step 12 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 13 awk: exit=0
+ 1
+\ 5 lines more, as the 1 above over and over
+step 14 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 15 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 16 awk: exit=1
+ -- stderr
+ awk: string too long near line 1
+ Input string too long, limit 200
+step 17 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 18 awk: exit=2
+ -- stderr
+ awk: can't open file 
+  record number 2
+step 19 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 20 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 21 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: illegal statement near line 2
+step 22 awk: exit=0
+ 8 1.20.3 1 0.5 5 1000
+step 23 awk: exit=0
+step 24 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 25 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 26 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: bailing out near line 1
+step 27 awk: exit=0
+step 28 awk: exit=0
+step 29 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+ beta -7 0 y
+ gamma 12 1e3 z
+ delta 0 abc alpha
+ delta 0 abc alpha
+ a.b+c (x) [y] $5
+ a.b+c (x) [y] $5
+step 30 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 31 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 32 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 33 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 34 awk: exit=0
+ -- stderr
+ awk: syntax error near line 2
+ awk: bailing out near line 2
+step 35 awk: exit=0
+ alpha 3 4.5 x
+ beta -7 0 y
+step 36 awk: exit=0
+ 
+\ 5 lines more, as the 1 above over and over
+step 37 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+step 38 awk: exit=0
+ -- stderr
+ awk: syntax error near line 1
+ awk: illegal statement near line 1
+file 644 p00 as given
+file 644 p01 as given
+file 644 p02 as given
+file 644 p03 as given
+file 644 p04 as given
+file 644 p05 as given
+file 644 p06 as given
+file 644 p07 as given
+file 644 p08 as given
+file 644 p09 as given
+file 644 p10 as given
+file 644 p11 as given
+file 644 p12 as given
+file 644 p13 as given
+file 644 p14 as given
+file 644 p15 as given
+file 644 p16 as given
+file 644 p17 as given
+file 644 p18 as given
+file 644 p19 as given
+file 644 p20 as given
+file 644 p21 as given
+file 644 p22 as given
+file 644 p23 as given
+file 644 p24 as given
+file 644 p25 as given
+file 644 p26 as given
+file 644 p27 as given
+file 644 p28 as given
+file 644 p29 as given
+file 644 p30 as given
+file 644 p31 as given
+file 644 p32 as given
+file 644 p33 as given
+file 644 p34 as given
+file 644 p35 as given
+file 644 p36 as given
+file 644 p37 as given
+file 644 p38 as given
+file 644 t.in as given

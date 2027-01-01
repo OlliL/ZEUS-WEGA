@@ -1,0 +1,11 @@
+== ignores
+step 0 /bin/sh: exit=0
+ 0
+== run
+step 0 /bin/sh: exit=0
+ 0
+ 0
+== sync
+step 0 /bin/sh: exit=0
+ 0
+ 0

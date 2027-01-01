@@ -16,7 +16,6 @@ char sccsid[] = "@[$]SYS.c	1.1  07/23/82 21:57:36 - Zilog Inc";
 
 int fd = 0;			/* or the mode */
 int count = 0;
-int unused[4] = 0;
 char *name = 0;
 long offset = 0;
 
@@ -51,7 +50,7 @@ getch()
 
 	c = getchar();
 	putchar(c);
-	if (c == '\07F')
+	if (c == '\177')
 		bad();
 	return(c);
 }
@@ -161,8 +160,8 @@ bad()
 puthex(c)
 char c;
 {
-	putchar(c / 16 + '0');
-	putchar(c % 16 + '0');
+	putchar(((c >> 4) & 017) + '0');
+	putchar((c & 017) + '0');
 }
 
 main()

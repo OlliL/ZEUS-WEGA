@@ -87,7 +87,6 @@ int funcflag;
 int pflag;
 int chset;	/* 1 = char set modified */
 FILE *fin, *fother;
-int fptr;
 int *name;
 int *left;
 int *right;

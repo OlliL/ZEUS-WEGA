@@ -1,0 +1,156 @@
+== isam_cc
+step 0 /bin/cc: exit=0
+step 1 sh: exit=0
+ isbuild 1
+ iswrite 200
+ iswrite twice -1 iserrno 100
+ isaddindex 0
+ isaddindex twice -1 iserrno 108
+ isindexinfo 0
+ keys 2
+ size 12
+ records 200
+ isindexinfo 2 0
+ parts 2
+ part 2 129
+ isclose 0
+ isopen 1
+ isopen missing -1 iserrno 2
+ first: 0 ax     -50000
+ next: 1 bx     -49000
+ last: 199 tx     149000
+ previous: 198 sx     148000
+ current: 198 sx     148000
+ next: 199 tx     149000
+ behind: error 110
+ end of file 110
+ equal: 77 rx     27000
+ greater: 78 sx     28000
+ greater or equal: 78 sx     28000
+ none: error 111
+ no record 111
+ first: 0 ax     -50000
+ all in order 1
+ all 199
+ isstart 0
+ by name: 180 ax     130000
+ by name: 160 ax     110000
+ isstart name 0
+ name d: 183 dx     133000
+ name d: 163 dx     113000
+ isstart number 0
+ equal: 10 kx     -40000
+ isrewrite 0
+ the last name: 10 zx     -40000
+ isdelete 0
+ deleted: error 111
+ isdelete none -1 iserrno 111
+ isuniqueid 0
+ the next one 1
+ islock 0
+ isunlock 0
+ read and lock: 12 mx     -38000
+ isrelease 0
+ isaudit name 0
+ isaudit start 0
+ iswrite 0
+ isdelete 0
+ isaudit stop 0
+ isaudit get 0
+ its name 0
+ audit A 11
+ audit D 0
+ isdelindex 0
+ isdelindex primary -1 iserrno 103
+ keys 1
+ records 199
+ closed -1 iserrno 101
+ isrename 0
+ iserase 0
+ index gone -1
+ data gone -1
+ result: 0 wrong
+ -- stderr
+ a name: File name too long
+ a lock: Can't create lock file
+ none: Unknown error
+host 2: exit=0
+file 644 isam.c as given
+== isam_scc
+step 0 /bin/scc: exit=0
+step 1 sh: exit=0
+ isbuild 1
+ iswrite 200
+ iswrite twice -1 iserrno 100
+ isaddindex 0
+ isaddindex twice -1 iserrno 108
+ isindexinfo 0
+ keys 2
+ size 12
+ records 200
+ isindexinfo 2 0
+ parts 2
+ part 2 129
+ isclose 0
+ isopen 1
+ isopen missing -1 iserrno 2
+ first: 0 ax     -50000
+ next: 1 bx     -49000
+ last: 199 tx     149000
+ previous: 198 sx     148000
+ current: 198 sx     148000
+ next: 199 tx     149000
+ behind: error 110
+ end of file 110
+ equal: 77 rx     27000
+ greater: 78 sx     28000
+ greater or equal: 78 sx     28000
+ none: error 111
+ no record 111
+ first: 0 ax     -50000
+ all in order 1
+ all 199
+ isstart 0
+ by name: 180 ax     130000
+ by name: 160 ax     110000
+ isstart name 0
+ name d: 183 dx     133000
+ name d: 163 dx     113000
+ isstart number 0
+ equal: 10 kx     -40000
+ isrewrite 0
+ the last name: 10 zx     -40000
+ isdelete 0
+ deleted: error 111
+ isdelete none -1 iserrno 111
+ isuniqueid 0
+ the next one 1
+ islock 0
+ isunlock 0
+ read and lock: 12 mx     -38000
+ isrelease 0
+ isaudit name 0
+ isaudit start 0
+ iswrite 0
+ isdelete 0
+ isaudit stop 0
+ isaudit get 0
+ its name 0
+ audit A 11
+ audit D 0
+ isdelindex 0
+ isdelindex primary -1 iserrno 103
+ keys 1
+ records 199
+ closed -1 iserrno 101
+ isrename 0
+ iserase 0
+ index gone -1
+ data gone -1
+ result: 0 wrong
+ -- stderr
+ a name: File name too long
+ a lock: Can't create lock file
+ none: Unknown error
+host 2: exit=0
+file 644 isam.c as given

@@ -1,23 +1,23 @@
 # src/cmd/plz/asm: PLZ/ASM, the assembler /bin/as (plzasm 1.6) and its pass 2 (increment 170, step 3)
 
-Built by the Makefile, byte-identical (ccv0z for dsasov.c, libc-v20.a). The sources were written module by module from
+Built by the Makefile. The sources were written module by module from
 the binary and compared with
 `host/recon/plzcmp.py ../../../wega31_root/bin/as@LO-HI MODULE.o` (the original range against the object, addresses
 masked; the data of each module against its range of the data, where only the words relocated by ld may differ).
-PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv0z` without -O.
+PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `cc` without -O.
 
 ## The resident part of /bin/as (0x0000..0x2c6e, the same in /lib/as2 and /lib/asz2)
 
-The link order: the start-up, extlib.s, smain.s, dsasov.c, libc (libc-v20.a), then the PLZ modules (so libc lies in the middle of
+The link order: the start-up, extlib.s, smain.s, dsasov.c, libc, then the PLZ modules (so libc lies in the middle of
 the code and of the data).
 
 | Code | Data | Source | State |
 |---|---|---|---|
-| 0x0000..0x002a | 0x0000 | start-up, crt0 kind zilog (src/lib/libc/nonseg/crt) | as for uimage, plz |
+| 0x0000..0x002a | 0x0000 | start-up, ../crt0.s | as for uimage, plz |
 | 0x002a..0x0036 | - | extlib.s (extlib.o) | equal |
 | 0x0036..0x0052 | - | smain.s (smain.o: _main) | equal |
-| 0x0052..0x01de | 0x0002..0x00aa | dsasov.c (dsasov.o: the overlay loader, sasov and saszov) | equal (ccv0z: `ld r7,r7; ld r6,r6`) |
-| 0x01de..0x0f6a | 0x00aa..0x01ae | libc-v20.a: printf .. cerror (with execve) | libc.py walk: no gap |
+| 0x0052..0x01de | 0x0002..0x00aa | dsasov.c (dsasov.o: the overlay loader, sasov and saszov) | equal |
+| 0x01de..0x0f6a | 0x00aa..0x01ae | libc: printf .. cerror (with execve) | libc.py walk: no gap |
 | 0x0f6a..0x1028 | 0x01ae..0x0214 | zdriver.p (s.zdrive, end guessed: pmain) | equal |
 | 0x1028..0x1624 | 0x0214..0x02a4 | plzio.p (s.plzio.: plzio 810325) | equal |
 | 0x1624..0x1668 | 0x02a4..0x02c4 | unixio.s (s.unixio: GETSEQ, PUTSEQ, Exit, LuTable) | equal |
@@ -67,11 +67,9 @@ the split inside is not measured).
 
 u8as declares templong1 and templong2 as longs (LW) where ours had two words and a long; expr.p follows it.
 
-The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v20.a and
-the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). dsasov.c needs ccv0z: the
-compiler of Zilog moves a parameter already in its argument register to itself (`ld r7,r7; ld r6,r6` at the top of the
-loop L10002; OLD_D2Z, old/OLDCC.md). Without them the build crashes: the shared data hold the CASE tables of the
-resident code, whose addresses must stay. `-bb 0x6d00` puts the bss behind the
+The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc and
+the modules in the order of the table, then `strip`, gives /bin/as (the Makefile). The shared data hold the CASE tables of the
+resident code: pass 1 and pass 2 must be linked with the same resident part. `-bb 0x6d00` puts the bss behind the
 largest data of the overlays (the segment table records it: boff 0x6d, OBSS). The names of the procedures are those
 of their modules (the calls between the modules were checked by this link; plzcmp masks the addresses of calls).
 

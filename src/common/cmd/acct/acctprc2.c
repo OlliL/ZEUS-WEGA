@@ -37,6 +37,7 @@ char **argv;
 	squeeze();
 	qsort(ub, usize, sizeof(ub[0]), ucmp);
 	output();
+	exit(0);
 }
 
 enter(p)

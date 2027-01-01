@@ -243,7 +243,6 @@ char	*name, *pat;
 	strcpy(fp, name);
 	np->file = curfile;
 	pp = np->pat = (char *) calloc(strlen(pat)+2,sizeof (char));
-	strcpy(pp, pat);
 	while (*pat)
 		*pp++ = *pat++;
 	*pp++ = '$';
@@ -304,7 +303,7 @@ C_funcs()
 			 * We do, however, turn escaped newlines
 			 * into spaces.
 			 */
-			if (c = '\n')
+			if (c == '\n')
 				c = ' ';
 		}
 		else if (incom) {

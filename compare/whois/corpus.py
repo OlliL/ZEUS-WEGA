@@ -1,4 +1,4 @@
-"""Corpus of whois (host/recon/corpusrun.py): the original /usr/bin/whois against the build (src/common/cmd/whois.c, written from the
+"""Corpus of whois (host/recon/corpusrun.py): /usr/bin/whois (src/common/cmd/whois.c, written from the
 binary: no source of it known; 2.5 of ZEUS 3.21), on the cases of compare/whois/tests.txt (host/recon/casefile.py): the
 man pages (whois.1, whois.5) and every message and path of the binary. /etc/whois, /etc/local and /etc/passwd are copies in the
 layer (each case writes its own data base); -m writes /etc/whois anew and keeps the old one as /etc/owhois (whois.copy,
@@ -13,7 +13,6 @@ import casefile  # noqa: E402
 NAME = 'whois'
 ORIG = 'usr/bin/whois'
 PROG = 'whois'
-CANDIDATES = {'wega': 'src/common/cmd/whois'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60

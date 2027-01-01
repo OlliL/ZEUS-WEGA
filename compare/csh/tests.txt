@@ -2,11 +2,10 @@
 # Where an expectation comes from: src = src/common/cmd/csh (the file and function named).
 
 == echo
-# sh.func.c echo: the words with one blank; -n: no newline; \t \n \\ \b \f \r and \0nnn (three octal digits at most);
-# an escape suppresses the blank behind its word; \c ends the output
+# sh.func.c echo: the words with one blank; -n: no newline; \t \n \\ \b \f \r and \0nnn (three octal digits at most); \c ends the output
 -- case
 step: csh t.in
-expect: output is 'hello world\nno newline\na	bc\noct1 z\nxafter\n'
+expect: output is 'hello world\nno newline\na	b c\noct1 z\nxafter\n'
 -- t.in
 echo hello   world
 echo -n no newline
@@ -20,7 +19,7 @@ echo after
 # sh.func.c echo: \\ is one backslash, a letter without meaning keeps the backslash
 -- case
 step: csh t.in
-expect: output is 'a\\bc\\qd\n'
+expect: output is 'a\\b c\\qd\n'
 -- t.in
 echo 'a\\b' 'c\qd'
 
@@ -174,10 +173,10 @@ two
 status 1
 
 == path
-# sh.set.c exportpath (WEGA): set path writes PATH with a ":" behind every directory, "." left out
+# sh.set.c exportpath: set path writes PATH with a ":" between the directories, "." left out (issue #9)
 -- case
 step: csh t.in
-expect: output is ':/bin:/usr/bin:\n'
+expect: output is ':/bin:/usr/bin\n'
 -- t.in
 set path = (. /bin /usr/bin)
 printenv PATH
@@ -590,7 +589,7 @@ operator: at '<>' type 'exit\n'
 expect: output contains '<>exit'
 
 == tty-mail
-# src mailchk, the prompt: mail in one and in several files, the time between the looks, ! in the prompt, ignoreeof
+# src mailchk, the prompt: mail in one and in several files, the time between the looks (the sleeps: no look may hang on the second it falls into), ! in the prompt, ignoreeof
 -- case
 machine: console tty
 machine: pids
@@ -601,12 +600,12 @@ operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
 operator: at '<>' type 'set history = 5\n'
 operator: at '<>' type 'echo a\n'
 operator: at '<>' type 'set mail = (0 box box2)\n'
-operator: at '<>' type 'echo letter > box\n'
+operator: at '<>' type 'sleep 2; echo letter > box; sleep 2\n'
 operator: at '<>' type 'echo x\n'
-operator: at '<>' type 'echo letter > box2\n'
+operator: at '<>' type 'sleep 2; echo letter > box2; sleep 2\n'
 operator: at '<>' type 'echo y\n'
 operator: at '<>' type 'set mail = box\n'
-operator: at '<>' type 'echo more >> box\n'
+operator: at '<>' type 'sleep 2; echo more >> box; sleep 2\n'
 operator: at '<>' type 'echo z\n'
 operator: at '<>' type 'set mail = nobox\n'
 operator: at '<>' type 'echo\n'
@@ -1246,12 +1245,11 @@ shs
 exec /bin/echo exec
 echo not
 -- case
-host: chmod 755 shs cshs empty; mkdir d; printf '\347\007' > bad; chmod 755 bad; printf './bad\n' > t3; printf './d\n' > t4
+host: chmod 755 shs cshs empty; mkdir d; printf '\347\007' > bad; chmod 755 bad; printf './bad\n' > t3;
 step: csh t.in
 step: csh t2
 env: PATH=.:/bin:/usr/bin
 step: csh t3
-step: csh t4
 step: csh nofile
 step: csh d
 step: csh -f cshs a
@@ -1315,12 +1313,11 @@ host: printf 'echo a\001b\177c\n' > t.in
 step: csh -f t.in
 
 == setenv-uncounted
-# sh.func.c (ZEUS 3.21): an unsetenv in front of the first setenv changes the count, which is then never made: the environment the
-# shell started with (E, 400 bytes) does not count (a bug of the original, issue #623)
+# sh.func.c: the environment the shell started with (E, 400 bytes) counts, also with an unsetenv in front of the first setenv (issue #623)
 -- case
 env: E=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 step: csh -f t.in
-expect: output contains 'reached'
+expect: output contains 'Would exceed string limit'
 -- t.in
 unsetenv HOME
 set a = 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
@@ -1416,7 +1413,6 @@ host: (echo 'set v = 12345678901234567890'; echo 'cat << E'; i=0; while [ $i -lt
 step: csh t.in
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 host: rm lang
 
@@ -1454,7 +1450,6 @@ host: : > f1; : > f2; : > f3; : > f1x
 step: csh t.in
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 step: csh t6
 
@@ -1496,7 +1491,6 @@ step: csh t.in
 env: HOME=/bin
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 
 == ends
@@ -1541,7 +1535,6 @@ machine: pids
 step: csh t.in
 step: csh t2
 step: csh t3
-step: csh t4
 step: csh t5
 step: csh t6
 step: csh -e t7
@@ -1574,3 +1567,21 @@ operator: at '<>' type '!e:gz\n'
 operator: at '<>' type '!e:s/b\n'
 operator: at '<>' type 'exit\n'
 expect: output contains '<>exit'
+
+== script-shells
+# sh.exec.c texec: the path behind #! is kept apart: a script without #! run later gets its own shell again (issue #9)
+-- one
+#!/bin/sh
+echo one
+-- two
+echo two $argv
+-- t.in
+./one
+echo $shell
+set shell = /bin/csh
+./one
+echo $shell
+-- case
+host: chmod 755 one two
+step: csh t.in
+expect: output is 'one\n/bin/csh\none\n/bin/csh\n'

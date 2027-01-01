@@ -2,67 +2,36 @@
 archives (made once by the original cc, ar, ranlib: one prepared directory for all cases); the original against the shipped
 build and the host build. sld and gld (compare/sld, compare/gld) use the same pattern. The settings of the reconstruction
 tools stay in progcfg.py."""
-import glob
 import importlib.util
 import os
-import shutil
 import sys
-import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
-import corpusc  # noqa: E402
+import casefile  # noqa: E402
+
+_s = importlib.util.spec_from_file_location('fixtures_ld', os.path.join(HERE, 'fixtures.py'))
+fx = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(fx)
 
 NAME = 'ld'
 ORIG = 'bin/ld'
 PROG = 'ld'
-CANDIDATES = {'wega': 'src/common/cmd/ld/ld', 'host': 'host/ld/ld'}
+CANDIDATES = {'host': 'host/ld/ld'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-INPUT_FILES = ['lib/libc.a']	# what the cases work on: the original's on both sides
-ROOT_FILES = ['lib/crt0.o', 'lib/libc.a']
-PREP_FILES = ['bin/cc', 'bin/ar', 'usr/bin/ranlib', 'bin/ld', 'lib/libc.a', 'lib/crt0.o', 'lib/cpp', 'lib/cparse', 'lib/codgen',
-              'lib/popt', 'bin/cas', 'usr/include']
 
-
-def fixtures(name):
-    """the fixtures.py of compare/NAME, set up for the original tree"""
-    spec = importlib.util.spec_from_file_location('fixtures_' + name, os.path.join(HERE, '..', name, 'fixtures.py'))
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    m.ROOT = corpusc.root()
-    m.EMU = corpusc.emu()
-    return m
-
-
-def made_in(work, setups, sub):
-    """runs the setups (fixtures, function name) in a scratch directory and moves its directory sub into work"""
-    w = tempfile.mkdtemp(prefix='corpus_fixtures_')
-    try:
-        for fx, fn in setups:
-            fx.W = w
-            getattr(fx, fn)()
-        for f in os.listdir(os.path.join(w, sub)):
-            shutil.move(os.path.join(w, sub, f), work)
-    finally:
-        shutil.rmtree(w, ignore_errors=True)
-    return 'ok'
-
-
-def prepare(src, work):
-    return made_in(work, [(fixtures('ld'), 'setup')], 'base')
-
-
-def sources():
-    return sorted(glob.glob(os.path.join(HERE, 'test', '*'))) + [os.path.join(HERE, 'fixtures.py')]
+LIBS = {'lib/crt0.o': 'ns/crt0.o', 'lib/libc.a': 'ns/libc.a', 'lib/libm.a': 'trees/binutils/a/libm.a', 'lib/liby.a': 'trees/binutils/a/libm.a', 'lib/libl.a': 'trees/binutils/a/libm.a'}	# the libraries and the start-up file of the case, not those of the system
+PRE, POST = 'host: mv lib $Z8K_OVERLAY/lib\n', 'host: rm -r $Z8K_OVERLAY/lib\n'
+PREP = casefile.Tree('trees/ld', LIBS)
 
 
 def generate(g):
-    fx = fixtures('ld')
     lines = list(fx.FIXED) + [' '.join(a) for a in fx.rnd(100, 1)]
     for i, l in enumerate(lines):
         text = 'step: ld %s\n' % l
         if i == 0:
             text += 'expect: exit 0\nexpect: file t contains _main\n'
-        yield g.case(None, prepare, text, name='%s%03d' % ('f' if i < len(fx.FIXED) else 'r', i), sources=sources(),
-                     prep_files=PREP_FILES)
+        yield g.case(None, PREP, PRE + text + POST, name='%s%03d' % ('f' if i < len(fx.FIXED) else 'r', i), sources=[])
+    for i, l in enumerate(fx.MORE):
+        yield g.case(None, PREP, PRE + 'step: ld %s\n' % l + POST, name='m%03d' % i, sources=[])

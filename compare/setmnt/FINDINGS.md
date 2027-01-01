@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | WEGA against System III: the SCCS line, NMOUNT 40, exit(0) at the end of the input, fprintf "/etc/mnttab: cannot create" without a newline (compare/setmnt/SYSIII.md); a 41st line is counted though it finds no entry (quirk, KNOWLEDGE.md; -DSHIPPED: at most NMOUNT entries) |
+| main | 0x0042 | WEGA against System III: the SCCS line, NMOUNT 40, exit(0) at the end of the input, a message when /etc/mnttab cannot be created (compare/setmnt/SYSIII.md); a 41st line is counted though it finds no entry (quirk, KNOWLEDGE.md; -DSHIPPED: at most NMOUNT entries) |
 
 ## Differences from the base
 

@@ -14,6 +14,7 @@ xmsg(file,func)
 char *file, *func;
 {
 	register char *str;
+	char *xalloc(), *dname();
 	extern int errno;
 	extern char Error[];
 
@@ -25,7 +26,7 @@ char *file, *func;
 		sprintf(str = Error,"`%s' nonexistent (ut4)",file);
 		break;
 	case EACCES:
-		str = (char *)xalloc(size(file));
+		str = xalloc(size(file));
 		copy(file,str);
 		file = str;
 		sprintf(str = Error,"directory `%s' unwritable (ut2)",

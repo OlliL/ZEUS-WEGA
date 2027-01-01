@@ -26,7 +26,6 @@ prbufhdr(c)
 		bbuf.b_blkno);
 	b_flags = bbuf.b_flags;
 	printf("%s%s%s%s%s%s%s%s%s%s%s\n",
-/* B_WRITE is 0: the compiler takes the flags of the bit tested before, B_DELWRI (issues #668, #676) */
 		b_flags & B_WRITE ? " write" : "",
 		b_flags & B_READ ? " read" : "",
 		b_flags & B_DONE ? " done" : "",

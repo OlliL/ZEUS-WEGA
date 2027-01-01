@@ -271,6 +271,7 @@ long	torigin, dorigin, borigin;
 #define LASTDSEG  0x3f
 #define LASTBSEG  0x5f
 #define SEGSIZE 0x0000fffe /* Groesse eines Segmentes */
+#define FULL(cur,n) ((cur) != 0 && (long)(cur)+(long)(n) >= SEGSIZE)	/* the section goes to the next segment */
 /* Segmentzuordnungstabellen
    mit der Nummer des Segmenttabelleneintrages und
    einer relativen Adresse fuer Text, Daten und BSS */
@@ -300,6 +301,7 @@ char ctnr, cdnr, cbnr, cnr; /* Segmentnummern */
  * result file executable.
  */
 int	errlev;
+int	nload;			/* objects taken */
 int	delarg	= 4;
 
 /*
@@ -468,22 +470,11 @@ next:
 
 delexit()
 {
-	struct stat stbuf;
-	long size;
-	char c = 0;
-
 	bflush();
-	unlink("l.out");
-	/*
-	 * We have to insure that the last block of the data segment
-	 * is allocated a full pagesize block. If the underlying
-	 * file system allocates frags that are smaller than pagesize,
-	 * a full zero filled pagesize block needs to be allocated so 
-	 * that when it is demand paged, the paged in block will be 
-	 * appropriately filled with zeros.
-	 */
-	fstat(biofd, &stbuf);
-	size = round(stbuf.st_size, pagesize);
+	if (!ofilfnd)
+		unlink("l.out");
+	else if (delarg == 4 && biofd > 0)
+		unlink(ofilename);
 	if (delarg==0)
 		(void) chmod(ofilename, ofilemode);
 	exit (delarg);
@@ -521,7 +512,7 @@ load1arg(cp)
 		nloc = SARMAG;
 		while (step(nloc))
 			nloc += sizeof(archdr) +
-			    round(archdr.ar_size, sizeof (short));
+			    round(archdr.ar_size, (long)sizeof (short));
 		break;
 
 	/*
@@ -557,7 +548,7 @@ load1arg(cp)
 		error(-1,"warning: table of contents is out of date\n");
 		nloc = SARMAG;
 		do
-			nloc += sizeof(archdr) + round(archdr.ar_size, sizeof(short));
+			nloc += sizeof(archdr) + round(archdr.ar_size, (long)sizeof(short));
 		while (step(nloc));
 		break;
 	}
@@ -621,13 +612,31 @@ ldrand()
 {
 	register struct nlist *sp, **hp;
 	register struct ranlib *tp, *tplast;
-	off_t loc;
+	off_t loc, done = -1;	/* done: the member taken last */
+	char *name, *cp;
+	int i;
+	char lname[LONGNAME+1];
 	int nsymt = symx(nextsym);
-	char str[150];
+	char str[200];
 
 	tplast = &tab[tnum-1];
 	for (tp = tab; tp <= tplast; tp++) {
-		if ((hp = slookup(tp->ran_name)) == 0 || *hp == 0)
+		loc = tp->ran_off;
+		name = tp->ran_name;
+		if (*name & LONGBIT) {		/* goes on in the entries behind it; the length counts itself */
+			i = *name++ & LONGMASK;
+			for (cp = lname; --i > 0 && name < (char *)(tplast + 1); )
+				*cp++ = *name++;
+			*cp = 0;
+			while (tp < tplast && (char *)(tp+1) < name)
+				tp++;
+			name = lname;
+		} else {
+			strncpy(lname, name, 8);
+			lname[8] = 0;
+			name = lname;
+		}
+		if (loc == done || (hp = slookup(name)) == 0 || *hp == 0)
 			continue;
 		sp = *hp;
 		if ((sp->n_type & 0x3f) != N_EXT+N_UNDF){ /*segmented bit
@@ -638,10 +647,7 @@ ldrand()
 			}
 			continue;
 		}
-		step(tp->ran_off);
-		loc = tp->ran_off;
-		while (tp < tplast && (tp+1)->ran_off == loc)
-			tp++;
+		step(done = loc);
 	}
 	return (symx(nextsym) != nsymt);
 }
@@ -670,13 +676,13 @@ load1(libflg, loc)
 	unsigned curt, curd, curb;
 	int segcnt;
 	long cr;
-	char str[150];
+	char str[200];
 
 	/* reservieren des Speicherplatzes fuer die gesamte Segmenttabelle*/
 	if ( tptr == 0 ) {
-		tptr=(struct segt *)calloc(MAXSEG-1, sizeof (struct segt));
-		dptr=(struct segt *)calloc(MAXSEG-1, sizeof (struct segt));
-		bptr=(struct segt *)calloc(MAXSEG-1, sizeof (struct segt));
+		tptr=(struct segt *)calloc(MAXSEG+2, sizeof (struct segt));
+		dptr=(struct segt *)calloc(MAXSEG+2, sizeof (struct segt));
+		bptr=(struct segt *)calloc(MAXSEG+2, sizeof (struct segt));
 		if (tptr == 0 || dptr == 0 || bptr == 0)
 			error(1, "ran out of space for segmenttable");
 		/* initialisieren der ersten Segmente */
@@ -724,8 +730,10 @@ load1(libflg, loc)
 	cp = (struct segt *)segstr;
 	zp = (struct szt *)szstr;
 	for ( x=0 ; x<segcnt ; cp++ , x++ , zp++) {
+		if((long)cp->sg_code > SEGSIZE || (long)cp->sg_data > SEGSIZE || (long)cp->sg_bss > SEGSIZE)
+			error(1,"section too large");
 		if(cp->sg_code) {
-			if((long)curt+(long)cp->sg_code >= SEGSIZE) {
+			if(FULL(curt,cp->sg_code)) {
 				curt = 0 ; ctseg++ ;
 			}
 			zp->trel = (long)curt - ((long)cp->sg_coff<<8);
@@ -733,7 +741,7 @@ load1(libflg, loc)
 			curt += cp->sg_code;
 		}
 		if(cp->sg_data) {
-			if((long)curd+(long)cp->sg_data >= SEGSIZE) {
+			if(FULL(curd,cp->sg_data)) {
 				curd = 0 ; cdseg++;
 			}
 			zp->drel = (long)curd - ((long)cp->sg_doff<<8);
@@ -741,7 +749,7 @@ load1(libflg, loc)
 			curd += cp->sg_data;
 		}
 		if(cp->sg_bss) {
-			if((long)curb+(long)cp->sg_bss >= SEGSIZE) {
+			if(FULL(curb,cp->sg_bss)) {
 				curb = 0 ; cbseg++;
 			}
 			zp->brel = (long)curb - ((long)cp->sg_boff<<8);
@@ -754,6 +762,8 @@ load1(libflg, loc)
 	savnext = nextsym;
 	loc += filhdr.s_segt+filhdr.s_imsize+((filhdr.s_flag & SF_STRIP)==0 ? filhdr.s_imsize : 0 );
 	dseek(&text, loc, (long)filhdr.s_syms);
+	if (text.size <= 0)
+		error(1, "premature EOF");
 	curstr = (char *)malloc(filhdr.s_syms);
 	if (curstr == NULL)
 		error(1, "no space for string table");
@@ -767,7 +777,7 @@ load1(libflg, loc)
 			x= *p & LONGMASK;
 			for(i=0;i<7;i++)
 				*(curptr++) = *(++p);
-			for(i=14; i < (x-7); i += 14);
+			for(i=0; i < x-8; i += 14);	/* x counts itself; 7 are read */
 			mget((char *)curptr,(long)i,&text);
 			curptr += i;
 		}
@@ -816,7 +826,7 @@ load1(libflg, loc)
 		cp = (struct segt *)segstr;
 		for ( x=0 ; x<segcnt ; cp++ , x++ ) {
 			if(cp->sg_code) {
-				if((long)ctptr->sg_code+(long)cp->sg_code >= SEGSIZE) {
+				if(FULL(ctptr->sg_code,cp->sg_code)) {
 					cr=round((long)ctptr->sg_code,pagesize);
 					if(cr > SEGSIZE)
 						cr = SEGSIZE;
@@ -832,7 +842,7 @@ load1(libflg, loc)
 				tsize += cp->sg_code;
 			}
 			if(cp->sg_data) {
-				if((long)cdptr->sg_data+(long)cp->sg_data >= SEGSIZE) {
+				if(FULL(cdptr->sg_data,cp->sg_data)) {
 					cr=round((long)cdptr->sg_data,pagesize);
 					if(cr > SEGSIZE)
 						cr = SEGSIZE;
@@ -848,7 +858,7 @@ load1(libflg, loc)
 				dsize += cp->sg_data;
 			}
 			if(cp->sg_bss) {
-				if((long)cbptr->sg_bss+(long)cp->sg_bss >= SEGSIZE) {
+				if(FULL(cbptr->sg_bss,cp->sg_bss)) {
 					cr=round((long)cbptr->sg_bss,pagesize);
 					if(cr > SEGSIZE)
 						cr = SEGSIZE;
@@ -864,6 +874,7 @@ load1(libflg, loc)
 				bsize += cp->sg_bss;
 			}
 		}
+		nload++;
 		ssize += nlocal;
 		nsymt = symx(nextsym);
 		for (i = symx(savnext); i < nsymt; i++) {
@@ -899,6 +910,8 @@ endload(argc, argv)
 
 	clibseg = libseg;
 	filname = 0;
+	if (nload == 0)
+		error(1, "nothing to load");
 	middle();
 
 	setupout();
@@ -921,6 +934,8 @@ endload(argc, argv)
 			++p;
 		default:
 			continue;
+		case 'L':
+			goto next;
 		case 'l':
 			if (trace)
 				printf("%s:\n",ap);
@@ -957,8 +972,10 @@ middle()
 	p_end = *slookup("_end");
 */
 	p_stkseg = *slookup("_stkseg");
-	p_stkseg->n_type = N_EXT+N_ABS;
-	p_stkseg->n_value = STKSEG;
+	if (p_stkseg) {
+		p_stkseg->n_type = N_EXT+N_ABS;
+		p_stkseg->n_value = STKSEG;
+	}
 	/*
 	 * If there are any undefined symbols, save the relocation bits.
 	 */
@@ -1023,12 +1040,18 @@ middle()
 	borigin = 0x40000000L;
 	
 	cr=round((long)ctptr->sg_code,pagesize);
+	if(cr > SEGSIZE)
+		cr = SEGSIZE;
 	tsize += cr-(long)ctptr->sg_code;
 	ctptr->sg_code=(int)cr;
 	cr=round((long)cdptr->sg_data,pagesize);
+	if(cr > SEGSIZE)
+		cr = SEGSIZE;
 	dsize += cr-(long)cdptr->sg_data;
 	cdptr->sg_data=(int)cr;
 	cr=round((long)cbptr->sg_bss,pagesize);
+	if(cr > SEGSIZE)
+		cr = SEGSIZE;
 	bsize += cr-(long)cbptr->sg_bss;
 	cbptr->sg_bss=(int)cr;
 	nund=0;
@@ -1062,43 +1085,12 @@ middle()
 	nsym =  0;
 }
 
-fixspec(sym,offset)
-	struct nlist *sym;
-	long offset;
-{
-
-	if(symx(sym) < symx(addsym) && sym!=0)
-		sym->n_value += offset;
-}
-
-ldrsym(sp, val, type)
-	register struct nlist *sp;
-	long val;
-{
-
-	if (sp == 0)
-		return;
-	if (((sp->n_type&0x3f) != N_EXT+N_UNDF || sp->n_value)) {
-		printf("%s: ", sp->n_un.n_name);
-		error(0, "user attempt to redfine loader-defined symbol");
-		return;
-	}
-	sp->n_type = type;
-	sp->n_value = val;
-}
-
-
 load2arg(acp)
 char *acp;
 {
-	register char *cp;
 	off_t loc;
 
-	cp = acp;
-	if (getfile(cp) == 0) {
-		while (*cp)
-			cp++;
-		while (cp >= acp && *--cp != '/');
+	if (getfile(acp) == 0) {
 		load2(0L);
 	} else {	/* scan archive members referenced */
 		for (;;) {
@@ -1169,8 +1161,10 @@ long loc;
 	cp = (struct segt *)segstr;
 	zp = (struct szt *)szstr;
 	for ( x=0 ; x<segcnt ; cp++ , x++ , zp++) {
+		if((long)cp->sg_code > SEGSIZE || (long)cp->sg_data > SEGSIZE || (long)cp->sg_bss > SEGSIZE)
+			error(1,"section too large");
 		if(cp->sg_code) {
-			if((long)curt+(long)cp->sg_code >= SEGSIZE) {
+			if(FULL(curt,cp->sg_code)) {
 				curt = 0 ; ctseg++ ;
 			}
 			zp->trel = (long)curt - ((long)cp->sg_coff<<8);
@@ -1178,7 +1172,7 @@ long loc;
 			curt += cp->sg_code;
 		}
 		if(cp->sg_data) {
-			if((long)curd+(long)cp->sg_data >= SEGSIZE) {
+			if(FULL(curd,cp->sg_data)) {
 				curd = 0 ; cdseg++;
 			}
 			zp->drel = (long)curd - ((long)cp->sg_doff<<8);
@@ -1186,7 +1180,7 @@ long loc;
 			curd += cp->sg_data;
 		}
 		if(cp->sg_bss) {
-			if((long)curb+(long)cp->sg_bss >= SEGSIZE) {
+			if(FULL(curb,cp->sg_bss)) {
 				curb = 0 ; cbseg++;
 			}
 			zp->brel = (long)curb - ((long)cp->sg_boff<<8);
@@ -1200,6 +1194,8 @@ long loc;
 	loc += filhdr.s_segt;
 	loc1=loc + filhdr.s_imsize +((filhdr.s_flag & SF_STRIP)==0 ? filhdr.s_imsize : 0);
 	dseek(&text, loc1, (long)filhdr.s_syms);
+	if (text.size <= 0 && filhdr.s_syms)
+		error(1, "premature EOF");
 	curstr = (char *)malloc(filhdr.s_syms);
 	if (curstr == NULL)
 		error(1, "no space for string table");
@@ -1217,7 +1213,7 @@ long loc;
 			x= *p & LONGMASK;
 			for(i=0;i<7;i++)
 				*(curptr++) = *(++p);
-			x -= 7;
+			x -= 8;
 			while(x>0){
 				mget((char *)curptr, 14L, &text);
 				curptr += 14;
@@ -1275,7 +1271,7 @@ long loc;
 	zp = (struct szt *)szstr;
 	for(x=0; x<segcnt ; x++,cp++,zp++){
 		if(cp->sg_code){
-			if((long)curt+(long)cp->sg_code >= SEGSIZE) {
+			if(FULL(curt,cp->sg_code)) {
 				while((curt&(pagesize-1))&&((long)curt<SEGSIZE)){
 					bputc(0,tout);
 					curt++;
@@ -1285,12 +1281,12 @@ long loc;
 			}
 			dseek(&text,loc,(long)cp->sg_code);
 			dseek(&reloc,loc+filhdr.s_imsize,(long)cp->sg_code);
-			load2td(zp,tout,trout,curt,ctseg);
+			load2td(zp,tout,trout,(long)curt,ctseg);
 			curt += cp->sg_code;
 			loc += (long)cp->sg_code;
 		}
 		if(cp->sg_data){
-			if((long)curd+(long)cp->sg_data >= SEGSIZE) {
+			if(FULL(curd,cp->sg_data)) {
 				while((curd&(pagesize-1))&&((long)curd<SEGSIZE)){
 					bputc(0,dout);
 					curd++;
@@ -1300,7 +1296,7 @@ long loc;
 			}
 			dseek(&text,loc,(long)cp->sg_data);
 			dseek(&reloc,loc+filhdr.s_imsize,(long)cp->sg_data);
-			load2td(zp,dout,drout,curd,cdseg);
+			load2td(zp,dout,drout,(long)curd,cdseg);
 			curd += cp->sg_data;
 			loc += (long)cp->sg_data;
 		}
@@ -1344,24 +1340,17 @@ load2td(zp, b1, b2,curadr,curseg)
 	register int c;
 	struct nlist *sp;
 	struct local *lp;
-	long tw;
-	int *rpend, *relp;
-	int *codep;
-	int num;
-	int relsz, codesz;
+	int num, n;
 	int i;
 	struct szt *sz;
+	long left, dist;
+	static int rel[256], code[256];
 
-	relsz = reloc.size;
-	relp = (int *)malloc((unsigned)relsz);
-	rpend = &relp[relsz / 2];
-	codesz = text.size;
-	codep = (int *)malloc((unsigned)codesz);
-	if(relp == 0 || codep == 0)
-		error(1,"out of memory(load2td)");
-	mget(relp,(long)relsz,&reloc);
-	mget(codep,(long)codesz,&text);
-	for(rp=relp,cp=codep;rp<rpend;rp++,cp++){
+	for(left = text.size; left > 0; left -= n) {
+	n = left > (long)sizeof(code) ? sizeof(code) : (int)left;
+	mget((char *)rel,(long)n,&reloc);
+	mget((char *)code,(long)n,&text);
+	for(rp=rel,cp=code;rp<&rel[n/2];rp++,cp++){
 		curadr += 2;
 		c = *rp;
 		if(c == 0)
@@ -1370,11 +1359,10 @@ load2td(zp, b1, b2,curadr,curseg)
 		/* externe referenz */
 			num = c>>4;
 			lp = lochash[num % LHSIZ];
-			while(lp->l_index != num) {
+			while(lp != 0 && lp->l_index != num)
 				lp = lp->l_link;
-				if( lp == 0 )
-					error(1,"local symbol botch");
-			}
+			if( lp == 0 )
+				error(1,"local symbol botch");
 			sp = lp->l_symbol;
 			if(((sp->n_type)&0x3f) == N_EXT+N_UNDF)
 				error(1,"undefined symbol");
@@ -1388,26 +1376,25 @@ load2td(zp, b1, b2,curadr,curseg)
 					*cp += c;
 					break;
 				case R_SSEG:
-					c = (int)(sp->n_value & 0xff) + (int)((sp->n_value & 0x7f000000) >>16);
-					*cp = (*cp&0x0ff) + c;
+					dist = (sp->n_value & 0xffff) + (*cp & 0xff);
+					if(dist & ~0xffL)
+						error(1,"short segmented offset too large");
+					*cp = (int)((sp->n_value & 0x7f000000) >>16) + (int)dist;
 					break;
-				case R_R12:
-					printf("extern 12bit rel. adr. %s\n",sp->n_un.n_name);
-					c = (char)((sp->n_value & 0x7f000000) >>24);
+				case R_R12:	/* CALR: half the way back */
+					c = (int)((sp->n_value & 0x7f000000) >>24);
 					if(c != curseg)
 						error(1,"external relativ adress(12) to another segment");
-					c = (int)(sp->n_value&0x0ffff) - curadr;
-					if(c>=2048 || c<= -2048)
+					dist = curadr - (sp->n_value&0x0ffff);
+					if(dist & 1 || dist < -4096L || dist > 4094L)
 						error(1,"relativ adress(12) to large");
-					*cp += (c&0x0fff);
+					*cp = (*cp&0xf000) | (*cp+(int)(dist>>1))&0x0fff;
 					break;
 				case R_R16:
-					printf("extern 16bit rel. adr. %s\n",sp->n_un.n_name);
-					c = (char)((sp->n_value & 0x7f000000) >>24);
+					c = (int)((sp->n_value & 0x7f000000) >>24);
 					if(c != curseg)
 						error(1,"external relativ adress(16) to another segment");
-					c = (int)(sp->n_value&0x0ffff) - curadr;
-					*cp += c;
+					*cp += (int)((sp->n_value&0x0ffff) - curadr);
 					break;
 			}
 		}
@@ -1450,17 +1437,32 @@ load2td(zp, b1, b2,curadr,curseg)
 					*cp += c;
 					break;
 				case R_SSEG:
-					printf("aufgeloeste short seg adress\n");
-				case R_R12:
-					printf("aufgeloeste 12bit rel. adress\n");
-				case R_R16:
-					printf("aufgeloeste 16bit rel.adress\n");
+					switch (c& 0x06){
+						case 0x02 :
+							dist = sz->trel;
+							c = sz->tseg;
+							break;
+						case 0x04 :
+							dist = sz->drel;
+							c = sz->dseg;
+							break;
+						case 0x06 :
+							dist = sz->brel;
+							c = sz->bseg;
+							break;
+					}
+					dist += *cp & 0xff;
+					if(dist & ~0xffL)
+						error(1,"short segmented offset too large");
+					*cp = (c<<8) + (int)dist;
+					break;
+				default:
+					error(1,"relative address of another section");
 			}
 		}
 	}
-	bwrite(codep,(unsigned)codesz,b1);
-	free(relp);
-	free(codep);
+	bwrite((char *)code,n,b1);
+	}
 }
 
 finishout()
@@ -1515,16 +1517,6 @@ symwrite(sp,bp)
 	sym.bol.sn_value = sp->n_value;
 	sym.bol.sn_type  = sp->n_type & 0x7f; /* LIBF wird zurueck */
 	sym.bol.sn_segt = sp->n_segt;
-		switch(sym.bol.sn_segt & 0x60) {
-		case 0 :
-			break;
-		case 0x20 :
-			sym.bol.sn_segt += ctnr+1;
-			break;
-		case 0x40 :
-			sym.bol.sn_segt += ctnr+1+(cdnr&0x1f)+1;
-			break;
-		}
 	str=sp->n_un.n_name;
 	tp = (char *)sym.bol.sn_name;
 	len=strlen(str);
@@ -1584,7 +1576,7 @@ setupout()
 	wroff = N_TXTOFF(filhdr)  + tsize;
 	outb(&dout, dsize , p_blksize);
 	if(sflag==0) {
-		outb(&sout,filhdr.s_syms,p_blksize);
+		outb(&sout,(long)filhdr.s_syms,p_blksize);
 		nsymt = symx(nextsym);
 		for(i=0;i<nsymt;i++) {
 			x=symwrite(xsym(i),sout);
@@ -1681,8 +1673,11 @@ symfree(saved)
 			}
 		}
 	}
-	if (saved == 0)
+	if (saved == 0) {	/* the table was empty */
+		csymseg = symseg;
+		nextsym = symseg[0].sy_first;
 		return;
+	}
 	error(1, "symfree botch");
 }
 
@@ -1966,6 +1961,8 @@ int oflags;
 	if (*name == '\0')			/* backwards compat */
 		name = "a";
 	for (i = 0; i < ndir && fd == -1; i++) {
+		if (strlen(dirs[i]) + strlen(name) + 8 > sizeof(buf))
+			error(1, "library name too long");
 		p = buf;
 		for (cp = dirs[i]; *cp; *p++ = *cp++)
 			;
@@ -2161,51 +2158,5 @@ bflushc(bp, c)
 
 	bflush1(bp);
 	bputc(c, bp);
-}
-
-bseek(bp, off)
-	register struct biobuf *bp;
-	register off_t off;
-{
-	bflush1(bp);
-	
-	bp->b_nleft = bp->b_bufsize - (off % bp->b_bufsize);
-	bp->b_off = off;
-}
-
-struct tynames {
-	int	ty_value;
-	char	*ty_name;
-} tynames[] = {
-	N_UNDF,	"undefined",
-	N_ABS,	"absolute",
-	N_CODE,	"text",
-	N_DATA,	"data",
-	N_BSS,	"bss",
-	0,	0,
-};
-
-tracesym()
-{
-	register struct tynames *tp;
-
-	printf("%s", filname);
-	if (archdr.ar_name[0])
-		printf("(%s)", archdr.ar_name);
-	printf(": ");
-	if ((cursym.n_type&N_TYPE) == N_UNDF && cursym.n_value) {
-		printf("definition of common %s size %d\n",
-		    cursym.n_un.n_name, cursym.n_value);
-		return;
-	}
-	for (tp = tynames; tp->ty_name; tp++)
-		if (tp->ty_value == (cursym.n_type&N_TYPE))
-			break;
-	printf((cursym.n_type&N_TYPE) ? "definition of" : "reference to");
-	if (cursym.n_type&N_EXT)
-		printf(" external");
-	if (tp->ty_name)
-		printf(" %s", tp->ty_name);
-	printf(" %s\n", cursym.n_un.n_name);
 }
 

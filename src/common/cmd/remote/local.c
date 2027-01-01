@@ -64,4 +64,6 @@ char *argv[];
 
   targ.sg_flags = tflags;	/* restore initial terminal mode */
   stty (0, &targ);
+
+  exit(0);
 }

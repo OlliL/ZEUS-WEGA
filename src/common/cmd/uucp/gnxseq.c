@@ -58,7 +58,7 @@ char *rmtname;
 
 		/*  found name  */
 		count = ++ct;
-		*getenv("TZ") = '\0';
+		KERNTZ;
 		time(&clock);
 		tp = localtime(&clock);
 		fprintf(fp1, "%s %d %d/%d-%d:%02d\n", name, ct,

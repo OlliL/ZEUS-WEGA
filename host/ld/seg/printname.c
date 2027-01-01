@@ -11,10 +11,11 @@
 #include <fcntl.h>
 #include <stdarg.h>
 #include <errno.h>
+#include <ctype.h>
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]printname.c\t2.2  08/07/84 21:30:52 - Zilog Inc";
+static char sccsid[] __attribute__((unused)) = "@[$]printname.c\t2.2  08/30/84 09:17:36 - Zilog Inc";
 int16_t pnflag = 0;
 
 /* put_name: print a symbol name (0x6522..0x65c6 of /bin/sld) */
@@ -47,12 +48,12 @@ int16_t put_name(char *p)
 	while (n-- != 0) {
 		if (*q == 0)
 			break;
-		putchar(*q);
+		putc(*q, stderr);
 		k++;
 		q++;
 	}
 	if (flag) {
-		printf("...");
+		fprintf(stderr, "...");
 		k += 3;
 	}
 	return k;

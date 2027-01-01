@@ -1,4 +1,4 @@
-"""Corpus of link (host/recon/corpusrun.py): the original /etc/link against the build (src/common/cmd/link.c), on the cases of
+"""Corpus of link (host/recon/corpusrun.py): /etc/link (src/common/cmd/link.c), on the cases of
 compare/link/tests.txt (host/recon/casefile.py): the man page (link.M) and every message, exit status and path of the source."""
 import os
 import sys
@@ -10,7 +10,6 @@ import casefile  # noqa: E402
 NAME = 'link'
 ORIG = 'etc/link'
 PROG = 'link'
-CANDIDATES = {'wega': 'src/common/cmd/link'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120

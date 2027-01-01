@@ -164,8 +164,7 @@ extern int raw;
 extern struct	{
 	char buf[NS];
 		}  nextf[NSN];
-/* the name of the fifth .so goes behind the end, over nnextf (issue #679) */
-char cfname[NSO][NS] = "<standard input";	/* file name stack */
+char cfname[NSO+1][NS] = "<standard input";	/* file name stack */
 extern char newf[];
 extern int nfi;
 #ifdef NROFF
@@ -537,6 +536,9 @@ char a;
 	register char *p;
 	register i;
 
+#ifdef unix
+	ttyod = 2;	/* before the options: their messages go there too */
+#endif
 #ifndef NROFF
 #ifndef SMALL
 	acctg();/*open troff actg file while mode 4755*/
@@ -566,7 +568,6 @@ char a;
 	register i,j;
 
 #ifdef unix
-	ttyod = 2;
 	if(((ttyp=ttyname(j=0)) != (char *)0) ||
 	   ((ttyp=ttyname(j=1)) != (char *)0) ||
 	   ((ttyp=ttyname(j=2)) != (char *)0)
@@ -1071,8 +1072,7 @@ n1:
 #ifdef tso
 		if ((ifile=fopen(fname(p),"r")) != NULL)
 #endif
-/* a name of more than NS-1 letters runs on (issue #679) */
-			for (i=0; cfname[ifi][i] = p[i]; i++) ;
+			for (i=0; i < NS-1 && (cfname[ifi][i] = p[i]); i++) ;
 				else	{
 		if ((nnextf <= mflg) && !nxtog)	{
 			prstr("Non-existent macro file (");
@@ -1171,12 +1171,15 @@ getname(){
 	skip();
 	getname();
 	nx++;
-	nnextf--;
-	for (i=0; (nextf[nnextf].buf[i] = newf[i]); i++) ;
-	i = mflg;
-	if (mflg <= nnextf)  mflg = nnextf + 1;
-	nextfile(1);
-	mflg = i;
+	if (newf[0]) {
+		nnextf--;
+		for (i=0; (nextf[nnextf].buf[i] = newf[i]); i++) ;
+		i = mflg;
+		if (mflg <= nnextf)  mflg = nnextf + 1;
+		nextfile(1);
+		mflg = i;
+	} else		/* no name: the next file of the command line */
+		nextfile(1);
 	nlflg++;
 	cstkl = pendt = ip.b = 0;
 	cstk[CH0] = cstk[AP] = (int *)0;

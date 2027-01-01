@@ -56,7 +56,7 @@ tshape(NODE *p, int shape)
 		return shape & SCC;
 	case REG:
 		r = isbreg(p->tn.rval) ? SBREG : SAREG;
-		if istreg(p->tn.rval)
+		if (istreg(p->tn.rval) && !regshared(p->tn.rval, p->in.type, 1))
 			r = r == SBREG ? (SBREG | STBREG) : (SAREG | STAREG);
 		return shape & r;
 	case OREG:
@@ -182,7 +182,8 @@ match(NODE *p, int cookie)
 					break;
 				}
 			}
-			if (optype(p->in.left->in.op) == LTYPE || p->in.left->in.op == FLD)
+			if (optype(p->in.left->in.op) == LTYPE ||
+			    (p->in.left->in.op == FLD && optype(p->in.left->in.left->in.op) == LTYPE))	/* else its address comes first */
 				fixname(p->in.right);
 		}
 		break;

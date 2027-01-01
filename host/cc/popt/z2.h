@@ -6,6 +6,7 @@
  * the places that differ are marked SPOPT.
  */
 #include <stdio.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -89,7 +90,7 @@
 #define LSIZE	512
 #define LABHS	127
 #define OPHS	73
-#define NREGS	50
+#define NREGS	48
 
 struct node {
 	char op;
@@ -118,11 +119,10 @@ extern int keepcmt;	/* -l flag: keep the / *~~ lines */
 extern int nchange;
 extern char debug;
 extern char flag136a;
-extern char regs[NREGS][32];
-#define NRT1	48	/* the regs[] of the two operands of the instruction looked at */
-#define NRT2	49
-#define RT1 regs[NRT1]
-#define RT2 regs[NRT2]
+extern char regs[NREGS][32];	/* a longer value is not remembered */
+extern char opnd[2][LSIZE];	/* the operands of the instruction looked at */
+#define RT1 opnd[0]
+#define RT2 opnd[1]
 
 /* statistics */
 extern int nbrbr, nrevbr, nskip, nrlab, nxjump, ncomj, ncmot, loopiv, nsob;
@@ -144,7 +144,6 @@ int getnum(char *p);
 /* z22.c */
 char *alloc(int n);
 struct node * allocnode();
-extern char nullcode[];	/* what the original reads at address 0 for a node without operand text */
 void heapreset(void);
 int heapcore(void);
 struct node *nonlab(struct node *p);
@@ -187,6 +186,7 @@ GLOBAL int nredunj;
 GLOBAL int nsaddr;
 GLOBAL int njp1;
 GLOBAL char regs[NREGS][32];
+GLOBAL char opnd[2][LSIZE];
 GLOBAL int nrlab;
 GLOBAL char flag136a;
 GLOBAL char conloc[64];		/* ZEUS 3.21 has 64 (WEGA 3.1: 20) */
@@ -210,4 +210,3 @@ GLOBAL char *curlp;
 GLOBAL int nrtst;
 GLOBAL int keepcmt;
 GLOBAL char _sobuf[512];
-GLOBAL struct node *rmnode;

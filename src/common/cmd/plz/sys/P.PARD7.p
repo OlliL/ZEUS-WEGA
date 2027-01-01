@@ -31,6 +31,10 @@ GLOBAL
   LOCAL
     t2 POBJ
   ENTRY
+    op := 0
+    kind := 0
+    v := 0
+    off := 0
     t := simpletype
     IF t = NIL ANDIF tok <> CARET THEN t := pointertype(9) FI
     IF t = NIL THEN

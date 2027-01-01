@@ -25,6 +25,7 @@ EXTERNAL
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GENP0.p%T1.1 11/05/81 10:14:34 - Zilog, Inc.%00'
+  nocode ARRAY [8 BYTE] := [0 ...]
 
 GLOBAL
   opc1 BYTE  ! the last code, the one before, the third last !
@@ -36,9 +37,9 @@ GLOBAL
   pc1 WORD  ! their positions in the code !
   pc2 WORD
   pc3 WORD
-  ptr1 PB  ! their places in the buffer !
-  ptr2 PB
-  ptr3 PB
+  ptr1 PB := #nocode[0]  ! their places in the buffer; nocode: none yet !
+  ptr2 PB := #nocode[0]
+  ptr3 PB := #nocode[0]
   stmt0 WORD  ! the number of the statement whose first code comes (%FFFF none) !
   lin0 WORD  ! its line !
   pc WORD

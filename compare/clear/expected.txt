@@ -1,0 +1,29 @@
+== delay (zeus)
+step 0 sh: exit=0
+ 0000000 033   *
+ 0000002
+file 644 t
+~\x1b*
+\ no newline
+== no-cl (zeus)
+step 0 clear: exit=0
+== no-term (zeus)
+step 0 clear: exit=1
+== plain (zeus)
+step 0 sh: exit=0
+ 0000000 033   [   H 033   [   2   J  \0
+ 0000007
+~\x1b[H\x1b[2J1
+== termcap-file (zeus)
+step 0 cp: exit=0
+step 1 sh: exit=0
+ 0000000  \f  \0
+ 0000001
+ end
+file 644 tc as given
+== tty (zeus)
+step 0 clear: exit=1
+~\x1b*\{\x00\x00*25}
+\ no newline
+== unknown (zeus)
+step 0 clear: exit=1

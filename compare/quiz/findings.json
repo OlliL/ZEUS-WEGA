@@ -10,7 +10,7 @@
    "size_orig": 270,
    "status": "exact",
    "kind": "proven",
-   "note": "quiz.c of V7 with line[200] (V7: 150). The last line without a newline: issue #690. The old stdio.h (old/head/oldv7).",
+   "note": "quiz.c of V7 with line[200] (V7: 150). The last line without a newline: issue #690. The old stdio.h (old/head/oldv7). Mended in 3.3.",
    "symptoms": []
   },
   "cmp": {

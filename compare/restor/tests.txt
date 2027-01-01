@@ -54,10 +54,8 @@ step: restor tf /dev/nonex
 expect: exit 1
 expect: output is 'restor: cannot open /dev/nonex\n'
 
-== x-nothing
-# src (a quirk, KNOWLEDGE.md): the search in the directory file of x compares names with direq, which has a dangling else:
-# the first entry of every directory ends the search ("/" is taken as found), so no name is found: "not on the archiv"; then
-# restor asks for the volume to read the files from: 1; there is nothing to extract
+== x
+# man: x: the files named, in their directories (issue #337); one that is not there
 -- one
 1
 -- case
@@ -65,8 +63,9 @@ step: restor x /a /dir/b big nonex
 stdin: one
 host: rm -f rst*
 expect: exit 0
-expect: output contains '/a: not on the archiv'
-expect: output contains 'big: not on the archiv'
+expect: output contains 'nonex: not on the archiv'
+expect: file a contains 'alpha'
+expect: file dir/b contains 'bbb'
 expect: output contains 'Mount desired archiv volume: Specify volume #: '
 
 == x-volume-zero
@@ -227,4 +226,69 @@ operator: at 'insert disk 2 : ' insert drive1 d1 type '\n'
 operator: at 'insert disk 2 : ' insert drive1 d2 type '\n'
 host: python3 $WEGA_HOST/tools/wegafs.py cat z.img /big2 | cmp - big2 && echo same; rm -f rst*
 expect: output contains 'End of archiv'
+expect: output contains 'same'
+
+== x-missing
+# no name is found: no volume is asked for
+-- case
+step: restor x nonex
+expect: exit 1
+
+== x-hole
+# a file with holes at its beginning and its end (its
+# addresses 0, 1, 8 and 9 are cleared)
+-- one
+1
+-- case
+host: python3 -c "open('h','wb').write(bytes(1024)+b'end'*1000+bytes(676))" && python3 $WEGA_HOST/tools/wegafs.py put z.img /hole h 644 3 3 500000000
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 8 * 64 + 12); f.write(bytes(6)); f.seek(18, 1); f.write(bytes(6))"
+host: : > d1
+step: /etc/dump 0
+step: restor x hole hole
+stdin: one
+host: cmp h hole && echo same
+expect: output contains 'same'
+expect: output contains 'hole is just a link to hole'
+
+== x-two-disks
+# a file on two disks
+-- case
+host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000
+host: : > d2; : > d1
+machine: drive 2 d2
+machine: console tty
+step: /etc/dump 0
+  operator: at 'insert disk 2: ' insert drive1 d2 type '\n'
+step: restor x big2
+  operator: insert drive1 d1
+  operator: at 'Specify volume #: ' type '1\n'
+  operator: at 'insert disk 2 : ' insert drive1 d2 type '\n'
+host: cmp big2 h2 2>/dev/null; wc -c < big2
+expect: output contains '1000001'
+
+== r-no-answer
+# the last question at the end of the input: nothing is written
+-- case
+host: cp z.img old
+step: sh -c '/etc/restor r /dev/rz < /dev/null'
+host: cmp z.img old && echo same
+expect: output contains 'same'
+
+== r-fsck
+# the restored file system is a good one, its counts too; a file with holes at its beginning and its end (its
+# addresses 0, 1, 8 and 9 are cleared)
+# (381: format counts the block of the root directory as a free one)
+-- go
+go
+-- case
+host: python3 -c "open('h','wb').write(bytes(1024)+b'end'*1000+bytes(676))" && python3 $WEGA_HOST/tools/wegafs.py put z.img /hole h 644 3 3 500000000
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 8 * 64 + 12); f.write(bytes(6)); f.seek(18, 1); f.write(bytes(6))"
+host: : > d1
+step: /etc/dump 0
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py super z.img s_tfree=381
+step: restor r /dev/rz
+stdin: go
+step: /etc/fsck -n /dev/rz
+expect: output contains '9 files 30 blocks 352 free'
+host: python3 $WEGA_HOST/tools/wegafs.py cat z.img /hole | cmp - h && echo same; python3 $WEGA_HOST/tools/wegafs.py info z.img
 expect: output contains 'same'
