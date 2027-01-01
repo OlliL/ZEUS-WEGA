@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log); ends after 350. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
+active since 2026-12-28 on `zeus40`; all merges of `zeus33` are made, the last with the released 3.3; the parent of `zeus40` is `master` (`v3.3`) since 2027-01-01. Next: steps 3 to 6. 420, 430 and the real card of 450 come after it (owner 2026-12-27).
 
 ## Goal
 
@@ -22,7 +22,7 @@ active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log
 
 ## Known
 
-- The release scripts lack: `packman.sh` after `make install`, `mktape.py --changed --net`, the floppies net1 and net2, the lists (`expected-zeus321.csv`, `images-zeus321.sha256`, `expected-wega321.csv` are those of 3.21).
+- The release scripts still name everything 3.3 (`zeus-images.sh`, `release.sh`, the link `/zeus2_3.3`, `src/RELEASE_DATE`, the version of the kernels); the floppies net1 and net2 in the release are not tried. The tape and the disks of ZEUS know the package net (`host/tapes/manifest.csv`).
 - `adb` reads core files and registers at the wrong place on a kernel with the network: issue #758.
 - Names shortened for the tools that see only 8 characters (the linker 7 and the underscore), taken back 2026-12-28:
   `uts/bsd/machine/names.h`, second part (22 names; the first part, `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`, `time`, stays: our kernel has its own),
@@ -30,6 +30,7 @@ active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log
   `tcp_kdle`, `tcp_kntv` (`tcp_timer.h`) are of 2.11BSD and stay.
 - Measured 2026-12-27 with the original binaries: `cc` and `scc` of 3.21 and of its update keep `gethostbyname` and `gethostbyaddr` apart, in the object, in the link and as locals.
   What still holds the kernel back is `sld -Ns` (names of 8 characters) and the old compilers of its edge; these are gone since the merge of 302.
+- `src/common/uts/bsd/sys/uipc_syscalls.c` has 15 characters, a name on the disk 14: the disks with the sources (`mkzeusdisk.py --src`, disk 2 of WEGA) cannot be made until it has a shorter name (step 4, issue #909).
 
 ## Steps
 
@@ -43,7 +44,8 @@ active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log
    - [x] (2026-12-29, `48989da4e`) in 310, after its step 4 (kernel): `u_arg` has 8 words (#753); both kernels with the network ran in MAME, one after the other
    - [x] (2026-12-29, `e19a22b83`) in 310, after its step 5 (file systems, backups, packages, SCCS): no conflict
    - [x] (2026-12-29, `1f307b93e`) in 310, after its step 6 (the other commands): conflicts in `su`, `killall`, `sysgen` of ZEUS
-   - [ ] after 350: the last one; then steps 3 to 5
+   - [x] (2026-12-30, `8bf485009`) 310 to 319
+   - [x] (2027-01-01, `6851f551f`) after 350, the last one; behind it `master` (`e3b52a284`, `v3.3`) as a parent
 2. [x] (2026-12-28; the `sed` for `mch.s` stays: the assemblers know no `#ifdef`) After the first merge: the compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
 3. [ ] Issue #758.
 4. [ ] The release scripts; the disks md and zd.
@@ -59,6 +61,7 @@ active since 2026-12-28 on `zeus40`; twelve merges of `zeus33` are made (the log
 - 2026-12-27 (owner): after 3.3 everything is built with the shipped compiler, linker and libc only. A fault of `ld` or `sld` that shows then is mended there, not gone around in the network.
 - 2026-12-27 (owner): first 3.3, then 440, then the rest. The P8000 is set up anew only with the real 4.0, which needs 3.3.
 - 2026-12-28 (owner): the parent of `zeus40` becomes `zeus33`, with the first merge after 302: not before, as 302 changes the same Makefiles and scripts; not only after 3.3, as 306 and 310 change many sources and a fault of the tools found by the network can still be mended in 3.3. `zeus33` holds all of `zeus321update`, which is merged directly no more.
+- 2027-01-01 (owner): with 3.3 released the parent of `zeus40` becomes `master`, so that the squashed merge of 4.0 into it has no conflicts.
 - 2026-12-31 (owner): the changes of #906 become common to all kernels only after the last merge of 3.3 (step 5); 3.3 itself does not get them.
 
 ## Not part of it
@@ -110,3 +113,7 @@ New functions of the network.
 - 2026-12-30: the twelfth merge (`zeus33` at `8bf485009`: 310 to 319, the clock modules). Conflicts only in the recorded results of `sysgen` and the two lists of the release. `uts/inet/Makefile` of WEGA follows 3.3: the drivers of `dev/clock`
   in place of `timer.c`, `u.o` by `cas`. WEGA is built and a disk made of it for the real P8000 (owner: no checks, 430 begins early); its list is written anew. **Still to do:** build ZEUS (and write its list), `checkall -b`, the stack test and the corpora,
   record `sysgen` again (its result is that of 3.3 where both had changed), a boot in MAME. `host/PLZ` is at `d5e69425`.
+- 2027-01-01: the thirteenth and last merge (`zeus33` at `6851f551f`: 320, 350, the released 3.3). Nine conflicts, in documents, lists and the makers of the tape and the disks: these are those of 3.3 (`manifest.csv`, `zeusfiles.py`), with the package net as the tenth package,
+  file 18 of the tape, and a root of 8000 blocks. `checkall.sh -b` (z40): both systems built; what differs from the lists of the released 3.3 is of the network only, with the same modes, owners and links; the lists written anew. The stack test is ok on both systems (it lacked `sioerrt` of `siok.c`);
+  17 corpora as recorded, `su` (the case of 3.3 with the PATH) and `sysgen` recorded again. The tape of ZEUS with the package net read back without a fault, two disks of ZEUS (one with net) checked by `zeusdiskcmp.py`. That also does what the twelfth merge had left open, but for MAME:
+  the kernels of ZEUS have not run there since `clokint` was changed (#906).

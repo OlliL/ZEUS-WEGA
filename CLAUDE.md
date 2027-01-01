@@ -1,12 +1,12 @@
 # WEGA tool chain: instructions for Claude
 
 Project: the sources and the tool chain of WEGA and ZEUS (Z8000; P8000, System 8000), once rebuilt byte-identical to the
-originals. This checkout: branch `zeus40`, 4.0 (increments from 400 on); release 3.3 (300 to 350) is made on `zeus33`. The project: branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
+originals. This checkout: branch `zeus40`, 4.0 (increments from 400 on), on top of `master` (3.3, the tag `v3.3`, made on `zeus33`). The project: branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
 **On the branch `zeus40`** (ZEUS/WEGA 4.0: 3.3 plus the network of 2.11BSD; the worktree `ZEUS-WEGA-40`) `host/increments/440-network-merge-33.md` is active, after it 420, 430, 445, 446, 450 (done: `400-network.md`, `410-network-measure.md`), whatever the plan says for the other branches:
-the increments below 400 are worked on by another session on `zeus33` and come in by a merge of it (GIT-2).
+the increments below 400 are done with the release of 3.3 (2027-01-01); the parent of `zeus40` is `master` now (GIT-2).
 
 - Work only in this worktree, never in those of `zeus321`, `zeus321update` and `zeus33`. checkall always with a `NAME=` of its own (such as `NAME=z40`), as the other sessions use other directories.
 - `tmp/` here holds links to the originals of the other worktree: read only. `tmp/tmp` and `tmp/self` (`make -C host wbin`) are its own. `host/PLZ` must be checked out (`git submodule update host/PLZ`).
@@ -39,7 +39,7 @@ No script spells a path of a machine or a user; a new script sources `paths.sh`.
 | `/mnt/share/git/mame/`                           | MAME fork with P8000 machines (`p8000`, `p8000_16`)  | real-system tests, boot WEGA                        |
 | `tmp/tmp`                   | temp directory                                       | intermediate files, build logs                      |
 
-Paths on the owner's machine are in his scripts (`src/make_linux.sh`); do not copy them into documents.
+Paths of the owner's machine do not go into documents.
 
 ## Build the emulator and check
 

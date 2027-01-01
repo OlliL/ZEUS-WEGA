@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zeus_boot.py [-d DISK.chd] [-w DIR] [-q SECONDS] [COMMAND ...]: boot ZEUS 3.21 on the System 8000 of MAME (machine s8000) without picture, log in,
+"""zeus_boot.py [-d DISK.chd] [-w DIR] [-q SECONDS] [COMMAND ...]: boot ZEUS on the System 8000 of MAME (machine s8000) without picture, log in,
 type the commands, halt the system. The disk (default: the one of MAME_S8000, host/tools/paths.sh) is copied: MAME writes into it.
 The output of the commands goes to stdout, the whole console into DIR/console.log. Exit status 1: a step was not seen."""
 import argparse

@@ -1,7 +1,5 @@
 # Changelog
 
-**3.3 is in work: this changelog was written and checked up to commit `1a512be48`** (branch `zeus33`, 2026-12-30).
-
 What has changed from one release to the next, nothing else. The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
 
 - New Features: what a user can do now. Changed Behaviour: what works differently. Fixed Bugs: what went wrong in the release before.
@@ -13,7 +11,7 @@ What has changed from one release to the next, nothing else. The entries stand b
 
 Against 3.3. In work: written and checked up to commit `78010ee1b` (branch `zeus40`, 2026-12-29).
 
-The network is a package of its own: ZEUS has it on the tape (`/etc/package`, net), WEGA on the floppies net1 and net2. Without it nothing of the network is on the disk. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
+The network is a package of its own: ZEUS has it on the tape (`/etc/package`, net), WEGA on the floppies net1 and net2. Without it nothing of the network is on the disk. Tried over a serial line in MAME with ZEUS and WEGA, and with WEGA on a real P8000.
 
 ### common: src/common, the sources of both systems
 
@@ -88,7 +86,7 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 
 - **boot**: loads a kernel of more than 192 KB, such as the one with the network; the machine needs 512 KB of memory for it.
 
-## 3.3
+## 3.3 (2027-01-01)
 
 Against the 3.21 update.
 
@@ -186,7 +184,7 @@ Against the 3.21 update.
 - **cc**, **scc** with `-O1` to `-O5`: large functions. A value used more than 127 times in a function keeps its value: programs printed wrong results ([#887](https://github.com/OlliL/ZEUS-WEGA/issues/887)). More than 163 variables whose address is taken no longer end the compiler with "Termination code : 13 in /lib/gopt" ([#886](https://github.com/OlliL/ZEUS-WEGA/issues/886)). A function may have 3000 intermediate results, no longer 1000; one that is
   too large for this or another table of the optimizer is compiled without it, as before ([#867](https://github.com/OlliL/ZEUS-WEGA/issues/867)).
 - **cc**, **scc** with `-O3` to `-O5`: some faults of loops and of variables in registers are mended: `for (...) a[i] = i + 1` and bit fields ([#794](https://github.com/OlliL/ZEUS-WEGA/issues/794)), two global variables taken for one ([#804](https://github.com/OlliL/ZEUS-WEGA/issues/804)), `a[i*2][n]` ([#805](https://github.com/OlliL/ZEUS-WEGA/issues/805)), loops that stopped the
-  compiler ([#807](https://github.com/OlliL/ZEUS-WEGA/issues/807)), `register` pointers as parameters ([#57](https://github.com/OlliL/ZEUS-WEGA/issues/57)), variables of type char ([#503](https://github.com/OlliL/ZEUS-WEGA/issues/503)) and unsigned long ([#817](https://github.com/OlliL/ZEUS-WEGA/issues/817)). These levels are still not to be relied on, see Known Limitations.
+  compiler ([#807](https://github.com/OlliL/ZEUS-WEGA/issues/807)), `register` pointers as parameters ([#57](https://github.com/OlliL/ZEUS-WEGA/issues/57)), variables of type char ([#503](https://github.com/OlliL/ZEUS-WEGA/issues/503)) and unsigned long ([#817](https://github.com/OlliL/ZEUS-WEGA/issues/817)).
 - **cc**, **scc** with `-O3` to `-O5`: programs with nested loops, `switch` and pointers no longer compute wrong results because of a value moved out of its loop or lost in a register, and the compiler no longer runs without end on some of them ([#818](https://github.com/OlliL/ZEUS-WEGA/issues/818)).
 - **cc**, **scc** with `-O1` to `-O5`: `a <= u` and the other comparisons of a signed left side with an unsigned right side (`int` with `unsigned`, `long` with `unsigned long`) no longer go with the sign ([#893](https://github.com/OlliL/ZEUS-WEGA/issues/893)).
 - **cc**, **scc**: `x ? u : i` with an `unsigned` and an `int` is unsigned, whichever of them is taken: `long l = x ? u : i;` gave a negative number for large values of `u` ([#894](https://github.com/OlliL/ZEUS-WEGA/issues/894)).
@@ -481,7 +479,7 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
-- **kernel**: names itself Release 3.3 at the start and in `uname`, on both systems.
+- **kernel**: names itself Release 3.3 at the start and in `uname`, on both systems, with the date of the release behind "Generated" (before: 1989 or 1984). A kernel made with sysgen still shows the time at which it was made ([#905](https://github.com/OlliL/ZEUS-WEGA/issues/905)).
 - **kernel**: a user or group number of 60000 and more is refused by `setuid` and `setgid`; before, numbers from 32768 on were compared with their sign and let through ([#492](https://github.com/OlliL/ZEUS-WEGA/issues/492)).
 
 ##### Fixed Bugs
@@ -553,6 +551,8 @@ Against the 3.21 update.
 
 ##### Changed Behaviour
 
+- **installation tape**: the files are in the order of 3.21 and the installation goes the same way, but the first of the two dumps for `/` and for `/usr` has the whole system now, the second is empty. Every file on the tape and the disks has the date of the release.
+- **kernel**: the second name of `/zeus` is `/zeus2_3.3` now; before, `/zeus2_3.21`.
 - **kernel**: `/usr/sys/sys/sys1.o` is no longer installed: it is in the library `LIB1` of the same directory.
 
 ##### Fixed Bugs
@@ -622,7 +622,11 @@ Against the 3.21 update.
 
 ##### New Features
 
-- **kernel**, **sa.timer**: the clock module with the RTC-72421 of Epson is supported beside the original one with the U130, whose calendar ended in 2019. The same kernel and the same `sa.timer` work with either and find out which one is there; the new one is good until 2037. `sa.timer`, loaded in place of the kernel, sets the clock. Without a module the system starts as before. How it works: [#899](https://github.com/OlliL/ZEUS-WEGA/issues/899); the board with its circuit diagram: https://www.pofo.de/P8000/rtc.php A clock without a battery is not taken for one that is set: a U130 at 1 January 2000, where it starts then, counts as not set.
+- **kernel**, **sa.timer**: the clock module with the RTC-72421 of Epson is supported beside the original one with the U130, whose calendar ended in 2019. The same kernel and the same `sa.timer` work with either and find out which one is there; the new one is good until 2037. `sa.timer`, loaded in place of the kernel, sets the clock. Without a module the system starts as before. A clock without a battery is not taken for one that is set: a U130 at 1 January 2000, where it starts then, counts as not set. How it works: [#899](https://github.com/OlliL/ZEUS-WEGA/issues/899); the board with its circuit diagram: https://www.pofo.de/P8000/rtc.php
+
+##### Changed Behaviour
+
+- **floppies**, **disks**: every file has the date of the release; before, 5 January 1989. On the start disk the programs of UDOS and the firmware keep their own dates.
 
 ##### Fixed Bugs
 

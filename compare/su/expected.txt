@@ -110,7 +110,7 @@ host 1: exit=0
 step 2 su: exit=0
  AAA=1
  HOME=/
- PATH=/bin:/etc:/usr/bin
+ PATH=/bin:/etc:/usr/bin:/z/bin
  TZ=EST5EDT
 --- the tree (layer) ---
 file 644 /etc/passwd
@@ -123,7 +123,7 @@ host 1: exit=0
 step 2 su: exit=0
  AAA=1
  HOME=/
- PATH=/bin:/etc:/usr/bin
+ PATH=/bin:/etc:/usr/bin:/z/bin
  TZ=PST8PDT
 --- the tree (layer) ---
 file 644 /etc/passwd

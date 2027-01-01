@@ -6,7 +6,7 @@
  * functions with the fields by name instead of the walk of an int pointer through struct tm.
  *
  * The clock: CHKOUT_TIME (seconds), if set, else the clock of the host. Under the emulator the clock of the machine
- * gives the time of the build (host/release/hbin.sh: 605545021, CHKOUT_TIME another one). */
+ * gives the time of the build (host/release/hbin.sh: the date of the release, CHKOUT_TIME another one). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

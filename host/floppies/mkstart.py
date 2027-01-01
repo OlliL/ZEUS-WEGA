@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mkstart.py - build the WEGA start disk (a UDOS disk, 80 cylinders x 2 sides x 16 sectors of 256 bytes) as a RAW image.
 
-  mkstart.py --out OUTDIR [--tree PREFIX --floppies DIR] [--convert cqm,td0] [--dskconv PATH] [--files DIR]
+  mkstart.py --out OUTDIR --tree PREFIX --floppies DIR [--convert cqm,td0] [--dskconv PATH] [--files DIR]
 
   --out       the image is written to OUTDIR/start.raw
   --tree      the install tree (PREFIX of "make install"): the files of TREE below (boot, sa.*)
@@ -16,7 +16,8 @@ length, entry point, records, bytes in the last record, dates with their two fil
 the file below start/files.  The row DIRECTORY holds the attributes of the directory itself.  start/system.bin holds the
 sectors of the UDOS system (boot sector, loader, GET/SAVE package: the sectors of UDOS 3.1 that belong to no file) at the
 sectors of start/system.csv.  The files are written the way UDOS does it (udosfs.py): records padded with FFH.
-A file the build makes (TREE, FLOPPIES) has the records and the length of what was built, start.csv those of WEGA 3.1.
+A file the build makes (TREE, FLOPPIES) has its length from what was built and the date of the release (src/RELEASE_DATE), as the directory; the programs of UDOS
+and the firmware keep their dates.
 A file of start.csv that is missing in start/files is left out; at the end it is listed and the exit status is 1.
 """
 
@@ -32,7 +33,7 @@ import udosfs as U  # noqa: E402
 import mkfloppies as M  # noqa: E402
 
 DISK_NAME = "WEGA-STARTDISK"
-# the files that the build makes: from the install tree and from the directory of "make floppies" (with --tree, --floppies)
+# the files that the build makes: from the install tree and from the directory of "make floppies"
 TREE = ("boot", "sa.cat", "sa.diags", "sa.format", "sa.install", "sa.mkfs", "sa.shipdisk", "sa.timer", "sa.verify")
 FLOPPIES = ("boot0.fd", "boot0.rm", "boot0.ud", "wega", "mfs", "rc_csh", "checklist", "INSTALL")
 TEXT = "20"	# the descriptor type of a text file: CR line ends
@@ -42,15 +43,12 @@ def le2(v):
     return bytes([v & 0xFF, v >> 8])
 
 
-def lengths(size, old, rl, tail):
-    """bytes in the last record, records and tail of the descriptor for a file of size bytes: a program has its length and its last
-    address (16 bits each) in the tail, those of the old length are replaced"""
+def built(size, rl, text):
+    """records, bytes in the last record and the tail of the descriptor (28H to 7FH) for a file of size bytes that the build makes: the length and the last
+    address (16 bits each), a text file with the FFH behind its end"""
     nrec = max((size + rl - 1) // rl, 1)
-    tail = bytearray(tail)
-    for o, d in ((2, 0), (len(tail) - 4, 1)):
-        if tail[o:o + 2] == le2(old - d & 0xFFFF):
-            tail[o:o + 2] = le2(size - d & 0xFFFF)
-    return size - (nrec - 1) * rl, nrec, bytes(tail)
+    n = size + text
+    return nrec, size - (nrec - 1) * rl, b"\0\0" + le2(n & 0xFFFF) + bytes(4) + b"\xff" * 74 + b"\0\0" + le2(n - 1 & 0xFFFF) + b"\0\0"
 
 
 def run(args):
@@ -68,7 +66,8 @@ def run(args):
             return 1
     os.makedirs(args.out, exist_ok=True)
     out = os.path.join(args.out, "start.raw")
-    U.format_disk(out, rows[0]["created"], DISK_NAME)
+    today = M.time.strftime("%y%m%d", M.time.gmtime(M.reldate.seconds()))
+    U.format_disk(out, today, DISK_NAME)
     d = U.Disk(out)
     sysb = open(os.path.join(HERE, "start", "system.bin"), "rb").read()
     syss = [(int(r["sector"]), int(r["track"])) for r in csv.DictReader(open(os.path.join(HERE, "start", "system.csv")))]
@@ -77,31 +76,30 @@ def run(args):
     d.save_map(d.used() | set(syss))
     missing, errors = [], []
     for r in rows:
-        dates = {0x18: r["created"].encode("latin-1") + bytes.fromhex(r["cfill"]),
-                 0x20: r["changed"].encode("latin-1") + bytes.fromhex(r["mfill"])}
         if r["name"] == "DIRECTORY":	# the directory exists since the format; its attributes
             dd = bytearray(d.sector(U.DIR_DESC))
             dd[0x0C], dd[0x13] = int(r["type"], 16), int(r["props"], 16)
-            for o, v in dates.items():
-                dd[o:o + 8] = v
             d.put(U.DIR_DESC, dd)
             continue
         src = files
-        if args.tree and r["name"] in TREE:
+        if r["name"] in TREE:
             src = args.tree
-        elif args.floppies and r["name"] in FLOPPIES:
+        elif r["name"] in FLOPPIES:
             src = args.floppies
         path = os.path.join(src, r["store"])
         if not os.path.isfile(path):
             missing.append("missing %s (%s)" % (r["name"], path))
             continue
-        rl, nrec = int(r["rl"], 16), int(r["records"])
+        rl = int(r["rl"], 16)
         data = open(path, "rb").read()
         if src == args.floppies and r["type"] == TEXT:
             data = data.replace(b"\n", b"\r")
-        count, tail = int(r["count"]), bytes.fromhex(r["tail"])
-        if src != files:	# made by the build: the length of today in place of that of start.csv (WEGA 3.1)
-            count, nrec, tail = lengths(len(data), (nrec - 1) * rl + count, rl, tail)
+        if src != files:
+            nrec, count, tail = built(len(data), rl, r["type"] == TEXT)
+            dates = {0x18: today.encode() + b"\xff\0", 0x20: today.encode() + b"\xff\0"}
+        else:
+            nrec, count, tail = int(r["records"]), int(r["count"]), bytes.fromhex(r["tail"])
+            dates = {0x18: r["created"].encode("latin-1") + bytes.fromhex(r["cfill"]), 0x20: r["changed"].encode("latin-1") + bytes.fromhex(r["mfill"])}
         if len(data) > nrec * rl:
             errors.append("%s: %d bytes are more than %d records of %d" % (r["name"], len(data), nrec, rl))
             continue
@@ -128,8 +126,8 @@ def run(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--tree")
-    ap.add_argument("--floppies")
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--floppies", required=True)
     ap.add_argument("--files")
     ap.add_argument("--convert", help="also write these formats beside the RAW image: cqm, td0 (comma separated)")
     ap.add_argument("--dskconv", default="dskconv", help="dskconv of libdsk %s or newer" % ".".join(map(str, M.DSKCONV_MIN)))

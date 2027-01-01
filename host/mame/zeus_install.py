@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zeus_install.py [-w DIR] TAPE.tap: install ZEUS 3.21 from its tape onto an empty disk on the System 8000 of MAME, as the manual
+"""zeus_install.py [-w DIR] TAPE.tap: install ZEUS from its tape onto an empty disk on the System 8000 of MAME, as the manual
 says: the monitor loads the boot program from the tape (Z T), sawbz writes block 0, samkfs makes the root and /usr, sarestor
 reads the four dumps; the kernel of the disk is booted, /etc/makenewfs makes /tmp and /z. No picture; the console into
 DIR/console.log. Leaves DIR/disk.chd (an SMD disk of 128 MB, 1024/8/32, model 31 Plus). Exit status 1: a step was not seen.
@@ -43,7 +43,7 @@ class Install(zeus_boot.Zeus):
             print('zeus_install: %s' % (answer or 'RETURN'), flush=True)
         self.step(BOOT, 'smd(0,15200)zeus')
         self.step('Single-User Mode', 'chmod 700 /etc/makenewfs; /etc/makenewfs')
-        for text, answer in (('<cr>):', '11/20/84'), ('HH:MM):', '12:00'), ('MD disk drives', 'n'), ('ZD disk drives', 'n'), ('want to proceed', 'y'),
+        for text, answer in (('<cr>):', '01/04/27'), ('HH:MM):', '12:00'), ('MD disk drives', 'n'), ('ZD disk drives', 'n'), ('want to proceed', 'y'),
                              ('made non-executable', 'sync; sleep 5; sync; sleep 5; echo ALL-DONE')):
             self.quiet = 1500 if text == 'made non-executable' else 300	# lost+found: 5 minutes of the machine without a line, on a busy host more
             self.step(text, answer)

@@ -1,66 +1,31 @@
-# Handoff: WEGA build chain back to C
+# Handoff: the inventory and the decisions
 
-Entry point. Read `../CLAUDE.md` first (rules, how to build, where to look things up), then this
-file: the inventory and the decisions of the whole project. The state of a program is in its `compare/NAME/findings.json`. Its readable (generated) form is `compare/NAME/FINDINGS.md`. The state of the old compilers is in `OLDCC.md`, `OLDCC_SWITCHES.md` and everything we learn in form of a logbook in `OLDCC_LOG.md`. A section on the current work is written here only when a handoff is due.
+Entry point. Read `../CLAUDE.md` first (rules, how to build, where to look things up), then this file. The state of a program is in its `compare/NAME/findings.json` (readable:
+`FINDINGS.md`). The first goal, all sources of WEGA 3.1 and ZEUS 3.21 back and byte-identical, is reached (tags `v3.1-wega`, `v3.21`); this file as it was then: `git show 99343be5c:host/HANDOFF_wega_disasm.md`.
+Since 3.3 both systems are built by their own compiler, libraries and headers, on Linux and macOS and natively.
 
-## Goal
+## Inventory: the tool chain
 
-1. restore all sources of the whole WEGA installation
+| Tool | Source of the system | Host program |
+|---|---|---|
+| `cc`, `scc` with `cpp`, `cparse`, `gopt`, `codgen`, `popt` (segmented: `scparse`, `scodgen`, `spopt`) | `src/common/cmd/cc` | `host/cc` |
+| `cas` | `src/common/cmd/cas` | `host/cas` |
+| `ld`, `sld` | `src/common/cmd/ld`, `sld` | `host/ld/nonseg`, `host/ld/seg` |
+| `gld` (WEGA) | `src/wega/cmd/gld.c` | `host/ld/gld` |
+| `as`, `plzsys`, `plzcg`; `plz`, `uimage` | `src/common/cmd/plz` | the submodule `host/PLZ`; `host/plzdriver` |
+| `ar`; `ranlib`, `strip`, `size` | `src/common/cmd` | `host/ar`; `host/binutils` |
+| `yacc`, `lex`, `lint1` | `src/common/cmd` | `host/yacc`, `host/lex`, `host/lint1` |
+| `chkout`, `pack` | `src/common/cmd/zsc`, `pack.c` | `host/chkout`, `host/pack` |
+| programs a Makefile makes and runs itself (`mkstr`, `xstr`, `fsepar`, ...) | beside their users | `host/gen` |
+| `make`, `sh` | `src/common/cmd` | those of the host |
 
-2. create a tool chain which runs on Linux for crosscompiling
+A host program is made from the source of the system by the port rules below, and a change of the source goes into the host program in the same commit (CC-11). The corpus runs the native program against the
+recorded results and the host program against the native one; what only `host/gen` does is seen by the native build (CHECK-11). The emulator: `host/z8k-emu`.
 
-## Inventory: what belongs to the tool chain
+## Decided
 
-| Tool                      | Original (WEGA 3.1 tree)                         | WEGA source                                     | WEGA status                           | Host source                                      | Host status               |
-| ------------------------- | ------------------------------------------------ | ----------------------------------------------- | ------------------------------------- | ------------------------------------------------ | ------------------------- |
-| `cc`, `scc`               | `/bin/cc`, `/bin/scc`                            | `src/common/cmd/cc`                                    | exact                                 | `host/cc`                                        | exact                     |
-| `cpp`                     | `/lib/cpp`                                       | `src/common/cmd/cc/cpp`                                   | exact                                 | `host/cc/cpp`                                       | exact                     |
-| `cparse`, `scparse`       | `/lib/cparse`, `/lib/scparse`                    | `src/common/cmd/cc/cparse`                                | exact                                 | `host/cc/cparse`                                    | exact             |
-| `codgen`, `scodgen`       | `/lib/codgen`, `/lib/scodgen`                    | `src/common/cmd/cc/codgen`                                | exact                                 | `host/cc/codgen`                                    | exact             |
-| `gopt`                    | `/lib/gopt` (only with `-Ol`/`-Or`)              | `src/common/cmd/cc/gopt`                               | exact                                 | `host/cc/gopt`                                   | exact                     |
-| `popt`, `spopt`           | `/lib/popt`, `/lib/spopt`                        | `src/common/cmd/cc/popt`                                  | exact                                 | `host/cc/popt`                                      | exact             |
-| `cas`                     | `/bin/cas`                                       | `src/common/cmd/cas`                                   | **see its FINDINGS.md**               | `host/cas`                                       | exact             |
-| `as`                      | `/bin/as` (PLZ/ASM)                              | -                                               | **missing**                           | -                                                | **missing**               |
-| `ld`                      | `/bin/ld`                                        | `src/common/cmd/ld`                                    | exact                                 | `host/ld/nonseg` (`ld`)                          | exact             |
-| `sld`                     | `/bin/sld`                                       | `src/common/cmd/sld`                                   | exact                                 | `host/ld/seg` (`sld`)                            | exact             |
-| `gld`                     | `/bin/gld`                                       | -                                               | **missing**                           | `host/ld/gld`                                    | exact             |
-| `ar`                      | `/bin/ar`                                        | `src/common/cmd/ar.c`                                  | exact                                 | `host/ar/ar`                                     | exact                     |
-| `ranlib`, `strip`, `size` | `/usr/bin/ranlib`, `/usr/bin/strip`, `/bin/size` | `src/common/cmd/ranlib.c` `src/common/cmd/strip.c` `src/common/cmd/size.c` | exact                     | `host/binutils`                                  | exact                     |
-| `libc`, `slibc`           | `/lib/libc.a`, `/lib/slibc.a`                    | `src/common/lib/libc`                                  | exact (both, from C by vl) | -                                                | not needed |
-| `crt0` (start-up files)   | `/lib/crt0.o`, `scrt0.o`, `mcrt0.o`, `smcrt0.o ` | `src/common/lib/libc/nonseg/csu` (`crt0.o`), `src/common/lib/libc/nonseg/crt` (the start-up files of the programs)  | crt0.o, scrt0.o (`src/common/lib/slibc/csu`) and those of the programs: exact; **mcrt0, smcrt0: missing** (increment 150) | - | not needed |
-| `chkout`                  | `/bin/chkout`                                    | `src/common/cmd/zsc`                                   | exact (ccv0, libc-v1.a)               | -                                                | **missing**: the build of the kernel needs it (`ver.c+` to `ver.c`, `make` rule `.c+.c`); the original under `z8k-emu` with `time` of the machine (Z8K_MACHINE) serves as oracle |
-| `yacc`                    | `/usr/bin/yacc`                                  | -                                               | **missing**                           | -                                                | **missing**               |
-| `make`                    | `/bin/make`                                      | `src/common/cmd/make`                                  | exact (cc, libc.a)                    | -                                                | -                         |
-
-Host status: **exact** = the host program is made from the WEGA source by the port rules (below) and the corpus of its host candidate (`compare/NAME`, "Check of a program") is identical with the original in `host/tools/checkall.sh`; **needs rechecking** = the host source is an older reconstruction that is not taken over from `src/common/cmd` yet.
-
-Not a tool of the chain but the oracle: `host/z8k-emu` (runs the original binaries). Analysis tools: `host/tools`.
-
-## Decided: equality criteria per code base
-
-- `src/common/cmd` (K&R C, WEGA `cc`): byte identity with the original is the top priority. Original defects are rebuilt first and recorded in the quirks table in `KNOWLEDGE.md`; a fix needs the owner's decision. Second priority to keep the sources as equal to its SYSIII counterparts as possible (Copy&Paste is allowed).
-- `host/` (ANSI C, gcc): functional equality only. Fixing defects of the original is allowed where the original's result is undefined or wrong; the fix is documented in the quirks table. Functional equality with the original is the top goal here and has to be assured by corpus runs.
-
-- The C compiler (owner 2026-11-22, increment 155): one tree `src/common/cmd/cc` (driver, cpp, cparse, gopt, codgen, popt) with the units the passes share in `mip/` (one file per SCCS version) and `z8000/`; `host/cc` mirrors it. As near to cc/pcc of System III as the bytes allow; the rules: `src/common/cmd/cc/README.md`.
-
-## Check of a program: one mechanism, the corpus
-
-Decided (owner, 2026-11-08): every program is checked by its corpus, not by an own `check.sh`, and there is no `check`
-target in a Makefile. Design and decisions (owner 2026-11-15): `host/increments/110-corpus-architecture.md`; the case format: the head comment of `host/recon/corpusrun.py`;
-the recorded results: that of `host/recon/corpusref.py`.
-
-- `compare/NAME/` holds what belongs to a program besides its source: `corpus.py` (the corpus), `cases/CASE/{case,in/}` or `tests.txt` (the cases), `expected.txt` (the recorded results, increment 301),
-  `progcfg.py` (the settings of the reconstruction tools only), `findings.json`, `FINDINGS.md` (generated), `SYSIII.md`. Test objects of several corpora: `compare/objects`; the inputs of the
-  compiler passes: `compare/compiler`.
-- The native program in the root of its system (made by `make install`) against the recorded results; a host program (`CANDIDATES` in `corpus.py`: only the compiler chain) against the native one.
-- Call: `host/tools/corpus.sh [PROG ...]` (without PROG: `compare/CORPORA`); checkall-full runs every corpus. No original and no source of the tree is read.
-- A case is data: steps (`step:`, a program under the emulator; `host:` a line of the host shell), `stdin:`, `env:`, `variant:`, `expect:`. Compared: per step stdout, stderr and exit status, then the whole
-  directory (type, mode, contents, link count). `compare/README.md`.
-- Chain (owner, 2026-11-08): `compare/cchain` and `compare/scchain` run the whole driver on small programs, compile and link: the native driver with the native passes against the host driver with
-  the host passes (next to it; `host_setup` of the corpus links them).
-- Converting a `check.sh` or `check.py`: the new cases must find everything the old script finds (prove it with deliberately
-  broken builds). Done for ar, ranlib, strip, size, cc, scc, cas, casold, ld, sld, gld; `host/libc` and `host/oldcc` are
-  removed.
+- The compiler (owner 2026-11-22, increment 155): one tree `src/common/cmd/cc` with the units the passes share in `mip/` and `z8000/`; `host/cc` mirrors it (`src/common/cmd/cc/README.md`).
+- Every program is checked by its corpus, not by a script of its own (owner 2026-11-08; increments 110, 301): `../compare/README.md`; `host/tools/corpus.sh [PROG ...]`, `checkall-full` runs all.
 
 ## Port rules: `src/common/cmd/X` to `host/X`
 
@@ -165,8 +130,6 @@ Rules (extend while porting):
 - Rule (popt, a program with its own allocator and 16 bit pointers): a bump allocator on `sbrk` with `heapcur`/`heaplim` held in `int` becomes chunks of `malloc` (reset = back to the first chunk); the size of a node is `sizeof (struct node)` (not the 14 of the Z8000) and the allocator rounds to the alignment of the host (16) and clears the block. A table of `char *` of the original that is read behind its end (`ophash`, strings of 2 bytes) or at address 0 (a node without operand text) needs the bytes the original shows there as a named array (`nullcode`) and a test where the pointer is NULL; each such place is found by a crash of the sanitizer run and recorded in the quirks table.
 - Rule: globals that every module of the original defines (tentative definitions, merged to commons by the old linker) are `extern` in the shared header (macro `GLOBAL`) and defined once (`DEFGLOBALS` in one module); gcc 10 and later do not merge them. A module's own duplicate definition is removed. Find: "Mehrfachdefinition" / "multiple definition" at link time.
 - Rule: a result of `sprintf` that the old libc returns as its first argument (`strlen(sprintf(buf, ...))`) becomes the call and `strlen(buf)`; a `register int` that holds a pointer in the original (`t = (int) findcon(...)`) gets its own pointer variable. A 16 bit number of the original (`getnum`, label numbers, constants compared signed) is `short`. Find: `-Wint-conversion`, `-Wpointer-to-int-cast`.
-
-State: the check scripts are converted (`cas`: `compare/cas` 643 of 643 and `compare/casold` 649 of 649, `ld` 146, `sld` 91, `gld` 106 inputs identical; `host/ld/check.py`, `host/cas/check.sh`, `host/libc`, `host/oldcc` removed); `ld` and `sld` are done too (`host/ld/nonseg`, `host/ld/seg`; corpus 146 and 91 command lines identical, also with the sanitizers; `-Wall -Wextra` fgets; `gld` stays an own reconstruction); `cparse` and `scparse` are done too (`host/cc/cparse`; corpus 287 of 287 identical for each, also with the sanitizers; `-Wall -Wextra` fgets); `codgen` and `scodgen` are done too (`host/cc/codgen`; corpus 282 of 282 identical for each, also with the sanitizers; `-Wall -Wextra` fgets); `popt` and `spopt` are done too (`host/cc/popt`; corpus 282 of 282 identical for the host build, also with the sanitizers); `cc` and `scc` are done too (`host/cc`; `check.sh` 74 of 74 for each, also with the sanitizers); `cpp` is done too (`host/cc/cpp`; corpus 288 of 288 identical, also with `-fsanitize=undefined,address -ftrapv`, plus 400 expressions of `#if` and 35 error cases against the original); `ar`, `ranlib`, `strip` and `size` are done (`host/ar`, `host/binutils`; `make check` identical, `-Wall -Wextra` fgets, also checked with `-fsanitize=undefined,address -ftrapv`); `ar` is the pilot (`host/ar`, checked: 79 commands for five time zones, `tv` of libc.a and slibc.a identical; `-Wall -Wextra` fgets; the check also run with `-fsanitize=undefined,address -ftrapv` without a finding); the rules above are confirmed by it except those for the compiler passes, which are still the state before the first port. Extend with every failure.
 
 ## Next steps
 

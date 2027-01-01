@@ -1,5 +1,5 @@
 #!/bin/sh
-# nativebuild.sh: the native build of 3.21 as the owner starts it on the machine, but under the emulator: the make, sh, cc ... of the install tree of a
+# nativebuild.sh: the native build as the owner starts it on the machine, but under the emulator: the make, sh, cc ... of the install tree of a
 # checkall build src below /z. Finds what the build on the host cannot see: make runs sh -ce, whose -e also ends at the left side of ||; a program
 # cannot be written while it runs. Nothing of the original roots (GEN-15). Not seen: the space of the disk, the memory, faults of the kernel (MAME).
 #
@@ -12,7 +12,7 @@
 #    of ZEUS are lost in the directories below. SHELL: with -e that of the environment (csh) would hold.
 #    The environment has SHELL=/bin/csh, as at the login of the owner; WEGA is made without -e: a Makefile without SHELL = /bin/sh is run by csh
 #    then, whose || and && are the wrong way round.
-# 3. /z/install against host/release/expected-*321.csv (nativecmp.py, DIR/check.txt)
+# 3. /z/install against host/release/expected-*.csv (nativecmp.py, DIR/check.txt)
 # 4. the same make once more: a build that goes on after a stop (DIR/again.log), and the list again
 # GOALS="check lib": other targets, then without 3. Exit status 0 when all of it holds.
 HERE=`cd "\`dirname "$0"\`" && pwd`
@@ -45,7 +45,7 @@ for p, (ex, data) in mkzfs.sources(True).items():
     open(f, 'wb').write(data)
     os.chmod(f, 0o755 if ex else 0o644)
 P
-if [ $sys = zeus ]; then	# plz, plzcg, plzsys, which ZEUS does not have, as on the disk zeus-3.21-src (mkzeusdisk.py --plz): from the ZEUS build beside TREE
+if [ $sys = zeus ]; then	# plz, plzcg, plzsys, which ZEUS does not have, as on the disk zeus-3.3-src (mkzeusdisk.py --plz): from the ZEUS build beside TREE
 	for f in plz cg/build/plzcg sys/build/plzsys; do
 		x=${f##*/}
 		rm -f "$R/usr/bin/$x" ; cp "$tree/../tree.zeus/WEGA/src/common/cmd/plz/$f" "$R/usr/bin/$x" && "$d/emu" -r "$R" /usr/bin/strip "/usr/bin/$x" && chmod 751 "$R/usr/bin/$x" || exit 1

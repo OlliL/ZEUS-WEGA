@@ -183,8 +183,8 @@ Economy (what costs context is the output of the tools, not the thinking):
 ## 11 Commits (GIT)
 
 - **GIT-1** Commits are allowed, pushes are not.
-- **GIT-2** Work only on the branch `zeus33`. From `zeus321update` come at most fixes, by merge (owner 2026-12-28); the owner says when. ZEUS 4.0 (3.3 plus the network of 2.11BSD) on `zeus40` in a worktree of its own, which takes
-  `zeus33` by merge, and `zeus321` and `zeus321update` only through it (owner 2026-12-28), not the other way before 3.3 is out. `wega31`, `master`, `zeus321` and `zeus321update` are not changed; the one exception: the merge into `master` for the
+- **GIT-2** 3.3 was made on `zeus33`, which is not changed any more. Work only on `zeus40`: ZEUS 4.0 (3.3 plus the network of 2.11BSD) in a worktree of its own; it took
+  `zeus33` by merge up to the release of 3.3, since then its parent is `master` (`v3.3`; owner 2027-01-01): what it needs from elsewhere comes by a merge of `master`. `wega31`, `master`, `zeus321` and `zeus321update` are not changed; the one exception: the merge into `master` for the
   release (350). **[could]**
 - **GIT-3** One commit per change (a module step, a program), after its own proof (CHECK-3).
 - **GIT-4** What is built does not go into git (REC, step 4).

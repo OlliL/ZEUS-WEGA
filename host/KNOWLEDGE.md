@@ -5,41 +5,7 @@ split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
 
 The sections about the reconstruction and the old compilers (the layout of sld, the versions of libc, crt0, the analysis of cas, vw and vx) went in increment 302: `git show 99343be5c:host/KNOWLEDGE.md`.
 
-## Directory layout
-
-- `src/...`  WEGA source code, as it would sit in /usr/src of a WEGA
-  system, compiled by the WEGA tools (cc, scc, cas, as, ld, gld, ...) and
-  meant to build with WEGA's own `make` as well. Layout as in V7
-  (/usr/src/cmd): a command with one source file is a file in `src/common/cmd/`
-  (`ar.c`, `tar.c`, ...); a command with several files or its own libc part
-  has its own subdirectory with its own Makefile (`doscopy`, `standalone`,
-  `BOOT0`, `cas`, `cc`, `size`, `strip`, `ranlib`). Where
-  several versions of a command exist (only `standalone/sa.diags` p8000/p8000c),
-  every version has its own subdirectory and the Makefile one level up builds
-  the version shipped with WEGA 3.1. Start-up variants are in
-  `old/lib/libc/nonseg/crt/`, libc.a and slibc.a in `src/common/lib/libc` (`src/common/lib/README.md`), the other libc versions (libc states inside
-  size, strip, ranlib, cc) in `old/lib/oldlibc`, headers in `src/common/head`, kernel in `src/wega/uts`. Objects
-  and programs are built next to the sources. `make` there needs the tool
-  variables (`CC SCC CAS AS LD GLD AR STRIP`; `src/common/cmd/cas` also `SLD`,
-  `YACC`); `src/make_linux.sh` is the owner's wrapper that runs `make`
-  with the original tools under z8k-emu and the host driver `host/cc/cc` as
-  `CC` (it holds the owner's local paths; the generic recipe is in `CLAUDE.md`).
-- `host/...` the Linux side. `z8k-emu` (the oracle that runs the original
-  binaries), `tools` (analysis scripts), and the Linux-native cross tools
-  `cc`, `scc` (the drivers), `popt`, `cas`, `ar` and `ranlib`, `strip`, `size`
-  (`binutils`): their source is in the same directory, they behave like the
-  WEGA originals and replace the emulator calls later. Check scripts and
-  `Makefile` targets: `make -C host check` (cc, ar, binutils, cas, popt,
-  libc, oldcc). `make -C host checkall` builds `src` with the
-  tools of the repository alone (`host/tools/selfbuild.sh`, increment 265), installs it into an empty root
-  and compares every file with the original (`cas` differs, see "cas: decompilation").
-- `contrib/wega/...` third-party and own extras, unchanged.
-
-Living document. Goal: rebuild the WEGA tool chain (cc, scc, cas, as, ld, sld,
-gld, ar, ranlib, libc, ...) as C that builds on modern Linux and produces
-byte-identical objects and binaries. Long-term goal: the whole WEGA OS as
-sources. See `HANDOFF_wega_disasm.md` for the state and the next steps, and
-`../CLAUDE.md` for how to compile and where to look things up.
+The tree: `README.md` in the top; the tools and their host programs: `HANDOFF_wega_disasm.md`. Names below `old/` in this file: the old compilers and libraries, gone since 302 (`git show 99343be5c:old/...`).
 
 Facts here come from documents (man pages, WEGA-Dienstprogramme Band A/B)
 or from measurements on the original files. Guesses are marked as such.
@@ -1787,7 +1753,7 @@ the originals come out byte for byte.
   directory test (`st_mode & 040000`), the percentage `%.1f`.
 
 The manual pages (308): `man`, `getNAME` (for `makewhatis`) and `whereis` read a page packed as `NAME.z` through `/usr/bin/pcat`; a plain one of the same name comes first. A page that another one takes in by `.so` must stay plain: nroff opens it itself.
-Both systems are delivered with them packed: WEGA on the floppies and the disk (`host/floppies/manifest.csv`), ZEUS on the tape and the disks (`zeus-images.sh`, `mktape.py --changed`); `make install` installs plain ones, `make packman PREFIX=DIR` (`src/packman.sh`) packs them.
+Both systems are delivered with them packed: WEGA on the floppies and the disk (`host/floppies/manifest.csv`), ZEUS on the tape and the disks (`zeus-images.sh`, `host/tapes/mktape.py`); `make install` installs plain ones, `make packman PREFIX=DIR` (`src/packman.sh`) packs them.
 
 ## The PLZ files of the root (increment 170, step 0.1, measured 2026-12-12)
 

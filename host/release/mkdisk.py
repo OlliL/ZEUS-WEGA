@@ -3,7 +3,7 @@
 
   mkdisk.py --tree PREFIX --pack PACK --out IMAGE [--drive K5504|MAME151] [--kernel FILE] [--z DIR] [--zgit] [--time SECONDS]
 
-  --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega321.csv is taken from it
+  --tree    the install tree (make install PREFIX=...): every entry of host/release/expected-wega.csv is taken from it
             (mode, owner, devices and links from the list; a file must have the size and checksum of the list)
   --pack    the host pack (host/pack/pack): the manual pages the floppies hold packed (NAME.z in host/floppies/manifest.csv) are packed on the disk too
   --kernel  the kernel of the disk, /wega (default: PREFIX/wega). Its table md_sizes gives the partitions of the drive 0:
@@ -12,7 +12,7 @@
             (disk 1); MAME151 1024/16/18 (disk 2: the disk of the owner in MAME, "MAME 151MB")
   --z DIR   the files of DIR into the file system /z (owner root, modes 755 for a program, 644 else; default: empty)
   --zgit    src of the repository into /z, the files git knows with their changes (host/tools/mkzfs.py; the native build: make PREFIX=/z/install all install in /z/src)
-  --time    the time of everything (default: SOURCE_DATE_EPOCH, else 600000000 = 01/05/89): two runs give the same image
+  --time    the time of everything (default: that of the release, host/tools/reldate.py): two runs give the same image
 
 The disk (measured on an installed disk of the owner in MAME, 2026-12-21, and p8k_wdc.cpp of MAME):
 - Sector 0: the table of the controller (WDC_4.2, PAR at 8: drive type, cylinders, heads, sectors, precompensation, ramp,
@@ -36,10 +36,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import wegafs as W  # noqa: E402
 import mkzfs  # noqa: E402
+import reldate  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', 'floppies'))
 import mkfloppies  # noqa: E402
 
-LIST = os.path.join(HERE, 'expected-wega321.csv')
+LIST = os.path.join(HERE, 'expected-wega.csv')
 BS = W.BSIZE
 # drive types: name (12), cylinders, heads, sectors, precompensation, ramp, z0 z1 n0 x0 n1 x1 (sa.format.c typ[]; MAME151 as
 # measured in sector 0 of the owner's formatted disk)
@@ -173,7 +174,7 @@ class Fs:
                 self.d.write_inode(x['ino'], mode, self.links[x['ino']], x['uid'], x['gid'], 0, [x['dev']], self.t)
             else:
                 self.d.write_inode(x['ino'], W.IFREG | x['mode'], self.links[x['ino']], x['uid'], x['gid'], len(x['data']),
-                                   self.d.write_data(x['data']), self.t)
+                                   self.d.write_data(x['data']), x.get('t', self.t))
         body = b''.join(k.to_bytes(2, 'big') + s.encode('latin-1').ljust(14, b'\0') for k, s in ent) + bytes(16 * n.get('slots', 0))
         if num == W.ROOTINO:
             self.d.free_data(self.d.inode(num))
@@ -231,7 +232,7 @@ def main():
     ap.add_argument('--kernel')
     ap.add_argument('--z')
     ap.add_argument('--zgit', action='store_true')
-    ap.add_argument('--time', type=int, default=int(os.environ.get('SOURCE_DATE_EPOCH', 600000000)))
+    ap.add_argument('--time', type=int, default=reldate.seconds())
     a = ap.parse_args()
     kernel = a.kernel or os.path.join(a.tree, 'wega')
     _, cyl, heads, sec = DRIVES[a.drive][:4]
@@ -288,7 +289,8 @@ def main():
     if a.zgit:
         for p, (ex, data) in sorted(mkzfs.sources(True).items()):
             fs[4].node(os.path.dirname(p), True)
-            fs[4].add('/' + p, dict(kind='f', mode=0o755 if ex else 0o644, uid=0, gid=0, data=data))
+            # a day before, as on the disk of ZEUS (mkzeusdisk.py): what make builds must be newer than the sources
+            fs[4].add('/' + p, dict(kind='f', mode=0o755 if ex else 0o644, uid=0, gid=0, data=data, t=a.time - 86400))
     if bad:
         print('\n'.join(bad))
         die('%d entries of the list are missing in the tree or differ' % len(bad))

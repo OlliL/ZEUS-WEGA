@@ -134,6 +134,10 @@ getf(i)
 	return(0);
 }
 
+sioerrt()			/* the driver of WEGA tells the lost characters (siok.c) */
+{
+}
+
 timeout(fun, arg, t)
 int (*fun)();
 char *arg;

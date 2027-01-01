@@ -5,7 +5,7 @@
 #   make clean                 remove the objects
 #
 # NAME.icp.o and NAME.nicp.o: the kernel with and without an Intelligent Communication Processor, from one source. z.c and ver.c+
-# are shipped as sources: sysgen compiles them with h/sysparm.h.
+# are shipped as sources: sysgen compiles them with h/sysparm.h. The date in ver.c is that of the release (src/RELEASE_DATE, reldate.sh).
 
 VARIANT = zeus
 SRCTOP = ../../..
@@ -15,6 +15,7 @@ SHELL = /bin/sh
 
 SCC = scc
 CAS = cas
+CHKOUT = chkout
 CFLAGS = -O
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/conf
@@ -62,6 +63,11 @@ z.o: z.c
 	mv zk.o z.o
 	rm -f zk.c
 
+ver.c: ver.c+ $(SRCTOP)/RELEASE_DATE
+	rm -f ver.c
+	$(CHKOUT) ver.c+
+	sh $(SRCTOP)/reldate.sh $(SRCTOP) ver.c
+
 ver.o: ver.c
 	$(SCC) -c ver.c
 
@@ -71,6 +77,6 @@ install: all
 	cp $(SRCTOP)/$(VARIANT)/head/sys/sysparm.h $(HDIR)/sysparm.h
 
 clean:
-	rm -f $(OBJ) $(KOBJ) zk.c zk.o conf2i.c conf2i.o conf2n.c conf2n.o event.i.s event.n.s
+	rm -f $(OBJ) $(KOBJ) ver.c zk.c zk.o conf2i.c conf2i.o conf2n.c conf2n.o event.i.s event.n.s
 
 .PHONY: all install clean

@@ -42,7 +42,7 @@ file in the tree is made by packing `X` with the host `pack` (the man pages). CO
 this file. A file of the manifest that is missing in the tree, or does not fit, is left out of the image and its CONTENTS;
 it is listed at the end and the exit status is 1 (the images are written anyway).
 
-### Image layout (as the originals, `mkfs`-style)
+### Image layout (`mkfs`-style)
 
 Block 0 boot block (root1: `boot0.fd`, else 0xE5), block 1 super block, blocks 2..58 i-list (i-node 1: mode 0x8000, the one for bad blocks, as `mkfs`), root directory from block 59,
 then CONTENTS and the files in manifest order. An indirect block follows the first ten data blocks of a file, a double
@@ -51,7 +51,7 @@ entries); free blocks are 0xE5.
 
 ### Times
 
-Everything has the time `$SOURCE_DATE_EPOCH`, default 600000000 (01/05/89), as on the disks (`host/release/mkdisk.py`): two runs give the same image.
+Everything has the time of the release (`src/RELEASE_DATE`, `host/tools/reldate.py`), as on the disks (`host/release/mkdisk.py`): two runs give the same image.
 
 ## Options of mkfloppies.py
 
@@ -66,17 +66,10 @@ Everything has the time `$SOURCE_DATE_EPOCH`, default 600000000 (01/05/89), as o
 | `--dskconv PATH` | the `dskconv` of libdsk; **1.5.22 or newer** is required (checked, else an error). Homebrew has only 1.4.2 without `dskconv`: build libdsk from seasip.info. |
 
 The conversion is `dskconv -format ibm720 X.raw X.cqm -otype copyqm` (`tele` for TeleDisk). The geometry must be given,
-otherwise `dskconv` guesses 180 KB and truncates. CopyQM files differ from the originals only in 8 header bytes (creation
-time, two geometry bytes, one checksum byte); they are not byte-identical, only the RAW images are the aim. TeleDisk
-output is reproducible.
+otherwise `dskconv` guesses 180 KB and truncates. The time in the head of a CopyQM file is set to that of the release; both formats are reproducible.
 
 Exit status 1 and a message at the end for: missing files, a file that does not fit (`does not fit: NAME`), a missing
 `boot0.fd`, differing sources for one floppy file, a failed pack or conversion.
-
-## Byte identity with WEGA 3.1
-
-Not here any more (owner 2026-12-25): the originals had left-overs of deleted files in 643 free blocks, i-nodes and directory entries, and a layout of their own; the tables that brought
-them back (`legacy/`) are deleted. The 14 floppies and the start disk of 3.1, byte for byte the originals, are made by the tag `v3.1-wega`.
 
 ## The packages for /z (owner 2026-12-25)
 
@@ -86,9 +79,9 @@ What does not belong to the system comes as the software for WEGA always did (th
 
 ## The start disk (increment 180)
 
-`w31start` is a UDOS disk (80 cylinders x 2 sides x 16 sectors of 256 bytes), built by `mkstart.py` (`--out DIR [--tree PREFIX
---floppies DIR] [--convert cqm,td0] [--dskconv PATH]`; CopyQM/TeleDisk with the libdsk format `p8000udos` of `libdskrc`). `start.csv` is the manifest (the files in the
-order of the directory, descriptor attributes, dates); the files the build makes come from the install tree (`boot`, `sa.*`) and from the directory of
+The start disk is a UDOS disk (80 cylinders x 2 sides x 16 sectors of 256 bytes), built by `mkstart.py` (`--out DIR --tree PREFIX
+--floppies DIR [--convert cqm,td0] [--dskconv PATH]`; CopyQM/TeleDisk with the libdsk format `p8000udos` of `libdskrc`). `start.csv` is the manifest (the files in the
+order of the directory, descriptor attributes, dates; what the build makes has its length from the file and the date of the release); the files the build makes come from the install tree (`boot`, `sa.*`) and from the directory of
 `make floppies` (`boot0.*`, the kernel `wega` of `src/wega/uts/conf`, the text variants `mfs`, `rc_csh`, `checklist`, `INSTALL` of
 `src/wega/etc/start`, LF there, CR on the disk); `start/files/` holds the data of the others 1:1 (UDOS programs, firmware, `DO`, `DAY`,
 `README`, `OS.INIT`, the coupling software `WEGA` as `WEGA.koppel`: binaries, owner 2026-12-20), `start/system.bin` with `system.csv` the 38 sectors of the UDOS system that belong to no file. A missing file is
@@ -96,6 +89,5 @@ listed at the end (exit 1). The file system is `host/tools/udosfs.py`.
 
 ## Known / open
 
-- The `.cqm` of `dskconv` holds the time of its writing: two runs differ there (the `.td0` does not).
 - The installation with `sa.install` from the start disk and the 14 floppies in MAME: `host/release/installtest.py` (2026-12-21: the
   disk holds the expected list).

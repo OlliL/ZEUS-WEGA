@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """installtest.py - the installation of WEGA in MAME from the start disk and the 14 installation floppies, as the
-manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega321.csv afterwards.
+manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega.csv afterwards.
 
   installtest.py IMAGES WORK [TREE]
 
@@ -36,7 +36,7 @@ from mamerun import Session  # noqa: E402
 import mkdisk  # noqa: E402
 
 GEO = (1024, 5, 18)
-DATE = '01/05/89'
+DATE = time.strftime('%m/%d/%y', time.gmtime(mkdisk.reldate.seconds()))
 RUNTIME = ('/etc/mnttab', '/etc/utmp')	# written by mount (/etc/mfs of new.install) and by init (3.21 delivers an empty utmp)
 
 

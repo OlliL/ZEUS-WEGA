@@ -4,10 +4,10 @@ The P8000 in the MAME of the owner (machine `p8000_16`, the console is the termi
 
 | Script | What it does |
 |---|---|
-| `wega_boot.lua` | boots WEGA from the hard disk to multi-user and logs in as `wega`; with `WEGA_CMD` set it also types that command. For the native build of increment 180 (disk 2 of `make -C host release`, `src` and `old` on `/z`). |
+| `wega_boot.lua` | boots WEGA from the hard disk to multi-user and logs in as `wega`; with `WEGA_CMD` set it also types that command. For the native build of increment 180 (disk 2 of `make -C host release`, `src` on `/z`). |
 
-    WEGA_CMD='cd /z/src ; make PREFIX=/z/install all install >& /z/make.log' \
-        mame p8000_16 -window -nothrottle -hard build/wega/images/disk2/disk2.chd -autoboot_script host/mame/wega_boot.lua
+    WEGA_CMD='cd /z/src ; make PREFIX=/z/install all install' \
+        mame p8000_16 -window -nothrottle -hard build/wega/images/disk2/wega-3.3-src.chd -autoboot_script host/mame/wega_boot.lua
 
 MAME writes into the disk: start it on a copy. Drive 0 must be empty (a floppy there is booted by the 8-bit monitor). The
 script types through the natural keyboard of MAME and reads the screen of the terminal from its refresh memory (data memory
@@ -17,7 +17,7 @@ script types through the natural keyboard of MAME and reads the screen of the te
 The tests of the release drive MAME from Python instead (`host/tools/mamerun.py`, `host/release/boottest.py`,
 `host/release/installtest.py`: the console on a socket, without picture).
 
-## ZEUS 3.21 on the System 8000
+## ZEUS on the System 8000
 
 The cartridge tape (and the controllers of the other disks) are in no release of MAME, only in the branch `s8000-development` of Mattis Lind (github.com/OlliL/mame, commit d9cf926ff0b). `MAME_ZEUS` of
 `host/tools/paths.sh`, default `~/git/mame/s8000`:
@@ -42,8 +42,10 @@ By hand, in a window (MAME writes into the disk: take a copy):
 
     mame s8000 -window -rompath $MAME_S8000/roms -cfg_directory $MAME_S8000 -hard1 COPY.chd
 
-The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one), the
-time (HH:MM, must be given), `login:` zeus, password jupiter. The boot program of the disk has the sum of ours; its kernel was made with sysgen for the model 31 Plus and is not `/zeus` of the release.
+The CHD must be uncompressed (`chdman info`: Compression: none; else `chdman copy -i OLD.chd -o COPY.chd -c none`): for a compressed one MAME writes into a `.dif` and loses blocks of zeros there, files are damaged without a message.
+
+The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one, that of the release on a new disk), the
+time (HH:MM, must be given), `login:` zeus, password jupiter.
 
 ## The network of 4.0 (increment 400)
 
