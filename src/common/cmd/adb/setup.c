@@ -96,6 +96,25 @@ setsym()
 	IF magic==0 THEN txtmap.e1=maxfile; FI
 }
 
+INT	coresize = USIZE;		/* the user block of the core file (clicks) */
+INT	procsize = USIZE;		/* that of the process :r started */
+
+/*
+ * The clicks of the user block: USIZE, in a kernel with the network
+ * NETUSIZE. The kernel tells it by the place of the block: u_ap points
+ * to u_arg since the first system call, with the network to an address
+ * 512 bytes lower, or to u_narg behind the kernel's other members.
+ */
+INT
+usersize()
+{
+	IF shorten(uptr->u_ap)==0
+	   ORF shorten(uptr->u_ap)==shorten(UPLACE(USIZE)+(INT)((struct suser *)0)->u_arg)
+	THEN return(USIZE);
+	ELSE return(NETUSIZE);
+	FI
+}
+
 setcor(argc)
 {
 	fcor=getfile(corfil,2);
@@ -113,7 +132,8 @@ setcor(argc)
 		THEN	error("not enough memory for user area\n");
 		FI
 		IF read(fcor, uptr, ctob(USIZE))==ctob(USIZE)
-		THEN	txtsiz = 0;
+		THEN	coresize = usersize();
+			txtsiz = 0;
 			txtsiz = uptr->u_tsize;
 			txtsiz <<= 8;
 			datsiz = 0;
@@ -129,11 +149,11 @@ setcor(argc)
 			THEN datmap.e1 += txtsiz;
 			ELSE datmap.e1 += datmap.b1;
 			FI
-			datmap.f1 = ctob(USIZE);
+			datmap.f1 = ctob(coresize);
 			datmap.b2 = maxstor-stksiz;
 			datmap.e2 = maxstor;
-			datmap.f2 = datmap.e1+ctob(USIZE);
-			longseek(fcor, (shorten(uptr->u_state)-UBASE)&0xffff);
+			datmap.f2 = datmap.e1+ctob(coresize);
+			longseek(fcor, leng(shorten(uptr->u_state)-UPLACE(coresize)));
 			read(fcor, regs, 40);
 			IF segflg==0 THEN regs[18] = 0; FI
 			IF magic ANDF magic!=uptr->u_exdata.s_exc.s_magic
@@ -236,7 +256,7 @@ CHAR	seg;
 		THEN datmap.e1 = txtsiz+datsiz;
 		ELSE datmap.e1 = datsiz;
 		FI
-	ELSE	datmap.f1 = ctob(USIZE);
+	ELSE	datmap.f1 = ctob(coresize);
 		IF segflg==1
 		THEN	FOR j=0; j<i; j++
 			DO	IF magic==S_MAGIC1

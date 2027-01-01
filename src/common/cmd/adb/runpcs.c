@@ -128,8 +128,11 @@ setup()
 	ELSE bpwait(SIGTRAP,SIGTRAP);
 	     IF segflg==1
 	     THEN uptr->u_state = (POS)sptrace(RUREGS,pid,(long)((INT *)&((struct suser *)0)->u_state + 1),0);
+		  uptr->u_ap = (POS)sptrace(RUREGS,pid,(long)((INT *)&((struct suser *)0)->u_ap + 1),0);
 	     ELSE uptr->u_state = (POS)ptrace(RUREGS,pid,(INT *)&((struct suser *)0)->u_state + 1,2);
+		  uptr->u_ap = (POS)ptrace(RUREGS,pid,(INT *)&((struct suser *)0)->u_ap + 1,0);
 	     FI
+	     procsize = usersize();
 	     readregs(); lp[0]=EOR; lp[1]=0;
 	     fsym=open(symfil,wtflag);
 	     IF errflg
@@ -290,7 +293,7 @@ readregs()
 	REG INT		j;
 
 	uaddr = uptr->u_state;
-	uaddr -= (UBASE&0xffff)/sizeof (INT);
+	uaddr -= UPLACE(procsize)/sizeof (INT);
 	FOR p=reglist; p->rname; p++
 	DO IF segflg==1
 	   THEN regs[p->roffs] = sptrace(RUREGS,pid,(long)(uaddr+p->roffs),0);

@@ -889,6 +889,32 @@ host: head -c 600 core > cut
 step: adb prog cut
 stdin: t.in
 
+== x-core-net
+# the core file of a kernel with the network (4.0): the block of the user has 14 clicks, it begins at F200 (issue #758): the same answers as in x-core
+-- t.in
+$m
+$r
+0/10x
+100/4x
+0xff00/8x
+0xfffe/x
+tab/d
+<b=x
+<s=x
+-- mkcore.c < adb/mkcore.c
+-- prog < ns/tab
+-- progs < seg/tab
+-- case
+machine: pids
+machine: time 600000000
+step: scc -DINET -o mkcore mkcore.c
+step: sh -c "./mkcore core 0 8 e707"
+step: adb prog core
+stdin: t.in
+step: sh -c "./mkcore cores 4 4 e607"
+step: adb progs cores
+stdin: t.in
+host: rm -f mkcore
 == x-data-segments
 # <<seg>>address, the segments of a program (chgdmap)
 -- t.in

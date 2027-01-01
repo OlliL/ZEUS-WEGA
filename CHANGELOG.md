@@ -19,6 +19,7 @@ The network is a package of its own: ZEUS has it on the tape (`/etc/package`, ne
 
 ##### New Features
 
+- **adb**: reads the core files and the registers of a program also under a kernel with the network, and those of a kernel without it as before ([#758](https://github.com/OlliL/ZEUS-WEGA/issues/758)).
 - **arp**, **ifconfig**, **netstat**, **ping**, **route** (new): set up the network and look at it. All programs of the network are in /z/bin.
 - **ftp** (new): copies files from and to other machines.
 - **inetd**, **ftpd**, **telnetd** (new): other machines can log in and copy files; inetd starts the servers named in /etc/inetd.conf. The super-user cannot use ftp (/etc/ftpusers).

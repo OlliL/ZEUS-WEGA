@@ -133,6 +133,10 @@ union {
 
 #define leng(a)		((long)((unsigned)(a)))
 #define shorten(a)	((int)(a))
+
+/* the user block of a kernel with the network (sys/param.h, INET), and where a block of n clicks begins: it ends at the end of the segment */
+#define NETUSIZE	14
+#define UPLACE(n)	((POS)-ctob(n))
 #define itol(a,b)	(itolws.I[0]=(a), itolws.I[1]=(b), itolws.L)
 
 

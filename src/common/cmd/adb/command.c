@@ -182,7 +182,7 @@ CHAR		defcom;
 		     L_INT	laddr;
 
 		     uaddr = uptr->u_state;
-		     uaddr -= (UBASE&0xffff)/sizeof (INT);
+		     uaddr -= UPLACE(procsize)/sizeof (INT);
 		     IF regptr==19
 		     THEN regs[18] = dot.a_segno<<8;
 			  regs[19] = shorten(dot.a_offset);

@@ -56,6 +56,9 @@ extern SYMTAB	symbuf[SYMSIZ];
 extern TTY	adbtty, usrtty;
 extern ret_buf	erradb;
 
+/* setup.c */
+extern INT	coresize, procsize;
+
 /* runpcs.c, version.c */
 extern ADDR	userpc;
 extern STRING	version;
